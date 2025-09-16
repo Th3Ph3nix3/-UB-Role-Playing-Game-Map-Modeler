@@ -1,0 +1,6 @@
+Interview :
+- Se concentrer sur une échelle (proche, quartier, ville, pays, continent, monde).
+- Développer un système de token (objet) abstrait permettant de gérer les ressources.
+- Pouvoir définir des régions, quartiers, territoire (type lasso géométrique photoshop).
+- Gestion des influences socials, économie, bataille (type ligne de front, calcule auto vis à vis de la puissance etc.)
+- Toute feature doit pouvoir être prise en main par le MJ manuellement.

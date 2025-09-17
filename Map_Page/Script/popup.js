@@ -20,6 +20,7 @@ function writePopupContent(mIndex, title, desc) {
     <textarea class="popup-desc">${desc}</textarea>
     <button onclick="saveBtn_Popup(${mIndex})">Save</button>
     <button onclick="discardBtn_Popup(${mIndex})">Discard</button>
+    <button onclick="deleteBtn_Popup(${mIndex})">Delete</button>
   `;
 }
 
@@ -38,25 +39,31 @@ function moveBtn_Popup(mIndex) {
 
   map.getContainer().style.cursor = 'crosshair';
 
-  // Ajoute un écouteur temporaire pour le prochain clic sur la carte
-  function onMapClick(e) {
+  map.once('click', (e) => {
     marker.setLatLng(e.latlng);
     marker.setOpacity(100);
     marker.openPopup();
     
     map.getContainer().style.cursor = ''; // Restaure le curseur
-  }
-
-  map.once('click', onMapClick);
+  });
 }
 
 function saveBtn_Popup(mIndex) {
   const popupContent = document.getElementById('popup-content');
   const newTitle = popupContent.querySelector('.popup-title');
   const newDesc = popupContent.querySelector('.popup-desc');
-
+  
   markersData[mIndex].title = newTitle.value;
   markersData[mIndex].desc = newDesc.value;
-
+  
   popupContent.innerHTML = readPopupContent(mIndex, markersData[mIndex].title, markersData[mIndex].desc);
+}
+
+function discardBtn_Popup(mIndex) {
+  markersData[mIndex].marker.openPopup();
+}
+
+function deleteBtn_Popup(mIndex) {
+  markersData[mIndex].marker.remove();
+  markersData.splice(mIndex);
 }

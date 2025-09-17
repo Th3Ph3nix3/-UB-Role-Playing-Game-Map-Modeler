@@ -1,5 +1,5 @@
 const img = new Image();
-img.src = '../Knight_Planisphere.png';
+img.src = '../../Knight_Planisphere.png';
 
 const bounds = [[0,0], [img.naturalHeight, img.naturalHeight]];
 

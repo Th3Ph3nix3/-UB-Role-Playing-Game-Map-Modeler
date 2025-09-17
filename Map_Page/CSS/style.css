@@ -4,12 +4,6 @@ html, body {
     padding: 0;
 }
 
-#map {
-    height: 100%;
-    width: 100%;
-    position: relative;
-}
-
 #marker-creator {
     position: absolute;
     top: 1%;
@@ -19,8 +13,3 @@ html, body {
     border-radius: 5px;
     z-index: 1000;
 }
-
-/* .leaflet-popup-content {
-    padding: 0px;
-    margin: 0px;
-} */

@@ -17,15 +17,17 @@
         crossorigin=""
     ></script>
 
-    <!-- Custom CSS & JS -->
-    <script defer src="../Script/map.js"></script>
-    <script defer src="../Script/popup.js"></script>
-    <script defer src="../Script/markers.js"></script>
+    <!-- Custom JS -->
+    <script defer src="Script/map.js"></script>
+    <script defer src="Script/popup.js"></script>
+    <script defer src="Script/markers.js"></script>
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/map.css">
 </head>
 <body>
     <div id="map"></div>
-    <div id="marker-creator">
-        <button id="add-marker-btn">Ajouter un marqueur</button>
-    </div>
+
+    <?php include("View/toolbar.php"); ?>
 </body>

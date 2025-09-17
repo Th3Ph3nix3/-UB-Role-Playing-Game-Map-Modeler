@@ -1,71 +1,62 @@
-function popupComponent(id) {
-    const markerData = markersData.find(m => m.id === id);
-    return {
-        editMode: false,
-        title: markerData.title,
-        desc: markerData.desc,
-
-        focusInput() {
-        this.$nextTick(() => {
-            this.$refs.titleInput && this.$refs.titleInput.focus();
-        });
-        },
-
-        save() {
-        this.editMode = false;
-        // Mettre à jour les données globales
-        markerData.title = this.title;
-        markerData.desc = this.desc;
-        },
-
-        move() {
-        map.getContainer().style.cursor = 'crosshair';
-
-        function onMapClick(e) {
-            markerData.marker.setLatLng(e.latlng);
-            markerData.lat = e.latlng.lat;
-            markerData.lng = e.latlng.lng;
-            map.off('click', onMapClick);
-            map.getContainer().style.cursor = ''; // Restaure le curseur
-        }
-        map.on('click', onMapClick);
-        },
-
-        remove() {
-        markerData.marker.remove();
-        markerData.marker.closePopup();
-        const indexToRemove = markersData.findIndex(m => m.id === id);
-        if (indexToRemove !== -1) {
-            markersData.splice(indexToRemove, 1);
-        }
-        console.log(markersData);
-        },
-    };
+function getPopupContent(mIndex) {
+  return `
+    <div id="popup-content">` + 
+    readPopupContent(mIndex, markersData[mIndex].title, markersData[mIndex].desc) +
+    `</div>`;
 }
 
-function createPopupContent(id) {
+function readPopupContent(mIndex, title, desc) {
   return `
-    <div x-data="popupComponent(${id})" style="width: 250px;">
-      <template x-if="!editMode">
-        <div>
-        <h3 x-text="title"></h3>
-        <p x-text="desc"></p>
-        <button x-on:click.stop="editMode = true; focusInput()">Éditer</button>
-        </div>
-      </template>
+    <h3 class="popup-title">${title}</h3>
+    <p class="popup-desc" placeholder="C'est vide ici...">${desc}</p>
+    <button onclick="editBtn_Popup(${mIndex})">Edit</button>
+    <button onclick="moveBtn_Popup(${mIndex})">Move</button>
+  `;
+}
 
-      <template x-if="editMode">
-        <div>
-        <input x-ref="titleInput" x-model="title" type="text" />
-        <br />
-        <textarea x-model="desc"></textarea>
-        <br />
-        <button x-on:click.stop="save()">Sauver</button>
-        <button x-on:click.stop="editMode = false">Annuler</button>
-        <button x-on:click.stop="move()">Déplacer</button>
-        <button x-on:click.stop="remove()">Supprimer</button>
-        </div>
-      </template>
-    </div>
-    `;
+function writePopupContent(mIndex, title, desc) {
+  return `
+    <input class="popup-title" value="${title}" />
+    <textarea class="popup-desc">${desc}</textarea>
+    <button onclick="saveBtn_Popup(${mIndex})">Save</button>
+    <button onclick="discardBtn_Popup(${mIndex})">Discard</button>
+  `;
+}
+
+function editBtn_Popup(mIndex) {
+  const popupContent = document.getElementById('popup-content');
+  const popupTitle = popupContent.querySelector('.popup-title');
+  const popupDesc = popupContent.querySelector('.popup-desc');
+
+  popupContent.innerHTML = writePopupContent(mIndex, popupTitle.textContent, popupDesc.textContent);
+}
+
+function moveBtn_Popup(mIndex) {
+  const marker = markersData[mIndex].marker;
+  marker.setOpacity(0);
+  marker.closePopup();
+
+  map.getContainer().style.cursor = 'crosshair';
+
+  // Ajoute un écouteur temporaire pour le prochain clic sur la carte
+  function onMapClick(e) {
+    marker.setLatLng(e.latlng);
+    marker.setOpacity(100);
+    marker.openPopup();
+    
+    map.getContainer().style.cursor = ''; // Restaure le curseur
+  }
+
+  map.once('click', onMapClick);
+}
+
+function saveBtn_Popup(mIndex) {
+  const popupContent = document.getElementById('popup-content');
+  const newTitle = popupContent.querySelector('.popup-title');
+  const newDesc = popupContent.querySelector('.popup-desc');
+
+  markersData[mIndex].title = newTitle.value;
+  markersData[mIndex].desc = newDesc.value;
+
+  popupContent.innerHTML = readPopupContent(mIndex, markersData[mIndex].title, markersData[mIndex].desc);
 }

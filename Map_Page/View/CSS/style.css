@@ -20,7 +20,7 @@ html, body {
     z-index: 1000;
 }
 
-.leaflet-popup-content {
+/* .leaflet-popup-content {
     padding: 0px;
     margin: 0px;
-}
+} */

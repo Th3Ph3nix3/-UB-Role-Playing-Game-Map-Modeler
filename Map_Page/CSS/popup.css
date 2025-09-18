@@ -1,3 +1,13 @@
+.popup-list div {
+    display: flex; 
+    flex-direction: row; 
+    gap: 2px;
+}
+
+.popup-list textarea {
+    overflow: auto;
+}
+
 /* Buttons : */
 
 #popup-btn {
@@ -18,10 +28,20 @@
     background-color: rgba(0, 0, 0, 0);
 }
 
+.popup-btn.add-btn {
+    margin-right: auto;
+}
+
 .popup-btn-icon {
     width: 16px;
     height: 16px;
 }
 
 .popup-btn-icon:hover { fill: rgb(154, 144, 144) }
-.popup-btn-icon.delete-icon:hover { fill: rgb(160, 44, 44); }
+
+.popup-btn-icon.add-icon:hover { fill: rgb(25, 118, 25) }
+
+.popup-btn-icon.delete-icon:hover,
+.popup-btn-icon.min-icon:hover { 
+    fill: rgb(160, 44, 44); 
+}

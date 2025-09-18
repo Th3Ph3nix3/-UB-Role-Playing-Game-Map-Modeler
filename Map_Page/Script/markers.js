@@ -12,7 +12,7 @@ markerBtn.addEventListener('click', () => {
   });
 });
 
-function addMarker(lat, lng, title='Hi, my name is...') {
+function addMarker(lat, lng, title='') {
   const id = markerIdCounter++;
   const marker = L.marker([lat, lng]).addTo(map);
 

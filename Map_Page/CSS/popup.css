@@ -1,0 +1,27 @@
+/* Buttons : */
+
+#popup-btn {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 2px;
+}
+
+.popup-btn {
+    display: flex;
+    align-items: center;
+
+    border-radius: 8px;
+    border-style: none;
+    padding: 4px 1px;
+
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.popup-btn-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.popup-btn-icon:hover { fill: rgb(154, 144, 144) }
+.popup-btn-icon.delete-icon:hover { fill: rgb(160, 44, 44); }

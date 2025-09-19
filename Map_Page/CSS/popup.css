@@ -1,3 +1,31 @@
+.leaflet-popup-content {
+    margin: 10px;
+    min-width: auto;
+}
+
+/* Title : */
+
+.popup-title {
+    margin: 0px;
+    width: -moz-available;
+    width: -webkit-fill-available;  
+}
+
+/* List : */
+
+.popup-list {
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+ul.popup-list {
+    padding: 0px 0px 0px 15px;
+}
+
+div.popup-list {
+    width: 300px;
+}
+
 .popup-list div {
     display: flex; 
     flex-direction: row; 
@@ -6,6 +34,8 @@
 
 .popup-list textarea {
     overflow: auto;
+    width: -moz-available;
+    width: -webkit-fill-available;
 }
 
 /* Buttons : */

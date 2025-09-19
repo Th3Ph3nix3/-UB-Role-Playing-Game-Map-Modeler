@@ -17,7 +17,7 @@ function addMarker(lat, lng, title='') {
   const marker = L.marker([lat, lng]).addTo(map);
 
   markersData.push({ id, marker, title, descList: [] });
-  marker.bindPopup('', { closeOnClick: false, closeButton: false });
+  marker.bindPopup('', { keepInView: true, closeOnClick: false, closeButton: false });
 
   marker.openPopup();
   markerPopup_setWrite(id, marker.getPopup());

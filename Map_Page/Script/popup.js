@@ -2,8 +2,14 @@ function markerPopup_setRead(id, popup) {
   popup.setContent(markerPopup_getRead(id));
   const popupElement = popup.getElement();
 
-  popupElement.querySelector('.edit-btn').addEventListener('click', () => markerPopup_setWrite(id, popup));
-  popupElement.querySelector('.move-btn').addEventListener('click', () => markerPopup_moveBtn(id));
+  popupElement.querySelector('#popup-btn').addEventListener('click', (e) => {
+    if (e.target.closest('.edit-btn')) {
+      markerPopup_setWrite(id, popup);
+    }
+    else if (e.target.closest('.move-btn')) {
+      markerPopup_moveBtn(id);
+    }
+  });
 }
 
 function markerPopup_setWrite(id, popup) {
@@ -11,27 +17,39 @@ function markerPopup_setWrite(id, popup) {
   const popupElement = popup.getElement();
 
   popupElement.querySelector('.popup-list').addEventListener('click', (e) => {
-    if(e.target.closest('.min-btn')) {
+    if (e.target.closest('.min-btn')) {
       markerPopup_minButton(e, id, popupElement);
     }
   });
 
-  popupElement.querySelector('.add-btn').addEventListener('click', () => markerPopup_addButton(popupElement));
-  popupElement.querySelector('.save-btn').addEventListener('click', () => markerPopup_saveBtn(id, popup));
-  popupElement.querySelector('.discard-btn').addEventListener('click', () => markerPopup_setRead(id, popup));
-  popupElement.querySelector('.delete-btn').addEventListener('click', () => markerPopup_deleteBtn(id));
+  popupElement.querySelector('#popup-btn').addEventListener('click', (e) => {
+    if (e.target.closest('.add-btn')) { 
+      markerPopup_addButton(popupElement);
+    }
+    else if (e.target.closest('.save-btn')) {
+      markerPopup_saveBtn(id, popupElement);
+      markerPopup_setRead(id, popup);
+    }
+    else if (e.target.closest('.discard-btn')) {
+      markerPopup_setRead(id, popup);
+    }
+    else if (e.target.closest('.delete-btn')) {
+      markerPopup_deleteBtn(id);
+    }
+  });
 }
 
 // View
 
 function markerPopup_getRead(id) {
   const markerData = markersData.find(m => m.id === id);
-  let content = `
-    <h3 class="popup-title">${markerData.title}</h3>
-    <ul class="popup-list">
-  `;
+  let content = `<h3 class="popup-title">${markerData.title}</h3>`
 
-  for(node of markerData.descList) {
+  if (markerData.descList.length > 0) {
+    content += `<ul class="popup-list">`;
+  }
+
+  for (node of markerData.descList) {
     content += `
       <li>` + node + `</li>
     `;
@@ -40,8 +58,17 @@ function markerPopup_getRead(id) {
   return content + `
     </ul>
     <div id="popup-btn">
-      <button class="popup-btn edit-btn">Edit</button>
-      <button class="popup-btn move-btn">Move</button>
+      <button class="popup-btn edit-btn">
+        <svg class="icon popup-btn-icon edit-icon" viewBox="0 0 1500 1500">
+          <path d="M1293.3,258.97l-52.27-52.27c-46.22-46.22-121.15-46.22-167.37,0L393.83,886.53c-46.22,46.22-46.22,121.15,0,167.37l52.27,52.27c46.22,46.22,121.15,46.22,167.37,0l679.83-679.83c46.22-46.22,46.22-121.15,0-167.37Z"/>
+          <path d="M281.92,998.16c-18.68-18.68-79.99,22.1-83.14,48.95l-29.14,249.06c-2.34,20.04,14.14,36.53,34.18,34.18l249.06-29.14c26.86-3.14,67.64-64.46,48.95-83.14-53.16,53.16-273.08-166.76-219.92-219.92Z"/>
+        </svg>
+      </button>
+      <button class="popup-btn move-btn">
+        <svg class="icon popup-btn-icon move-icon" viewBox="0 0 1500 1500">  
+          <path class="cls-1" d="M1357.67,716.67l-290.05-179.79c-18-11.16-39.56,4.34-39.56,28.44v75.22h-173.48v-173.48h75.22c24.1,0,39.6-21.56,28.44-39.56l-179.79-290.05c-12-19.36-44.88-19.36-56.88,0l-179.79,290.05c-11.16,18,4.34,39.56,28.44,39.56h75.22v173.48h-173.48v-75.22c0-24.1-21.56-39.6-39.56-28.44l-290.05,179.79c-19.36,12-19.36,44.88,0,56.88l290.05,179.79c18,11.16,39.56-4.34,39.56-28.44v-75.22h173.48v173.48h-75.22c-24.1,0-39.6,21.56-28.44,39.56l179.79,290.05c12,19.36,44.88,19.36,56.88,0l179.79-290.05c11.16-18-4.34-39.56-28.44-39.56h-75.22v-173.48h173.48v75.22c0,24.1,21.56,39.6,39.56,28.44l290.05-179.79c19.36-12,19.36-44.88,0-56.88Z"/>
+        </svg>
+      </button>
     </div>
   `;
 }
@@ -53,7 +80,7 @@ function markerPopup_getWrite(id) {
     <div class="popup-list">
   `;
 
-  for(node of markerData.descList) {
+  for (node of markerData.descList) {
     content += `
       <div>
         <button class="popup-btn min-btn">
@@ -86,7 +113,9 @@ function markerPopup_getWrite(id) {
       </button>
       <button class="popup-btn delete-btn">
         <svg class="icon popup-btn-icon delete-icon" viewBox="0 0 1500 1500">
-          <path d="M1221.03,323.27l-.61,178.03c0,28.57-17.8,51.78-39.91,52.31-.26,0-40.49,0-40.75,0l-111.18,710.35c-7.5,41.28-47.89,71.65-95.29,71.65h-351.27c-46.83,0-86.9-29.66-95.03-70.34l-109.26-711.66c-.36,0-58.06,0-58.42-.02-21.97-.73-39.61-23.86-39.61-52.3l.61-178.03c0-28.9,18.21-52.32,40.68-52.32h139.49c7.42-57.53,45.6-116.35,92.44-116.35h394.16c46.84,0,86.36,58.82,93.78,116.35h139.49c22.47,0,40.68,23.42,40.68,52.32Z"/>        </svg>
+          <path d="M1085.1,691.53H432.2c-28.31,0-49.67,25.71-44.49,53.54l99.28,532.61c8.13,33.51,48.2,57.94,95.03,57.94h351.27c47.4,0,87.79-25.01,95.29-59.01l100.98-531.38c5.3-27.88-16.08-53.7-44.46-53.7Z"/>
+          <path d="M1180.35,320.8h-139.49c-7.42-57.53-46.94-116.35-93.78-116.35h-394.16c-46.84,0-85.02,58.82-92.44,116.35h-139.49c-22.47,0-40.68,23.42-40.68,52.32l-.61,178.03c0,28.43,17.63,51.57,39.61,52.3.35.01,58.06.02,58.42.02h762.03c.25,0,40.49-.01,40.75-.01,22.11-.53,39.91-23.74,39.91-52.31l.61-178.03c0-28.9-18.21-52.32-40.68-52.32Z"/>
+        </svg>
       </button>
     </div>  
   `;
@@ -96,14 +125,12 @@ function markerPopup_getWrite(id) {
 // Read
 function markerPopup_moveBtn(id) {
   const markerData = markersData.find(m => m.id === id);
-  markerData.marker.setOpacity(0);
   markerData.marker.closePopup();
 
   map.getContainer().style.cursor = 'crosshair';
 
   map.once('click', (e) => {
     markerData.marker.setLatLng(e.latlng);
-    markerData.marker.setOpacity(1);
     markerData.marker.openPopup();
     
     map.getContainer().style.cursor = '';
@@ -135,18 +162,15 @@ function markerPopup_minButton(e, id, popupElement) {
   markerData.descList.splice(index, 1);
 }
 
-function markerPopup_saveBtn(id, popup) {
+function markerPopup_saveBtn(id, popupElement) {
   const markerData = markersData.find(m => m.id === id);
-  const popupElement = popup.getElement();
 
   markerData.title = popupElement.querySelector('.popup-title').value;
   markerData.descList = [];
 
-  for(node of popupElement.querySelector('.popup-list').querySelectorAll('textarea')) {
+  for (node of popupElement.querySelector('.popup-list').querySelectorAll('textarea')) {
     if(node.value !== "") markerData.descList.push(node.value);
   }
-  
-  markerPopup_setRead(id, popup);
 }
 
 function markerPopup_deleteBtn(id) {

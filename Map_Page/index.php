@@ -18,9 +18,11 @@
     ></script>
 
     <!-- Custom JS -->
-    <script defer src="Script/map.js"></script>
-    <script defer src="Script/popup.js"></script>
-    <script defer src="Script/markers.js"></script>
+    <script defer type="module" src="Script/main.js"></script>
+    <script defer type="module" src="Script/map.js"></script>
+    <script defer type="module" src="Script/marker.js"></script>
+    <script defer type="module" src="Script/popup.js"></script>
+    <script defer type="module" src="Script/MarkersGroup.js"></script>
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="CSS/style.css">

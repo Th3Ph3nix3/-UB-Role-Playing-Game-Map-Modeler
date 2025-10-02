@@ -1,8 +1,10 @@
+export let map;
+
 const img = new Image();
 img.src = 'Knight_Planisphere.png';
 img.onload = () => {
     const bounds = [[0,0], [img.naturalHeight, img.naturalWidth]];
-    const map = L.map('map', {
+    map = L.map('map', {
         crs: L.CRS.Simple, 
         maxBounds: bounds,
         center: [img.naturalHeight/2, img.naturalWidth/2],

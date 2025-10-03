@@ -3,7 +3,7 @@ import { Marker } from "./marker.js";
 export class PopupMarker extends Marker {
   #title = '';
   #descList = [];
-  #isRead = true;
+  #isRead = false;
 
   #popupRead;
   #popupWrite;
@@ -19,42 +19,32 @@ export class PopupMarker extends Marker {
 
     this.marker.on('popupopen', () => {
       this.#setPopup();
-      this.#switch();
     });
 
     this.marker.on('popupclose', () => {
-      this.#isRead = false;
-    })
+      this.#isRead = true;
+    });
 
     this.marker.openPopup();
   }
 
-  setTitle(title) {
-    this.#title = title;
-    this.#popupRead.querySelector('.popup-title').textContent = title;
-  }
-
-  setDescList(descList) {
-    this.#descList = descList;
-    this.#popupRead.querySelector('.popup-list').innerHTML = `
-      ${descList.map(node => `<li>${node}</li>`)}
-    `;
-  }
-
   #setPopup() {
-    this.marker.setPopupContent(this.#getReadPopup() + this.#getWritePopup());
-
-    [this.#popupRead, this.#popupWrite] = [...this.marker.getPopup().getElement().querySelectorAll('.popup-content-wrapper')];
-
-    this.#setReadEventListener();
-    this.#setWriteEventListener();
+    if (this.#isRead) {
+      this.marker.setPopupContent(this.#getReadPopup());
+      this.#popupRead = this.marker.getPopup().getElement().querySelector('.popup-content-wrapper');
+      this.#setReadEventListener();
+    } else {
+      this.marker.setPopupContent(this.#getWritePopup());
+      this.#popupWrite = this.marker.getPopup().getElement().querySelector('.popup-content-wrapper');
+      this.#setWriteEventListener();
+    }
   }
 
   #getReadPopup() {
     const content = `
       <div class="popup-content-wrapper popup-read">
         <span class="popup-title">${this.#title}</span>
-        <ul class="popup-list">
+        <ul class="popup-list" ${(this.#descList.length === 0) && `style="display: none;"`}>
           ${this.#descList.map(node => `<li>${node}</li>`).join('')}
         </ul>
         <div class="popup-btn-wrapper">
@@ -172,11 +162,10 @@ export class PopupMarker extends Marker {
   }
 
   #save() {
-    const title = this.#popupWrite.querySelector('.popup-title').value;
-    this.setTitle(title);
+    this.#title = this.#popupWrite.querySelector('.popup-title').value;
 
     const edits = this.#popupWrite.querySelectorAll('.popup-node');
-    this.setDescList([...edits].map(node => node.value).filter(text => text !== ""));
+    this.#descList = [...edits].map(node => node.value).filter(text => text !== "");
 
     this.#switch();
   }
@@ -188,26 +177,6 @@ export class PopupMarker extends Marker {
 
   #switch() {
     this.#isRead = !this.#isRead;
-
-    if (this.#isRead) {
-      this.#popupRead.style.display = 'block';
-      this.#popupWrite.style.display = 'none';
-    } else {
-      this.#popupRead.style.display = 'none';
-      this.#popupWrite.style.display = 'block';
-    }
+    this.#setPopup();
   }
-}
-
-
-
-function markerPopup_minButton(e, id, popupElement) {
-  const list = popupElement.querySelector('.popup-list');
-  const line = e.target.closest('div');
-  
-  const index = Array.from(list.children).indexOf(line);
-  line.remove();
-
-  const markerData = markersData.find(m => m.id === id);
-  markerData.descList.splice(index, 1);
 }

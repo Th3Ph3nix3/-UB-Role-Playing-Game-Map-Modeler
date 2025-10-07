@@ -1,4 +1,4 @@
-import { map } from './map.js';
+import { map } from '../map.js';
 
 export class Marker {
   static idCounter = 0;

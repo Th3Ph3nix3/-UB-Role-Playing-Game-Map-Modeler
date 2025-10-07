@@ -1,4 +1,4 @@
-import { Marker } from "./marker.js";
+import { Marker } from "./Marker.js";
 
 export class PopupMarker extends Marker {
   #title = '';

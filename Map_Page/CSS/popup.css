@@ -3,36 +3,54 @@
     min-width: auto;
 }
 
+.popup-content-wrapper {
+    display: grid;
+}
+
 /* Title : */
 
-.popup-title {
+/* read */
+
+.popup-read .popup-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* write */
+
+.popup-write .popup-title {
     margin: 0px;
     width: -moz-available;
     width: -webkit-fill-available;  
 }
 
-/* List : */
+/* LIST */
 
 .popup-list {
     max-height: 100px;
     overflow-y: auto;
 }
 
-ul.popup-list {
+/* read */
+
+.popup-read .popup-list {
     padding: 0px 0px 0px 15px;
 }
 
-div.popup-list {
+/* write */
+
+.popup-write .popup-list {
     width: 300px;
 }
 
-.popup-list div {
+.popup-write .popup-list div {
     display: flex; 
     flex-direction: row; 
     gap: 2px;
 }
 
-.popup-list textarea {
+.popup-write .popup-list textarea {
     overflow: auto;
     width: -moz-available;
     width: -webkit-fill-available;
@@ -51,24 +69,21 @@ div.popup-list {
     display: flex;
     align-items: center;
 
-    border-radius: 8px;
     border-style: none;
     padding: 4px 1px;
 
     background-color: rgba(0, 0, 0, 0);
 }
 
-.popup-btn.add-btn {
-    margin-right: auto;
-}
-
 .popup-btn-icon {
     width: 16px;
     height: 16px;
 }
-
 .popup-btn-icon:hover { fill: rgb(154, 144, 144) }
 
+.popup-btn.add-btn {
+    margin-right: auto;
+}
 .popup-btn-icon.add-icon:hover { fill: rgb(25, 118, 25) }
 
 .popup-btn-icon.delete-icon:hover,

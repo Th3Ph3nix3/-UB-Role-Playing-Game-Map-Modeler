@@ -1,9 +1,0 @@
-#marker-creator {
-    position: absolute;
-    top: 0.5em;
-    right: 0.5em;
-    background: rgba(255, 255, 255, 0.8);
-    padding: 5px 10px;
-    border-radius: 5px;
-    z-index: 1000;
-}

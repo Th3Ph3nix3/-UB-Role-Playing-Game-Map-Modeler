@@ -1,5 +1,3 @@
-import { map } from '../map.js';
-
 export class Marker {
   static idCounter = 0;
 
@@ -24,17 +22,5 @@ export class Marker {
   delete() {
     this.#marker.remove();
     this.#marker.fire('destroy');
-  }
-
-  move() {
-    return new Promise (resolve => {
-      map.getContainer().style.cursor = 'crosshair';
-  
-      map.once('click', (e) => {
-        this.#marker.setLatLng(e.latlng);
-        map.getContainer().style.cursor = '';
-        resolve();
-      });
-    });
   }
 }

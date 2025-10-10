@@ -54,11 +54,6 @@ export class PopupMarker extends Marker {
               <path d="M281.92,998.16c-18.68-18.68-79.99,22.1-83.14,48.95l-29.14,249.06c-2.34,20.04,14.14,36.53,34.18,34.18l249.06-29.14c26.86-3.14,67.64-64.46,48.95-83.14-53.16,53.16-273.08-166.76-219.92-219.92Z"/>
             </svg>
           </button>
-          <button class="popup-btn move-btn">
-            <svg class="icon popup-btn-icon move-icon" viewBox="0 0 1500 1500">  
-              <path d="M1357.67,716.67l-290.05-179.79c-18-11.16-39.56,4.34-39.56,28.44v75.22h-173.48v-173.48h75.22c24.1,0,39.6-21.56,28.44-39.56l-179.79-290.05c-12-19.36-44.88-19.36-56.88,0l-179.79,290.05c-11.16,18,4.34,39.56,28.44,39.56h75.22v173.48h-173.48v-75.22c0-24.1-21.56-39.6-39.56-28.44l-290.05,179.79c-19.36,12-19.36,44.88,0,56.88l290.05,179.79c18,11.16,39.56-4.34,39.56-28.44v-75.22h173.48v173.48h-75.22c-24.1,0-39.6,21.56-28.44,39.56l179.79,290.05c12,19.36,44.88,19.36,56.88,0l179.79-290.05c11.16-18-4.34-39.56-28.44-39.56h-75.22v-173.48h173.48v75.22c0,24.1,21.56,39.6,39.56,28.44l290.05-179.79c19.36-12,19.36-44.88,0-56.88Z"/>
-            </svg>
-          </button>
         </div>
       </div>
     `;
@@ -70,16 +65,8 @@ export class PopupMarker extends Marker {
     this.#popupRead.querySelector('.popup-btn-wrapper').addEventListener('click', (e) => {
       if (e.target.closest('.edit-btn')) {
         this.#switch();
-      } else if (e.target.closest('.move-btn')) {
-        this.move();
       }
     });
-  }
-
-  async move() {
-    this.marker.closePopup();
-    await super.move();
-    this.marker.openPopup();
   }
 
   #getWritePopup() {

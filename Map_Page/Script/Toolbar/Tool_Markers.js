@@ -15,6 +15,7 @@ const markersDropdown = markerDiv.querySelector('.dropdown');
 markerToolbarBtn.addEventListener('click', () => {
   if (markersDropdown.classList.contains('dropdown-Show')) {
     markersDropdown.classList.remove('dropdown-Show');
+    markerToolbarController.desactivate();
   } else {
     markersDropdown.classList.add('dropdown-Show');
   }

@@ -1,12 +1,17 @@
-.markers {
+.toolbar-background {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+#markers {
     position: absolute;
     top: 0.5rem;
     right: 0.5rem;
     z-index: 1000;
-    
-    background: rgba(255, 255, 255, 0.8);
-    padding: 5px 10px;
-    border-radius: 5px;
+
+    display: flex;
+    flex-direction: row-reverse;
 }
 
 .toolbar-btn {
@@ -26,9 +31,10 @@
 }
 
 .markers.dropdown {
+    position: relative;
     visibility: hidden;
     display: flex;
-    right: 4.5rem;
+    right: 0.5rem;
     z-index: 999;
 
     transform: translateX(0.5rem);

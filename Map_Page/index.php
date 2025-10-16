@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/map.css">
     <link rel="stylesheet" href="CSS/toolbar.css">
+    <link rel="stylesheet" href="CSS/marker.css">
     <link rel="stylesheet" href="CSS/popup.css">
 </head>
 <body>

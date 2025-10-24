@@ -56,6 +56,10 @@
                     </svg>
                 </button>
             </div>
+
+            <div class="toolbar-background markers colors">
+                <input type="color" class="markers color-picker">
+            </div>
         </div>
     </div>
 </div>

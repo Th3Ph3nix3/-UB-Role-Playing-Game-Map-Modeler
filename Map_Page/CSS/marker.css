@@ -1,3 +1,11 @@
+.icon {
+    fill: #403636;
+}
+
+.icon:hover {
+    fill: rgb(154, 144, 144);
+}
+
 .marker-divIcon {
     background-color: rgba(0, 0, 0, 0);
     border: 0px;

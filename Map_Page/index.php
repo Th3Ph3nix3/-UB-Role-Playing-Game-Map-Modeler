@@ -30,5 +30,5 @@
 <body>
     <div id="map"></div>
 
-    <?php include("View/toolbar.php"); ?>
+    <?php require("View/toolbar/toolbar.php"); ?>
 </body>

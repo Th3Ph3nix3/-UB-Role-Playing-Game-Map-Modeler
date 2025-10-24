@@ -8,8 +8,8 @@ export class PopupMarker extends Marker {
   #popupRead;
   #popupWrite;
 
-  constructor(map, lat, lng) {
-    super(map, lat, lng);
+  constructor(map, lat, lng, markerMapIcon) {
+    super(map, lat, lng, markerMapIcon);
 
     this.marker.bindPopup('', { 
       keepInView: true,
@@ -130,7 +130,7 @@ export class PopupMarker extends Marker {
   }
 
   #add() {
-    this.#popupWrite.querySelector('.popup-list').innerHTML += this.#newEditNode();
+    this.#popupWrite.querySelector('.popup-list').insertAdjacentHTML('beforeend', this.#newEditNode());
   }
 
   #newEditNode(node = '') {

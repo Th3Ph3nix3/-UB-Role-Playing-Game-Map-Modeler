@@ -1,4 +1,8 @@
 .toolbar-background {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+
     background: rgba(255, 255, 255, 0.8);
     padding: 5px 10px;
     border-radius: 5px;
@@ -39,8 +43,7 @@
 
     transform: translateX(0.5rem);
     transition: transform 0.2s, visibility 0.2s, opacity 0.2s;
-    flex-direction: row;
-    gap: 0.5rem;
+    flex-direction: row-reverse;
 
     opacity: 0;
 }

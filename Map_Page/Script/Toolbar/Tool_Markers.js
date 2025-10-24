@@ -5,12 +5,16 @@ import { PopupMarker } from "../Markers/Popup.js";
 
 import { clickedVisual } from "./Functions.js"
 
+import { icons } from "./Icon.js";
+
+
+
 const markerGroup = new MarkerGroup();
 
 const markerDiv = document.getElementById('markers');
 
 const markerToolbarBtn = markerDiv.querySelector('.marker-btn');
-const markersDropdown = markerDiv.querySelector('.dropdown');
+const markersDropdown = markerDiv.querySelector('.tool-dropdown');
 
 markerToolbarBtn.addEventListener('click', () => {
   if (markersDropdown.classList.contains('dropdown-Show')) {
@@ -20,6 +24,8 @@ markerToolbarBtn.addEventListener('click', () => {
     markersDropdown.classList.add('dropdown-Show');
   }
 });
+
+
 
 const addMarkerBtn = markerDiv.querySelector('.add-marker');
 const addMarkerIcon = addMarkerBtn.querySelector('.add-icon');
@@ -38,10 +44,13 @@ const markerToolbarController = {
       case "placing":
         this.activeAction = "placing";
         clickedVisual(addMarkerIcon);
+
+        markerIconsController.open();
+
         map.getContainer().style.cursor = 'crosshair';
 
         const markerHandler = (e) => {
-          markerGroup.addMarker(new PopupMarker(map, e.latlng.lat, e.latlng.lng));
+          markerGroup.addMarker(new PopupMarker(map, e.latlng.lat, e.latlng.lng, markerIconsController.icon));
           this.desactivate();
         };
 
@@ -64,6 +73,7 @@ const markerToolbarController = {
     if (this.activeAction === "placing") {
       clickedVisual(addMarkerIcon);
       map.getContainer().style.cursor = '';
+      markerIconsController.close();
     }
     if (this.activeAction === "move") {
       clickedVisual(moveMarkerIcon);
@@ -89,5 +99,83 @@ moveMarkerBtn.addEventListener('click', () => {
     markerToolbarController.desactivate();
   } else {
     markerToolbarController.activate("move");
+  }
+});
+
+
+
+const iconDropdown = markerDiv.querySelector('.icon-dropdown');
+const basicIcon = iconDropdown.querySelector('.basic-icon');
+const interIcon = iconDropdown.querySelector('.inter-icon');
+const exclamIcon = iconDropdown.querySelector('.exclam-icon');
+const shieldIcon = iconDropdown.querySelector('.shield-icon');
+const swordIcon = iconDropdown.querySelector('.sword-icon');
+
+const markerIconsController = {
+  selectedIcon: basicIcon,
+  icon: icons.basicMarkerIcon,
+
+  open() {
+    iconDropdown.classList.add('dropdown-Show');
+    clickedVisual(this.selectedIcon);
+  },
+
+  close() {
+    iconDropdown.classList.remove('dropdown-Show');
+    setTimeout(() => {
+      clickedVisual(this.selectedIcon)
+      this.selectedIcon = basicIcon;
+      this.icon = icons.basicMarkerIcon;
+    }, 200);
+  },
+
+  activate(iconName) {
+    clickedVisual(this.selectedIcon);
+
+    switch (iconName) {
+      case "basic":
+        this.selectedIcon = basicIcon;
+        this.icon = icons.basicMarkerIcon;
+        break;
+
+      case "inter":
+        this.selectedIcon = interIcon;
+        this.icon = icons.interMarkerIcon;
+        break;
+
+      case "exclam":
+        this.selectedIcon = exclamIcon;
+        this.icon = icons.exclamMarkerIcon;
+        break;
+
+      case "shield":
+        this.selectedIcon = shieldIcon;
+        this.icon = icons.shieldMarkerIcon;
+        break;
+
+      case "sword":
+        this.selectedIcon = swordIcon;
+        this.icon = icons.swordMarkerIcon;
+        break;
+      
+      default:
+        break;
+    }
+
+    clickedVisual(this.selectedIcon);
+  }
+};
+
+iconDropdown.addEventListener('click', (e) => {
+  if (e.target.closest('.basic-btn')) {
+    markerIconsController.activate("basic");
+  } else if (e.target.closest('.inter-btn')) {
+    markerIconsController.activate("inter");
+  } else if (e.target.closest('.exclam-btn')) {
+    markerIconsController.activate("exclam");
+  } else if (e.target.closest('.shield-btn')) {
+    markerIconsController.activate("shield");
+  } else if (e.target.closest('.sword-btn')) {
+    markerIconsController.activate("sword");
   }
 });

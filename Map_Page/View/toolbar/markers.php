@@ -58,7 +58,10 @@
             </div>
 
             <div class="toolbar-background markers colors">
-                <input type="color" class="markers color-picker">
+                <button class="toolbar-btn choose-color-btn">
+                    
+                </button>
+                <input type="color" value="#403636" class="markers color-picker" />
             </div>
         </div>
     </div>

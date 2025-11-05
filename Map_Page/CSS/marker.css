@@ -1,17 +1,3 @@
-.icon {
-    fill: #403636;
-}
-
-.icon:hover {
-    fill: rgb(154, 144, 144);
-}
-
-.icon-clicked path{
-    fill: rgba(0, 0, 0, 0);
-    stroke: #403636;
-    stroke-width: 75px;
-}
-
 .marker-divIcon {
     background-color: rgba(0, 0, 0, 0);
     border: 0px;

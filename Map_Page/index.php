@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="CSS/toolbar.css">
     <link rel="stylesheet" href="CSS/marker.css">
     <link rel="stylesheet" href="CSS/popup.css">
+    <link rel="stylesheet" href="CSS/icon.css">
 </head>
 <body>
     <div id="map"></div>

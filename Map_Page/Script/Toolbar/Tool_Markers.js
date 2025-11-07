@@ -6,6 +6,7 @@ import { PopupMarker } from "../Markers/Popup.js";
 import { clickedVisual } from "./Functions.js"
 
 import { icons } from "./Icon.js";
+import { initColorPicker } from "./ColorPicker.js";
 
 
 
@@ -80,6 +81,8 @@ const markerToolbarController = {
       markerGroup.markersList.forEach(m => m.marker.dragging.disable());
     }
 
+    if (markerIconsController.activeAction) setTimeout(() => markerIconsController.deactivate(), 200);
+
     this.listeners.forEach(remove => remove());
     this.listeners = [];
     this.activeAction = null;
@@ -105,16 +108,23 @@ moveMarkerBtn.addEventListener('click', () => {
 
 
 const iconDropdown = markerDiv.querySelector('.icon-dropdown');
-const colorPicker = markerDiv.querySelector('.color-picker');
+const colorDropdown = markerDiv.querySelector('.color-dropdown')
 
-const basicIcon = iconDropdown.querySelector('.basic-icon');
-const interIcon = iconDropdown.querySelector('.inter-icon');
-const exclamIcon = iconDropdown.querySelector('.exclam-icon');
-const shieldIcon = iconDropdown.querySelector('.shield-icon');
-const swordIcon = iconDropdown.querySelector('.sword-icon');
+const paletteBtn = markerDiv.querySelector('.choose-color-btn');
+const paletteIcon = paletteBtn.querySelector('.palette-icon');
+
+const displayedIcons = {
+  basicIcon: iconDropdown.querySelector('.basic-icon'),
+  interIcon: iconDropdown.querySelector('.inter-icon'),
+  exclamIcon: iconDropdown.querySelector('.exclam-icon'),
+  shieldIcon: iconDropdown.querySelector('.shield-icon'),
+  swordIcon: iconDropdown.querySelector('.sword-icon'),
+};
 
 const markerIconsController = {
-  selectedIcon: basicIcon,
+  activeAction: null,
+
+  selectedIcon: displayedIcons.basicIcon,
   icon: icons.basicMarkerIcon,
   selectedColor: "#403636",
 
@@ -128,7 +138,7 @@ const markerIconsController = {
     iconDropdown.classList.remove('dropdown-Show');
     setTimeout(() => {
       clickedVisual(this.selectedIcon)
-      this.selectedIcon = basicIcon;
+      this.selectedIcon = displayedIcons.basicIcon;
       this.icon = icons.basicMarkerIcon;
     }, 200);
   },
@@ -138,27 +148,27 @@ const markerIconsController = {
 
     switch (iconName) {
       case "basic":
-        this.selectedIcon = basicIcon;
+        this.selectedIcon = displayedIcons.basicIcon;
         this.icon = icons.basicMarkerIcon;
         break;
 
       case "inter":
-        this.selectedIcon = interIcon;
+        this.selectedIcon = displayedIcons.interIcon;
         this.icon = icons.interMarkerIcon;
         break;
 
       case "exclam":
-        this.selectedIcon = exclamIcon;
+        this.selectedIcon = displayedIcons.exclamIcon;
         this.icon = icons.exclamMarkerIcon;
         break;
 
       case "shield":
-        this.selectedIcon = shieldIcon;
+        this.selectedIcon = displayedIcons.shieldIcon;
         this.icon = icons.shieldMarkerIcon;
         break;
 
       case "sword":
-        this.selectedIcon = swordIcon;
+        this.selectedIcon = displayedIcons.swordIcon;
         this.icon = icons.swordMarkerIcon;
         break;
       
@@ -167,6 +177,40 @@ const markerIconsController = {
     }
 
     clickedVisual(this.selectedIcon);
+  },
+
+  activate(action) {
+    if (this.activeAction) this.deactivate();
+
+    switch (action) {
+      case "color":
+        this.activeAction = "color";
+
+        Object.values(displayedIcons).forEach(element => {
+          element.classList.add('.active-color');
+        });
+
+        colorDropdown.classList.add('dropdown-Show');
+        clickedVisual(paletteIcon);
+        break;
+      
+      default:
+        break;
+    }
+  },
+
+  deactivate() {
+    if (this.activeAction === "color") {
+
+      Object.values(displayedIcons).forEach(element => {
+        element.classList.remove('.active-color');
+      });
+
+      colorDropdown.classList.remove('dropdown-Show');
+      clickedVisual(paletteIcon);
+    }
+
+    this.activeAction = null;
   }
 };
 
@@ -181,5 +225,22 @@ iconDropdown.addEventListener('click', (e) => {
     markerIconsController.changeIcon("shield");
   } else if (e.target.closest('.sword-btn')) {
     markerIconsController.changeIcon("sword");
+  } else if (e.target.closest('.choose-color-btn')) {
+    if (markerIconsController.activeAction === "color") {
+      markerIconsController.deactivate();
+    } else {
+      markerIconsController.activate("color");
+    }
   }
 });
+
+const canvas = markerDiv.querySelector('.color-canvas');
+initColorPicker(canvas);
+
+canvas.onclick = function(e) {
+  const imgData = canvas.getContext('2d').getImageData((e.offsetX / canvas.clientWidth) * canvas.width, (e.offsetY / canvas.clientHeight) * canvas.height, 1, 1)
+  const rgba = imgData.data;
+  const color = "rgba(" + rgba[0] + ", " + rgba[1] + ", " + rgba[2] + ", " + rgba[3] + ")";
+  console.log("%c" + color, "color:" + color)
+}
+

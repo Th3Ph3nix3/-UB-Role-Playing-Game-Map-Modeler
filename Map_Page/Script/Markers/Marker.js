@@ -12,15 +12,7 @@ export class Marker {
     return this.#marker;
   }
 
-  constructor(map, lat, lng, markerMapIcon) {
-    const marker = L.marker([lat, lng], {icon: L.divIcon({
-        className: "marker-divIcon",
-        html: markerMapIcon,
-        iconAnchor: [20, 40],
-        popupAnchor: [0, -45],
-        iconSize: [40, 40]
-      })}).addTo(map);
-
+  constructor(marker) {
     this.#id = Marker.idCounter++;
     this.#marker = marker;
   }

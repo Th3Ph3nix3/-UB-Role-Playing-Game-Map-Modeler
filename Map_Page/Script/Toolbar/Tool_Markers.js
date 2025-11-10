@@ -51,7 +51,15 @@ const markerToolbarController = {
         map.getContainer().style.cursor = 'crosshair';
 
         const markerHandler = (e) => {
-          markerGroup.addMarker(new PopupMarker(map, e.latlng.lat, e.latlng.lng, markerIconsController.icon));
+          const marker = L.marker([e.latlng.lat, e.latlng.lng], {icon: L.divIcon({
+            className: "marker-divIcon",
+            html: (markerIconsController.activeAction == null) ? markerIconsController.icon : L.Util.template(markerIconsController.icon, markerIconsController.markerIconParam),
+            iconAnchor: [20, 40],
+            popupAnchor: [0, -45],
+            iconSize: [40, 40]
+          })}).addTo(map);
+
+          markerGroup.addMarker(new PopupMarker(marker));
           this.desactivate();
         };
 
@@ -126,7 +134,11 @@ const markerIconsController = {
 
   selectedIcon: displayedIcons.basicIcon,
   icon: icons.basicMarkerIcon,
-  selectedColor: "#403636",
+
+  activeColorClasses: document.getElementById('style-icon').sheet.cssRules,
+  markerIconParam : {
+    fillColor: null
+  },
 
   open() {
     iconDropdown.classList.add('dropdown-Show');
@@ -187,7 +199,7 @@ const markerIconsController = {
         this.activeAction = "color";
 
         Object.values(displayedIcons).forEach(element => {
-          element.classList.add('.active-color');
+          element.classList.add('active-color');
         });
 
         colorDropdown.classList.add('dropdown-Show');
@@ -203,7 +215,7 @@ const markerIconsController = {
     if (this.activeAction === "color") {
 
       Object.values(displayedIcons).forEach(element => {
-        element.classList.remove('.active-color');
+        element.classList.remove('active-color');
       });
 
       colorDropdown.classList.remove('dropdown-Show');
@@ -211,6 +223,11 @@ const markerIconsController = {
     }
 
     this.activeAction = null;
+  },
+
+  changeSelectedColor(r, g, b) {
+    this.activeColorClasses[11].style.color = `rgb(${r}, ${g}, ${b})`;
+    this.markerIconParam.fillColor = `rgb(${r}, ${g}, ${b})`;
   }
 };
 
@@ -240,6 +257,9 @@ initColorPicker(canvas);
 canvas.onclick = function(e) {
   const imgData = canvas.getContext('2d').getImageData((e.offsetX / canvas.clientWidth) * canvas.width, (e.offsetY / canvas.clientHeight) * canvas.height, 1, 1)
   const rgba = imgData.data;
+
+  markerIconsController.changeSelectedColor(rgba[0], rgba[1], rgba[2]);
+
   const color = "rgba(" + rgba[0] + ", " + rgba[1] + ", " + rgba[2] + ", " + rgba[3] + ")";
   console.log("%c" + color, "color:" + color)
 }

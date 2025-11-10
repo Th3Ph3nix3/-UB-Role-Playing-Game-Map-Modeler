@@ -8,8 +8,8 @@ export class PopupMarker extends Marker {
   #popupRead;
   #popupWrite;
 
-  constructor(map, lat, lng, markerMapIcon) {
-    super(map, lat, lng, markerMapIcon);
+  constructor(marker) {
+    super(marker);
 
     this.marker.bindPopup('', { 
       keepInView: true,

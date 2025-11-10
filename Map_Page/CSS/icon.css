@@ -1,9 +1,6 @@
 .icon {
     color: #403636;
     fill: currentColor;
-
-    width: 2rem;
-    height: 2rem;
 }
 .icon:hover {
     color: rgb(154, 144, 144);
@@ -14,7 +11,6 @@
     stroke: currentColor;
     stroke-width: 5%;
 }
-
 
 .inter-icon {
     color: #4cce2f;
@@ -45,8 +41,8 @@
 }
 
 .active-color {
-    color: none;
+    color: #403636;
 }
 .active-color:hover {
-    color: none;
+    color: rgb(154, 144, 144);
 }

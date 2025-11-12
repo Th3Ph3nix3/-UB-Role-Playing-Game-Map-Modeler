@@ -1,13 +1,18 @@
-html, body {
-    height: 100%;
+* {
     margin: 0;
     padding: 0;
 }
 
-button {
-    cursor: pointer;
+html, body {
+    height: 100%;
 }
 
-.icon {
-    fill: #403636;
+button {
+    display: flex;
+    align-items: center;
+    
+    cursor: pointer;
+    border-style: none;
+    
+    background-color: rgba(0, 0, 0, 0);
 }

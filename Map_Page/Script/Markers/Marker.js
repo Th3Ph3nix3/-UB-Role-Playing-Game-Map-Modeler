@@ -12,9 +12,7 @@ export class Marker {
     return this.#marker;
   }
 
-  constructor(map, lat, lng) {
-    const marker = L.marker([lat, lng]).addTo(map);
-
+  constructor(marker) {
     this.#id = Marker.idCounter++;
     this.#marker = marker;
   }

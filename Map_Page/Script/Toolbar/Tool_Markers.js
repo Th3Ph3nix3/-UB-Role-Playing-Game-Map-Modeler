@@ -53,7 +53,7 @@ const markerToolbarController = {
         const markerHandler = (e) => {
           const marker = L.marker([e.latlng.lat, e.latlng.lng], {icon: L.divIcon({
             className: "marker-divIcon",
-            html: (markerIconsController.activeAction == null) ? markerIconsController.icon : L.Util.template(markerIconsController.icon, markerIconsController.markerIconParam),
+            html: (markerIconsController.activeAction == null) ? markerIconsController.icon : L.Util.template(markerIconsController.icon, markerColorController.markerIconParam),
             iconAnchor: [20, 40],
             popupAnchor: [0, -45],
             iconSize: [40, 40]
@@ -116,7 +116,6 @@ moveMarkerBtn.addEventListener('click', () => {
 
 
 const iconDropdown = markerDiv.querySelector('.icon-dropdown');
-const colorDropdown = markerDiv.querySelector('.color-dropdown')
 
 const paletteBtn = markerDiv.querySelector('.choose-color-btn');
 const paletteIcon = paletteBtn.querySelector('.palette-icon');
@@ -135,14 +134,8 @@ const markerIconsController = {
   selectedIcon: displayedIcons.basicIcon,
   icon: icons.basicMarkerIcon,
 
-  activeColorClasses: document.getElementById('style-icon').sheet.cssRules,
-  markerIconParam : {
-    fillColor: null
-  },
-
   open() {
     iconDropdown.classList.add('dropdown-Show');
-
     clickedVisual(this.selectedIcon);
   },
 
@@ -202,8 +195,7 @@ const markerIconsController = {
           element.classList.add('active-color');
         });
 
-        colorDropdown.classList.add('dropdown-Show');
-        clickedVisual(paletteIcon);
+        markerColorController.open();
         break;
       
       default:
@@ -218,31 +210,30 @@ const markerIconsController = {
         element.classList.remove('active-color');
       });
 
-      colorDropdown.classList.remove('dropdown-Show');
-      clickedVisual(paletteIcon);
+      markerColorController.close();
     }
 
     this.activeAction = null;
-  },
-
-  changeSelectedColor(r, g, b) {
-    this.activeColorClasses[11].style.color = `rgb(${r}, ${g}, ${b})`;
-    this.markerIconParam.fillColor = `rgb(${r}, ${g}, ${b})`;
   }
 };
 
 iconDropdown.addEventListener('click', (e) => {
   if (e.target.closest('.basic-btn')) {
     markerIconsController.changeIcon("basic");
-  } else if (e.target.closest('.inter-btn')) {
+  } 
+  else if (e.target.closest('.inter-btn')) {
     markerIconsController.changeIcon("inter");
-  } else if (e.target.closest('.exclam-btn')) {
+  } 
+  else if (e.target.closest('.exclam-btn')) {
     markerIconsController.changeIcon("exclam");
-  } else if (e.target.closest('.shield-btn')) {
+  } 
+  else if (e.target.closest('.shield-btn')) {
     markerIconsController.changeIcon("shield");
-  } else if (e.target.closest('.sword-btn')) {
+  } 
+  else if (e.target.closest('.sword-btn')) {
     markerIconsController.changeIcon("sword");
-  } else if (e.target.closest('.choose-color-btn')) {
+  } 
+  else if (e.target.closest('.choose-color-btn')) {
     if (markerIconsController.activeAction === "color") {
       markerIconsController.deactivate();
     } else {
@@ -251,16 +242,78 @@ iconDropdown.addEventListener('click', (e) => {
   }
 });
 
+const colorDropdown = markerDiv.querySelector('.color-dropdown');
+const colorPicker = colorDropdown.querySelector('.color-picker');
+
+const markerColorController = {
+  activeColorClasses: document.getElementById('style-icon').sheet.cssRules,
+
+  selectedPalette: null,
+  numOfPalette: 0,
+  markerIconParam : {
+    fillColor: null
+  },
+
+  open() {
+    colorDropdown.classList.add('dropdown-Show');
+    clickedVisual(paletteIcon);
+  },
+
+  close() {
+    colorDropdown.classList.remove('dropdown-Show');
+    clickedVisual(paletteIcon);
+  },
+
+  setColor(rgb) {
+    this.activeColorClasses[11].style.color = rgb;
+    this.markerIconParam.fillColor = rgb;
+  },
+
+  setSelectedPalette(palette) {
+    if (this.selectedPalette !== null)
+        this.selectedPalette.classList.remove('selected-palette');
+    
+    if (palette !== null) {
+      palette.classList.add('selected-palette');
+      this.selectedPalette = palette;
+
+      this.setColor(palette.style.backgroundColor);
+    }
+  }
+};
+
 const canvas = markerDiv.querySelector('.color-canvas');
 initColorPicker(canvas);
 
-canvas.onclick = function(e) {
-  const imgData = canvas.getContext('2d').getImageData((e.offsetX / canvas.clientWidth) * canvas.width, (e.offsetY / canvas.clientHeight) * canvas.height, 1, 1)
-  const rgba = imgData.data;
+colorPicker.addEventListener('click', (e) => {
+  if (e.target.closest('.color-canvas')) {
+    markerColorController.setSelectedPalette(null);
 
-  markerIconsController.changeSelectedColor(rgba[0], rgba[1], rgba[2]);
+    const imgData = canvas.getContext('2d').getImageData((e.offsetX / canvas.clientWidth) * canvas.width, (e.offsetY / canvas.clientHeight) * canvas.height, 1, 1)
+    const rgba = imgData.data;
 
-  const color = "rgba(" + rgba[0] + ", " + rgba[1] + ", " + rgba[2] + ", " + rgba[3] + ")";
-  console.log("%c" + color, "color:" + color)
-}
+    markerColorController.setColor(`rgb(${rgba[0]}, ${rgba[1]}, ${rgba[2]})`);
 
+    const color = "rgba(" + rgba[0] + ", " + rgba[1] + ", " + rgba[2] + ", " + rgba[3] + ")";
+    console.log("%c" + color, "color:" + color)
+  }
+  else if (e.target.closest('.add-palette-btn')) {
+    const newPalette = document.createElement('button');
+    newPalette.classList.add('markers', 'palette');
+    newPalette.style.backgroundColor = markerColorController.activeColorClasses[11].style.color;
+
+    colorPicker.insertAdjacentElement('beforeend', newPalette);
+  }
+  else if (e.target.closest('.del-palette-btn')) {
+    if (markerColorController.selectedPalette !== null) {
+      markerColorController.selectedPalette.remove();
+      markerColorController.selectedPalette = null;
+    }
+  }
+  else if (e.target.closest('.palette')) {
+    const palette = e.target.closest('.palette');
+    if (palette) {
+      markerColorController.setSelectedPalette(palette);      
+    }
+  }
+});

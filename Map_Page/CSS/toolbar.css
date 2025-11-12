@@ -22,17 +22,6 @@
 }
 
 .toolbar-btn {
-    display: flex;
-    align-items: center;
-    
-    cursor: pointer;
-    border-style: none;
-    padding: 4px 1px;
-    
-    background-color: rgba(0, 0, 0, 0);
-}
-
-.toolbar-icon {
     width: 2rem;
     height: 2rem;
 }
@@ -55,7 +44,34 @@
     opacity: 1;
 }
 
+.markers.color-picker {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
 .markers.color-canvas {
   height: 2rem;
   width: 10rem;
+
+  border-style: solid;
+  border-color: lightgray;
+}
+
+.markers.edit-palette {
+    width: 1rem;
+}
+.markers.edit-palette button {
+    height: 1rem;
+    width: 1rem;
+}
+
+.markers.palette {
+  height: 2rem;
+  width: 2rem;
+
+  border-style: solid;
+  border-color: lightgray;
+}
+.markers.selected-palette {
+    border-color: gray;
 }

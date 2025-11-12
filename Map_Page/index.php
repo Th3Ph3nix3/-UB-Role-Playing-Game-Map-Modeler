@@ -22,11 +22,11 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/icon.css" id="style-icon">
     <link rel="stylesheet" href="CSS/map.css" id="style-map">
     <link rel="stylesheet" href="CSS/toolbar.css" id="style-toolbar">
     <link rel="stylesheet" href="CSS/marker.css" id="style-marker">
     <link rel="stylesheet" href="CSS/popup.css" id="style-popup">
-    <link rel="stylesheet" href="CSS/icon.css" id="style-icon">
 </head>
 <body>
     <div id="map"></div>

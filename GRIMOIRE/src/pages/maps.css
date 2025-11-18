@@ -1,0 +1,4 @@
+/* Sizing of the map container */
+.leaflet-container {
+    height: 100vh;
+}

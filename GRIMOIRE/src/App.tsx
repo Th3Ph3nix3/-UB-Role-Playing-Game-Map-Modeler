@@ -1,20 +1,12 @@
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom"
+import './assets/styles/style.css'
+
+import Maps from "./pages/Maps.tsx"
 
 function App() {
 
   return (
     <>
-      <Router>
-        <nav>
-          <ul>
-            
-          </ul>
-        </nav>
-
-        <Routes>
-
-        </Routes>
-      </Router>
+      <Maps />
     </>
   )
 }

@@ -4,17 +4,7 @@ function App() {
 
   return (
     <>
-      <Router>
-        <nav>
-          <ul>
-            
-          </ul>
-        </nav>
-
-        <Routes>
-
-        </Routes>
-      </Router>
+      
     </>
   )
 }

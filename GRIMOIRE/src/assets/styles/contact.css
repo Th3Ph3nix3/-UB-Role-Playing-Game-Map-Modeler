@@ -1,0 +1,155 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+@font-face {
+    font-family: "Gugi";
+    src: url("../Font/Gugi-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    background-color: #C4BABA;    
+}
+
+footer {
+    background-color: #403636;
+    display: flex; /* active flexbox */
+    justify-content: space-between; /* les éléments sont espacés au maximum */
+    align-items: center; /* alignement vertical centré */
+
+    padding-top: 2%;
+    padding-bottom: 2%;
+    padding-left: 2%;
+    padding-right: 2%;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 45%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Titre principal */
+h1 {
+    color: #403636;
+    font-size: 28px;
+    margin-top: 2%;
+    font-family: "Gugi", serif;
+    font-size: 32px;
+}
+
+form {
+    max-width: auto;
+    margin: auto;
+    margin-bottom: 2%;
+    padding: 5% 0% 10% 0%;
+    text-align: left;
+}
+
+form label {
+    width: auto;
+    margin-bottom: 3%;
+    color: #403636;
+    font-weight: 500;
+    font-family: "Gugi", serif;
+    font-size: 24px;
+}
+
+form input[type="email"], 
+form input[type="subject"],
+form input[type="message"],
+form textarea {
+  width: 100%;
+  border: 1px solid #403636;
+  border-radius: 7px;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  background-color: #9B8F8F;
+  transition: border-color 0.2s;
+}
+
+form input[type="email"]:focus, 
+form input[type="subject"]:focus,
+form input[type="message"]:focus,
+form textarea:focus {
+  border-color: #403636;
+  outline: none;
+  background-color: #9B8F8F;
+}
+
+form button[type="submit"],
+form button[type="dice"] {
+  background-color: #9B8F8F;
+  border: none;
+  padding: 11px 24px;
+  font-size: 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 62%;
+}
+
+form button[type="submit"]:hover,
+form button[type="dice"]:hover {
+  background-color: #726666;
+}
+
+#message {
+  margin-right: auto;
+}
+
+form button[type="dice"]{
+  margin-top: 12px;
+}
+
+.send-logo-svg,
+.dice-logo-svg{
+    width: 50%;
+    height: 50%;
+    vertical-align: middle;
+    margin-right: 8px;
+    transition: fill 0.3s;
+}
+
+#message_textarea {
+    height: 150px;
+}
+
+.message_button {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+hr {
+    color: #403636;
+    background-color: #403636;
+    margin-top: 4%;
+    margin-bottom: 5%;
+    height: 1px;
+    width: 100%;
+    padding-right : 20px;
+}
+
+.LeftDice {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateX(-54%) translateY(-50%);
+    stroke:#403636;
+}
+
+.RightDice {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateX(54%) translateY(-50%);
+    stroke: #403636;
+}

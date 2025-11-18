@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Style/contact.css">
+    <link rel="stylesheet" href="../../header/CSS/Style_header.css">
+    <script type="text/typescript" src="Header.tsx"></script>
+    <title>Document</title>
+</head>
+
+
+<div id="Header"></div>
+
+<body>
+    <div class="LeftDice">
+        <?php include_once('../Images/leftDiceSVG.svg'); ?>
+    </div>
+
+    <div class="container">
+        <h1>Contact</h1>
+
+        <form class="contact-form" method="post" action="submit_contact.php" enctype="multipart/form-data">
+            <label for="email">Adresse mail / nom d'utilisateur :</label>
+            <input type="email" id="email" name="email" required>
+
+            <hr>
+
+            <label for="subject">De quoi allez-vous parler ?</label>
+            <textarea id="subject" name="subject" rows="5" required></textarea>
+
+            <label for="message">Déchaînez-vous !</label>
+            <div class="message_button">
+                <textarea id="message" name="message" rows="5" required></textarea>
+                
+                <div class="button-group">
+                    <button type="submit">
+                        <img src="../Images/envoyer.svg" alt="envoyer" class="send-logo-svg">
+                    </button>
+                    <button type="dice">
+                        <img src="../Images/dé_20.svg" alt="dé_surprise" class="dice-logo-svg">
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="RightDice">
+        <?php include_once('../Images/rightDiceSVG.svg'); ?>
+    </div>
+</body>
+
+<footer>
+    <div class="footer-left">
+        Grimoire © 2025<br>
+        Par Hugo Linard, Rémi Rees, Téo Latacz et Noa Chenel
+    </div>
+    <div class="footer-center">
+        <a href="#">Accueil</a>
+        <a href="#">Se connecter</a>
+        <a href="#">Contact</a>
+    </div>
+    <div class="footer-right">
+        Sous licence CC BY-NC-ND 4.0
+    </div>
+</footer>
+</html>

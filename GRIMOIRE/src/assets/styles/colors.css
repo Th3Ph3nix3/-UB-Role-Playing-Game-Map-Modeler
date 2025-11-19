@@ -1,10 +1,11 @@
 :root {
-    --darkest-color: #2F2727;
+    --dark1-color: #2F2727;
     --dark2-color: #403636;
-    --dark1-color: #726666;
-    --medium-color: #9B8F8F;
-    --bright1-color: #C4BABA;
+    --dark3-color: #5D5151;
+    --meddark-color: #726666;
+    --medbright-color: #9B8F8F;
+    --bright3-color: #C4BABA;
     --bright2-color: #D9D2D2;
-    --brightest-color: #F6EFEF;
+    --bright1-color: #F6EFEF;
 } 
     

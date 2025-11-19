@@ -7,72 +7,153 @@
     visibility: hidden;
 }
 
-/* UI */ 
+/* Overlay */ 
+#map-hombar {
+    top: 20px;
+    left: 15px;
+}
 
-.overlay {
+#map-toolbar {
+    top: 20px;
+    right: 15px;
+}
+
+#map-markerEditor {
+    top: 80px;
+    right: 15px;
+}
+
+.map.overlay {
+    --font-size: min(18px, 2vw); 
+    font-size: var(--font-size);
+
     z-index: 1000;
     position: absolute;
 
     display: flex;
     flex-direction: row;
 
-    gap: 1vh;
-}
+    gap: 0.3em;
 
-#map-hombar {
-    top: 2vh;
-    left: 1.5svh;
-}
-
-#map-toolbar {
-    top: 2vh;
-    right: 1.5vh;
-}
-
-.overlay {
 
     .container {
         display: flex;
-        flex-direction: row;
-        align-items: center;
 
-        padding: 0 1.5vh;
-        gap: 1.5vh;
+        height: fit-content;
+        width: fit-content;
 
-        height: 5vh;
+        padding: 0.6em 0.8em;
 
-        border-radius: 1.2vh;
-        outline: solid 0.25vh;
-        outline-offset : -0.5vh;
+        border-radius: 0.8em;
+        outline: solid 0.12em;
+        outline-offset: -0.25em;
+        
+        /* Direction */
+        &.row {
+            flex-direction: row;
+        }
+        
+        &.column {
+            flex-direction: column;
+        }
+
+        /* Colors */
+        &[class*='dark'] {
+            color: var(--bright1-color);
+
+            button svg {
+                fill: var(--bright2-color);
+
+                &:hover {
+                    fill: var(--medbright-color);
+                }
+            }   
+
+            &[class*='2'] {
+                background-color: var(--dark2-color);
+                outline-color: var(--dark1-color);
+    
+                .container-part::after {
+                    background: var(--dark1-color);
+                }
+            }
+            &[class*='1'] {
+                background-color: var(--meddark-color);
+                outline-color: var(--dark3-color);
+    
+                .container-part::after {
+                    background: var(--dark3-color);
+                }
+            }
+        }
+
+        &[class*='bright'] {
+            color: var(--dark1-color);
+
+            button svg {
+                fill: var(--dark2-color);
+
+                &:hover {
+                    fill: var(--meddark-color);
+                }
+            }   
+
+            &[class*='1'] {
+                background-color: var(--bright2-color);
+                outline-color: var(--bright3-color);
+                
+                .container-part::after {
+                    background: var(--bright3-color);
+                }
+            }
+            &[class*='2'] {
+                background-color: var(--bright1-color);
+                outline-color: var(--bright2-color);
+    
+                .container-part::after {
+                    background: var(--bright2-color);
+                }
+            }
+        }
+
+        /* Childs */
+        .container-part {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+    
+            --container-part-gap: 0.5em;
+            gap: var(--container-part-gap);
+            
+            &:not(:last-child)::after {
+                content: "";
+                display: inline-block;
+            }
+    
+            &.row {
+                flex-direction: row;
+    
+                &::after {
+                    width: 0.1em;
+                    height: 100%;
+            
+                    margin-right: var(--container-part-gap);
+                }
+            }
+    
+            &.column {
+                flex-direction: column;
+    
+                &::after {
+                    width: 100%;
+                    height: 0.1em;
+    
+                    margin-bottom: var(--container-part-gap);
+                }
+            }
+        }
     }
 
-    .container.home-tools {
-        background-color: var(--dark2-color);
-        outline-color: var(--darkest-color);
-    }
-    .container.layer-tools {
-        background-color: var(--dark1-color);
-        outline-color: var(--dark2-color);
-    }
-
-    .container.home-tools svg,
-    .container.layer-tools svg{
-        fill: var(--brightest-color);
-    }
-
-    .container.marker-tools {
-        background-color: var(--bright2-color);
-        outline-color: var(--bright1-color);
-    }
-    .container.basic-tools {
-        background-color: var(--brightest-color);
-        outline-color: var(--bright2-color);
-    }
-
-    .container.marker-tools svg,
-    .container.basic-tools svg {
-        fill: var(--darkest-color);
-    }
 
     button {
         display: flex;
@@ -83,13 +164,10 @@
 
         background-color: transparent;
         border: none;
-
-        height: 2.5vh;
-        width: 2.5vh;
     }
 
     svg {
-        width: 100%;
-        height: 100%;
+        height: calc(var(--font-size) * 1.3);
+        width: calc(var(--font-size) * 1.8);
     }
 }

@@ -26,6 +26,15 @@ footer {
     padding-right: 2%;
 }
 
+form > div {
+  width: 100%;
+}
+
+input, textarea, select, button {
+    font-family: "gugi", serif;
+}
+
+
 .container {
     display: flex;
     flex-direction: column;
@@ -44,6 +53,7 @@ h1 {
 }
 
 form {
+    width: 100%;
     max-width: auto;
     margin: auto;
     margin-bottom: 2%;
@@ -51,8 +61,8 @@ form {
     text-align: left;
 }
 
-form label {
-    width: auto;
+form label, p {
+    width: 100%;
     margin-bottom: 5%;
     color: #403636;
     font-weight: 500;

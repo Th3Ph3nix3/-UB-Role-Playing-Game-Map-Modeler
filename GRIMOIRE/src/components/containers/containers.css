@@ -1,0 +1,126 @@
+.container {
+    display: flex;
+
+    height: fit-content;
+    width: fit-content;
+
+    padding: 18px 25px;
+
+    --container-gap: 25px;
+    gap: var(--container-gap);
+    
+    border-radius: 18px;
+
+    --container-outline: 2px;
+    outline: solid var(--container-outline);
+    outline-offset: -6px;
+
+    /* Direction */
+    &.row {
+        flex-direction: row;
+    }
+    
+    &.column {
+        flex-direction: column;
+    }
+
+    /* Colors */
+    &[class*='dark'] {
+        color: var(--bright1-color);
+
+        button svg {
+            fill: var(--bright2-color);
+
+            &:hover {
+                fill: var(--medbright-color);
+            }
+        }   
+
+        &[class*='2'] {
+            background-color: var(--dark2-color);
+            outline-color: var(--dark1-color);
+
+            .container-part::after {
+                background: var(--dark1-color);
+            }
+        }
+        &[class*='1'] {
+            background-color: var(--meddark-color);
+            outline-color: var(--dark3-color);
+
+            .container-part::after {
+                background: var(--dark3-color);
+            }
+        }
+    }
+
+    &[class*='bright'] {
+        color: var(--dark1-color);
+
+        button svg {
+            fill: var(--dark2-color);
+
+            &:hover {
+                fill: var(--meddark-color);
+            }
+        }   
+
+        &[class*='1'] {
+            background-color: var(--bright2-color);
+            outline-color: var(--bright3-color);
+            
+            .container-part::after {
+                background: var(--bright3-color);
+            }
+        }
+        &[class*='2'] {
+            background-color: var(--bright1-color);
+            outline-color: var(--bright2-color);
+
+            .container-part::after {
+                background: var(--bright2-color);
+            }
+        }
+    }
+
+    /* Childs */
+    .container-part {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+
+        gap: calc(var(--container-gap) / 1.8);
+        
+        &:not(:last-child)::after {
+            content: "";
+            display: inline-block;
+            position: absolute;
+        }
+
+        &.row {
+            flex-direction: row;
+
+            &::after {
+                width: var(--container-outline);
+                height: 100%;
+        
+                top: 0;
+                right: calc(var(--container-gap) / 2 * -1);
+            }
+        }
+
+        &.column {
+            flex-direction: column;
+
+            &::after {
+                width: 100%;
+                height: var(--container-outline);
+
+                bottom: calc(var(--container-gap) / 2 * -1);
+                left: 0;
+            }
+        }
+    }
+}

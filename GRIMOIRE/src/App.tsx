@@ -1,5 +1,6 @@
-import './assets/styles/style.css'
-import './assets/styles/colors.css'
+import '@styles/style.css'
+import '@styles/colors.css'
+import '@styles/fonts.css'
 
 import { Maps } from "./pages/Maps.tsx"
 

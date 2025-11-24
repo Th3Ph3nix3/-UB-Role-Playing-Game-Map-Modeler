@@ -1,0 +1,36 @@
+.field {
+    display: grid;
+    grid-template-rows: auto 1fr;
+
+    gap: 2px;
+
+    font-family: Gildeon;
+    font-size: 1em;
+
+    label {
+        margin-left: 3px;
+
+        color: var(--bright3-color);
+    }
+
+    input[type='text'],
+    textarea {
+        padding: 5px;
+
+        outline: none;
+
+        border: none;
+        border-radius: 8px;
+        background-color: var(--dark3-color);
+
+        &::placeholder {
+            text-align: start;
+
+            color: var(--bright3-color);
+            opacity: 0.8;
+
+            font-size: 0.9em;
+            font-family: Gildeon;
+        }
+    }
+}

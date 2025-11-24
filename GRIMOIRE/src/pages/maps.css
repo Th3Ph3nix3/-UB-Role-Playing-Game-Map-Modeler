@@ -1,159 +1,77 @@
 /* Sizing of the map container */
 .leaflet-container {
-    height: 100vh;
+    height: 100dvh;
 }
 
 .leaflet-control-container {
     visibility: hidden;
 }
 
-/* Overlay */ 
-#map-hombar {
-    top: 20px;
-    left: 15px;
-}
+/* Overlay */
+#map-overlay {
+    z-index: 1000;
 
-#map-toolbar {
-    top: 20px;
-    right: 15px;
-}
+    position: absolute;
+    top: 0;
+    left: 0;
 
-#map-markerEditor {
-    top: 80px;
-    right: 15px;
-}
+    overflow: hidden;
 
-.map.overlay {
-    --font-size: min(18px, 2vw); 
+    width: 100dvw;
+    height: 100dvh;
+
+    padding: 2vmin 1vmin;
+
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: auto 1fr 1fr auto;
+    gap: 1vmin;
+
+    --font-size: min(18px, 2vw);
     font-size: var(--font-size);
 
-    z-index: 1000;
-    position: absolute;
-
-    display: flex;
-    flex-direction: row;
-
-    gap: 0.3em;
-
-
-    .container {
-        display: flex;
-
-        height: fit-content;
-        width: fit-content;
-
-        padding: 0.6em 0.8em;
-
-        border-radius: 0.8em;
-        outline: solid 0.12em;
-        outline-offset: -0.25em;
-        
-        /* Direction */
-        &.row {
-            flex-direction: row;
-        }
-        
-        &.column {
-            flex-direction: column;
-        }
-
-        /* Colors */
-        &[class*='dark'] {
-            color: var(--bright1-color);
-
-            button svg {
-                fill: var(--bright2-color);
-
-                &:hover {
-                    fill: var(--medbright-color);
-                }
-            }   
-
-            &[class*='2'] {
-                background-color: var(--dark2-color);
-                outline-color: var(--dark1-color);
-    
-                .container-part::after {
-                    background: var(--dark1-color);
-                }
-            }
-            &[class*='1'] {
-                background-color: var(--meddark-color);
-                outline-color: var(--dark3-color);
-    
-                .container-part::after {
-                    background: var(--dark3-color);
-                }
-            }
-        }
-
-        &[class*='bright'] {
-            color: var(--dark1-color);
-
-            button svg {
-                fill: var(--dark2-color);
-
-                &:hover {
-                    fill: var(--meddark-color);
-                }
-            }   
-
-            &[class*='1'] {
-                background-color: var(--bright2-color);
-                outline-color: var(--bright3-color);
-                
-                .container-part::after {
-                    background: var(--bright3-color);
-                }
-            }
-            &[class*='2'] {
-                background-color: var(--bright1-color);
-                outline-color: var(--bright2-color);
-    
-                .container-part::after {
-                    background: var(--bright2-color);
-                }
-            }
-        }
-
-        /* Childs */
-        .container-part {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-    
-            --container-part-gap: 0.5em;
-            gap: var(--container-part-gap);
-            
-            &:not(:last-child)::after {
-                content: "";
-                display: inline-block;
-            }
-    
-            &.row {
-                flex-direction: row;
-    
-                &::after {
-                    width: 0.1em;
-                    height: 100%;
-            
-                    margin-right: var(--container-part-gap);
-                }
-            }
-    
-            &.column {
-                flex-direction: column;
-    
-                &::after {
-                    width: 100%;
-                    height: 0.1em;
-    
-                    margin-bottom: var(--container-part-gap);
-                }
-            }
+    #homebar, #layerbar, #editbar, #toolbar {
+        svg {
+            height: 20px;
+            width: 24px;
         }
     }
 
+    #homebar {
+        justify-self: start;
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #layerbar {
+        justify-self: start;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #editbar {
+        justify-self: end;
+        grid-column: 3;
+        grid-row: 1;
+    }
+    
+    #toolbar {
+        justify-self: end;
+        grid-column: 4;
+        grid-row: 1;
+    }
+    
+    #marker-editor {
+        justify-self: end;
+        grid-column: 4;
+        grid-row: 2;
+
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+
+        scrollbar-width: none;
+    }
 
     button {
         display: flex;
@@ -166,8 +84,6 @@
         border: none;
     }
 
-    svg {
-        height: calc(var(--font-size) * 1.3);
-        width: calc(var(--font-size) * 1.8);
-    }
+    pointer-events: none;
+    & > * { pointer-events: initial; }
 }

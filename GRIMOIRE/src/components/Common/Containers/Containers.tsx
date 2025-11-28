@@ -30,15 +30,18 @@ export function Container({ direction, theme = 'dark-2', className, children, ..
 
 type ContainerPartProps = ComponentProps<'div'> & {
     direction: 'row' | 'column';
+    divise?: boolean
     children?: React.ReactNode;
 }
 
-export function ContainerPart({ direction, className = '', children, ...other}: ContainerPartProps) {
+export function ContainerPart({ direction, divise, className = '', children, ...other}: ContainerPartProps) {
 
     const classes = [
         styles.containerpart, 
         (direction === 'column') ? styles.column : styles.row, 
-        className].join(' ').trim();
+        (divise) && styles.divise,
+        className
+    ].join(' ').trim();
 
     return (
         <>

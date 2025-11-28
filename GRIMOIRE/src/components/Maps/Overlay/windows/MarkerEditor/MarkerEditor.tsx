@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
 import { Container, ContainerPart } from "@components/Common/Containers/Containers";
-import { TextField, AreaField } from '@components/Common/Fields/Fields.tsx';
+import { TextField } from '@components/Common/Fields/Fields.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton';
 import * as Icons from '@components/Common/SVG';
 
@@ -83,33 +83,36 @@ export function MarkerEditor({ markerDraft, onDraftChange, isCreateState,...rema
                     </div>
                 </div>
             </ContainerPart>
-            <ContainerPart direction='column' className='texts'>
+            <ContainerPart direction='column' className='texts' divise>
                 <TextField 
+                    role='input'
                     label='Titre du marqueur' 
-                    placeholder="Entrez un titre"
-                    value={markerDraft.title}
+                    inputProps={{ placeholder: "Entrez un titre", value: markerDraft.title }}
                     onTextChange={(newTitle) => {onDraftChange({ title: newTitle})}}
                     required
                 />
+                
                 <TextField 
+                    role='input'
+                    isCollapse
                     label='Sous-titre du marqueur' 
-                    placeholder="Entrez un sous-titre"
-                    value={(markerDraft.subtitle) && markerDraft.subtitle}
+                    inputProps={{ placeholder: "Entrez un sous-titre", value: (markerDraft.subtitle) && markerDraft.subtitle }}
                     onTextChange={(newSubTitle) => {onDraftChange({ subtitle: newSubTitle })}}    
                 />
-                <AreaField 
+                <TextField
+                    role='area'
+                    isCollapse
                     label='Description du marqueur' 
-                    placeholder="Entrez une description"
-                    value={(markerDraft.description) && markerDraft.description}
+                    textareaProps={{ placeholder: "Entrez une description", value: (markerDraft.description) && markerDraft.description }}
                     onTextChange={(newDesc) => {onDraftChange({ description: newDesc })}}
                 />
             </ContainerPart>
-            <ContainerPart direction='column' className={styles.Buttons + ' buttons'}>
+            {/* <ContainerPart direction='column' className={styles.Buttons + ' buttons'}>
                 <button>Annuler</button>
                 {(!isCreateState) &&
                 <button>Enregistrer</button>
                 }
-            </ContainerPart>
+            </ContainerPart> */}
         </Container>
     )
 }

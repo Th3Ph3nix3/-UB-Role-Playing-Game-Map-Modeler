@@ -1,7 +1,7 @@
 #marker-editor {
     justify-self: end;
 
-    height: 100%;
+    height: fit-content;
     width: calc(var(--scale, 20px) * 18);
 
     overflow-y: auto;
@@ -110,10 +110,13 @@
         justify-content: start;
         align-items: stretch;
 
-        height: 100%;
+        input[type='text'],
+        textarea {
+            background-color: var(--dark3-color);
+            color: var(--bright3-color);
+        }
 
-        > :last-child {
-            height: 100%;
+        > :last-child textarea {
             min-height: calc(var(--scale, 20px) * 5);
         }
     }

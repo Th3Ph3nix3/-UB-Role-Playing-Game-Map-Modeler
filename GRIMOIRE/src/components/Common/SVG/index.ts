@@ -1,5 +1,6 @@
 export { default as Add } from "./Add";
 export { default as BackArrow } from "./BackArrow";
+export { default as Collapse } from "./Collapse";
 export { default as Cursor } from "./Cursor";
 export { default as D20 } from "./D20";
 export { default as Delete } from "./Delete";

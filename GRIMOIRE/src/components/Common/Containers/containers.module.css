@@ -3,7 +3,7 @@
 
     padding: calc(var(--scale, 20px) * 0.9) calc(var(--scale, 20px) * 1.25);
 
-    --container-gap: calc(var(--scale, 20px) * 1.25);
+    --container-gap: calc(var(--scale, 20px) * 1.4);
     gap: var(--container-gap);
     
     border-radius: calc(var(--scale, 20px) * 0.9);
@@ -41,7 +41,8 @@
             background-color: var(--dark2-color);
             outline-color: var(--dark1-color);
 
-            .containerpart::after {
+            .containerpart::after,
+            .containerpart ::after {
                 background: var(--dark1-color);
             }
         }
@@ -49,7 +50,8 @@
             background-color: var(--meddark-color);
             outline-color: var(--dark3-color);
 
-            .containerpart::after {
+            .containerpart::after,
+            .containerpart ::after {
                 background: var(--dark3-color);
             }
         }
@@ -74,7 +76,8 @@
             background-color: var(--bright2-color);
             outline-color: var(--bright3-color);
             
-            .containerpart::after {
+            .containerpart::after,
+            .containerpart ::after {
                 background: var(--bright3-color);
             }
         }
@@ -82,7 +85,8 @@
             background-color: var(--bright1-color);
             outline-color: var(--bright2-color);
 
-            .containerpart::after {
+            .containerpart::after,
+            .containerpart ::after {
                 background: var(--bright2-color);
             }
         }
@@ -96,9 +100,18 @@
 
         position: relative;
 
-        gap: calc(var(--container-gap) / 1.8);
-        
-        &:not(:last-child)::after {
+        gap: calc(var(--container-gap) / 2);
+
+        &.divise {
+            gap: calc(var(--container-gap) / 1.5);
+
+            > * {
+                position: relative;
+            }
+        }
+
+        &:not(:last-child)::after,
+        &.divise > :not(:last-child)::after {
             content: "";
             display: inline-block;
             position: absolute;
@@ -107,24 +120,39 @@
         &.row {
             flex-direction: row;
 
-            &::after {
+            &::after,
+            &.divise > ::after {
                 width: var(--container-outline);
                 height: 100%;
 
                 top: 0;
                 right: calc(var(--container-gap) / 2 * -1);
             }
+
+            &.divise > ::after {
+                height: 80%;
+
+                right: calc(var(--container-gap) / 3 * -1);
+            }
         }
 
         &.column {
             flex-direction: column;
 
-            &::after {
+            &::after,
+            &.divise > ::after {
                 width: 100%;
                 height: var(--container-outline);
 
                 bottom: calc(var(--container-gap) / 2 * -1);
                 left: 0;
+            }
+
+            &.divise > ::after {
+                width: 80%;
+
+                bottom: calc(var(--container-gap) / 3 * -1);
+                left: 10%;
             }
         }
     }

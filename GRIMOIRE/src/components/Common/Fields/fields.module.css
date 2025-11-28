@@ -7,29 +7,44 @@
 
     gap: 2px;
 
-    label {
-        margin-left: 3px;
+    > .label {
+        display: grid;
+        grid-template-columns: 1fr auto;
 
-        font-size: 1em;
-        font-family: inherit;
+        > label {
+            margin-left: 3px;
+    
+            font-size: 1em;
+            font-family: inherit;
+        }
 
-        color: var(--bright3-color);
+        > button {
+            transition: all 150ms;
+
+            &.active {
+                transform: rotate(-90deg);
+            }
+
+            > svg {
+                height: calc(var(--scale, 20px) * 0.5) !important;
+                width: calc(var(--scale, 20px) * 0.5) !important;
+            }
+        }
     }
 
-    input[type='text'],
-    textarea {
+
+    > input[type='text'],
+    > textarea {
         padding: calc(var(--scale, 20px) * 0.25);
 
         outline: none;
+        margin-bottom: calc(var(--scale, 20px) * 0.25);
 
         border: none;
         border-radius: calc(var(--scale, 20px) * 0.4);
-        background-color: var(--dark3-color);
 
         font-family: Arial;
         font-size: 0.75em;
-
-        color: var(--bright1-color);
 
         &::placeholder {
             text-align: start;
@@ -41,7 +56,7 @@
         }
     }
 
-    textarea {
+    > textarea {
         resize: none;
 
         height: 100%;

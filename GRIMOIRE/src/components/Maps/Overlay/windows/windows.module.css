@@ -1,0 +1,40 @@
+.Window {
+    font-family: var(--main-font);
+    font-size: calc(var(--scale, 20px) * 0.9);
+
+    .Title {
+
+        label {
+            font-family: var(--title-font);
+            font-size: calc(var(--scale, 20px) * 0.9);
+        }
+    }
+
+    .Buttons {
+
+        button {
+            color: var(--bright3-color);
+            font-family: inherit;
+            font-size: 0.8em;
+
+            padding: calc(var(--scale, 20px) * 0.4);
+
+            border-radius: calc(var(--scale, 20px) * 0.4);
+
+            background-color: var(--meddark-color);
+            
+            &:hover {
+                background-color: var(--medbright-color);
+            }
+
+            &:first-child {
+                background-color: var(--dark1-color);
+                padding: calc(var(--scale, 20px) * 0.5);
+
+                &:hover {
+                    background-color: var(--meddark-color);
+                }
+            }
+        }
+    }
+}

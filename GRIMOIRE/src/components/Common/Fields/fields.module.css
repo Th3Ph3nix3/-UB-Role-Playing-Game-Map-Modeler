@@ -1,0 +1,49 @@
+.field {
+    display: grid;
+    grid-template-rows: auto 1fr;
+
+    font-family: inherit;
+    font-size: 1em;
+
+    gap: 2px;
+
+    label {
+        margin-left: 3px;
+
+        font-size: 1em;
+        font-family: inherit;
+
+        color: var(--bright3-color);
+    }
+
+    input[type='text'],
+    textarea {
+        padding: calc(var(--scale, 20px) * 0.25);
+
+        outline: none;
+
+        border: none;
+        border-radius: calc(var(--scale, 20px) * 0.4);
+        background-color: var(--dark3-color);
+
+        font-family: Arial;
+        font-size: 0.75em;
+
+        color: var(--bright1-color);
+
+        &::placeholder {
+            text-align: start;
+
+            color: inherit;
+            opacity: 0.5;
+
+            font-family: inherit;
+        }
+    }
+
+    textarea {
+        resize: none;
+
+        height: 100%;
+    }
+}

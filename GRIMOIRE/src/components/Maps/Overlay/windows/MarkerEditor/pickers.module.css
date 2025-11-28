@@ -1,0 +1,41 @@
+.choosebox {
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+    grid-auto-rows: min-content;
+
+    gap: 5px;
+
+    border-radius: calc(var(--scale, 20px) * 0.4);
+    border: calc(var(--scale, 20px) * 0.1) solid var(--dark1-color);
+
+    background-color: var(--dark2-color);
+
+    padding: calc(var(--scale, 20px) * 0.25);
+
+    > button {
+        aspect-ratio: 1/1;
+
+        border-radius: 4px;
+        background-color: var(--shaddark-color);
+        border: solid 1.5px var(--medbright-color);
+
+        /* &:first-child {
+            background-color: var(--dark1-color);
+        } */
+
+        &.active {
+            background-color: var(--dark1-color);
+            border: dashed 2px var(--bright1-color);
+        }
+
+        > svg {
+            height: 60% !important;
+            width: 60% !important;
+        }
+    }
+}

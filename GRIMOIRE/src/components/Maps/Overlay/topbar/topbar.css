@@ -1,0 +1,23 @@
+#topbar {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    column-gap: 2vmin;
+
+    #homebar {
+        grid-column: 1;
+    }
+    
+    #layerbar {
+        grid-column: 2;
+    }
+    
+    #editbar {
+        justify-self: end;
+        grid-column: 3;
+    }
+    
+    #toolbar {
+        grid-column: 4;
+    }
+}
+

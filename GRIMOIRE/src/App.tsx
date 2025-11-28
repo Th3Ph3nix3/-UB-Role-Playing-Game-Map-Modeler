@@ -1,8 +1,9 @@
-import '@styles/style.css'
-import '@styles/colors.css'
-import '@styles/fonts.css'
+import '@styles/style.css';
+import '@styles/colors.css';
 
-import { Maps } from "./pages/Maps.tsx"
+import '@fonts/fonts.css';
+
+import { Maps } from "@pages/map/Maps.tsx";
 
 function App() {
 

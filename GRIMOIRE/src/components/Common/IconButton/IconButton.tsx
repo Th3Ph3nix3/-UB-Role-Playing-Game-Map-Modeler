@@ -1,0 +1,32 @@
+import styles from './iconButton.module.css';
+
+import type { ComponentProps } from 'react';
+
+type IconButtonProps = ComponentProps<'button'> & {
+    isSwitch?: boolean,
+    switched?: boolean,
+    theme?: 'dark-2' | 'dark-1' | 'bright-1' | 'bright-2';
+};
+
+export function IconButton({ isSwitch, switched, theme, className = '', onClick, children, ...remain }: IconButtonProps) {
+    className = [
+        styles.iconbutton, 
+        (theme) && theme,
+        (switched) ? styles.active : '',
+        className
+    ].join(' ').trim();
+
+    return (
+        <>
+        <button
+        className={className}
+        onClick={(e) => {
+            onClick?.(e);
+            (isSwitch) && e.currentTarget.classList.toggle(styles.active);
+        }}
+        {...remain}>
+            {children}
+        </button>
+        </>
+    )
+}

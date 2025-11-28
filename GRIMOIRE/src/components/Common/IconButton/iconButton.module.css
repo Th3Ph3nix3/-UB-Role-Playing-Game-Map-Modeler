@@ -1,0 +1,44 @@
+.iconbutton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    background-color: transparent;
+    border: none;
+
+    fill: currentColor;
+
+    transition: all 150ms;
+
+    &[class*='dark'] {
+        color: var(--bright2-color);
+
+        &:hover {
+            color: var(--medbright-color);
+        }
+
+        &:active {
+            color: var(--bright2-color);
+        }
+    }
+
+    &[class*='bright'] svg {
+        color: var(--dark2-color);
+
+        &:hover {
+            color: var(--meddark-color);
+        }
+
+        &:active {
+            color: var(--dark2-color);
+        }
+    }
+}
+
+.active svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 5%;
+}

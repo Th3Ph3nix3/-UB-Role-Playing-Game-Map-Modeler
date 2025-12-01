@@ -1,0 +1,13 @@
+type: folder
+model: folder
+id: fl_Qyffr2eSGC
+createdAt: 2025-12-01T09:46:15.845566700
+updatedAt: 2025-12-01T09:46:23.901006900
+workspaceId: wk_p3jbod6jok
+folderId: null
+authentication: {}
+authenticationType: null
+description: ''
+headers: []
+name: Utilisateurs
+sortPriority: 1000.0

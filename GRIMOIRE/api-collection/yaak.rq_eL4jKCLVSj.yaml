@@ -1,0 +1,40 @@
+type: http_request
+model: http_request
+id: rq_eL4jKCLVSj
+createdAt: 2025-12-01T09:47:27.890194400
+updatedAt: 2025-12-01T09:51:01.458465100
+workspaceId: wk_p3jbod6jok
+folderId: fl_Qyffr2eSGC
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+    "mail": "nouveau@email.com",
+    "username": "NouveauJoueur",
+    "password": "motdepasse123"
+    }
+bodyType: null
+description: |-
+  Affichage des détails d'un user
+  ```json
+  { "test": "oui" }
+  ```
+headers: []
+method: GET
+name: Récupérer un utilisateur
+sortPriority: 0.001
+url: ${[ BASE_URL ]}/api/users/:id
+urlParameters:
+- enabled: false
+  name: :id
+  value: ${[ response.body.path(request='rq_Gm9hUyj8yK', path=b64'JC5kYXRhLmlkX3VzZXI', behavior='smart') ]}
+  id: YspXX6qTG9
+- enabled: true
+  name: :id
+  value: '10'
+  id: v2hIIdGa3E
+- enabled: true
+  name: ''
+  value: ''
+  id: G6ywDvxaMf

@@ -1,4 +1,4 @@
-import React, {useState, useId} from "react";
+import React, {useState, useEffect} from "react";
 import { TextField } from "./components/text-field.tsx";
 import { Code } from "./components/code.tsx";
 
@@ -11,9 +11,7 @@ type FormData = {
     message: string;
 };
 
-export  function ContactForm() {
-    const id = useId();
-
+export function ContactForm() {
     const [formData, setFormData] = useState<FormData>({
         mail: "",
         subject: "",
@@ -21,6 +19,7 @@ export  function ContactForm() {
     });
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
     const handleFieldChange = (fieldName: keyof FormData, value: string) => {
         setFormData({
@@ -32,82 +31,89 @@ export  function ContactForm() {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setSubmittedData(formData);
-        console.log("Données du formulaire:", formData);
     };
+
+    // Utilisation de useEffect pour envoyer la requête après la soumission
+    useEffect(() => {
+        if (submittedData) {
+            const requestOptions = {
+                method: 'POST', // Utilise POST au lieu de PUT
+                headers: {
+                    'Content-Type': 'application/json', // Ajoute le header
+                },
+                body: JSON.stringify({
+                    mail: submittedData.mail,
+                    subjects: submittedData.subject, // Attention: "subjects" selon ta DB
+                    message: submittedData.message
+                })
+            };
+            
+            fetch('http://localhost/api/contacts', requestOptions)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Erreur HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Succès:", data);
+                    // Réinitialise le formulaire après succès
+                    setFormData({ mail: "", subject: "", message: "" });
+                    setSubmittedData(null);
+                    setError(null);
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                    setError(error.message);
+                });
+        }
+    }, [submittedData]); // Se déclenche quand submittedData change
 
     return (
         <>
-        <form className="contact-form" onSubmit={handleSubmit}>
-            <TextField
-                label="Adresse mail :"
-                required
-                type="email"
-                value={formData.mail}
-                onTextChange={(value) => handleFieldChange("mail", value)}
-            />
+            <form className="contact-form" onSubmit={handleSubmit}>
+                <TextField
+                    label="Adresse mail :"
+                    required
+                    type="email"
+                    value={formData.mail}
+                    onTextChange={(value) => handleFieldChange("mail", value)}
+                />
 
-            <hr/>
+                <hr/>
 
-            <TextField
-                label="Sujet :"
-                required
-                value={formData.subject}
-                onTextChange={(value) => handleFieldChange("subject", value)}
-            />
+                <TextField
+                    label="Sujet :"
+                    required
+                    value={formData.subject}
+                    onTextChange={(value) => handleFieldChange("subject", value)}
+                />
 
-            <label>{"Exprimez-vous !"}</label>
+                <label>{"Exprimez-vous !"}</label>
 
-            <div className="message_button">
-                <textarea id="message" name="message" rows={5} required value={formData.message}
-                onChange={(e) => handleFieldChange("message", e.target.value)}/>
+                <div className="message_button">
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        rows={5} 
+                        required 
+                        value={formData.message}
+                        onChange={(e) => handleFieldChange("message", e.target.value)}
+                    />
 
-                <div className="button-group">
-                    <button type="submit">
-                    <SendLogoSVG className="send-logo-svg" />
-                    </button>
+                    <div className="button-group">
+                        <button type="submit">
+                            <SendLogoSVG className="send-logo-svg" />
+                        </button>
 
-                    <button type="dice">
-                    <DiceLogoSVG className="dice-logo-svg" />
-                    </button>
+                        <button type="dice">
+                            <DiceLogoSVG className="dice-logo-svg" />
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </form>
+            </form>
 
-        {submittedData && (
-            <div style={{ marginTop: '40px' }}>
-                <Code label="Données du formulaire">
-                    {JSON.stringify(submittedData, null, 2)}
-                </Code>
-            </div>
-        )}
-
-        {/*
-        <form className="contact-form" method="post" action="submit_contact.php" encType="multipart/form-data">
-            <label htmlFor="email">Adresse mail / nom d'utilisateur :</label>
-            <input type="email" id="email" name="email" required />
-
-            <hr/>
-
-            <label htmlFor="subject">De quoi allez-vous parler ?</label>
-            <input type="text" id="subject" name="subject" required />
-
-            <label htmlFor="message">Exprimez-vous !</label>
-
-            <div className="message_button">
-                <textarea id="message" name="message" rows={5} required></textarea>
-
-                <div className="button-group">
-                    <button type="submit">
-                    <SendLogoSVG className="send-logo-svg" />
-                    </button>
-
-                    <button type="button">
-                    <DiceLogoSVG className="dice-logo-svg" />
-                    </button>
-                </div>
-            </div>
-        </form>
-        */}
+            {error && <div className="error">Erreur: {error}</div>}
         </>
     );
 }

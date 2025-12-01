@@ -181,16 +181,17 @@ hr {
   top: 50%;
   transform: translateY(-50%);
   z-index: 10; /* Optionnel : pour garder les dés au-dessus du contenu */
+  pointer-events: none;
 }
 
 .LeftDice {
   left: 0;
-  transform: translateX(-41%) translateY(-50%);
+  transform: translateX(-41%) translateY(-43%);
 }
 
 .RightDice {
   right: 0;
-  transform: translateX(64%) translateY(-50%);
+  transform: translateX(64%) translateY(-69%);
 }
 
 .LeftDice svg,

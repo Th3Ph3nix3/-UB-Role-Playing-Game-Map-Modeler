@@ -1,0 +1,26 @@
+type: http_request
+model: http_request
+id: rq_MhyGKVhCLA
+createdAt: 2025-12-01T11:16:47.237421600
+updatedAt: 2025-12-01T11:29:15.099768800
+workspaceId: wk_p3jbod6jok
+folderId: fl_obLm3axECq
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: View the last message
+sortPriority: 2000.0
+url: ${[ BASE_URL ]}/contacts/:id
+urlParameters:
+- enabled: true
+  name: :id
+  value: ${[ response.body.path(request='rq_KuMCfAQin3', path=b64'JC5kYXRhLmlkX2NvbnRhY3Q', behavior='smart') ]}
+  id: WUCXe9HIpz
+- enabled: true
+  name: ''
+  value: ''
+  id: m8CB3R0bTd

@@ -1,0 +1,26 @@
+type: http_request
+model: http_request
+id: rq_Ywagdm7vMe
+createdAt: 2025-12-01T11:24:26.356120400
+updatedAt: 2025-12-01T11:26:24.896152100
+workspaceId: wk_p3jbod6jok
+folderId: fl_obLm3axECq
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: DELETE
+name: Delete last message
+sortPriority: 3000.0
+url: ${[ BASE_URL ]}/contacts/10
+urlParameters:
+- enabled: true
+  name: :id
+  value: ${[ response.body.path() ]}
+  id: qmtFuDZmwn
+- enabled: true
+  name: ''
+  value: ''
+  id: D49nnnSfgJ

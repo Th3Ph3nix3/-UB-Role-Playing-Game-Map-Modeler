@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_eL4jKCLVSj
 createdAt: 2025-12-01T09:47:27.890194400
-updatedAt: 2025-12-01T09:51:01.458465100
+updatedAt: 2025-12-01T11:18:53.779832600
 workspaceId: wk_p3jbod6jok
 folderId: fl_Qyffr2eSGC
 authentication: {}
@@ -22,19 +22,19 @@ description: |-
   ```
 headers: []
 method: GET
-name: Récupérer un utilisateur
-sortPriority: 0.001
-url: ${[ BASE_URL ]}/api/users/:id
+name: View the last user create
+sortPriority: 1000.0
+url: ${[ BASE_URL ]}/users/:id
 urlParameters:
-- enabled: false
+- enabled: true
   name: :id
   value: ${[ response.body.path(request='rq_Gm9hUyj8yK', path=b64'JC5kYXRhLmlkX3VzZXI', behavior='smart') ]}
   id: YspXX6qTG9
-- enabled: true
+- enabled: false
   name: :id
   value: '10'
   id: v2hIIdGa3E
 - enabled: true
   name: ''
   value: ''
-  id: G6ywDvxaMf
+  id: U0D0BcHKvH

@@ -127,15 +127,59 @@ try {
         sendResponse(500, null, 'Impossible de se connecter à la base de données');
     }
     
-    // Parser l'URI
     $parsed = parseURI();
+    file_put_contents('debug_uri.log', $_SERVER['REQUEST_URI']."\n", FILE_APPEND);
+    file_put_contents('debug_res.log', print_r($parsed, true)."\n", FILE_APPEND);
+
     $resource = $parsed['resource'];
     $id = $parsed['id'];
-    
-    // Vérifier que la ressource existe
+
+    // Route spéciale /api/login
+    if ($resource === 'login') {
+        file_put_contents('login.log', "login hit\n", FILE_APPEND);
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            sendResponse(405, null, 'Méthode non autorisée');
+        }
+
+        $database = new Database();
+        $db = $database->getConnection();
+        if (!$db) {
+            sendResponse(500, null, 'Impossible de se connecter à la base de données');
+        }
+
+        $data = getRequestData();
+        $mail = $data['mail'] ?? null;
+        $password = $data['password'] ?? null;
+
+        if (!$mail || !$password) {
+            sendResponse(400, null, 'Email ou mot de passe manquant');
+        }
+
+        $stmt = $db->prepare('SELECT * FROM Users WHERE mail = :mail LIMIT 1');
+        $stmt->bindValue(':mail', $mail);
+        $stmt->execute();
+        $user = $stmt->fetch();
+
+        if (!$user) {
+            sendResponse(404, null, 'Utilisateur non trouvé');
+        }
+
+        if (password_verify($password, $user['password'])) {
+            sendResponse(200, [
+                'id_user' => $user['id_user'],
+                'username' => $user['username']
+            ], 'Connexion réussie');
+        } else {
+            sendResponse(401, null, 'Mot de passe incorrect');
+        }
+    }
+
+    // seulement après ce bloc :
     if (!$resource || !isset($TABLES_CONFIG[$resource])) {
         sendResponse(404, null, 'Ressource non trouvée');
     }
+
     
     // Créer le modèle pour cette table
     $config = $TABLES_CONFIG[$resource];

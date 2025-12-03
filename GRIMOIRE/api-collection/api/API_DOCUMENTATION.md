@@ -220,7 +220,60 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
 "message": "Élément supprimé avec succès"
 }
 ```
+---
+### 5. **LOGIN** Se connecter et vérifier que le MdP soit le bon
+    POST /api/login
+    Content-Type: application/json
+```Json
+{
+  "mail": "user@example.com",
+  "password": "motdepasse_en_clair"
+}
+```
 
+**Réponse (200 OK):**
+```Json
+{
+  "status": "success",
+  "message": "Connexion réussie",
+  "data": {
+    "id_user": 5,
+    "username": "ExplorerX"
+  }
+}
+```
+
+**400 Bad Request – Données manquantes**
+```Json
+{
+  "status": "error",
+  "message": "Email ou mot de passe manquant"
+}
+```
+
+**404 Not Found – Utilisateur introuvable**
+```Json
+{
+  "status": "error",
+  "message": "Utilisateur non trouvé"
+}
+```
+
+**401 Unauthorized – Mot de passe incorrect**
+```Json
+{
+  "status": "error",
+  "message": "Mot de passe incorrect"
+}
+```
+
+**500 Internal Server Error – Erreur serveur (par exemple problème de connexion à la base de données)**
+```Json
+{
+  "status": "error",
+  "message": "Erreur interne du serveur"
+}
+```
 ---
 
 ## ⚠️ Codes d'erreur

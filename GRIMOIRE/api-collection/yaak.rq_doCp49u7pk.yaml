@@ -1,0 +1,18 @@
+type: http_request
+model: http_request
+id: rq_doCp49u7pk
+createdAt: 2025-12-02T18:08:29.012160200
+updatedAt: 2025-12-02T18:08:55.251906600
+workspaceId: wk_p3jbod6jok
+folderId: fl_Qyffr2eSGC
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: View all user
+sortPriority: -0.0001
+url: ${[ BASE_URL ]}/users
+urlParameters: []

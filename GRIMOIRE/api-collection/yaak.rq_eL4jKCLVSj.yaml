@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_eL4jKCLVSj
 createdAt: 2025-12-01T09:47:27.890194400
-updatedAt: 2025-12-01T11:18:53.779832600
+updatedAt: 2025-12-02T18:22:47.068724800
 workspaceId: wk_p3jbod6jok
 folderId: fl_Qyffr2eSGC
 authentication: {}
@@ -37,4 +37,4 @@ urlParameters:
 - enabled: true
   name: ''
   value: ''
-  id: U0D0BcHKvH
+  id: sq4kPPU7tD

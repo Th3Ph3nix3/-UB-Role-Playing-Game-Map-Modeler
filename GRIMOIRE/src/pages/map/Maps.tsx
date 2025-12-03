@@ -38,13 +38,11 @@ export function Maps() {
         title: '',
         subtitle: undefined,
         description: undefined,
-        color: '#ff0000',
+        color: '#403636',
         iconId: 'marker',
     })
 
     const handleAddMarker = useCallback((latlng: L.LatLng) => {
-        if (!markerDraft.title) return;
-
         setMarkers((prev) => [...prev,
             {
                 id: uuid(),

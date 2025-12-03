@@ -1,22 +1,15 @@
 #marker-editor {
     justify-self: end;
 
+    max-height: 100%;
     height: fit-content;
-    width: calc(var(--scale, 20px) * 18);
+    width: calc(var(--scale, 20px) * 16);
 
     overflow-y: auto;
 
     scrollbar-width: none;
 
-    transform: translateX(120%);
-    transition: transform 500ms;
-
-    &.slidein {
-        transform: translateX(0);
-    }
-
-    > .title,
-    > .actions {
+    .actions {
         display: flex;
         flex-direction: row;
         justify-content: start;
@@ -29,103 +22,117 @@
         }
     }
 
-    > .display {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
+    .part {
+        position: relative;
 
-        gap: calc(var(--scale, 20px) * 0.4);
+        justify-content: stretch;
 
-        > .preview {
-            height: calc(var(--scale, 20px) * 9);
-            width: 100%;
+        padding-top: calc(var(--scale, 20px) * 0.4);
 
-            > button {
-
-                > svg {
-                    color: var(--bright2-color);
-                }
-
-                &.active > svg {
-                    color: var(--dark2-color);
-                }
-            }
-        }
-
-        > .mods {
+        &.display {
             display: grid;
-            grid-template-rows: auto 1fr;
+            grid-template-columns: 1.2fr 1fr;
+    
+            gap: calc(var(--scale, 20px) * 0.5);
 
-            gap: calc(var(--scale, 20px) * 0.4);
+            > .preview {
+                padding: calc(var(--scale, 20px) * 0.2);
+                outline: solid calc(var(--scale, 20px) * 0.1) var(--dark1-color);
+                outline-offset: calc(var(--scale, 20px) * 0.1 * -1);
 
-            height: 100%;
+                width: 100%;
 
-            > label {
-                font-size: 0.8em;
+                border-radius: calc(var(--scale, 20px) * 0.5);
+    
+                > canvas {
+                    border-radius: calc(var(--scale, 20px) * 0.5);
+                }
+
+                > button {
+    
+                    > svg {
+                        color: var(--bright2-color);
+                    }
+    
+                    &.active > svg {
+                        color: var(--dark2-color);
+                    }
+                }
             }
 
-            > div {
-                grid-row: 2;
-                grid-column: 1;
+            > .mods {
+                display: grid;
+                grid-template-rows: 1fr;
 
-                height: 84%;
+                gap: calc(var(--scale, 20px) * 0.4);
 
-                &:first-of-type {
+                > label {
+                    font-size: 0.8em;
+                }
+
+                > .modsButtons,
+                > .picker {
+                    grid-row: 1;
+                    grid-column: 1;
+                }
+                
+                > .picker {
+                    aspect-ratio: 1/1;
+
+                    height: calc(var(--scale, 20px) * 5.94);
+
                     z-index: 2;
                     align-self: flex-end;
                 }
-            }
 
-            > .modsButtons {
-                display: flex;
-                flex-direction: row;
-                justify-items: start;
-                align-items: stretch;
+                > .modsButtons {
+                    display: flex;
+                    flex-direction: row;
+                    justify-items: start;
+                    align-items: stretch;
 
-                > button {
-                    align-items: flex-start;
-    
-                    padding: 5px 8px;
-                    border-radius: 5px;
-    
-                    background-color: var(--dark1-color);
+                    height: 50%;
 
-                    &.active {
-                        background-color: var(--bright1-color);
-    
-                        > svg {
-                            color: var(--dark1-color);
+                    > button {
+                        align-items: flex-start;
+        
+                        padding: calc(var(--scale, 20px) * 0.25) calc(var(--scale, 20px) * 0.4);
+                        border-radius: calc(var(--scale, 20px) * 0.41);
+        
+                        background-color: var(--dark1-color);
+
+                        &.active {
+                            background-color: var(--bright1-color);
+        
+                            > svg {
+                                color: var(--dark1-color);
+                            }
                         }
-                    }
 
-                    > svg {
-                        height: calc(var(--scale, 20px) * 0.7);
-                        width: calc(var(--scale, 20px) * 0.7);
+                        > svg {
+                            height: calc(var(--scale, 20px) * 0.7);
+                            width: calc(var(--scale, 20px) * 0.7);
+                        }
                     }
                 }
             }
         }
-    }
 
-    > .texts {
-        justify-content: start;
-        align-items: stretch;
+        &.content {
+            display: grid;
+            grid-auto-rows: auto;
+            
+            gap: calc(var(--scale, 20px) * 0.6);
 
-        input[type='text'],
-        textarea {
-            background-color: var(--dark3-color);
-            color: var(--bright3-color);
+            input[type='text'],
+            textarea {
+                background-color: var(--dark3-color);
+                color: var(--bright3-color);
+            }
+            
+            > :last-child textarea {
+                height: calc(var(--scale, 20px) * 6);
+            }
         }
-
-        > :last-child textarea {
-            min-height: calc(var(--scale, 20px) * 5);
-        }
-    }
-
-    > .buttons {
-        align-self: flex-end;
-
-        display: flex;
-        flex-direction: row;
-        justify-content: end;
     }
 }

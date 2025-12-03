@@ -41,6 +41,7 @@ export function IconPicker({ defaultActiveValue, className, icons, onClick, Pick
 
           if (divRef.current)
             deactivateAll(divRef.current);
+
           e.currentTarget.classList.add(styles.active);
         }}>
             <SVG />
@@ -52,10 +53,10 @@ export function IconPicker({ defaultActiveValue, className, icons, onClick, Pick
 
 type ColorpickerProps = PickerProps & {
   colors: string[],
-  PickColor?(color: string): void,
+  PickColor?(color: string): void
 }
 
-export function ColorPicker({ defaultActiveValue, className, colors, onClick, PickColor, children, ...remain }: ColorpickerProps) {
+export function ColorPicker({ defaultActiveValue, colors, className, onClick, PickColor, children, ...remain }: ColorpickerProps) {
   const divRef = useRef(null);
   className = [styles.choosebox, className].join(' ').trim();
 

@@ -6,7 +6,6 @@
     justify-items: center;
     align-items: center;
 
-    border-radius: calc(var(--scale, 20px) * 0.5);
     overflow: hidden;
 
     canvas,

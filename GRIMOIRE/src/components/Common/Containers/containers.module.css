@@ -12,13 +12,42 @@
     outline: solid var(--container-outline);
     outline-offset: calc(var(--scale, 20px) * -0.3);
 
+    &.divise {
+        > * {
+            position: relative;
+        }
+
+        > :not(:last-child)::after {
+            content: "";
+            display: inline-block;
+            position: absolute;
+        }
+    }
+
+
     /* Direction */
     &.row {
         flex-direction: row;
+
+        &.divise > ::after {
+            width: var(--container-outline);
+            height: 100%;
+
+            top: 0;
+            right: calc(var(--container-gap) / 2 * -1);
+        }
     }
     
     &.column {
         flex-direction: column;
+
+        &.divise > ::after {
+            width: 100%;
+            height: var(--container-outline);
+
+            bottom: calc(var(--container-gap) / 2 * -1);
+            left: 0;
+        }
     }
 
     /* Colors */
@@ -41,7 +70,7 @@
             background-color: var(--dark2-color);
             outline-color: var(--dark1-color);
 
-            .containerpart::after,
+            &.divise > ::after,
             .containerpart ::after {
                 background: var(--dark1-color);
             }
@@ -50,7 +79,7 @@
             background-color: var(--meddark-color);
             outline-color: var(--dark3-color);
 
-            .containerpart::after,
+            &.divise > ::after,
             .containerpart ::after {
                 background: var(--dark3-color);
             }
@@ -75,8 +104,8 @@
         &[class*='-1'] {
             background-color: var(--bright2-color);
             outline-color: var(--bright3-color);
-            
-            .containerpart::after,
+    
+            &.divise > ::after,
             .containerpart ::after {
                 background: var(--bright3-color);
             }
@@ -85,7 +114,7 @@
             background-color: var(--bright1-color);
             outline-color: var(--bright2-color);
 
-            .containerpart::after,
+            &.divise > ::after,
             .containerpart ::after {
                 background: var(--bright2-color);
             }
@@ -110,7 +139,6 @@
             }
         }
 
-        &:not(:last-child)::after,
         &.divise > :not(:last-child)::after {
             content: "";
             display: inline-block;
@@ -120,7 +148,6 @@
         &.row {
             flex-direction: row;
 
-            &::after,
             &.divise > ::after {
                 width: var(--container-outline);
                 height: 100%;
@@ -128,31 +155,17 @@
                 top: 0;
                 right: calc(var(--container-gap) / 2 * -1);
             }
-
-            &.divise > ::after {
-                height: 80%;
-
-                right: calc(var(--container-gap) / 3 * -1);
-            }
         }
 
         &.column {
             flex-direction: column;
 
-            &::after,
             &.divise > ::after {
                 width: 100%;
                 height: var(--container-outline);
 
-                bottom: calc(var(--container-gap) / 2 * -1);
+                bottom: calc(inherit / 2 * -1);
                 left: 0;
-            }
-
-            &.divise > ::after {
-                width: 80%;
-
-                bottom: calc(var(--container-gap) / 3 * -1);
-                left: 10%;
             }
         }
     }

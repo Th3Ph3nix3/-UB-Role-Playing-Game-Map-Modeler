@@ -10,7 +10,8 @@ import { useState } from 'react';
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
 import { Container, ContainerPart } from "@components/Common/Containers/Containers";
-import { TextField } from '@components/Common/Fields/Fields.tsx';
+import { LabelFrame } from '@components/Common/LabelFrame/LabelFrame.tsx';
+import { TextInputField, TextAreaField } from '@components/Common/Fields/Fields.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton';
 import * as Icons from '@components/Common/SVG';
 
@@ -20,7 +21,6 @@ import { IconPicker, ColorPicker } from './Pickers.tsx';
 export type MarkerEditorProps = ComponentProps<'div'> & {
     markerDraft: MarkerDraftData,
     onDraftChange(partial: Partial<MarkerDraftData>): void,
-    isCreateState?: boolean
 };
 
 enum ModsStates {
@@ -28,18 +28,18 @@ enum ModsStates {
     Colors = 'Colors',
 }
 
-export function MarkerEditor({ markerDraft, onDraftChange, isCreateState,...remain }: MarkerEditorProps) {
+export function MarkerEditor({ markerDraft, onDraftChange,...remain }: MarkerEditorProps) {
 
     const [activeMod, setActiveMod] = useState<ModsStates>(ModsStates.Icons);
 
-    const SelectedIcon = ICONS.find((icon) => icon.id === markerDraft.iconId)?.SVG ?? Icons.Marker;
+    const SelectedIcon = ICONS.find(icon => icon.id === markerDraft.iconId)?.SVG ?? Icons.Marker;
 
     return (
-        <Container id='marker-editor' direction='column' theme='dark-2' className={styles.Window} {...remain}>
-            <ContainerPart direction='column' className={styles.Title + ' title'}>
-                <label>Menu édition du marqueur</label>
-            </ContainerPart>
-            <ContainerPart direction='column' className='actions'>
+        <Container id='marker-editor' direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
+
+            <label className={styles.Title}>Creation / Edition</label>
+
+            <ContainerPart direction='row' className='actions'>
                 <IconButton><Icons.Hide /></IconButton>
                 <IconButton><Icons.Player /></IconButton>
                 <IconButton><Icons.Lock /></IconButton>
@@ -47,29 +47,24 @@ export function MarkerEditor({ markerDraft, onDraftChange, isCreateState,...rema
                 <IconButton><Icons.Save /></IconButton>
                 <IconButton><Icons.Delete /></IconButton>
             </ContainerPart>
-            <ContainerPart direction='column' className='display'>
+
+            <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display' isCollapsable>
                 <IconPreview Icon={SelectedIcon} color={markerDraft.color} className='preview' />
                 <div className='mods'>
-                    {(activeMod === ModsStates.Icons) ? (<>
-                    <label>Icône du marqueur</label>
+                    {(activeMod === ModsStates.Icons) ?
                     <IconPicker 
                         icons={ICONS} 
                         defaultActiveValue={ICONS[0].id}
-                        PickIcon={(id) => onDraftChange({ iconId: id })}
+                        PickIcon={id => onDraftChange({ iconId: id })}
+                        className='picker'
                     />
-                    </>)
-                    : (activeMod === ModsStates.Colors) ? (<>
-                    <label>Couleur du marqueur</label>
-                    <ColorPicker 
+                    :
+                    <ColorPicker
                         colors={SWATCHES} 
-                        defaultActiveValue={SWATCHES[0]} 
-                        PickColor={(color) => onDraftChange({ color: color })}
-                    >
-                        <button>
-                            <Icons.Add /></button>
-                    </ColorPicker>
-                    </>)
-                    : null
+                        defaultActiveValue={markerDraft.color}
+                        PickColor={color => { onDraftChange({ color: color }); }}
+                        className='picker'
+                    />
                     }
                     <div className='modsButtons'>
                         <button 
@@ -82,37 +77,31 @@ export function MarkerEditor({ markerDraft, onDraftChange, isCreateState,...rema
                         ><Icons.Palette /></button>
                     </div>
                 </div>
-            </ContainerPart>
-            <ContainerPart direction='column' className='texts' divise>
-                <TextField 
-                    role='input'
-                    label='Titre du marqueur' 
-                    inputProps={{ placeholder: "Entrez un titre", value: markerDraft.title }}
-                    onTextChange={(newTitle) => {onDraftChange({ title: newTitle})}}
-                    required
-                />
-                
-                <TextField 
-                    role='input'
-                    isCollapse
-                    label='Sous-titre du marqueur' 
-                    inputProps={{ placeholder: "Entrez un sous-titre", value: (markerDraft.subtitle) && markerDraft.subtitle }}
-                    onTextChange={(newSubTitle) => {onDraftChange({ subtitle: newSubTitle })}}    
-                />
-                <TextField
-                    role='area'
-                    isCollapse
-                    label='Description du marqueur' 
-                    textareaProps={{ placeholder: "Entrez une description", value: (markerDraft.description) && markerDraft.description }}
-                    onTextChange={(newDesc) => {onDraftChange({ description: newDesc })}}
-                />
-            </ContainerPart>
-            {/* <ContainerPart direction='column' className={styles.Buttons + ' buttons'}>
-                <button>Annuler</button>
-                {(!isCreateState) &&
-                <button>Enregistrer</button>
-                }
-            </ContainerPart> */}
+            </LabelFrame>
+
+            <LabelFrame label='Contenu' titleClass={styles.SubTitle} frameClass='part content' isCollapsable>
+                <LabelFrame label='Titre'>
+                    <TextInputField 
+                        placeholder="Entrez un titre"
+                        value={markerDraft.title ?? ''}
+                        onTextChange={newTitle => {onDraftChange({ title: newTitle })}}
+                    />
+                </LabelFrame>
+                <LabelFrame label='Sous-Titre' isCollapsable>
+                    <TextInputField 
+                        placeholder="Entrez un sous-titre"
+                        value={markerDraft.subtitle ?? ''}
+                        onTextChange={newSubTitle => {onDraftChange({ subtitle: newSubTitle })}}    
+                    />
+                </LabelFrame>
+                <LabelFrame label='Description' isCollapsable>
+                    <TextAreaField
+                        placeholder="Entrez une description"
+                        value={markerDraft.description ?? ''}
+                        onTextChange={newDesc => {onDraftChange({ description: newDesc })}}
+                    />
+                </LabelFrame>
+            </LabelFrame>
         </Container>
     )
 }

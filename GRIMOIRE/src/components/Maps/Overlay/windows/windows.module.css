@@ -1,13 +1,14 @@
 .Window {
     font-family: var(--main-font);
-    font-size: calc(var(--scale, 20px) * 0.9);
+    font-size: calc(var(--scale, 20px) * 0.8);
 
     .Title {
+        font-family: var(--title-font);
+        font-size: calc(var(--scale, 20px) * 1);
+    }
 
-        label {
-            font-family: var(--title-font);
-            font-size: calc(var(--scale, 20px) * 0.9);
-        }
+    .SubTitle {
+        font-size: calc(var(--scale, 20px) * 1)
     }
 
     .Buttons {

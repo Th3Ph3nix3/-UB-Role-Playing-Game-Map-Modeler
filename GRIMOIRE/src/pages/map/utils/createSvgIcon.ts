@@ -14,7 +14,7 @@ export function createSvgIcon(iconId: string, color: string): L.DivIcon {
     return L.divIcon({
         className: '',
         html: L.Util.template(svg, { fillColor: color }),
-        iconAnchor: [10, 30],
+        iconAnchor: [12.5, 25],
         popupAnchor: [0, -28],
         iconSize: [25, 25]
     });

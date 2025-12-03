@@ -15,10 +15,11 @@ type MarkerPreviewProps = ComponentProps<'div'> & {
 };
 
 export function IconPreview({ size = 150, magnitude = 10, Icon, color, className, ...remain }: MarkerPreviewProps) {
+    
+    className = [styles.markerpreview, className].join(' ').trim();
+
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [isSwitch, setIsSwitch] = useState<boolean>(false);
-
-    className = [styles.markerpreview, className].join(' ').trim();
 
     useEffect(() => {
         const canvas = canvasRef.current;

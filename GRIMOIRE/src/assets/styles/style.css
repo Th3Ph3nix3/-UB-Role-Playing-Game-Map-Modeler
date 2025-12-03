@@ -23,4 +23,5 @@ button {
 
 svg {
     fill: currentColor;
+    aspect-ratio: 1/1;
 }

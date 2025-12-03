@@ -35,7 +35,7 @@ export function Topbar({ activeTool, setActiveTool, ...remain }: TopbarProps & C
                         <Icons.Map /></IconButton>
                 </ContainerPart>
             </Container>
-            <Container id='toolbar' direction='row' theme='bright-2'>
+            <Container id='toolbar' direction='row' theme='bright-2' divise>
                 <ContainerPart direction='row'>
                     <IconButton>
                         <Icons.BackArrow /></IconButton>

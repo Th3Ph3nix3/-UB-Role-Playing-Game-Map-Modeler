@@ -1,64 +1,27 @@
-.field {
-    display: grid;
-    grid-template-rows: auto 1fr;
+.textField {
+    display: inline;
+    overflow: hidden;
 
-    font-family: inherit;
-    font-size: 1em;
+    width: 100%;
 
-    gap: 2px;
+    padding: calc(var(--scale, 20px) * 0.25);
 
-    > .label {
-        display: grid;
-        grid-template-columns: 1fr auto;
+    outline: none;
 
-        > label {
-            margin-left: 3px;
-    
-            font-size: 1em;
-            font-family: inherit;
-        }
+    border: none;
+    border-radius: calc(var(--scale, 20px) * 0.4);
 
-        > button {
-            transition: all 150ms;
+    resize: none;
 
-            &.active {
-                transform: rotate(-90deg);
-            }
+    font-family: Arial;
+    font-size: 0.75em;
 
-            > svg {
-                height: calc(var(--scale, 20px) * 0.5) !important;
-                width: calc(var(--scale, 20px) * 0.5) !important;
-            }
-        }
-    }
+    &::placeholder {
+        text-align: start;
 
+        color: inherit;
+        opacity: 0.5;
 
-    > input[type='text'],
-    > textarea {
-        padding: calc(var(--scale, 20px) * 0.25);
-
-        outline: none;
-        margin-bottom: calc(var(--scale, 20px) * 0.25);
-
-        border: none;
-        border-radius: calc(var(--scale, 20px) * 0.4);
-
-        font-family: Arial;
-        font-size: 0.75em;
-
-        &::placeholder {
-            text-align: start;
-
-            color: inherit;
-            opacity: 0.5;
-
-            font-family: inherit;
-        }
-    }
-
-    > textarea {
-        resize: none;
-
-        height: 100%;
+        font-family: inherit;
     }
 }

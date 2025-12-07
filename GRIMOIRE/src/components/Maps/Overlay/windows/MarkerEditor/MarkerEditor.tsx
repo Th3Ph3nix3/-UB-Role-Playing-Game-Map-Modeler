@@ -21,6 +21,7 @@ import { IconPicker, ColorPicker } from './Pickers.tsx';
 export type MarkerEditorProps = ComponentProps<'div'> & {
     markerDraft: MarkerDraftData,
     onDraftChange(partial: Partial<MarkerDraftData>): void,
+    isEditing?: boolean
 };
 
 enum ModsStates {
@@ -28,16 +29,16 @@ enum ModsStates {
     Colors = 'Colors',
 }
 
-export function MarkerEditor({ markerDraft, onDraftChange,...remain }: MarkerEditorProps) {
+export function MarkerEditor({ markerDraft, onDraftChange, isEditing, ...remain }: MarkerEditorProps) {
 
     const [activeMod, setActiveMod] = useState<ModsStates>(ModsStates.Icons);
 
-    const SelectedIcon = ICONS.find(icon => icon.id === markerDraft.iconId)?.SVG ?? Icons.Marker;
+    const SelectedIcon = ICONS.find(icon => icon.id === markerDraft.iconId) ?? ICONS[0];
 
     return (
-        <Container id='marker-editor' direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
+        <Container direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
 
-            <label className={styles.Title}>Creation / Edition</label>
+            <label className={styles.Title}>{isEditing ? 'Edition': 'Création'}</label>
 
             <ContainerPart direction='row' className='actions'>
                 <IconButton><Icons.Hide /></IconButton>
@@ -49,12 +50,12 @@ export function MarkerEditor({ markerDraft, onDraftChange,...remain }: MarkerEdi
             </ContainerPart>
 
             <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display' isCollapsable>
-                <IconPreview Icon={SelectedIcon} color={markerDraft.color} className='preview' />
+                <IconPreview Icon={SelectedIcon.SVG} color={markerDraft.color} className='preview' />
                 <div className='mods'>
                     {(activeMod === ModsStates.Icons) ?
                     <IconPicker 
                         icons={ICONS} 
-                        defaultActiveValue={ICONS[0].id}
+                        defaultActiveValue={SelectedIcon.id}
                         PickIcon={id => onDraftChange({ iconId: id })}
                         className='picker'
                     />

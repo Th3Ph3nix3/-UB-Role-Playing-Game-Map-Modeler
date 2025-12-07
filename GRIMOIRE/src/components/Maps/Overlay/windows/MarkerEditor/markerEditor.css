@@ -1,4 +1,5 @@
-#marker-editor {
+#marker-editor,
+#marker-creator {
     justify-self: end;
 
     max-height: 100%;

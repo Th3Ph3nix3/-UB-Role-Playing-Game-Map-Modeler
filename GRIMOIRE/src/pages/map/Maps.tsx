@@ -1,39 +1,22 @@
 import 'leaflet/dist/leaflet.css';
-import './maps.css'
 
-import type { MarkerData } from './map/markerLayer/MarkerLayer';
-
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { v4 as uuid } from 'uuid';
 
-import { ImageOverlay, MapContainer } from 'react-leaflet';
 import L from 'leaflet';
 
-import { useImage } from '@hooks/useImage';
+import type { MarkerData } from '@data/Maps/Types.ts';
 import { ToolState } from '@data/Maps/MapState.ts';
 
-import { AddMarkerOnClick } from './AddMarkerOnClick';
-import { MarkerLayer } from './map/markerLayer/MarkerLayer';
-import { Overlay } from '../../components/Maps/Overlay/Overlay.tsx';
+import { Map } from '@components/Maps/Map/Map.tsx';
+import { Overlay } from '@components/Maps/Overlay/Overlay.tsx';
 import type { MarkerDraftData } from '@data/Maps/Types.ts';
 
 export function Maps() {
 
-    // --- Image ---
-    const imgPath = '/Knight_Planisphere.png';
-    const { src: imgUrl, imgSize } = useImage(imgPath);
-
-    const imgBounds = useMemo(() => {
-        if (!imgSize) return null;
-
-        return new L.LatLngBounds([0, 0], [imgSize.height, imgSize.width]);
-    }, [imgSize]);
-
-    const center = useMemo(() => (imgBounds ? imgBounds.getCenter() : new L.LatLng(0, 0)), [imgBounds]);
-
-
     // --- Markers ---
     const [markers, setMarkers] = useState<MarkerData[]>([]);
+    const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null)
     const [markerDraft, setMarkerDraft] = useState<MarkerDraftData>({
         title: '',
         subtitle: undefined,
@@ -55,45 +38,75 @@ export function Maps() {
             },
         ]);
     }, [markerDraft]);
-
-
-    // --- New ---
+    
+    // --- Edit ---
     const [activeTool, setActiveTool] = useState<ToolState>(ToolState.Cursor);
+
+    function onMarkerClick(marker: MarkerData) {
+        if (activeTool === ToolState.Marker) return;
+
+        const { id, position, ...extracted } = marker; 
+
+        setSelectedMarkerId(id);
+        setMarkerDraft(extracted);
+        setIsClicked(true);
+    }
+
+    const [isClicked, setIsClicked] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (activeTool === ToolState.Marker) {
+            setIsClicked(false);
+            setMarkerDraft({
+                title: '',
+                subtitle: undefined,
+                description: undefined,
+                color: '#403636',
+                iconId: 'marker',
+            });
+        }
+    }, [activeTool])
+
+    const updateMarker = useCallback((updatedDraft: MarkerDraftData) => {
+        if (!selectedMarkerId) return;
+  
+        setMarkers(prev => 
+            prev.map(marker => marker.id === selectedMarkerId ? { ...marker, ...updatedDraft } : marker)
+        );
+    }, [selectedMarkerId]);
+
+    useEffect(() => {
+        if (isClicked && selectedMarkerId) updateMarker(markerDraft);
+    }, [markerDraft])
 
     return (
         <>
-            {imgSize && imgSize.width > 0 && imgSize.height > 0 && (
-                <MapContainer 
-                bounds={imgBounds!} 
-                maxBounds={imgBounds!}
-                maxBoundsViscosity={1} 
-                center={center} 
-                zoom={1} 
-                crs={L.CRS.Simple}>
-
-                    <ImageOverlay 
-                    url={imgUrl} 
-                    bounds={imgBounds!} />
-
-                    <AddMarkerOnClick 
-                    enabled={activeTool === ToolState.Marker} 
-                    onAdd={handleAddMarker} />
-
-                    <MarkerLayer 
-                    markers={markers} />
-
-                </MapContainer>
-            )}
+            <Map 
+                markers={markers}
+                activeTool={activeTool}
+                handleAddMarker={handleAddMarker}
+                onMarkerClick={onMarkerClick}
+            />
 
             <Overlay 
                 TopBarProps={{ 
                     activeTool: activeTool, 
-                    setActiveTool: setActiveTool
+                    setActiveTool: (state) => { 
+                        setActiveTool(state);
+                        setIsClicked(false);
+                    }
                 }}
-                MarkerEditorProps={{ 
+                MarkerCreatorProps={{ 
                     markerDraft: markerDraft,
-                    onDraftChange: partial => setMarkerDraft(prev => ({ ...prev, ...partial }))
+                    onDraftChange: partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
+                    isEditing: false
                 }}
+                MarkerEditorProps={{
+                    markerDraft: markerDraft,
+                    onDraftChange : partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
+                    isEditing: true
+                }}
+                isMarkerClicked={isClicked}
             />
         </>
     )

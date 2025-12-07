@@ -13,26 +13,45 @@ import { MarkerEditor } from './windows/MarkerEditor/MarkerEditor.tsx';
 
 type OverlayProps = ComponentProps<'div'> & {
     TopBarProps: TopbarProps,
+    MarkerCreatorProps: MarkerEditorProps,
     MarkerEditorProps: MarkerEditorProps,
+    isMarkerClicked: boolean
 }
 
-export function Overlay({ TopBarProps, MarkerEditorProps, ...remain }: OverlayProps) {
+export function Overlay({ TopBarProps, MarkerCreatorProps, MarkerEditorProps, isMarkerClicked, ...remain }: OverlayProps) {
 
     return (
         <div id='map-overlay' {...remain}>
-            <Topbar 
-                {...TopBarProps} 
+            <Topbar
+                {...TopBarProps}
             />
 
             <Animate
-                show={ToolState.Marker === TopBarProps.activeTool}
+                show={TopBarProps.activeTool === ToolState.Marker}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},
                     in: '500ms'
                 }}
+                unmountOnExit={false}
             >
                 <MarkerEditor
+                    id='marker-editor' 
+                    {...MarkerCreatorProps}
+                />
+            </Animate>
+
+            <Animate
+                show={isMarkerClicked}
+                animation={{ 
+                    from: { transform: 'translateX(120%)' },
+                    to: { transform: 'translateX(0)'},
+                    in: '500ms'
+                }}
+                unmountOnExit={false}
+            >
+                <MarkerEditor
+                    id='marker-creator' 
                     {...MarkerEditorProps}
                 />
             </Animate>

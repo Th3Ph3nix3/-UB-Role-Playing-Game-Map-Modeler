@@ -13,6 +13,7 @@ export function TextInputField({ required, className='', onTextChange, onChange,
     className = [styles.textField, className].join(' ').trim();
 
     return (
+    
         <input
             type='text'
             className={className}

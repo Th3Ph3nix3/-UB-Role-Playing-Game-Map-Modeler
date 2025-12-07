@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, Children, cloneElement } from "react";
+import { Activity, useEffect, useRef, useState, Children, cloneElement } from "react";
 
 type AnimateProps = {
     show: boolean,
@@ -32,7 +32,12 @@ export function Animate({ show, animation, children, onEnter, onExit, unmountOnE
         },
     });
 
-    const onEnd = () => setRender((!unmountOnExit || show));
+    const onEnd = (e: TransitionEvent) => {
+        e.currentTarget?.removeEventListener('transitionend', onEnd as EventListener);
+        setRender((show));
+        onExit?.()
+
+    }   
 
     useEffect(() => {
         if (show) setRender(true);
@@ -41,23 +46,31 @@ export function Animate({ show, animation, children, onEnter, onExit, unmountOnE
         if (!el) return;
 
         if (show) {
-            Object.assign(el.style, animation.to as any);
-            onEnter?.();
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    Object.assign(el.style, animation.to as any);
+                    onEnter?.();
+                });
+            });
         }
         else {
-            el.addEventListener('transitionend', onEnd);
+            el.addEventListener('transitionend', onEnd as EventListener);
 
             Object.assign(el.style, animation.from as any);
-            onExit?.(); 
         }
         
         return () => {
             const el = elRef.current;
             if (!el) return;
 
-            el.removeEventListener('transitionend', onEnd);
+            el.removeEventListener('transitionend', onEnd as EventListener);
         }
     }, [show, render, animation.from, animation.to, animation.in, unmountOnExit, onEnter, onExit]);
 
-    return (render) ? animatedEl : null
+    return (
+        unmountOnExit ? animatedEl :
+        <Activity mode={render ? 'visible' : 'hidden' }>
+            {animatedEl}
+        </Activity>
+    )
 }

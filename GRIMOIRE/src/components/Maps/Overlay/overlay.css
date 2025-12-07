@@ -25,4 +25,10 @@
 
     pointer-events: none;
     & > * { pointer-events: initial; }
+
+    #marker-creator,
+    #marker-editor {
+        grid-row: 2;
+        grid-column: 1;
+    }
 }

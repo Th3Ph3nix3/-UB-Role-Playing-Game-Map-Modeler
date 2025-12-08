@@ -1,0 +1,227 @@
+/* =========================== HEADER GLOBAL =========================== */
+header {
+    background-color: #403636;
+    color: #C4BABA;
+    width: 100%;
+    padding-top: 10px;
+
+    /* =========================== MENU =========================== */
+    .element_menu {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .element_menu ul {
+        list-style: none;
+    }
+
+    .menu-gauche {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .menu-gauche li {
+        margin-left: 100px;
+    }
+
+    .menu-droite {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+    }
+
+    .menu-droite li {
+        margin-right: 125px;
+    }
+
+    .centre {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        height: 100px;
+        overflow: hidden;
+    }
+
+    /* =========================== LIENS DU MENU =========================== */
+    #menu a {
+        text-decoration: none;
+        color: #C4BABA;
+        font-family: "Gugi", serif;
+        font-size: 16px;
+        position: relative;
+        transition: color 0.3s ease;
+    }
+
+    #menu a:hover,
+    #menu a.active {
+        color: #F6EFEF;
+    }
+
+    .menu-gauche a::after,
+    .connect a::after,
+    #menu a.active::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background-color: #F6EFEF;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    #menu a.active::after {
+        width: 100%;
+    }
+
+    .menu-gauche a::after,
+    .connect a::after {
+        width: 0%;
+    }
+
+    .menu-gauche a:hover::after,
+    .connect a:hover::after {
+        width: 100%;
+    }
+
+    /* ========================== Menu Accordeon ========================== */
+
+    #menu-accordeon {
+        position: relative;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        text-align: center;
+        width: 0;
+        z-index: 10000;
+    }
+
+    #menu-accordeon ul {
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        text-align: center;
+        border: none;
+        border-radius: 6px;
+    }
+
+    #menu-accordeon li li {
+        max-height: 0;
+        overflow: hidden;
+        transition: all .5s ease;
+        border-radius: 0;
+        background: #403636;
+        border: none;
+        margin: 0;
+    }
+
+    #menu-accordeon a {
+        display: block;
+        text-decoration: none;
+        color: #C4BABA;
+        padding: 8px;
+        font-family: "Gugi", serif;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    #menu-accordeon ul li a,
+    #menu-accordeon li:hover li a {
+        font-size: 1em;
+    }
+
+    #menu-accordeon li li:hover,
+    #menu-accordeon li li:hover a {
+        background-color: #9B8F8F;
+        color: #403636;
+    }
+
+    #menu-accordeon ul li:last-child {
+        border-radius: 0 0 6px 6px;
+        border: none;
+    }
+
+    #menu-accordeon ul li:first-child {
+        border-radius: 6px 6px 0 0;
+        border: none;
+    }
+
+    #menu-accordeon li:hover li {
+        max-height: 15em;
+    }
+
+    #menu-accordeon:hover ul,
+    #menu-accordeon:hover li li {
+        max-height: 500px;
+        border: 1px solid #000000;
+    }
+
+    @keyframes rotation {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    #menu-accordeon:hover.roue {
+        transform-origin: 50% 50%;
+        animation: rotation 1s linear infinite;
+    }
+
+    /* =========================== LOGO CENTRAL =========================== */
+    .logo a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 0;
+        line-height: 0;
+        text-decoration: none;
+        width: auto;
+        height: 100px;
+    }
+
+    .logo svg {
+        width: 90%;
+        height: auto;
+        fill: #C4BABA;
+        transition: fill 0.3s;
+    }
+
+    .logo a:hover svg {
+        fill: #F6EFEF;
+    }
+
+    /* =========================== ICÔNE UTILISATEUR (profil) =========================== */
+    #menu svg {
+        vertical-align: middle;
+        fill: #C4BABA;
+        transition: fill 0.3s;
+    }
+
+    #menu a:hover svg {
+        fill: #F6EFEF;
+    }
+
+    /* =========================== TEXTE SOUS LE LOGO =========================== */
+    .centre p {
+        font-family: "Gugi", serif;
+        font-size: 14px;
+        color: #C4BABA;
+        margin-bottom: 10px;
+        margin-top: -100px;
+    }
+
+    /* =========================== TRANSITION VISUELLE =========================== */
+    .transition {
+        background: linear-gradient(to bottom, #403636, #C4BABA);
+        height: 50px;
+    }
+}

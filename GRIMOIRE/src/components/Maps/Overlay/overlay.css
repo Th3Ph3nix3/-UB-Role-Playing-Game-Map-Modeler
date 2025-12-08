@@ -27,7 +27,8 @@
     & > * { pointer-events: initial; }
 
     #marker-creator,
-    #marker-editor {
+    #marker-editor,
+    #marker-view {
         grid-row: 2;
         grid-column: 1;
     }

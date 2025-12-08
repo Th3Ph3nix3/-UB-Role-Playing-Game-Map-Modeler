@@ -38,14 +38,27 @@ export function Maps() {
             },
         ]);
     }, [markerDraft]);
-    
-    // --- Edit ---
+
+    function handleRemoveMarker() {
+        setMarkers(prev => prev.filter(m => m.id !== selectedMarkerId));
+        setIsClicked(false);
+    }
+
+    // --- Marker - View ---
+    const [isView, setIsView] = useState<boolean>(true);
+
+    // --- Marker - Edit ---
     const [activeTool, setActiveTool] = useState<ToolState>(ToolState.Cursor);
 
     function onMarkerClick(marker: MarkerData) {
         if (activeTool === ToolState.Marker) return;
 
         const { id, position, ...extracted } = marker; 
+
+        if (id === selectedMarkerId && isClicked) {
+            setIsClicked(false);
+            return;
+        }
 
         setSelectedMarkerId(id);
         setMarkerDraft(extracted);
@@ -91,20 +104,29 @@ export function Maps() {
             <Overlay 
                 TopBarProps={{ 
                     activeTool: activeTool, 
-                    setActiveTool: (state) => { 
+                    setActiveTool: state => { 
                         setActiveTool(state);
                         setIsClicked(false);
+                    },
+                    isView: isView,
+                    setIsView: state => {
+                        setActiveTool(ToolState.Cursor);
+                        setIsView(state);
                     }
+                }}
+                MarkerViewProps={{
+                    marker: markerDraft,
                 }}
                 MarkerCreatorProps={{ 
                     markerDraft: markerDraft,
+                    isEditing: false,
                     onDraftChange: partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
-                    isEditing: false
                 }}
                 MarkerEditorProps={{
                     markerDraft: markerDraft,
-                    onDraftChange : partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
-                    isEditing: true
+                    isEditing: true,
+                    onDraftChange: partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
+                    onMarkerDelete: handleRemoveMarker,
                 }}
                 isMarkerClicked={isClicked}
             />

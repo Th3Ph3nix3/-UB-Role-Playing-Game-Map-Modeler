@@ -20,8 +20,9 @@ import { IconPicker, ColorPicker } from './Pickers.tsx';
 
 export type MarkerEditorProps = ComponentProps<'div'> & {
     markerDraft: MarkerDraftData,
+    isEditing: boolean,
     onDraftChange(partial: Partial<MarkerDraftData>): void,
-    isEditing?: boolean
+    onMarkerDelete?(): void
 };
 
 enum ModsStates {
@@ -29,7 +30,7 @@ enum ModsStates {
     Colors = 'Colors',
 }
 
-export function MarkerEditor({ markerDraft, onDraftChange, isEditing, ...remain }: MarkerEditorProps) {
+export function MarkerEditor({ markerDraft, isEditing, onDraftChange, onMarkerDelete, ...remain }: MarkerEditorProps) {
 
     const [activeMod, setActiveMod] = useState<ModsStates>(ModsStates.Icons);
 
@@ -38,16 +39,19 @@ export function MarkerEditor({ markerDraft, onDraftChange, isEditing, ...remain 
     return (
         <Container direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
 
-            <label className={styles.Title}>{isEditing ? 'Edition': 'Création'}</label>
+            <label className={styles.Title}>{isEditing ? 'Edition' : 'Création'}</label>
 
+            {isEditing ? 
             <ContainerPart direction='row' className='actions'>
                 <IconButton><Icons.Hide /></IconButton>
                 <IconButton><Icons.Player /></IconButton>
                 <IconButton><Icons.Lock /></IconButton>
                 <IconButton><Icons.Duplicate /></IconButton>
                 <IconButton><Icons.Save /></IconButton>
-                <IconButton><Icons.Delete /></IconButton>
+                <IconButton onClick={onMarkerDelete}><Icons.Delete /></IconButton>
             </ContainerPart>
+            : null
+            }
 
             <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display' isCollapsable>
                 <IconPreview Icon={SelectedIcon.SVG} color={markerDraft.color} className='preview' />

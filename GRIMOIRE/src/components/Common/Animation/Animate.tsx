@@ -68,7 +68,7 @@ export function Animate({ show, animation, children, onEnter, onExit, unmountOnE
     }, [show, render, animation.from, animation.to, animation.in, unmountOnExit, onEnter, onExit]);
 
     return (
-        unmountOnExit ? animatedEl :
+        unmountOnExit ? render ? animatedEl : null :
         <Activity mode={render ? 'visible' : 'hidden' }>
             {animatedEl}
         </Activity>

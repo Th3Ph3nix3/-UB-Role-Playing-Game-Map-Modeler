@@ -1,0 +1,277 @@
+@font-face {
+    font-family: "Gugi";
+    src: url("../fonts/Gugi-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+.Lobby {
+    margin: 0;
+    padding: 0;
+    background: #C4BABA;
+    color: #403636;
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+    height: 100vh;
+}
+
+.mainContainerLobby {
+    margin-bottom: 100px;
+}
+
+.LobbyLabel {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    background: transparent;
+    font-size: 32px;
+}
+
+
+/* =========================== STYLES GENERAUX =========================== */
+.SaisirMdpPartieTextarea,
+.SaisirIdPartieTextarea,
+.CreerPartieSaisirMdpPartieTextarea {
+    background: #9B8F8F;
+    color: #403636;
+    resize: none;
+    border: none;
+
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom: 8px solid #403636;
+
+    height: 60px;
+    width: 100%;
+    max-width: 800px;
+
+    padding: 10px;
+    z-index: 100;
+}
+
+.SaisirMdpPartieTextarea:focus,
+.SaisirIdPartieTextarea:focus,
+.CreerPartieSaisirMdpPartieTextarea:focus {
+    outline: none;
+}
+
+.SaisirMdpPartieTextarea::placeholder,
+.SaisirIdPartieTextarea::placeholder,
+.CreerPartieSaisirMdpPartieTextarea::placeholder {
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+}
+
+.CreerPartieButton,
+.PartiesRecentesButton,
+.RejoindrePartieButton {
+    background: transparent;
+    border: 2px solid #403636;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+
+    border-bottom: 8px solid #403636;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 60px;
+    width: 230px;
+
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+
+    z-index: 110; /* juste au dessus des textearea */
+}
+
+.CreerPartieButton:active,
+.PartiesRecentesButton:active,
+.RejoindrePartieButton:active {
+    background-color: #726666;
+    outline: none;
+}
+
+/* =========================== CREATION DE PARTIE =========================== */
+
+.creerPartieDiv {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 55%;
+    max-width: 800px;
+    margin: auto;
+    margin-top: 2%;
+
+    background: transparent;
+}
+
+.creerPartieLabel {
+    align-self: flex-start;
+}
+
+.creerPartieSaisie {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+
+    width: 100%;
+}
+
+.CreerPartieSaisirMdpPartieTextarea {
+    box-sizing: border-box;
+    margin-top: 5%;
+}
+
+.CreerPartieButton {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+/* =========================== LIGNE DE SEPARATION =========================== */
+.ligneDeSeparationLobby {
+    height: 2px;
+    color: #403636;
+    background: #403636;
+    width: 60%;
+    margin: 5% 20%;
+}
+
+
+/* =========================== REJOINDRE UNE PARTIE =========================== */
+
+.rejoindrePartieDiv {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 55%;
+    max-width: 800px;
+    margin: auto;
+
+    background: transparent;
+}
+
+.rejoindrePartieLabel {
+    align-self: flex-start;
+}
+
+.saisirIdPartie {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    margin-top: 2%;
+
+    width: 100%;
+}
+
+.PartiesRecentesButton {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+.PartiesRecentesButton.open {
+    /*style du bouton quand le menu avec les parties recentes est ouvert*/
+    border-radius: 0;
+}
+
+.PartiesRecentesMenu {
+    position: absolute;
+    bottom: 100%;
+    background: #9B8F8F;
+    padding: 10px;
+
+    border: 2px solid #403636;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    height: fit-content;
+    width: 230px;
+
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+    
+    display: none;
+}
+
+.PartiesRecentesMenu.visible{
+    display: block;
+}
+
+.PartiesRecentesMenu p {
+    cursor: pointer;
+    border-bottom: 1px solid #403636;
+    width: 100%;
+    padding-bottom: 4px;
+}
+
+.PartiesRecentesMenu p:hover {
+    color: #000000;
+}
+
+/*supprime la ligne pour le dernier element*/
+.PartiesRecentesMenu p:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.saisirMdpPartie {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    margin-top: 5%;
+
+    width: 100%;
+}
+
+.SaisirMdpPartieTextarea {
+    box-sizing: border-box;
+}
+
+.RejoindrePartieButton {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+/* ============================ Dices ============================ */
+
+.leftDiceLobby {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width: 75%;
+    height: auto;
+    left: 0;
+    top: 50%;
+    transform: translateX(-41%) translateY(-40%);
+    transition: all 0.5s ease;
+}
+
+.rightDiceLobby {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width:75%;
+    height: auto;
+    right: 0;
+    top: 50%;
+    transform: translateX(69%) translateY(-35%);
+    transition: all 0.5s ease;
+}

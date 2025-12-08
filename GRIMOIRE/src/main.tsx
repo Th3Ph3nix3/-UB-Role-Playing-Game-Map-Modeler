@@ -1,12 +1,33 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { StrictMode } from "react";
+import ReactDOM from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import './assets/styles/style.css'
+import Accueil from "./Accueil";
+import Lobby from "./Lobby";
+import { Parametres } from "./Parametres";
+import { ReinitialiserMdp } from "./ReinitialiserMdp";
 
-import App from './App.tsx'
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Accueil />,
+  },
+  {
+    path: "/lobby",
+    element: <Lobby />,
+  },
+  {
+    path: "/Parametres",
+    element: <Parametres />,
+  },
+  {
+    path: "/ReinitialiserMdp",
+    element: <ReinitialiserMdp/>
+  }
+]);
 
-createRoot(document.getElementById('root')!).render(
+ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <RouterProvider router={router} />
+  </StrictMode>
+);

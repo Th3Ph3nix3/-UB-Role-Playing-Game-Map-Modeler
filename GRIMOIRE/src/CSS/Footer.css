@@ -1,0 +1,108 @@
+footer {
+    background-color: #403636;
+
+    .transition {
+        background: linear-gradient(to top, #403636, #C4BABA);
+        height: 50px;
+    }
+
+    .reseau a{
+        fill: #C4BABA;
+        transition: fill 0.5;
+    }
+
+    svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .element_footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 2%;
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    a,
+    p {
+        text-decoration: none;
+        color: #C4BABA;
+        font-family: "Gugi", serif;
+        text-decoration: none;
+        font-size: 16px;
+        position: relative;
+        transition: color 0.3s;
+    }
+
+    p{
+        text-align: justify;
+    }
+
+    .menu ul,
+    .reseau ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu {
+        margin-top: 5%;
+        width: 150%;
+    }
+
+    .reseau {
+        width: 150%;
+        padding: 5% 5% 0 5%;
+        margin-top: 5%;
+    }
+
+    .gauche {
+        width: 25%;
+        padding-left: 10%;
+    }
+
+    .droite {
+        padding-right: 10%;
+    }
+
+    .centre {
+        padding-right: 12%;
+    }
+
+    a:hover,
+    #menu a.active,
+    a:hover svg {
+        color: #F6EFEF;
+        fill: #F6EFEF;
+    }
+
+    .gauche a::after,
+    #menu a.active::after,
+    .menu a::after,
+    .droite a::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -10%;
+        width: 0;
+        height: 2px;
+        background-color: #F6EFEF;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    #menu a.active::after {
+        width: 100%;
+    }
+
+    .gauche a:hover::after,
+    .droite a:hover::after,
+    .menu a:hover::after {
+        width: 100%;
+    }
+}

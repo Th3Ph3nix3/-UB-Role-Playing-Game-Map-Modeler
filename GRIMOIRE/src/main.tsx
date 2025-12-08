@@ -1,11 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './assets/styles/style.css'
+import ConnectPage from './Connect_Page'
+import RegisterPage from './Register_Page'
 
-import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <RegisterPage />
   </StrictMode>,
 )

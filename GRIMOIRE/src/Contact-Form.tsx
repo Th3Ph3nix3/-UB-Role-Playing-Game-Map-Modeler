@@ -114,6 +114,13 @@ export function ContactForm() {
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}
+            {submittedData && (
+                <div style={{ marginTop: '40px' }}>
+                    <Code label="Données du formulaire">
+                        {JSON.stringify(submittedData, null, 2)}
+                    </Code>
+                </div>
+            )}
         </>
     );
 }

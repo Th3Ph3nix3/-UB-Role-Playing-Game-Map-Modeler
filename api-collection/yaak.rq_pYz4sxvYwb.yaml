@@ -1,0 +1,44 @@
+type: http_request
+model: http_request
+id: rq_pYz4sxvYwb
+createdAt: 2025-11-27T11:13:48.269301400
+updatedAt: 2025-12-01T09:42:47.161463900
+workspaceId: wk_YEKapvHAKG
+folderId: null
+authentication: {}
+authenticationType: apikey
+body:
+  text: |-
+    {
+    "mail": "nouveau1@email.com",
+    "username": "NouveauJoueur1",
+    "password": "motdepasse123"
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: 3xbQ9SaGy3
+- enabled: true
+  name: ''
+  value: ''
+  id: 3eZZrebhHt
+method: POST
+name: Creer utilisateur
+sortPriority: -1764242028259.0
+url: ${[ BASE_URL ]}/users
+urlParameters:
+- enabled: false
+  name: search
+  value: value
+  id: Wi3675ifry
+- enabled: false
+  name: :id
+  value: '42'
+  id: kdcUbg93RZ
+- enabled: true
+  name: ''
+  value: ''
+  id: pJVcGPMzaM

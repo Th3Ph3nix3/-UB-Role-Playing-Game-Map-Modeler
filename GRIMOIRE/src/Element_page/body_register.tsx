@@ -2,6 +2,8 @@ import TextField from "../components/text-field";
 import PasswordInput from "../components/passwordInput";
 import Dice from "../components/Dice";
 
+import { Link } from 'react-router-dom';
+
 const Body = function () {
     return <main>
         <h2>S'Inscrire</h2>
@@ -15,7 +17,7 @@ const Body = function () {
             </div>
             <button className="Validation" type="button">S'Inscrire</button>
         </form>
-        <p>Vous n'avez déjà un compte ? Vous pouvez <a href="#">vous connecter  </a></p>
+        <p>Vous n'avez déjà un compte ? Vous pouvez <Link to="/Connect">vous connecter  </Link></p>
 
         <div className="leftDiceInscrire">
             <Dice />

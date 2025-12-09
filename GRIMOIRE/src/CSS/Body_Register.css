@@ -133,18 +133,21 @@ main {
         margin-top: 20px;
     }
 
-    a {
+    a,
+    Link {
         text-decoration: none;
         color: #403636;
         position: relative;
         display: inline-block;
     }
 
-    a:hover {
+    a:hover,
+    Link:hover {
         color: #000000;
     }
 
-    a::after {
+    a::after,
+    Link::after {
         content: "";
         position: absolute;
         left: 50%;
@@ -156,7 +159,8 @@ main {
         transform: translateX(-50%);
     }
 
-    a:hover::after {
+    a:hover::after,
+    Link:hover::after {
         width: 100%;
     }
 

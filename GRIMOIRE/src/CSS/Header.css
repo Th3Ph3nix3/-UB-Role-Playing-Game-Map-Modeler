@@ -46,23 +46,29 @@ header {
     }
 
     /* =========================== LIENS DU MENU =========================== */
-    #menu a {
+    #menu a,
+    #menu Link {
         text-decoration: none;
         color: #C4BABA;
         font-family: "Gugi", serif;
-        font-size: 16px;
+        font-size: 24px;
         position: relative;
         transition: color 0.3s ease;
     }
 
     #menu a:hover,
-    #menu a.active {
+    #menu a.active,
+    #menu Link:hover,
+    #menu Link.active {
         color: #F6EFEF;
     }
 
     .menu-gauche a::after,
     .connect a::after,
-    #menu a.active::after {
+    #menu a.active::after,
+    .menu-gauche Link::after,
+    .connect Link::after,
+    #menu Link.active::after {
         content: "";
         position: absolute;
         left: 50%;
@@ -74,17 +80,22 @@ header {
         transform: translateX(-50%);
     }
 
-    #menu a.active::after {
+    #menu a.active::after,
+    #menu Link.active::after {
         width: 100%;
     }
 
     .menu-gauche a::after,
-    .connect a::after {
+    .connect a::after,
+    .menu-gauche Link::after,
+    .connect Link::after {
         width: 0%;
     }
 
     .menu-gauche a:hover::after,
-    .connect a:hover::after {
+    .connect a:hover::after,
+    .menu-gauche Link:hover::after,
+    .connect Link:hover::after {
         width: 100%;
     }
 
@@ -120,7 +131,8 @@ header {
         margin: 0;
     }
 
-    #menu-accordeon a {
+    #menu-accordeon a,
+    #menu-accordeon Link {
         display: block;
         text-decoration: none;
         color: #C4BABA;
@@ -131,12 +143,14 @@ header {
     }
 
     #menu-accordeon ul li a,
-    #menu-accordeon li:hover li a {
+    #menu-accordeon li:hover li a,
+    #menu-accordeon li:hover Link {
         font-size: 1em;
     }
 
     #menu-accordeon li li:hover,
-    #menu-accordeon li li:hover a {
+    #menu-accordeon li li:hover a,
+    #menu-accordeon li li:hover Link {
         background-color: #9B8F8F;
         color: #403636;
     }
@@ -177,7 +191,8 @@ header {
     }
 
     /* =========================== LOGO CENTRAL =========================== */
-    .logo a {
+    .logo a,
+    .logo Link {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -195,7 +210,8 @@ header {
         transition: fill 0.3s;
     }
 
-    .logo a:hover svg {
+    .logo a:hover svg,
+    .logo Link:hover svg {
         fill: #F6EFEF;
     }
 
@@ -206,7 +222,8 @@ header {
         transition: fill 0.3s;
     }
 
-    #menu a:hover svg {
+    #menu a:hover svg,
+    #menu Link:hover svg {
         fill: #F6EFEF;
     }
 

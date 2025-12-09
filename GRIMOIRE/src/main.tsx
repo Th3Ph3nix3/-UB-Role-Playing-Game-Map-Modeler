@@ -1,4 +1,3 @@
-import { createRoot } from 'react-dom/client'
 import ConnectPage from './Connect_Page'
 import RegisterPage from './Register_Page'
 import Contact from './Contact_Page'
@@ -6,10 +5,10 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import Accueil from "./Accueil";
-import Lobby from "./Lobby";
-import { Parametres } from "./Parametres";
-import { ReinitialiserMdp } from "./ReinitialiserMdp";
+import Accueil from "./Accueil_Page";
+import Lobby from "./Lobby_Page";
+import { Parametres } from "./Parametres_Page";
+import { ReinitialiserMdp } from "./ReinitialiserMdp_Page";
 
 const router = createBrowserRouter([
   {
@@ -26,7 +25,19 @@ const router = createBrowserRouter([
   },
   {
     path: "/ReinitialiserMdp",
-    element: <ReinitialiserMdp/>
+    element: <ReinitialiserMdp />
+  },
+  {
+    path: "/Connect",
+    element: <ConnectPage />
+  },
+  {
+    path: "/Register",
+    element: <RegisterPage />
+  },
+  {
+    path: "/Contact",
+    element: <Contact />
   }
 ]);
 

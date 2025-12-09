@@ -28,12 +28,13 @@ footer {
     }
 
     a,
+    Link,
     p {
         text-decoration: none;
         color: #C4BABA;
         font-family: "Gugi", serif;
         text-decoration: none;
-        font-size: 16px;
+        font-size: 20px;
         position: relative;
         transition: color 0.3s;
     }
@@ -76,7 +77,10 @@ footer {
 
     a:hover,
     #menu a.active,
-    a:hover svg {
+    a:hover svg,
+    Link:hover,
+    #menu Link.active,
+    Link:hover svg {
         color: #F6EFEF;
         fill: #F6EFEF;
     }
@@ -84,7 +88,11 @@ footer {
     .gauche a::after,
     #menu a.active::after,
     .menu a::after,
-    .droite a::after {
+    .droite a::after,
+    #menu Link.active::after,
+    .menu Link::after,
+    .droite Link::after,
+    .gauche Link::after {
         content: "";
         position: absolute;
         left: 50%;
@@ -96,13 +104,17 @@ footer {
         transform: translateX(-50%);
     }
 
-    #menu a.active::after {
+    #menu a.active::after,
+    #menu Link.active::after {
         width: 100%;
     }
 
     .gauche a:hover::after,
     .droite a:hover::after,
-    .menu a:hover::after {
+    .menu a:hover::after,
+    .gauche Link:hover::after,
+    .droite Link:hover::after,
+    .menu Link:hover::after {
         width: 100%;
     }
 }

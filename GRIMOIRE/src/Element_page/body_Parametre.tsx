@@ -1,13 +1,14 @@
-import Dice from './components/Dice';
-import './styles/Parametres.css';
-
 import { useState } from 'react';
+import Dice from '../components/Dice';
 
-import { ChoixOptions } from './components/Parametres/ChoixOptions';
-import { BoutonConfirmation } from './components/Parametres/BoutonConfirmation';
-import { ChangerNomUtilisateur } from './components/Parametres/ChangerNomUtilisateur';
-import { ChangerMdp } from './components/Parametres/ChangerMdp';
-import { SupprimerCompte } from './components/Parametres/SupprimerCompte';
+
+import { ChoixOptions } from '../components/Parametres/ChoixOptions';
+import { BoutonConfirmation } from '../components/Parametres/BoutonConfirmation';
+
+
+import { ChangerNomUtilisateur } from '../components/Parametres/ChangerNomUtilisateur';
+import { ChangerMdp } from '../components/Parametres/ChangerMdp';
+import { SupprimerCompte } from '../components/Parametres/SupprimerCompte';
 
 function afficherPage(nomPage: string) {
     switch (nomPage) {
@@ -22,8 +23,7 @@ function afficherPage(nomPage: string) {
     }
 }
 
-
-export function Parametres() {
+const Body = function () {
 
     const [pageActive, setPageActive] = useState<string>("");
 
@@ -60,7 +60,7 @@ export function Parametres() {
         }
     };
 
-    return (
+    return <>
         <div className="Parametres">
             <ChoixOptions onClick={(e: React.MouseEvent<HTMLButtonElement>) => changerPage(e)} />
 
@@ -72,11 +72,12 @@ export function Parametres() {
                     texte="Confirmer les changements"
                 />
             </div>
-            
+
             <div className="rightDiceParametres">
                 <Dice />
             </div>
         </div>
-    );
-
+    </>
 }
+
+export default Body

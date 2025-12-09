@@ -2,6 +2,8 @@ import Logo_Github from "../assets/Image/Github";
 import Logo_Mail from "../assets/Image/Mail";
 import Logo_Linkedin from "../assets/Image/Linkedin";
 
+import { Link } from 'react-router-dom';
+
 const Footer = function () {
     return <footer>
         <div className="transition"></div>
@@ -15,9 +17,9 @@ const Footer = function () {
             <div className="centre">
                 <div className="menu" id="menu">
                     <ul>
-                        <li><a href="#">Accueil</a></li>
-                        <li><a href="#">Lobby</a></li>
-                        <li><a href="#">Contact</a></li>
+                        <li><Link to="/">Accueil</Link></li>
+                        <li><Link to="/lobby">Lobby</Link></li>
+                        <li><Link to="/Contact">Contact</Link></li>
                     </ul>
                 </div>
 

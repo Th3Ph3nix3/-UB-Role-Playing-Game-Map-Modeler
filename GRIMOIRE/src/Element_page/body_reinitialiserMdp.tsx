@@ -1,9 +1,8 @@
-import './styles/ReinitialiserMdp.css'
-import Dice from './components/Dice';
-import { ChangerMdp } from './components/ReinitialiserMdp/ChangerMdp';
+import Dice from '../components/Dice';
+import { ChangerMdp } from '../components/ReinitialiserMdp/ChangerMdp';
 
-export function ReinitialiserMdp() {
-    return (
+const Body = function() {
+    return <main>
         <div className="ReinitialiserMdp">
             <div className="champsReinitialiserMdp">
                 <ChangerMdp />
@@ -15,5 +14,7 @@ export function ReinitialiserMdp() {
                 <Dice />
             </div>
         </div>
-    );
+    </main>
 }
+
+export default Body;

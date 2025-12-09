@@ -1,0 +1,76 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Gugi";
+    src: url("../fonts/Gugi-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+.Titre,
+.Sous-Titre {
+    margin-top: 2%;
+}
+.HistoireAccueil {
+    display: flex;
+    text-align: left;
+    justify-content: center;
+    flex-direction: column;
+    line-height: 1.6;
+    margin-top: 2%;
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-bottom: 5%;
+}
+
+.HistoireAccueil p {
+  text-indent: 1.5em;
+  font-size: 18px;
+  margin-bottom: -0.5em;
+}
+
+.HistoireAccueil p:first-child {
+  text-indent: 0;
+}
+
+.HistoireAccueil ul {
+    list-style: none;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.leftDiceAccueil {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width: 75%;
+    height: auto;
+    left: 0;
+    top: 50%;
+    transform: translateX(-41%) translateY(20%);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.rightDiceAccueil {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width: 75%;
+    height: auto;
+    right: 0;
+    top: 50%;
+    transform: translateX(69%) translateY(-10%);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.leftDiceAccueil,
+.rightDiceAccueil {
+    pointer-events: none;
+}

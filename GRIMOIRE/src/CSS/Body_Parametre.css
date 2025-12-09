@@ -1,0 +1,435 @@
+@font-face {
+    font-family: "Gugi";
+    src: url("../fonts/Gugi-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+.Parametres {
+    margin: 0;
+    padding: 0;
+    background: #C4BABA;
+    color: #403636;
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+    height: 100vh;
+    display: flex;
+
+    input {
+        font-family: 'Gugi', sans-serif;
+        color: #403636;
+    }
+
+    /* ============================ Choix des options ============================ */
+
+    .ChoixOptionsContainer {
+        background-color: rgb(155, 143, 143, 0.9);
+        width: 25vw;
+        height: 100vh;
+        border-right: solid 2px #403636;
+    }
+
+    .OptionContainer {
+        display: grid;
+        justify-content: center;
+
+        grid-column: 1;
+
+        height: 500px;
+
+        padding-top: 50px;
+    }
+
+
+
+    .changerNomUtilisateurOption button,
+    .changerMotDePasseOption button,
+    .supprimerCompteOption button {
+        background-color: #726666;
+        border: none;
+        border-radius: 8px;
+
+        margin: 10px;
+
+        width: 80%;
+        height: 65%;
+        text-align: center;
+        padding: auto;
+
+        font-family: 'Gugi', sans-serif;
+        font-size: 20px;
+
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+    }
+
+    .changerNomUtilisateurOption button:hover,
+    .changerMotDePasseOption button:hover,
+    .supprimerCompteOption button:hover {
+        color: #C4BABA;
+    }
+
+    /* ============================ Paramètre container ============================ */
+    .ParametreContainer {
+        width: 50vw;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        position: relative;
+
+        background: transparent;
+
+        margin-left: 5%;
+        margin-bottom: 10%;
+    }
+
+    /* ============================ Changement de nom d'utilisateur ============================ */
+    .ChangerNomUtilisateurContainer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 10%;
+    }
+
+    .ChangerNomUtilisateurContainer h1 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5%;
+    }
+
+    .ChangerNomUtilisateurContainer input {
+        background: #9B8F8F;
+    }
+
+    .ChangerNomUtilisateurContainer input:focus {
+        outline: none;
+    }
+
+    .ChangerNomUtilisateurContainer input::placeholder {
+        font-family: 'Gugi', sans-serif;
+    }
+
+    .AncienNomUtilisateurParametres {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+    }
+
+    .inputAncienNomUtilisateur {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .NouveauNomUtilisateurParametres {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+    }
+
+    .inputNouveauNomUtilisateur {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .MotDePasseChangerNomUtilisateur {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        margin-top: 10%;
+    }
+
+    .inputMDPChangerNomUtilisateur {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    /* ============================ Changement de mot de passe ============================ */
+    .ChangerMdpContainer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 10%;
+    }
+
+    .ChangerMdpContainer h1 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5%;
+    }
+
+    .ChangerMdpContainer input {
+        background: #9B8F8F;
+    }
+
+    .ChangerMdpContainer input:focus {
+        outline: none;
+    }
+
+    .ChangerMdpContainer input::placeholder {
+        font-family: 'Gugi', sans-serif;
+    }
+
+    .AncienMdpParametre {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .inputAncienMdp {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .NouveauMdpParametre {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+
+        margin-top: 10%;
+    }
+
+    .inputNouveauMdp {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .ConfirmerNouveauMdpParametre {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+
+        margin-top: 10%;
+    }
+
+    .inputConfirmerNouveauMdp {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    /* ============================ Suppression du compte ============================ */
+    .SupprimerCompteContainer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 10%;
+    }
+
+    .SupprimerCompteContainer h1 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5%;
+    }
+
+    .SupprimerCompteContainer input {
+        background: #9B8F8F;
+    }
+
+    .SupprimerCompteContainer input:focus {
+        outline: none;
+    }
+
+    .SupprimerCompteContainer input::placeholder {
+        font-family: 'Gugi', sans-serif;
+    }
+
+    .NomUtilisateurSupprimerCompte {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .inputNomUtilisateurSupprimerCompte {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .MdpSupprimerCompte {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+
+        margin-top: 10%;
+    }
+
+    .inputMdpSupprimerCompte {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .ConfirmerMdpSupprimerCompte {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+
+        margin-top: 10%;
+    }
+
+    .inputConfirmerMdpSupprimerCompte {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    /* ============================ Bouton de confirmation ============================ */
+    .divBoutonConfirmation {
+        display: flex;
+        align-items: column;
+        justify-content: center;
+
+        flex-wrap: wrap;
+        margin-top: 10%;
+
+        width: 70%;
+        height: auto;
+    }
+
+    .BoutonConfirmationParametres {
+        background-color: #726666;
+        color: #403636;
+
+        font-family: 'Gugi', sans-serif;
+        font-size: 24px;
+        padding: 8px;
+        border-radius: 8px;
+        border: none;
+
+        width: 70%;
+        height: 50px;
+
+        cursor: pointer;
+
+        transition: all 0.2s ease-in-out;
+    }
+
+    .BoutonConfirmationParametres:hover {
+        color: #C4BABA;
+    }
+
+    .LabelWarningBoutonConfirmation {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: 70%;
+        margin-left: 8px;
+        margin-top: 10px;
+    }
+
+    .LabelWarningBoutonConfirmation b {
+        font-size: 24px;
+        color: #403636;
+    }
+
+    .WarningIconBoutonConfirmation {
+        display: flex;
+        align-items: center;
+    }
+
+    /* ============================ Dices ============================ */
+
+    .leftDiceParametres {
+        opacity: 1;
+        stroke: #403636;
+        position: absolute;
+        width: 75%;
+        height: auto;
+        left: 0;
+        top: 50%;
+        transform: translateX(-41%) translateY(-40%);
+        transition: all 0.5s ease;
+
+        filter: blur(10px);
+    }
+
+    .rightDiceParametres {
+        opacity: 1;
+        stroke: #403636;
+        position: absolute;
+        width: 75%;
+        height: auto;
+        right: 0;
+        top: 50%;
+        transform: translateX(69%) translateY(-35%);
+        transition: all 0.5s ease;
+    }
+}

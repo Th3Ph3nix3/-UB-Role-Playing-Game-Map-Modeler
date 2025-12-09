@@ -1,0 +1,199 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+@font-face {
+    font-family: "Gugi";
+    src: url("../Font/Gugi-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+.Contact {
+    background-color: #C4BABA;
+
+    form>div {
+        width: 100%;
+    }
+
+    input,
+    textarea,
+    select,
+    button {
+        font-family: "gugi", serif;
+    }
+
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 45%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    h1 {
+        color: #403636;
+        font-size: 28px;
+        margin-top: 2%;
+        font-family: "Gugi", serif;
+        font-size: 32px;
+    }
+
+    form {
+        width: 100%;
+        max-width: auto;
+        margin: auto;
+        margin-bottom: 2%;
+        padding: 5% 0% 10% 0%;
+        text-align: left;
+    }
+
+    form label,
+    p {
+        width: 100%;
+        margin-bottom: 5%;
+        color: #403636;
+        font-weight: 500;
+        font-family: "Gugi", serif;
+        font-size: 24px;
+    }
+
+
+    form input[type="email"],
+    form input[type="text"],
+    form textarea {
+        width: 100%;
+        border: 1px solid #403636;
+        border-radius: 7px 7px 0 0;
+        border-bottom: 4px solid #403636;
+        padding: 10px;
+        margin-bottom: 45px;
+        font-size: 16px;
+        background-color: #9B8F8F;
+        transition: border-color 0.2s;
+        min-height: 43px;
+        resize: vertical;
+    }
+
+    form input[type="email"]:focus,
+    form input[type="text"]:focus,
+    form textarea:focus {
+        border-color: #403636;
+        outline: none;
+        background-color: #9B8F8F;
+    }
+
+    form button[type="submit"] {
+        background-color: #9B8F8F;
+        border: none;
+        padding: 10%;
+        font-size: 17px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+        width: auto;
+        min-width: 75px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .send-logo-svg {
+        width: auto;
+        height: 50px;
+        vertical-align: middle;
+        transition: fill 0.3s;
+    }
+
+    form button[type="dice"] {
+        background-color: #9B8F8F;
+        border: none;
+        padding: 10%;
+        font-size: 17px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+        width: auto;
+        min-width: 75px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    form button[type="submit"]:hover,
+    form button[type="dice"]:hover {
+        background-color: #726666;
+    }
+
+    #message {
+        flex: 1;
+        min-width: 0;
+        height: 147px;
+    }
+
+    form button[type="dice"] {
+        margin-top: 12px;
+    }
+
+    .message_button {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .button-group {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    hr {
+        color: #403636;
+        background-color: #403636;
+        margin-bottom: 5%;
+        height: 4px;
+        width: 100%;
+        padding-right: 20px;
+    }
+
+    /* ============================ Dices ============================ */
+
+    .leftDiceContact {
+        opacity: 1;
+        stroke: #403636;
+        position: absolute;
+        width: 80%;
+        height: auto;
+        left: 0;
+        top: 50%;
+        transform: translateX(-41%) translateY(-60%);
+        transition: all 0.5s ease;
+    }
+
+    .rightDiceContact {
+        opacity: 1;
+        stroke: #403636;
+        position: absolute;
+        width: 75%;
+        height: auto;
+        right: 0;
+        top: 50%;
+        transform: translateX(69%) translateY(-40%);
+        transition: all 0.5s ease;
+    }
+
+    .leftDiceContact,
+    .rightDiceContact {
+        pointer-events: none;
+    }
+
+    .leftDiceContact svg,
+    .rightDiceContact svg {
+        width: 60%;
+        height: auto;
+    }
+}

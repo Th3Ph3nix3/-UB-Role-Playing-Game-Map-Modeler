@@ -1,0 +1,484 @@
+/* =========================== RESET + POLICE =========================== */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Gugi";
+    src: url("../fonts/Gugi-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+body {
+    background: #403636;
+    color: #C4BABA;
+    margin: 0;
+    padding: 0;
+    font-family: "Gugi", serif;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+
+.main-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    margin: 35% 0;
+}
+
+.body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    margin-top: 0;
+}
+
+
+.element_menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.element_menu ul {
+    list-style: none;
+}
+
+.menu-gauche {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.menu-gauche li {
+    padding-left: 100px;
+}
+
+.menu-droite {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.menu-droite li {
+    padding-right: 100px;
+}
+
+/*============================================================= LIENS DU MENU =============================================================*/
+
+#menu a {
+    text-decoration: none;
+    color: #C4BABA;
+    font-family: "Gugi", sans-serif;
+    font-size: 16px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.menu-gauche a::after,
+.connect::after,
+#menu a.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: #F6EFEF;
+    transition: all 0.3s ease;
+}
+
+#menu a.active::after {
+    width: 100%;
+}
+
+.menu-gauche a::after,
+.connect a::after {
+    width: 0%;
+}
+
+
+
+.menu-gauche a::after,
+.connect::after,
+#menu a.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: #F6EFEF;
+    transition: all 0.5s ease;
+    transform: translateX(-50%);
+}
+
+
+
+.HistoireAccueil {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 30%;
+    margin-left: 25%;
+    margin-right: 25%;
+}
+
+.HistoireAccueil ul {
+    list-style: none;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    transform: translateY(5vh);
+    transition: all 0.6s ease;
+
+
+    .Devise,
+    .Logo_Grimoire,
+    a,
+    h1 {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 2rem;
+        transition: all 0.5s ease;
+    }
+
+    h1,
+    .menu-gauche,
+    .menu-droite {
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+    .centre {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: -30%;
+    }
+
+    .Devise {
+        width: auto;
+        height: auto;
+        font-weight: 400;
+        font-size: 32px;
+        font-family: 'Gugi', sans-serif;
+        transition: all 0.5s ease;
+        margin-top: -200px;
+    }
+
+    /* div contenant le logo */
+    .Logo_Grimoire {
+
+        fill: #C4BABA;
+        opacity: 1;
+
+        transform: translateY(0);
+        transition: transform 0.6s ease;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        transition: transform 0.3s ease;
+    }
+
+    .Logo_Grimoire svg {
+        width: 60vw;
+        height: auto;
+    }
+
+    .Logo_Grimoire a {
+        cursor: default;
+    }
+
+
+
+}
+
+
+.headerScrolled {
+
+    background-color: #403636;
+    color: #C4BABA;
+    width: 100%;
+    height: 150px;
+    transform: translateY(0);
+    opacity: 1;
+    align-items: center;
+    transition: all 0.5s ease;
+
+    .element_menu {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: -50px;
+    }
+
+    .element_menu ul {
+        list-style: none;
+    }
+
+    .menu-gauche {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .menu-gauche li {
+        padding-left: 100px;
+    }
+
+    .menu-droite {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+    }
+
+    .menu-droite li {
+        padding-right: 100px;
+    }
+
+    .centre {
+        margin-top: -50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: top;
+        text-align: center;
+        height: auto;
+        opacity: 1;
+        overflow: hidden;
+    }
+
+    /*============================================================= LIENS DU MENU =============================================================*/
+
+    #menu a {
+        text-decoration: none;
+        color: #C4BABA;
+        font-family: "Gugi", sans-serif;
+        font-size: 16px;
+        position: relative;
+        transition: color 0.3s ease;
+    }
+
+    #menu a:hover,
+    #menu a:active {
+        color: #F6EFEF;
+    }
+
+    .menu-gauche a::after,
+    .connect::after,
+    #menu a.active::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background-color: #F6EFEF;
+        transition: all 0.3s ease;
+    }
+
+    #menu a.active::after {
+        width: 100%;
+    }
+
+    .menu-gauche a::after,
+    .connect a::after {
+        width: 0%;
+    }
+
+    .menu-gauche a:hover::after,
+    .connect a:hover::after {
+        width: 100%;
+    }
+
+    /*=============================================================LOGO CENTRAL=============================================================*/
+
+    .Logo_Grimoire a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .Logo_Grimoire svg {
+        width: 100%;
+        height: auto;
+        fill: #C4BABA;
+        transition: fill 0.3s;
+        transform: translateY(6vh);
+        transition: transform 0.5s ease;
+        margin-top: -70%;
+        overflow: hidden;
+    }
+
+    .Logo_Grimoire {
+        margin-top: 400px;
+        width: auto;
+    }
+
+    .Logo_Grimoire a:hover {
+        fill: #F6EFEF;
+    }
+
+    /*=============================================================ICÔNE UTILISATEUR (profil)=============================================================*/
+    #menu svg {
+        vertical-align: middle;
+        fill: #C4BABA;
+        transition: fill 0.3s;
+    }
+
+    #menu a:hover svg {
+        fill: #F6EFEF;
+    }
+
+    /*=============================================================TEXTE SOUS LE LOGO=============================================================*/
+    .centre p {
+        font-family: 'Gugi', sans-serif;
+        font-size: 16px;
+        color: #C4BABA;
+        margin-bottom: 20px;
+        transition: all 0.5s ease;
+    }
+
+    a {
+        margin-top: -200px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .menu-droite,
+    .menu-gauche {
+        opacity: 1;
+    }
+
+
+    /*=============================================================TRANSITION VISUELLE BAS=============================================================*/
+    .transition {
+        background: linear-gradient(to bottom, #403636, #C4BABA);
+        height: 50px;
+    }
+}
+
+
+
+/*============================================================= ON TOUCHE PLUS A RIEN A PARTIR D'ICI ============================================================= */
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(30px);
+    }
+
+    60% {
+        transform: translateY(15px);
+    }
+}
+
+.ArrowContainer {
+    margin-top: 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    transform: rotate(180deg);
+}
+
+.ArrowContainer svg {
+    width: 155%;
+    height: auto;
+    display: block;
+    margin: 0;
+    margin-top: -70px;
+    padding: 0;
+    line-height: 0;
+    animation: bounce 2s infinite;
+}
+
+.leftDice {
+    opacity: 1;
+    stroke: #C4BABA;
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateX(-54%) translateY(-50%);
+    transition: all 0.5s ease;
+}
+
+.rightDice {
+    opacity: 1;
+    stroke: #C4BABA;
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateX(54%) translateY(-50%);
+    transition: all 0.5s ease;
+}
+
+.leftDiceScrolled {
+    opacity: 1;
+    stroke: #C4BABA;
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateX(-54%) translateY(-30%);
+    transition: all 0.5s ease;
+}
+
+.rightDiceScrolled {
+    opacity: 1;
+    stroke: #C4BABA;
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateX(54%) translateY(-39%);
+    transition: all 0.5s ease;
+}
+
+.navigateLobby {
+    z-index: 1000;
+}
+
+.navigateResetPassword {
+    z-index: 1000;
+}

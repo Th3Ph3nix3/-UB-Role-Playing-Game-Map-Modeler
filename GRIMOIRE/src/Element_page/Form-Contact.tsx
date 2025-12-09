@@ -1,9 +1,9 @@
 import React, {useState, useEffect} from "react";
-import { TextField } from "./components/text-field.tsx";
-import { Code } from "./components/code.tsx";
+import TextField from "../components/text-field.tsx";
+import { Code } from "../components/code.tsx";
 
-import SendLogoSVG from './assets/images/svg/icons/envoyer.svg?react';
-import DiceLogoSVG from './assets/images/svg/icons/dé_20.svg?react';
+import SendLogoSVG from '../assets/images/svg/icons/envoyer.svg?react';
+import DiceLogoSVG from '../assets/images/svg/icons/dé_20.svg?react';
 
 type FormData = {
     mail: string;
@@ -75,7 +75,6 @@ export function ContactForm() {
                 <TextField
                     label="Adresse mail :"
                     required
-                    type="email"
                     value={formData.mail}
                     onTextChange={(value) => handleFieldChange("mail", value)}
                 />

@@ -1,12 +1,12 @@
 import React from "react";
-import { Header } from "./Header";
-import { Footer } from "./Footer";
-import { ContactForm } from "./Contact-Form";
+import Header from "./Element_page/header.tsx";
+import Footer from "./Element_page/footer.tsx";
+import { ContactForm } from "./Element_page/Form-Contact.tsx";
 
 import LeftDiceSVG from './assets/images/svg/icons/leftDiceSVG.svg?react';
 import RightDiceSVG from './assets/images/svg/icons/rightDiceSVG.svg?react';
 
-import './assets/styles/contact.css';
+import './CSS/Contact.css';
 
 export default function Contact() {
   return (

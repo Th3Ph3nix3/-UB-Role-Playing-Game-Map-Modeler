@@ -1,11 +1,11 @@
 import Dice from '@components/Dice';
-import { ChangerMdp } from '@components/ReinitialiserMdp/ChangerMdp';
+import ReinitialiseMdpForm from '@components/Element_page/Form-ReinitialiserMdp'
 
 const Body = function() {
     return <main>
         <div className="ReinitialiserMdp">
             <div className="champsReinitialiserMdp">
-                <ChangerMdp />
+                <ReinitialiseMdpForm />
             </div>
             <div className="leftDiceReinitialiserMdp">
                 <Dice />

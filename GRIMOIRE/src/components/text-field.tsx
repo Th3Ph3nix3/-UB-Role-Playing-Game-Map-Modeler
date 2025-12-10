@@ -1,31 +1,37 @@
 import { useId } from 'react';
-
+import type { UseFormRegister, Path } from "react-hook-form";
 import FieldLabel from "./field-label";
-import type { FielLabelProps } from "./field-label";
+import type { FieldLabelProps } from "./field-label";
+import { FieldError } from "./field-error";
+import type { FieldErrorProps } from "./field-error";
 
-export type TextFieldProps = {
-    initialValue?: string,
-    placeholder?: string,
-    onChange?: (value: string) => void,
-} & Omit<FielLabelProps, 'htmlFor'>;
+export type TextFieldProps<TFieldValues extends Record<string, any> = any>= {
+    Labelregister: Path<TFieldValues>;
+    initialValue?: string;
+    placeholder?: string;
+    register: UseFormRegister<TFieldValues>;
+    erreur?: FieldErrorProps;
+} & Omit<FieldLabelProps, "htmlFor">;
 
-const TextField = function (textFieldProps : TextFieldProps) {
+const TextField = function ({ label, register, required, initialValue, placeholder, Labelregister, erreur }: TextFieldProps) {
 
     const id = useId();
 
-    return <>
-        <div>
-            <FieldLabel htmlFor={id} label={textFieldProps.label} required={textFieldProps.required} />
-        </div>
-        <input
-            id={id}
-            type="text"
-            defaultValue={textFieldProps.initialValue}
-            placeholder={textFieldProps.placeholder}
-            required={textFieldProps.required}
-            onChange={e => textFieldProps.onChange?.(e.target.value)}
-        />
-    </>;
-}
+    return (
+        <>
+            <div>
+                <FieldLabel htmlFor={id} label={label} required={required} />
+            </div>
+            <input
+                id={id}
+                type="text"
+                defaultValue={initialValue}
+                placeholder={placeholder}
+                {...register(Labelregister)}
+            />
+            <FieldError message={erreur?.message} visible={erreur?.visible} />
+        </>
+    );
+};
 
 export default TextField

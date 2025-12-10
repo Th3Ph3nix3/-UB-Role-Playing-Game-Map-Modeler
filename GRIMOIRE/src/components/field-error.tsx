@@ -1,20 +1,15 @@
-import type { ReactNode } from "react";
-
 export type FieldErrorProps = {
-    children: ReactNode;
+    message?: string;
+    visible?: boolean;
 };
 
-export function FieldError({ children }: FieldErrorProps) {
-    if (!children) return null;
-    
+export const FieldError = function ({ message, visible }: FieldErrorProps) {
     return (
-        <p style={{
-            color: '#d32f2f',
-            fontSize: '14px',
-            marginTop: '5px',
-            marginBottom: '0'
-        }}>
-            {children}
-        </p>
+        <>
+            <p style={{ color: "red" }}>
+                {visible ? "Erreur : " : ""}
+                {visible ? message : ""}
+            </p>
+        </>
     );
-}
+};

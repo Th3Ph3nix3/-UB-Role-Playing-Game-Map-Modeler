@@ -1,35 +1,40 @@
-import React, {useState, useEffect} from "react";
+import { useState, useEffect } from "react";
+import { type SubmitHandler, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import TextField from "@components/text-field.tsx";
 import { Code } from "@components/code.tsx";
 import * as Icons from '@components/Common/SVG/index.ts'
 
-type FormData = {
-    mail: string;
-    subject: string;
-    message: string;
-};
+import { z } from "zod";
+
+import { FieldError } from '@components/field-error';
+
+const formSchema = z.object({
+    mail: z
+        .email("Veuillez rentrer un mail valide")
+        .min(1, "Veuillez rentrer un mail valide"),
+    subject: z
+        .string()
+        .min(1, "Veuillez rentrer un sujet valide"),
+    message: z
+        .string()
+        .min(1, "Le message ne peut pas être vide")
+});
+
+type FormData = z.infer<typeof formSchema>;
 
 export function ContactForm() {
-    const [formData, setFormData] = useState<FormData>({
-        mail: "",
-        subject: "",
-        message: "",
+    const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+        resolver: zodResolver(formSchema),
     });
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
     const [error, setError] = useState<string | null>(null);
 
-    const handleFieldChange = (fieldName: keyof FormData, value: string) => {
-        setFormData({
-            ...formData,
-            [fieldName]: value
-        });
-    };
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        setSubmittedData(formData);
+    const onSubmit: SubmitHandler<FormData> = (data) => {
+        setSubmittedData(data);
+        setError(null);
     };
 
     // Utilisation de useEffect pour envoyer la requête après la soumission
@@ -46,7 +51,7 @@ export function ContactForm() {
                     message: submittedData.message
                 })
             };
-            
+
             fetch('http://localhost/api/contacts', requestOptions)
                 .then(response => {
                     if (!response.ok) {
@@ -57,7 +62,6 @@ export function ContactForm() {
                 .then(data => {
                     console.log("Succès:", data);
                     // Réinitialise le formulaire après succès
-                    setFormData({ mail: "", subject: "", message: "" });
                     setSubmittedData(null);
                     setError(null);
                 })
@@ -70,33 +74,32 @@ export function ContactForm() {
 
     return (
         <>
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form className="contact-form" onSubmit={handleSubmit(onSubmit)}>
                 <TextField
                     label="Adresse mail :"
+                    Labelregister="mail"
                     required
-                    value={formData.mail}
-                    onTextChange={(value) => handleFieldChange("mail", value)}
+                    register={register}
+                    erreur={{ message: errors.mail?.message, visible: !!errors.mail }}
                 />
 
-                <hr/>
+                <hr />
 
                 <TextField
                     label="Sujet :"
+                    Labelregister="subject"
                     required
-                    value={formData.subject}
-                    onTextChange={(value) => handleFieldChange("subject", value)}
+                    register={register}
+                    erreur={{ message: errors.subject?.message, visible: !!errors.subject }}
                 />
 
-                <label>{"Exprimez-vous !"}</label>
+                <label>Exprimez-vous ! <span style={{color: 'red'}}> *</span></label>
 
                 <div className="message_button">
-                    <textarea 
-                        id="message" 
-                        name="message" 
-                        rows={5} 
-                        required 
-                        value={formData.message}
-                        onChange={(e) => handleFieldChange("message", e.target.value)}
+                    <textarea
+                        id="message"
+                        rows={5}
+                        {...register("message")}
                     />
 
                     <div className="button-group">
@@ -104,11 +107,13 @@ export function ContactForm() {
                             <Icons.Envoyer className="send-logo-svg" />
                         </button>
 
-                        <button type="dice">
+                        <button type="Dice">
                             <Icons.D20 className="dice-logo-svg" />
                         </button>
                     </div>
                 </div>
+
+                <FieldError message={errors.message?.message} visible={!!errors.message} />
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}

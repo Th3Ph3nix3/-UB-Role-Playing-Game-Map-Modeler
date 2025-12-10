@@ -3,33 +3,36 @@ import { EyeIcon, EyeClosedIcon } from '@phosphor-icons/react/dist/ssr';
 
 import FieldLabel from "./field-label";
 import type { TextFieldProps } from "./text-field";
+import { FieldError } from './field-error';
 
 type PasswordInputprops = {
-    visible?: boolean;
+    MDPvisible?: boolean;
 } & TextFieldProps
 
-const PasswordInput = function (passwordInputprops: PasswordInputprops) {
-    const [visible, setVisible] = useState(passwordInputprops.visible ?? false);
+const PasswordInput = function ({ label, register, required, initialValue, placeholder, Labelregister, MDPvisible, erreur }: PasswordInputprops) {
+    
+    const [Visible, setVisible] = useState(MDPvisible ?? false);
     const id = useId();
 
     return <>
         <div>
-            <FieldLabel htmlFor={id} label={passwordInputprops.label} required={passwordInputprops.required} />
-        </div>
+                <FieldLabel htmlFor={id} label={label} required={required} />
+            </div>
         <div className="Password">
             <input
                 id={id}
                 type="text"
-                defaultValue={passwordInputprops.initialValue}
-                placeholder={passwordInputprops.placeholder}
-                required={passwordInputprops.required}
+                defaultValue={initialValue}
+                placeholder={placeholder}
                 style={{
-                    WebkitTextSecurity: visible ? "none" : "disc",
-                    MozTextSecurity: visible ? "none" : "disc",
+                    WebkitTextSecurity: Visible ? "none" : "disc",
+                    MozTextSecurity: Visible ? "none" : "disc",
                 } as React.CSSProperties}
+                {...register(Labelregister)}
             />
-            <button type="button" onClick={() => setVisible(!visible)}>{visible ? <EyeIcon /> : <EyeClosedIcon />}</button>
+            <button type="button" onClick={() => setVisible(!Visible)}>{Visible ? <EyeIcon /> : <EyeClosedIcon />}</button>
         </div>
+        <FieldError message={erreur?.message} visible={erreur?.visible} />
     </>
 }
 

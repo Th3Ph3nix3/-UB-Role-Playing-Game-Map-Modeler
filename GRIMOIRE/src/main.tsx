@@ -10,6 +10,8 @@ import Lobby from "./Lobby_Page";
 import { Parametres } from "./Parametres_Page";
 import { ReinitialiserMdp } from "./ReinitialiserMdp_Page";
 
+import './CSS/Style.css';
+
 const router = createBrowserRouter([
   {
     path: "/",

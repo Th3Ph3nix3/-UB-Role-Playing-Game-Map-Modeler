@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const pageActuelle = window.location.pathname.split("/").pop();
 
     liens.forEach(lien => {
-        const lienPage = lien.getAttribute("href");
+        const lienPage = lien.getAttribute("to");
         if (lienPage === pageActuelle) {
             lien.classList.add("active");
         }

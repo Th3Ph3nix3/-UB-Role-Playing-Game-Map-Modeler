@@ -14,13 +14,11 @@ const Body = function () {
 
             <p>Ceux qui l’ouvraient decouvraient des cites mouvantes, des provinces inconnues, des forets magiques ou maudites…
                 Chaque carte semblait y prendre vie :</p>
-            <p>
-                <ul>
-                    <li>les brumes se levaient,</li>
-                    <li>les dragons se reveillaient,</li>
-                    <li>et le monde se transformait sous les yeux des curieux.</li>
-                </ul>
-            </p>
+            <ul>
+                <li>les brumes se levaient,</li>
+                <li>les dragons se reveillaient,</li>
+                <li>et le monde se transformait sous les yeux des curieux.</li>
+            </ul>
 
             <p>Le Grimoire ne juge pas.</p>
             <p>Qu’il s’agisse d’un noble chevalier, d’une mage en quete de savoir ou d’un simple voyageur perdu,
@@ -30,14 +28,14 @@ const Body = function () {
                 C’est un passage.
 
                 Un passage vers :
-                <ul>
-                    <li>des cartes interactives pensees pour les campagnes de JDR,</li>
-                    <li>des lieux attendant d’etre parcourus,</li>
-                    <li>des secrets sur le point d’etre reveles,</li>
-                    <li>des quetes pretes a etre vecues.</li>
-
-                </ul>
             </p>
+            <ul>
+                <li>des cartes interactives pensees pour les campagnes de JDR,</li>
+                <li>des lieux attendant d’etre parcourus,</li>
+                <li>des secrets sur le point d’etre reveles,</li>
+                <li>des quetes pretes a etre vecues.</li>
+
+            </ul>
             <p>Chaque joueur peut enrichir ses pages, imaginer de nouvelles regions, raconter ses affrontements
                 et laisser une marque que d’autres decouvriront a leur tour.
             </p>

@@ -12,7 +12,7 @@ import { Map } from '@components/Maps/Map/Map.tsx';
 import { Overlay } from '@components/Maps/Overlay/Overlay.tsx';
 import type { MarkerDraftData } from '@data/Maps/Types.ts';
 
-export function Maps() {
+export function Maps({ mapPath }: { mapPath: string }) {
 
     // --- Markers ---
     const [markers, setMarkers] = useState<MarkerData[]>([]);
@@ -105,6 +105,7 @@ export function Maps() {
     return (
         <>
             <Map 
+                mapPath={mapPath}
                 markers={markers}
                 activeTool={activeTool}
                 handleAddMarker={handleAddMarker}

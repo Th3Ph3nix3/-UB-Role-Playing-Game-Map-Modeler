@@ -12,15 +12,16 @@ import { AddMarkerOnClick } from './AddMarkerOnClick';
 import { MarkerLayer } from './MarkerLayer';
 
 type MapProps = {
+    mapPath: string,
     markers: MarkerData[],
     activeTool: ToolState,
     handleAddMarker(latlng: L.LatLng): void,
     onMarkerClick(m: MarkerData): void
 }
 
-export function Map({ markers, activeTool, handleAddMarker, onMarkerClick }: MapProps) {
+export function Map({ mapPath, markers, activeTool, handleAddMarker, onMarkerClick }: MapProps) {
 
-    const imgPath = '/Bald.jpg';
+    const imgPath = mapPath;
     const { src: imgUrl, imgSize } = useImage(imgPath);
 
     const imgBounds = useMemo(() => {

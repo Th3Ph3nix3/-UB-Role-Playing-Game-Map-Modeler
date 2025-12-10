@@ -2,7 +2,7 @@ import './topbar.css';
 
 import type { ComponentProps } from 'react';
 
-import { ToolState } from '@data/Maps/MapState.ts';
+import { ToolState } from '@data/Maps/States';
 
 import { Container, ContainerPart } from '@components/Common/Containers/Containers.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton.tsx';
@@ -20,7 +20,7 @@ export type TopbarProps = {
 export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain }: TopbarProps & ComponentProps<'div'>) {
     return (
         <div id='topbar' {...remain}>
-            <Container id='homebar' direction='row' theme='bright-2'>
+            <Container id='homebar' direction='row' theme={isView ? 'bright-1' : 'dark-2'}>
                 <ContainerPart direction='row'>
                     <IconButton isSwitch>
                         <Icons.Home /></IconButton>
@@ -30,7 +30,7 @@ export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain
                         <Icons.Help /></IconButton>
                 </ContainerPart>
             </Container>
-            <Container id='layerbar' direction='row' theme='bright-1'>
+            <Container id='layerbar' direction='row' theme={isView ? 'bright-2' : 'dark-1'}>
                 <ContainerPart direction='row'>
                     <IconButton isSwitch>
                         <Icons.Marker /></IconButton>
@@ -74,7 +74,7 @@ export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain
                 </Container>
             </Animate>
             </div>
-            <Container id='switchbar' direction='row' theme={isView ? 'bright-2' : 'dark-2'}>
+            <Container id='switchbar' direction='row' theme={isView ? 'bright-1' : 'dark-2'}>
                 <ToggleButton 
                     className='toggle'
                     onCheckedChange={state => setIsView(!state)}

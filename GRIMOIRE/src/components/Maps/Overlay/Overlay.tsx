@@ -5,7 +5,7 @@ import type { TopbarProps } from './topbar/Topbar.tsx';
 import type { MarkerViewProps } from './windows/MarkerView/MarkerView.tsx';
 import type { MarkerEditorProps } from './windows/MarkerEditor/MarkerEditor.tsx';
 
-import { ToolState } from '@data/Maps/MapState.ts'
+import { ToolState } from '@data/Maps/States.ts'
 
 import { Animate } from '@components/Common/Animation/Animate.tsx';
 
@@ -18,7 +18,7 @@ type OverlayProps = ComponentProps<'div'> & {
     MarkerViewProps: MarkerViewProps,
     MarkerCreatorProps: MarkerEditorProps,
     MarkerEditorProps: MarkerEditorProps,
-    isMarkerClicked: boolean
+    isMarkerClicked: string | null,
 }
 
 export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, MarkerEditorProps, isMarkerClicked, ...remain }: OverlayProps) {
@@ -30,7 +30,7 @@ export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, Mark
             />
 
             <Animate
-                show={isMarkerClicked && TopBarProps.isView}
+                show={isMarkerClicked && TopBarProps.isView ? true : false}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},
@@ -58,7 +58,7 @@ export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, Mark
             </Animate>
 
             <Animate
-                show={isMarkerClicked && !TopBarProps.isView}
+                show={isMarkerClicked && !TopBarProps.isView ? true : false}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},

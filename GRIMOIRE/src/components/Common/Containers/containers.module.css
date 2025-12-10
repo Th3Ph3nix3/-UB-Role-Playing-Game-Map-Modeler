@@ -12,6 +12,8 @@
     outline: solid var(--container-outline);
     outline-offset: calc(var(--scale, 20px) * -0.3);
 
+    transition: all 150ms;
+
     &.divise {
         > * {
             position: relative;

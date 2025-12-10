@@ -20,9 +20,5 @@
     label.placeholder,
     p.placeholder {
         opacity: 50%;
-
-        &:after {
-            opacity: 1;
-        }
     }
 }

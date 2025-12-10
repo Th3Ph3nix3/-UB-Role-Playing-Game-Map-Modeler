@@ -5,7 +5,7 @@ import { MapContainer, ImageOverlay } from 'react-leaflet';
 import * as L from 'leaflet';
 
 import { useImage } from '@hooks/useImage';
-import { ToolState } from '@data/Maps/MapState';
+import { ToolState } from '@data/Maps/States';
 import type { MarkerData } from '@data/Maps/Types.ts';
 
 import { AddMarkerOnClick } from './AddMarkerOnClick';

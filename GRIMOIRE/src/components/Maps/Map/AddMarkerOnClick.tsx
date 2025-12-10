@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-
 import { useMapEvents } from "react-leaflet";
 
 export function AddMarkerOnClick({ enabled, onAdd }: { enabled: boolean; onAdd: (latlng: L.LatLng) => void; }) {

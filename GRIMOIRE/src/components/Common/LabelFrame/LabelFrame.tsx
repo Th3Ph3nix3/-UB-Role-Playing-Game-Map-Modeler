@@ -48,7 +48,11 @@ export function LabelFrame({ label, required, isCollapsable = false, titleClass,
                 </div>
                 </div>
             </Animate>
-            : children }
+            : 
+            <div style={{ overflow: 'hidden' }} className={frameClass ?? ''}>
+                {children}
+            </div> 
+            }
         </div>
     )
 }

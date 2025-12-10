@@ -6,7 +6,7 @@ import { v4 as uuid } from 'uuid';
 import L from 'leaflet';
 
 import type { MarkerData } from '@data/Maps/Types.ts';
-import { ToolState } from '@data/Maps/MapState.ts';
+import { ToolState, MarkerState } from '@data/Maps/States';
 
 import { Map } from '@components/Maps/Map/Map.tsx';
 import { Overlay } from '@components/Maps/Overlay/Overlay.tsx';
@@ -35,13 +35,15 @@ export function Maps() {
                 description: markerDraft.description,
                 color: markerDraft.color,
                 iconId: markerDraft.iconId,
+                isDraggable: false,
+                state: MarkerState.Deactivated,
             },
         ]);
     }, [markerDraft]);
 
     function handleRemoveMarker() {
         setMarkers(prev => prev.filter(m => m.id !== selectedMarkerId));
-        setIsClicked(false);
+        setSelectedMarkerId(null);
     }
 
     // --- Marker - View ---
@@ -53,23 +55,26 @@ export function Maps() {
     function onMarkerClick(marker: MarkerData) {
         if (activeTool === ToolState.Marker) return;
 
-        const { id, position, ...extracted } = marker; 
+        const { id, position, isDraggable, state, ...extracted } = marker;
 
-        if (id === selectedMarkerId && isClicked) {
-            setIsClicked(false);
+        if (id === selectedMarkerId) {
+            setSelectedMarkerId(null);
             return;
         }
 
         setSelectedMarkerId(id);
         setMarkerDraft(extracted);
-        setIsClicked(true);
     }
 
-    const [isClicked, setIsClicked] = useState<boolean>(false);
+    useEffect(() => {
+        if (!isView) setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: true, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
+        else setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: false, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
+    }, [selectedMarkerId, isView]);
 
     useEffect(() => {
         if (activeTool === ToolState.Marker) {
-            setIsClicked(false);
+            setMarkers(prev => prev.map(m => { return {...m, state: MarkerState.Deactivated}; }));
+            setSelectedMarkerId(null);
             setMarkerDraft({
                 title: '',
                 subtitle: undefined,
@@ -77,6 +82,8 @@ export function Maps() {
                 color: '#403636',
                 iconId: 'marker',
             });
+        } else {
+            setMarkers(prev => prev.map(m => { return {...m, state: MarkerState.Idle}; }));
         }
     }, [activeTool])
 
@@ -89,7 +96,7 @@ export function Maps() {
     }, [selectedMarkerId]);
 
     useEffect(() => {
-        if (isClicked && selectedMarkerId) updateMarker(markerDraft);
+        if (selectedMarkerId) updateMarker(markerDraft);
     }, [markerDraft])
 
     return (
@@ -106,7 +113,7 @@ export function Maps() {
                     activeTool: activeTool, 
                     setActiveTool: state => { 
                         setActiveTool(state);
-                        setIsClicked(false);
+                        setSelectedMarkerId(null);
                     },
                     isView: isView,
                     setIsView: state => {
@@ -128,7 +135,7 @@ export function Maps() {
                     onDraftChange: partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
                     onMarkerDelete: handleRemoveMarker,
                 }}
-                isMarkerClicked={isClicked}
+                isMarkerClicked={selectedMarkerId}
             />
         </>
     )

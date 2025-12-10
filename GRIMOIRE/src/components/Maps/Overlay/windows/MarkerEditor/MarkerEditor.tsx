@@ -53,7 +53,7 @@ export function MarkerEditor({ markerDraft, isEditing, onDraftChange, onMarkerDe
             : null
             }
 
-            <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display' isCollapsable>
+            <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display'>
                 <IconPreview Icon={SelectedIcon.SVG} color={markerDraft.color} className='preview' />
                 <div className='mods'>
                     {(activeMod === ModsStates.Icons) ?
@@ -84,7 +84,7 @@ export function MarkerEditor({ markerDraft, isEditing, onDraftChange, onMarkerDe
                 </div>
             </LabelFrame>
 
-            <LabelFrame label='Contenu' titleClass={styles.SubTitle} frameClass='part content' isCollapsable>
+            <LabelFrame label='Contenu' titleClass={styles.SubTitle} frameClass='part content'>
                 <LabelFrame label='Titre'>
                     <TextInputField 
                         placeholder="Entrez un titre"

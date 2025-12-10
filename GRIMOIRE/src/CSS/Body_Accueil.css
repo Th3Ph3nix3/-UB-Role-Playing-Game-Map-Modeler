@@ -1,16 +1,3 @@
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-@font-face {
-    font-family: "Gugi";
-    src: url("../fonts/Gugi-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-}
-
 .Titre,
 .Sous-Titre {
     margin-top: 2%;
@@ -27,10 +14,12 @@
     margin-bottom: 5%;
 }
 
-.HistoireAccueil p {
+.HistoireAccueil p,
+.HistoireAccueil ul {
   text-indent: 1.5em;
   font-size: 18px;
   margin-bottom: -0.5em;
+  font-family: 'Gugi';
 }
 
 .HistoireAccueil p:first-child {

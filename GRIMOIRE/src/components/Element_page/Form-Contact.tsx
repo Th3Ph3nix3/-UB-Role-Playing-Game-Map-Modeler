@@ -1,9 +1,8 @@
 import React, {useState, useEffect} from "react";
-import TextField from "../components/text-field.tsx";
-import { Code } from "../components/code.tsx";
 
-import SendLogoSVG from '../assets/images/svg/icons/envoyer.svg?react';
-import DiceLogoSVG from '../assets/images/svg/icons/dé_20.svg?react';
+import TextField from "@components/text-field.tsx";
+import { Code } from "@components/code.tsx";
+import * as Icons from '@components/Common/SVG/index.ts'
 
 type FormData = {
     mail: string;
@@ -102,11 +101,11 @@ export function ContactForm() {
 
                     <div className="button-group">
                         <button type="submit">
-                            <SendLogoSVG className="send-logo-svg" />
+                            <Icons.Envoyer className="send-logo-svg" />
                         </button>
 
                         <button type="dice">
-                            <DiceLogoSVG className="dice-logo-svg" />
+                            <Icons.D20 className="dice-logo-svg" />
                         </button>
                     </div>
                 </div>

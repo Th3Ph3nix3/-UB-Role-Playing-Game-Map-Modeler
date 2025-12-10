@@ -15,12 +15,12 @@
     display: grid;
     grid-template-rows: auto 1fr;
     gap: 1vmin;
-
-    --scale: min(20px, 2.5dvw);
     
     svg {
         height: var(--scale);
         width: var(--scale);
+
+        aspect-ratio: 1/1;
     }
 
     pointer-events: none;

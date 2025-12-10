@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from "react-router-dom";
 
-import Logo_Grimoire from './components/Logo';
-import Carets from './components/Carets';
-import Dice from './components/Dice';
-import './styles/Accueil.css';
+import Logo_Grimoire from '@components/Logo';
+import Carets from '@components/Carets';
+import Dice from '@components/Dice';
+import '@styles/Accueil.css';
 
 function Accueil() {
 

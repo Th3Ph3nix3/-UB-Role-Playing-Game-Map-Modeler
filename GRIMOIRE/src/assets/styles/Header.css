@@ -14,6 +14,7 @@ header {
 
     .element_menu ul {
         list-style: none;
+        align-items: center;
     }
 
     .menu-gauche {
@@ -34,15 +35,6 @@ header {
 
     .menu-droite li {
         margin-right: 125px;
-    }
-
-    .centre {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        height: 100px;
-        overflow: hidden;
     }
 
     /* =========================== LIENS DU MENU =========================== */
@@ -191,28 +183,30 @@ header {
     }
 
     /* =========================== LOGO CENTRAL =========================== */
-    .logo a,
-    .logo Link {
-        display: inline-flex;
-        align-items: center;
+
+    .centre {
+        display: flex;
+        flex-direction: column;
         justify-content: center;
-        padding-bottom: 0;
-        line-height: 0;
-        text-decoration: none;
-        width: auto;
+        align-items: center;
+        text-align: center;
         height: 100px;
-    }
 
-    .logo svg {
-        width: 90%;
-        height: auto;
-        fill: #C4BABA;
-        transition: fill 0.3s;
-    }
+        svg {
+            width: calc(var(--scale, 20px) * 20);
+            fill: #C4BABA;
+            transition: fill 0.3s;
 
-    .logo a:hover svg,
-    .logo Link:hover svg {
-        fill: #F6EFEF;
+            &:hover {
+                fill: #F6EFEF;
+            }
+        }
+
+        p {
+            font-family: "Gugi", serif;
+            font-size: 14px;
+            color: #C4BABA;
+        }
     }
 
     /* =========================== ICÔNE UTILISATEUR (profil) =========================== */
@@ -225,15 +219,6 @@ header {
     #menu a:hover svg,
     #menu Link:hover svg {
         fill: #F6EFEF;
-    }
-
-    /* =========================== TEXTE SOUS LE LOGO =========================== */
-    .centre p {
-        font-family: "Gugi", serif;
-        font-size: 14px;
-        color: #C4BABA;
-        margin-bottom: 10px;
-        margin-top: -100px;
     }
 
     /* =========================== TRANSITION VISUELLE =========================== */

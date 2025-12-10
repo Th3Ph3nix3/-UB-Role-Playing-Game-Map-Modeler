@@ -1,7 +1,8 @@
-import Logo_Grimoire from "../assets/Image/Logo";
-import '../CSS/Header.css';
+import '@styles/Header.css';
 
 import { Link } from 'react-router-dom';
+
+import * as Icons from '@components/Common/SVG/index.ts';
 
 const Header = function () {
     return (
@@ -15,11 +16,9 @@ const Header = function () {
                         </ul>
 
                         <div className="centre">
-                            <div className="logo">
-                                <Link to="/">
-                                    <Logo_Grimoire />
-                                </Link>
-                            </div>
+                            <Link to="/">
+                                <Icons.Logo />   
+                            </Link>
                             <p>Tous les chemins menent aux JDR</p>
                         </div>
 

@@ -1,8 +1,8 @@
+import { useState, useId } from 'react';
 import { EyeIcon, EyeClosedIcon } from '@phosphor-icons/react/dist/ssr';
-import { useState } from 'react';
+
 import FieldLabel from "./field-label";
 import type { TextFieldProps } from "./text-field";
-import { useId } from 'react';
 
 type PasswordInputprops = {
     visible?: boolean;

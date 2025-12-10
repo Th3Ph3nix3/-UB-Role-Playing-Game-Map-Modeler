@@ -1,8 +1,5 @@
-import Logo_Github from "../assets/Image/Github";
-import Logo_Mail from "../assets/Image/Mail";
-import Logo_Linkedin from "../assets/Image/Linkedin";
-
 import { Link } from 'react-router-dom';
+import * as Icons from '@components/Common/SVG/index.ts'
 
 const Footer = function () {
     return <footer>
@@ -27,17 +24,17 @@ const Footer = function () {
                     <ul>
                         <li>
                             <a href="mailto:grimoire.jdr@gerome.fr">
-                                <Logo_Mail/>
+                                <Icons.Mail />
                             </a>
                         </li>
                         <li>
                             <a href="https://github.com/Th3Ph3nix3/-UB-Role-Playing-Game-Map-Modeler" target="_blank" rel="noopener noreferrer">
-                                <Logo_Github/>
+                                <Icons.Github />
                             </a>
                         </li>
                         <li>
                             <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">
-                                <Logo_Linkedin/>
+                                <Icons.Linkedin />
                             </a>
                         </li>
                     </ul>

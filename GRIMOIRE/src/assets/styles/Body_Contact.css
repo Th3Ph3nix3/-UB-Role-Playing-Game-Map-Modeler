@@ -89,10 +89,12 @@
         align-items: center;
     }
 
-    .send-logo-svg {
-        width: auto;
+    .send-logo-svg,
+    .dice-logo-svg {
         height: 50px;
-        vertical-align: middle;
+        width: 50px;
+
+        color: #403636;
         transition: fill 0.3s;
     }
 

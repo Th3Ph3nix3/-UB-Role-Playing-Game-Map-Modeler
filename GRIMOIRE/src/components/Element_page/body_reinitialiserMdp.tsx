@@ -1,5 +1,5 @@
-import Dice from '../components/Dice';
-import { ChangerMdp } from '../components/ReinitialiserMdp/ChangerMdp';
+import Dice from '@components/Dice';
+import { ChangerMdp } from '@components/ReinitialiserMdp/ChangerMdp';
 
 const Body = function() {
     return <main>

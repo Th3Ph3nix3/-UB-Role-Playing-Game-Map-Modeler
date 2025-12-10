@@ -1,11 +1,19 @@
+/* =========================== RESET + POLICE =========================== */
+
+:root {
+    height: 100vh;
+
+    --scale: min(20px, 2.5dvw);
+}
+
+html {
+    overflow-x: hidden;
+}
+
 * {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
-}
-
-:root {
-    height: 100vh;
 }
 
 button {
@@ -23,5 +31,4 @@ button {
 
 svg {
     fill: currentColor;
-    aspect-ratio: 1/1;
 }

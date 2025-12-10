@@ -1,6 +1,6 @@
-import Dice from '../components/Dice';
-import { Creer } from '../components/JoinGame/Creer';
-import { Rejoindre } from '../components/JoinGame/Rejoindre';
+import Dice from '@components/Dice';
+import { Creer } from '@components/JoinGame/Creer';
+import { Rejoindre } from '@components/JoinGame/Rejoindre';
 
 
 const Body = function () {

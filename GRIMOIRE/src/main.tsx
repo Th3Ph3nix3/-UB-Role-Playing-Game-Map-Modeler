@@ -1,16 +1,17 @@
-import ConnectPage from './Connect_Page'
-import RegisterPage from './Register_Page'
-import Contact from './Contact_Page'
+import '@styles/style.css';
+
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import Accueil from "./Accueil_Page";
-import Lobby from "./Lobby_Page";
-import { Parametres } from "./Parametres_Page";
-import { ReinitialiserMdp } from "./ReinitialiserMdp_Page";
+import ConnectPage from '@pages/Connect_Page'
+import RegisterPage from '@pages/Register_Page'
+import Contact from '@pages/Contact_Page'
+import Accueil from "@pages/Accueil_Page";
+import Lobby from "@pages/Lobby_Page";
+import { Parametres } from "@pages/Parametres_Page";
+import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 
-import './CSS/Style.css';
 
 const router = createBrowserRouter([
   {

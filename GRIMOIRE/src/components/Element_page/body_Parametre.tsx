@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import Dice from '../components/Dice';
+import Dice from '@components/Dice';
 
+import { ChoixOptions } from '@components/Parametres/ChoixOptions';
+import { BoutonConfirmation } from '@components/Parametres/BoutonConfirmation';
 
-import { ChoixOptions } from '../components/Parametres/ChoixOptions';
-import { BoutonConfirmation } from '../components/Parametres/BoutonConfirmation';
-
-
-import { ChangerNomUtilisateur } from '../components/Parametres/ChangerNomUtilisateur';
-import { ChangerMdp } from '../components/Parametres/ChangerMdp';
-import { SupprimerCompte } from '../components/Parametres/SupprimerCompte';
+import { ChangerNomUtilisateur } from '@components/Parametres/ChangerNomUtilisateur';
+import { ChangerMdp } from '@components/Parametres/ChangerMdp';
+import { SupprimerCompte } from '@components/Parametres/SupprimerCompte';
 
 function afficherPage(nomPage: string) {
     switch (nomPage) {

@@ -1,6 +1,6 @@
-import TextField from "../components/text-field";
-import PasswordInput from "../components/passwordInput";
-import Dice from "../components/Dice";
+import TextField from "@components/text-field";
+import PasswordInput from "@components/passwordInput";
+import Dice from "@components/Dice";
 
 import { Link } from 'react-router-dom';
 

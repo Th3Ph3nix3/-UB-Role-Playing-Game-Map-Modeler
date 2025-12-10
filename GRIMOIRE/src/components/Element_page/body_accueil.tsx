@@ -1,5 +1,5 @@
-import Dice from '../components/Dice';
-import '../CSS/Body_Accueil.css';
+import Dice from '@components/Dice';
+import '@styles/Body_Accueil.css';
 
 
 const Body = function () {

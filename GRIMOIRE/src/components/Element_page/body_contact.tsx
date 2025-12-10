@@ -1,5 +1,5 @@
 import { ContactForm } from "./Form-Contact.tsx";
-import Dice from '../components/Dice';
+import Dice from '@components/Dice.tsx';
 
 const Body = function () {
     return <main className="Contact">

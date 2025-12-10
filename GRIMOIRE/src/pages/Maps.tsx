@@ -41,15 +41,22 @@ export function Maps() {
         ]);
     }, [markerDraft]);
 
-    function handleRemoveMarker() {
+    const handleRemoveMarker = useCallback(() => {
         setMarkers(prev => prev.filter(m => m.id !== selectedMarkerId));
         setSelectedMarkerId(null);
-    }
+    }, []);
 
-    // --- Marker - View ---
+    const updateMarker = useCallback((updatedDraft: MarkerDraftData) => {
+        if (!selectedMarkerId) return;
+  
+        setMarkers(prev => 
+            prev.map(marker => marker.id === selectedMarkerId ? { ...marker, ...updatedDraft } : marker)
+        );
+    }, [selectedMarkerId]);
+
+
+    // --- Map Control ---
     const [isView, setIsView] = useState<boolean>(true);
-
-    // --- Marker - Edit ---
     const [activeTool, setActiveTool] = useState<ToolState>(ToolState.Cursor);
 
     function onMarkerClick(marker: MarkerData) {
@@ -66,6 +73,8 @@ export function Maps() {
         setMarkerDraft(extracted);
     }
 
+
+    // --- Effects
     useEffect(() => {
         if (!isView) setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: true, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
         else setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: false, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
@@ -87,17 +96,11 @@ export function Maps() {
         }
     }, [activeTool])
 
-    const updateMarker = useCallback((updatedDraft: MarkerDraftData) => {
-        if (!selectedMarkerId) return;
-  
-        setMarkers(prev => 
-            prev.map(marker => marker.id === selectedMarkerId ? { ...marker, ...updatedDraft } : marker)
-        );
-    }, [selectedMarkerId]);
-
     useEffect(() => {
         if (selectedMarkerId) updateMarker(markerDraft);
     }, [markerDraft])
+
+
 
     return (
         <>

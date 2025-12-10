@@ -1,4 +1,6 @@
 import '@styles/style.css';
+import '@styles/colors.css';
+import '@fonts/fonts.css';
 
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
@@ -11,6 +13,7 @@ import Accueil from "@pages/Accueil_Page";
 import Lobby from "@pages/Lobby_Page";
 import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
+import { Maps } from '@pages/Maps.tsx';
 
 
 const router = createBrowserRouter([
@@ -41,6 +44,10 @@ const router = createBrowserRouter([
   {
     path: "/Contact",
     element: <Contact />
+  },
+  {
+    path: "/Maps",
+    element: <Maps mapPath='/Bald.jpg' />
   }
 ]);
 

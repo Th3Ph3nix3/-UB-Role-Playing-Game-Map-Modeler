@@ -1,0 +1,14 @@
+:root {
+    --title-font: Mirienda;
+    --main-font: Gildeon;
+}
+
+@font-face {
+    font-family: Gildeon;
+    src: url(./Gildeon.otf);
+}
+
+@font-face {
+    font-family: Mirienda;
+    src: url(./Merienda-VariableFont_wght.ttf);
+}

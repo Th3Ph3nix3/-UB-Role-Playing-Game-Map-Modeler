@@ -1,0 +1,27 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+    height: 100vh;
+}
+
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    background-color: transparent;
+    border: none;
+
+    transition: all 150ms;
+}
+
+svg {
+    fill: currentColor;
+    aspect-ratio: 1/1;
+}

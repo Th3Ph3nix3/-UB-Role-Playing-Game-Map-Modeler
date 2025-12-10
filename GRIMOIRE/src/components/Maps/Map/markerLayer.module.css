@@ -1,0 +1,22 @@
+.icon {
+    svg {
+        transition: all 150ms;
+    }
+
+    &.selected svg {
+        transform: scale(1.5) translateY(-20%);
+    }
+
+    &:hover svg {
+        transform: scale(1.5) translateY(-20%);
+        opacity: 1;
+    }
+
+    &.deactivated {
+        pointer-events: none;
+
+        svg {
+            opacity: 0.5;
+        }
+    }
+}

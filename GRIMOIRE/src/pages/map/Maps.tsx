@@ -1,0 +1,142 @@
+import 'leaflet/dist/leaflet.css';
+
+import { useState, useCallback, useEffect } from 'react';
+import { v4 as uuid } from 'uuid';
+
+import L from 'leaflet';
+
+import type { MarkerData } from '@data/Maps/Types.ts';
+import { ToolState, MarkerState } from '@data/Maps/States';
+
+import { Map } from '@components/Maps/Map/Map.tsx';
+import { Overlay } from '@components/Maps/Overlay/Overlay.tsx';
+import type { MarkerDraftData } from '@data/Maps/Types.ts';
+
+export function Maps() {
+
+    // --- Markers ---
+    const [markers, setMarkers] = useState<MarkerData[]>([]);
+    const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null)
+    const [markerDraft, setMarkerDraft] = useState<MarkerDraftData>({
+        title: '',
+        subtitle: undefined,
+        description: undefined,
+        color: '#403636',
+        iconId: 'marker',
+    })
+
+    const handleAddMarker = useCallback((latlng: L.LatLng) => {
+        setMarkers((prev) => [...prev,
+            {
+                id: uuid(),
+                position: latlng,
+                title: markerDraft.title,
+                subtitle: markerDraft.subtitle,
+                description: markerDraft.description,
+                color: markerDraft.color,
+                iconId: markerDraft.iconId,
+                isDraggable: false,
+                state: MarkerState.Deactivated,
+            },
+        ]);
+    }, [markerDraft]);
+
+    function handleRemoveMarker() {
+        setMarkers(prev => prev.filter(m => m.id !== selectedMarkerId));
+        setSelectedMarkerId(null);
+    }
+
+    // --- Marker - View ---
+    const [isView, setIsView] = useState<boolean>(true);
+
+    // --- Marker - Edit ---
+    const [activeTool, setActiveTool] = useState<ToolState>(ToolState.Cursor);
+
+    function onMarkerClick(marker: MarkerData) {
+        if (activeTool === ToolState.Marker) return;
+
+        const { id, position, isDraggable, state, ...extracted } = marker;
+
+        if (id === selectedMarkerId) {
+            setSelectedMarkerId(null);
+            return;
+        }
+
+        setSelectedMarkerId(id);
+        setMarkerDraft(extracted);
+    }
+
+    useEffect(() => {
+        if (!isView) setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: true, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
+        else setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: false, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
+    }, [selectedMarkerId, isView]);
+
+    useEffect(() => {
+        if (activeTool === ToolState.Marker) {
+            setMarkers(prev => prev.map(m => { return {...m, state: MarkerState.Deactivated}; }));
+            setSelectedMarkerId(null);
+            setMarkerDraft({
+                title: '',
+                subtitle: undefined,
+                description: undefined,
+                color: '#403636',
+                iconId: 'marker',
+            });
+        } else {
+            setMarkers(prev => prev.map(m => { return {...m, state: MarkerState.Idle}; }));
+        }
+    }, [activeTool])
+
+    const updateMarker = useCallback((updatedDraft: MarkerDraftData) => {
+        if (!selectedMarkerId) return;
+  
+        setMarkers(prev => 
+            prev.map(marker => marker.id === selectedMarkerId ? { ...marker, ...updatedDraft } : marker)
+        );
+    }, [selectedMarkerId]);
+
+    useEffect(() => {
+        if (selectedMarkerId) updateMarker(markerDraft);
+    }, [markerDraft])
+
+    return (
+        <>
+            <Map 
+                markers={markers}
+                activeTool={activeTool}
+                handleAddMarker={handleAddMarker}
+                onMarkerClick={onMarkerClick}
+            />
+
+            <Overlay 
+                TopBarProps={{ 
+                    activeTool: activeTool, 
+                    setActiveTool: state => { 
+                        setActiveTool(state);
+                        setSelectedMarkerId(null);
+                    },
+                    isView: isView,
+                    setIsView: state => {
+                        setActiveTool(ToolState.Cursor);
+                        setIsView(state);
+                    }
+                }}
+                MarkerViewProps={{
+                    marker: markerDraft,
+                }}
+                MarkerCreatorProps={{ 
+                    markerDraft: markerDraft,
+                    isEditing: false,
+                    onDraftChange: partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
+                }}
+                MarkerEditorProps={{
+                    markerDraft: markerDraft,
+                    isEditing: true,
+                    onDraftChange: partial => setMarkerDraft(prev => ({ ...prev, ...partial })),
+                    onMarkerDelete: handleRemoveMarker,
+                }}
+                isMarkerClicked={selectedMarkerId}
+            />
+        </>
+    )
+}

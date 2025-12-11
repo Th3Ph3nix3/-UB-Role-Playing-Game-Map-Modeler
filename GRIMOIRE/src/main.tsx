@@ -15,6 +15,7 @@ import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
 
+import { UserInfoProvider } from './context/UserInfoContext';
 
 const router = createBrowserRouter([
   {
@@ -53,6 +54,8 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <UserInfoProvider>
+      <RouterProvider router={router} />
+    </UserInfoProvider>
   </StrictMode>
 );

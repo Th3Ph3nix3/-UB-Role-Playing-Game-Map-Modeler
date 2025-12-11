@@ -31,6 +31,7 @@ CREATE TABLE Player_Lists(
 CREATE TABLE Games(
 	id_game INT PRIMARY KEY,
     id_mj INT,
+    game_name VARCHAR(50),
     password VARCHAR(50),
     log VARCHAR(50),
     FOREIGN KEY (id_mj) REFERENCES Users(id_user)

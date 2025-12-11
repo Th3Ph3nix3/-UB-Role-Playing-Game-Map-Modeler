@@ -1,15 +1,18 @@
 import Dice from '@components/Dice';
-import { Creer } from '@components/JoinGame/Creer';
-import { Rejoindre } from '@components/JoinGame/Rejoindre';
+import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
+import FormJoinGame from '@components/Element_page/Form-JoinGame';
 
 
 const Body = function () {
     return <div className="Lobby">
         <div className="mainContainerLobby">
             <p className="LobbyLabel">Lobby</p>
-            <Creer />
+            <FormCreerPartie />
             <hr className="ligneDeSeparationLobby" />
-            <Rejoindre />
+            <div className="rejoindrePartieDiv">
+                <div className="rejoindrePartieLabel">Rejoindre une partie</div>
+                <FormJoinGame />
+            </div>
 
             <div className="leftDiceLobby">
                 <Dice />

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import type { Partie } from './Creer'; // import de l'interface Partie
 
 export function Rejoindre() {
 

@@ -1,12 +1,16 @@
 import Dice from '@components/Dice';
 import ReinitialiseMdpForm from '@components/Element_page/Form-ReinitialiserMdp'
 
-const Body = function() {
+
+import { Link } from 'react-router-dom';
+
+const Body = function () {
     return <main>
         <div className="ReinitialiserMdp">
             <div className="champsReinitialiserMdp">
                 <ReinitialiseMdpForm />
             </div>
+            <p>J'ai retrouvé mon mot de passe, <Link to="/Connect">retourner en arrière</Link></p>
             <div className="leftDiceReinitialiserMdp">
                 <Dice />
             </div>

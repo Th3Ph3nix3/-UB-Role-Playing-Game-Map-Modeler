@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from "react-router-dom";
 
 import TextField from "@components/text-field.tsx";
 import PasswordInput from "@components/passwordInput";
-import { Code } from "@components/code.tsx";
 
 import { z } from "zod";
 
@@ -28,6 +28,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export default function RegisterForm() {
+    const navigate = useNavigate();
+
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
     });
@@ -67,6 +69,7 @@ export default function RegisterForm() {
                     // Réinitialise le formulaire après succès
                     setSubmittedData(null);
                     setError(null);
+                    navigate('/Connect');
                 })
                 .catch(error => {
                     console.error("Erreur:", error);
@@ -116,13 +119,6 @@ export default function RegisterForm() {
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}
-            {submittedData && (
-                <div style={{ marginTop: '40px' }}>
-                    <Code label="Données du formulaire">
-                        {JSON.stringify(submittedData, null, 2)}
-                    </Code>
-                </div>
-            )}
         </>
     );
 }

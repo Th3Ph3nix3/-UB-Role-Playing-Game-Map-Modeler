@@ -9,6 +9,9 @@
 
     .mainContainerLobby {
         margin-bottom: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 
     .LobbyLabel {
@@ -272,5 +275,107 @@
     .leftDiceLobby,
     .rightDiceLobby {
         pointer-events: none;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        margin-top: 70px;
+        font-family: 'Gugi', sans-serif;
+        font-size: 24px;
+        color: #403636;
+    }
+
+    form input {
+        background: #9B8F8F;
+        color: #403636;
+        resize: none;
+        border: none;
+        font-family: 'Gugi', sans-serif;
+        font-size: 24px;
+
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        border-bottom: 4px solid #403636;
+
+        height: 40px;
+        width: 500px;
+        max-width: 800px;
+
+        padding: 10px;
+        z-index: 100;
+        margin-bottom: 60px;
+    }
+
+    form input:focus {
+        border-color: #403636;
+        outline: none;
+        background-color: #9B8F8F;
+        border: 2px solid;
+        border-bottom: 4px solid;
+    }
+
+    form input::placeholder {
+        font-family: 'Gugi', sans-serif;
+        font-size: 12px;
+    }
+
+    form button.Validation {
+        align-self: center;
+        width: 180px;
+        height: 40px;
+
+        font-family: 'Gugi', sans-serif;
+        font-size: 18px;
+
+        background-color: #403636;
+        color: #C4BABA;
+
+        border-radius: 16px;
+    }
+
+    form button.Validation:hover {
+        background-color: #9B8F8F;
+        color: #403636;
+        border-color: #403636;
+        border: 2px solid;
+        transition: all 0.4s ease;
+    }
+
+    .Password {
+        display: flex;
+        width: 500px;
+    }
+
+    .Password input {
+        border-top-right-radius: 0px;
+    }
+
+    .Password button {
+        height: 40px;
+        width: 70px;
+
+        border-top-right-radius: 16px;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        border-bottom-right-radius: 0px;
+
+        background-color: #403636;
+
+        transition: all 0.4s ease;
+    }
+
+    .Password button svg {
+        margin: auto;
+        fill: #C4BABA;
+
+        height: 25px;
+        width: auto;
+    }
+
+    .Password button:hover {
+        background-color: #2b2424;
+        box-shadow: inset 0 4px 8px #1a151580;
+        transform: scale(0.98);
     }
 }

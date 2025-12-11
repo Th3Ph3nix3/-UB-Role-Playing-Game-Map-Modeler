@@ -1,19 +1,107 @@
-export function SupprimerCompte(){
-    return (<>
-        <div id="supprimerCompte" className="SupprimerCompteContainer">
-            <h1>Supprimer le compte</h1>
-            <div className="NomUtilisateurSupprimerCompte">
-                <label className="NomUtilisateurLabelSupprimerCompte">Nom d'utilisateur :</label>
-                <input className="inputNomUtilisateurSupprimerCompte" type="text" placeholder="Saisir le nom d'utilisateur" />
-            </div>
-            <div className="MdpSupprimerCompte">
-                <label className="MdpLabelSupprimerCompte">Mot de passe :</label>
-                <input className="inputMdpSupprimerCompte" type="password" placeholder="Saisir le mot de passe" />
-            </div>
-            <div className="ConfirmerMdpSupprimerCompte">
-                <label className="ConfirmerMdpLabelSupprimerCompte">Confirmer le mot de passe :</label>
-                <input className="inputConfirmerMdpSupprimerCompte" type="password" placeholder="Confirmer le mot de passe" />
-            </div>
-        </div>
-    </>)
+import { z } from "zod";
+import { type SubmitHandler, useForm } from "react-hook-form";
+import { useState, useEffect } from "react";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import TextField from "@components/text-field";
+import PasswordInput from "@components/passwordInput";
+
+const formSchema = z.object({
+    Pseudo: z
+        .string()
+        .min(1, "Veuillez rentrer un nom d'utilisateur valide"),
+    Password: z
+        .string()
+        .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+    Password2: z
+        .string()
+}).refine((data) => data.Password === data.Password2, {
+    message: "Les mots de passe ne sont pas identiques",
+    path: ["password2"], // L'erreur apparaîtra sur le champ password2
+});
+
+type FormData = z.infer<typeof formSchema>;
+
+export function SupprimerCompte() {
+
+    const [submittedData, setSubmittedData] = useState<FormData | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+        resolver: zodResolver(formSchema),
+    });
+
+    const onSubmit: SubmitHandler<FormData> = (data) => {
+        setSubmittedData(data);
+        setError(null);
+    };
+
+    useEffect(() => {
+        if (submittedData) {
+            const requestOptions = {
+                method: 'DELETE', // Utilise POST au lieu de PUT
+                headers: {
+                    'Content-Type': 'application/json', // Ajoute le header
+                },
+                body: JSON.stringify({
+                    username: submittedData.Pseudo,
+                    password: submittedData.Password
+                })
+            };
+
+            fetch('http://localhost/api/users', requestOptions)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Erreur HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Succès:", data);
+                    // Réinitialise le formulaire après succès
+                    setSubmittedData(null);
+                    setError(null);
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                    setError(error.message);
+                });
+        }
+    }, [submittedData]);
+
+    return <>
+        <h1>Supprimer le comtpe</h1>
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <TextField
+                label="Nom d'utilisateur"
+                Labelregister="Pseudo"
+                placeholder="Rentrez votre nom d'utilisateur"
+                required
+                register={register}
+                erreur={{ message: errors.Pseudo?.message, visible: !!errors.Pseudo }}
+
+            />
+            <PasswordInput
+                label="Mot de passe"
+                Labelregister="Password"
+                placeholder="Rentrez votre Mot de passe"
+                required
+                register={register}
+                erreur={{ message: errors.Password?.message, visible: !!errors.Password }}
+            />
+            <PasswordInput
+                label="Confirmation du mot de passe"
+                Labelregister="Password2"
+                placeholder="Rentrez votre mot de passe"
+                required
+                register={register}
+                erreur={{ message: errors.Password2?.message, visible: !!errors.Password2 }}
+            />
+
+            <button className="Validation" type="submit">Confirmer</button>
+        </form>
+
+        {error && <div className="error">Erreur: {error}</div>}
+    </>;
 }

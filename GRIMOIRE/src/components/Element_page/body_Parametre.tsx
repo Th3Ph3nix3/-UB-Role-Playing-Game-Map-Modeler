@@ -2,7 +2,6 @@ import { useState } from 'react';
 import Dice from '@components/Dice';
 
 import { ChoixOptions } from '@components/Parametres/ChoixOptions';
-import { BoutonConfirmation } from '@components/Parametres/BoutonConfirmation';
 
 import { ChangerNomUtilisateur } from '@components/Parametres/ChangerNomUtilisateur';
 import { ChangerMdp } from '@components/Parametres/ChangerMdp';
@@ -30,45 +29,12 @@ const Body = function () {
         setPageActive(id);
     }
 
-    function appliquerChangementsNomUtilisateur() {
-        // Logique pour appliquer les changements de nom d'utilisateur
-    }
-
-    function appliquerChangementsMdp() {
-        // Logique pour appliquer les changements de mot de passe
-    }
-
-    function appliquerChangementsSupprimer() {
-        // Logique pour supprimer le compte
-    }
-
-    function appliquerChangements() {
-        switch (pageActive) {
-            case "boutonChangerNomUtilisateur":
-                appliquerChangementsNomUtilisateur();
-                break;
-            case "boutonChangerMdp":
-                appliquerChangementsMdp();
-                break;
-            case "boutonSupprimerCompte":
-                appliquerChangementsSupprimer();
-                break;
-            default:
-                break;
-        }
-    };
-
     return <>
         <div className="Parametres">
             <ChoixOptions onClick={(e: React.MouseEvent<HTMLButtonElement>) => changerPage(e)} />
 
             <div className="ParametreContainer">
                 {afficherPage(pageActive)}
-
-                <BoutonConfirmation
-                    onClick={appliquerChangements}
-                    texte="Confirmer les changements"
-                />
             </div>
 
             <div className="rightDiceParametres">

@@ -1,19 +1,9 @@
+import ReinitialiseMdpForm from '@components/Element_page/Form-ReinitialiserMdp'
+
+
 export function ChangerMdp(){
     return (<>
-        <div className="ChangerMdpContainer">
-            <h1>Changer le mot de passe</h1>
-            <div className="AncienMdpParametre">
-                <label className="AncienMdpLabel">Ancien mot de passe :</label>
-                <input className="inputAncienMdp" type="password" placeholder="Ancien mot de passe" />
-            </div>
-            <div className="NouveauMdpParametre">
-                <label className="NouveauMdpLabel">Nouveau mot de passe :</label>
-                <input className="inputNouveauMdp" type="password" placeholder="Nouveau mot de passe" />
-            </div>
-            <div className="ConfirmerNouveauMdpParametre">
-                <label className="ConfirmerNouveauMdpLabel">Confirmer le mot de passe :</label>
-                <input className="inputConfirmerNouveauMdp" type="password" placeholder="Confirmer le nouveau mot de passe" />
-            </div>
-        </div>
+        <h1>Changer le mot de passe</h1>
+        <ReinitialiseMdpForm />
     </>)
 }

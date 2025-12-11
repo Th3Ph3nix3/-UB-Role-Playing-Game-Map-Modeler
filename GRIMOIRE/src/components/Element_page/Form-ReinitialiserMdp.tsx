@@ -65,7 +65,7 @@ export default function ReinitialiseMdpForm() {
                         erreur={{ message: errors.NewMdp2?.message, visible: !!errors.NewMdp2 }}
                     />
                 </div>
-                <button className="Validation" type="submit">S'Inscrire</button>
+                <button className="Validation" type="submit">Confirmer</button>
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}

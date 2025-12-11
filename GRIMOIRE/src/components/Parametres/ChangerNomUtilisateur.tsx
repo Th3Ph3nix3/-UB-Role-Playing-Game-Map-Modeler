@@ -1,26 +1,104 @@
-import { useState } from "react";
+import { z } from "zod";
+import { type SubmitHandler, useForm } from "react-hook-form";
+import { useState, useEffect } from "react";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import TextField from "@components/text-field";
+import PasswordInput from "@components/passwordInput";
+
+const formSchema = z.object({
+    AncienPseudo: z
+        .string()
+        .min(1, "Veuillez rentrer un nom d'utilisateur valide"),
+    NewPseudo: z
+        .string()
+        .min(1, "Veuillez rentrer un nom d'utilisateur valide"),
+    Password: z
+        .string()
+        .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+});
+
+type FormData = z.infer<typeof formSchema>;
 
 export function ChangerNomUtilisateur() {
 
-    const [ancienNomUtilisateur, setAncienNomUtilisateur] = useState<string>("");
-    const [nouveauNomUtilisateur, setNouveauNomUtilisateur] = useState<string>("");
-    const [motDePasse, setMotDePasse] = useState<string>("");
+    const [submittedData, setSubmittedData] = useState<FormData | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+        resolver: zodResolver(formSchema),
+    });
+
+    const onSubmit: SubmitHandler<FormData> = (data) => {
+        setSubmittedData(data);
+        setError(null);
+    };
+
+    useEffect(() => {
+        if (submittedData) {
+            const requestOptions = {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    username: submittedData.NewPseudo
+                })
+            }
+
+            fetch('http://localhost/api/users', requestOptions)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Erreur HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Succès:", data);
+                    // Réinitialise le formulaire après succès
+                    setSubmittedData(null);
+                    setError(null);
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                    setError(error.message);
+                });
+        }
+    }, [submittedData]);
 
     return (<>
-        <div className="ChangerNomUtilisateurContainer">
-            <h1>Changer le nom d'utilisateur</h1>
-            <div className="AncienNomUtilisateurParametres">
-                <label className="AncienNomUtilisateurLabel">Ancien nom d'utilisateur :</label>
-                <input className="inputAncienNomUtilisateur" value={ancienNomUtilisateur} onChange={(e) => setAncienNomUtilisateur(e.target.value)} type="text" placeholder="Ancien nom d'utilisateur" />
-            </div>
-            <div className="NouveauNomUtilisateurParametres">
-                <label className="NouveauNomUtilisateurLabel">Nouveau nom d'utilisateur :</label>
-                <input className="inputNouveauNomUtilisateur" value={nouveauNomUtilisateur} onChange={(e) => setNouveauNomUtilisateur(e.target.value)} type="text" placeholder="Nouveau nom d'utilisateur" />
-            </div>
-            <div className="MotDePasseChangerNomUtilisateur">
-                <label className="MDPChangerNomUtilisateurLabel">Mot de passe :</label>
-                <input className="inputMDPChangerNomUtilisateur" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} type="text" placeholder="Mot de passe" />
-            </div>
-        </div>
+        <h1>Changer le nom d'utilisateur</h1>
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <TextField
+                label="Ancien nom d'utilisateur"
+                Labelregister="AncienPseudo"
+                placeholder="Rentrez votre ancien nom d'utilisateur"
+                required
+                register={register}
+                erreur={{ message: errors.AncienPseudo?.message, visible: !!errors.AncienPseudo }}
+
+            />
+            <TextField
+                label="Nouveau nom d'utilisateur"
+                Labelregister="NewPseudo"
+                placeholder="Rentrez votre nouveau nom d'utilisateur"
+                required
+                register={register}
+                erreur={{ message: errors.NewPseudo?.message, visible: !!errors.NewPseudo }}
+            />
+            <PasswordInput
+                label="Mot de passe"
+                Labelregister="Password"
+                placeholder="Rentrez votre mot de passe"
+                required
+                register={register}
+                erreur={{ message: errors.Password?.message, visible: !!errors.Password }}
+            />
+
+            <button className="Validation" type="submit">Confirmer</button>
+        </form>
+
+        {error && <div className="error">Erreur: {error}</div>}
     </>)
 }

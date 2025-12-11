@@ -9,15 +9,6 @@ main {
 
     /* ============================ Dices ============================ */
 
-    form {
-        display: flex;
-        flex-direction: column;
-        margin-top: 70px;
-        font-family: 'Gugi', sans-serif;
-        font-size: 24px;
-        color: #403636;
-    }
-
     form input {
         background: #9B8F8F;
         color: #403636;
@@ -36,7 +27,7 @@ main {
 
         padding: 10px;
         z-index: 100;
-        margin-bottom: 60px;
+        margin-bottom: 5%;
     }
 
     form input:focus {
@@ -77,6 +68,10 @@ main {
     .Password {
         display: flex;
         width: 500px;
+    }
+
+    .Password button {
+        margin-top: 2%;
     }
 
     .Password input {

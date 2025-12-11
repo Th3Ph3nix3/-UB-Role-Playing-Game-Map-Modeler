@@ -9,7 +9,7 @@ const Body = function () {
         <h2>S'Inscrire</h2>
         <p>Les champs de caractere suivis d’une etoile (*) sont obligatoires.</p>
         <RegisterForm/>
-        <p>Vous n'avez déjà un compte ? Vous pouvez <Link to="/Connect">vous connecter  </Link></p>
+        <p className="NoAccount">Vous n'avez deja un compte ? Vous pouvez <Link to="/Connect">vous connecter  </Link></p>
 
         <div className="leftDiceInscrire">
             <Dice />

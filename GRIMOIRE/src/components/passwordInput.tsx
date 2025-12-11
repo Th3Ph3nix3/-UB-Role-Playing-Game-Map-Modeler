@@ -14,7 +14,7 @@ const PasswordInput = function ({ label, register, required, initialValue, place
     const [Visible, setVisible] = useState(MDPvisible ?? false);
     const id = useId();
 
-    return <>
+    return <div>
         <div>
                 <FieldLabel htmlFor={id} label={label} required={required} />
             </div>
@@ -33,7 +33,7 @@ const PasswordInput = function ({ label, register, required, initialValue, place
             <button type="button" onClick={() => setVisible(!Visible)}>{Visible ? <EyeIcon /> : <EyeClosedIcon />}</button>
         </div>
         <FieldError message={erreur?.message} visible={erreur?.visible} />
-    </>
+    </div>
 }
 
 export default PasswordInput

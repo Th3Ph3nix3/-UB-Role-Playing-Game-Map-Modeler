@@ -1,10 +1,15 @@
-export enum ToolState {
+export enum OverlayStates {
+    View = 'View',
+    Edit = 'Edit',
+}
+
+export enum EditWindowStates {
     Cursor = 'Cursor',
     Marker = 'Marker',
 }
 
-export enum MarkerState {
-    Idle = 1,
-    Selected = 2,
-    Deactivated = 3,
+export enum MarkerStates {
+    Idle = 'Idle',
+    Selected = 'Selected',
+    Deactivated = 'Deactivated',
 }

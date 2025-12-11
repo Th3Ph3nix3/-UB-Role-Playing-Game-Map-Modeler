@@ -6,7 +6,7 @@ import { v4 as uuid } from 'uuid';
 import L from 'leaflet';
 
 import type { MarkerData } from '@data/Maps/Types.ts';
-import { ToolState, MarkerState } from '@data/Maps/States';
+import { EditWindowStates, MarkerStates } from '@data/Maps/States';
 
 import { Map } from '@components/Maps/Map/Map.tsx';
 import { Overlay } from '@components/Maps/Overlay/Overlay.tsx';
@@ -14,16 +14,18 @@ import type { MarkerDraftData } from '@data/Maps/Types.ts';
 
 export function Maps({ mapPath }: { mapPath: string }) {
 
+    
     // --- Markers ---
+    const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null);
+
     const [markers, setMarkers] = useState<MarkerData[]>([]);
-    const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null)
     const [markerDraft, setMarkerDraft] = useState<MarkerDraftData>({
         title: '',
         subtitle: undefined,
         description: undefined,
         color: '#403636',
         iconId: 'marker',
-    })
+    });
 
     const handleAddMarker = useCallback((latlng: L.LatLng) => {
         setMarkers((prev) => [...prev,
@@ -36,7 +38,7 @@ export function Maps({ mapPath }: { mapPath: string }) {
                 color: markerDraft.color,
                 iconId: markerDraft.iconId,
                 isDraggable: false,
-                state: MarkerState.Deactivated,
+                state: MarkerStates.Deactivated,
             },
         ]);
     }, [markerDraft]);
@@ -57,10 +59,10 @@ export function Maps({ mapPath }: { mapPath: string }) {
 
     // --- Map Control ---
     const [isView, setIsView] = useState<boolean>(true);
-    const [activeTool, setActiveTool] = useState<ToolState>(ToolState.Cursor);
+    const [activeTool, setActiveTool] = useState<EditWindowStates>(EditWindowStates.Cursor);
 
     function onMarkerClick(marker: MarkerData) {
-        if (activeTool === ToolState.Marker) return;
+        if (activeTool === EditWindowStates.Marker) return;
 
         const { id, position, isDraggable, state, ...extracted } = marker;
 
@@ -76,13 +78,13 @@ export function Maps({ mapPath }: { mapPath: string }) {
 
     // --- Effects
     useEffect(() => {
-        if (!isView) setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: true, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
-        else setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: false, state: MarkerState.Selected} : {...m, isDraggable: false, state: MarkerState.Idle}));
+        if (!isView) setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: true, state: MarkerStates.Selected} : {...m, isDraggable: false, state: MarkerStates.Idle}));
+        else setMarkers(prev => prev.map(m => m.id === selectedMarkerId ? {...m, isDraggable: false, state: MarkerStates.Selected} : {...m, isDraggable: false, state: MarkerStates.Idle}));
     }, [selectedMarkerId, isView]);
 
     useEffect(() => {
-        if (activeTool === ToolState.Marker) {
-            setMarkers(prev => prev.map(m => { return {...m, state: MarkerState.Deactivated}; }));
+        if (activeTool === EditWindowStates.Marker) {
+            setMarkers(prev => prev.map(m => { return {...m, state: MarkerStates.Deactivated}; }));
             setSelectedMarkerId(null);
             setMarkerDraft({
                 title: '',
@@ -92,7 +94,7 @@ export function Maps({ mapPath }: { mapPath: string }) {
                 iconId: 'marker',
             });
         } else {
-            setMarkers(prev => prev.map(m => { return {...m, state: MarkerState.Idle}; }));
+            setMarkers(prev => prev.map(m => { return {...m, state: MarkerStates.Idle}; }));
         }
     }, [activeTool])
 
@@ -121,7 +123,7 @@ export function Maps({ mapPath }: { mapPath: string }) {
                     },
                     isView: isView,
                     setIsView: state => {
-                        setActiveTool(ToolState.Cursor);
+                        setActiveTool(EditWindowStates.Cursor);
                         setIsView(state);
                     }
                 }}

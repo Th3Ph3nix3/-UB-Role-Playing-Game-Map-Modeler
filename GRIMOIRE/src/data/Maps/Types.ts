@@ -1,15 +1,15 @@
-import type { MarkerState } from "./States";
+import type { MarkerStates } from "./States";
 
 export type MarkerData = {
     id: string,
     position: L.LatLngExpression;
-    title: string,
+    title?: string,
     subtitle?: string
     description?: string,
     color: string,
     iconId: string
     isDraggable: boolean,
-    state: MarkerState,
+    state: MarkerStates,
 }
 
 export type MarkerDraftData = Omit<MarkerData, 'id' | 'position' | 'isDraggable' | 'state'>;

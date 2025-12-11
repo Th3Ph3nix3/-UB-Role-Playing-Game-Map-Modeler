@@ -24,7 +24,6 @@
 
     h1 {
         color: #403636;
-        font-size: 28px;
         margin-top: 2%;
         font-family: "Gugi", serif;
         font-size: 32px;
@@ -39,10 +38,8 @@
         text-align: left;
     }
 
-    form label,
-    p {
+    form label{
         width: 100%;
-        margin-bottom: 5%;
         color: #403636;
         font-weight: 500;
         font-family: "Gugi", serif;
@@ -58,7 +55,8 @@
         border-radius: 7px 7px 0 0;
         border-bottom: 4px solid #403636;
         padding: 10px;
-        margin-bottom: 45px;
+        margin-bottom: 5%;
+        margin-top: 2%;
         font-size: 16px;
         background-color: #9B8F8F;
         transition: border-color 0.2s;
@@ -87,6 +85,7 @@
         display: inline-flex;
         justify-content: center;
         align-items: center;
+        margin-bottom: 7%;
     }
 
     .send-logo-svg,
@@ -138,6 +137,7 @@
         flex-shrink: 0;
         display: flex;
         flex-direction: column;
+        margin-top: 2%;
     }
 
     hr {
@@ -159,7 +159,7 @@
         height: auto;
         left: 0;
         top: 50%;
-        transform: translateX(-41%) translateY(-60%);
+        transform: translateX(-31%) translateY(-53%);
         transition: all 0.5s ease;
     }
 
@@ -171,7 +171,7 @@
         height: auto;
         right: 0;
         top: 50%;
-        transform: translateX(69%) translateY(-40%);
+        transform: translateX(69%) translateY(-45%);
         transition: all 0.5s ease;
     }
 

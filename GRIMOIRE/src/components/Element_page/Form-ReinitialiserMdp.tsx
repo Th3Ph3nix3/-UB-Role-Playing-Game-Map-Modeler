@@ -10,7 +10,7 @@ import { z } from "zod";
 
 const formSchema = z.object({
     ancienMpd: z
-        .email()
+        .string()
         .min(12, "Votre mot de passe doit contenir au moin 12 caractères"),
     NewMdp: z
         .string()

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { WarningIcon } from "@phosphor-icons/react";
 
 import PasswordInput from "@components/passwordInput";
 import { Code } from "@components/code.tsx";
@@ -67,6 +68,15 @@ export default function ReinitialiseMdpForm() {
                 </div>
                 <button className="Validation" type="submit">Confirmer</button>
             </form>
+
+            <div className="LabelWarningBoutonConfirmation">
+                <span className="WarningIconBoutonConfirmation">
+                    <WarningIcon weight="bold" size={64} fill="#403636" />
+                </span>
+                <b>
+                    Attention : cette action est irreversible
+                </b>
+            </div>
 
             {error && <div className="error">Erreur: {error}</div>}
             {submittedData && (

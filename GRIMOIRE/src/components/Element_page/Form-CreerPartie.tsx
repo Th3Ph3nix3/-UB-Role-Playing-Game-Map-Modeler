@@ -68,6 +68,7 @@ const FormCreerPartie = function () {
     }, [submittedData]); // Se déclenche quand submittedData change
 
     return <>
+    <div className="BodyCreerPartie">
         <form onSubmit={handleSubmit(onSubmit)}>
             <TextField
                 label="Nom de la partie"
@@ -91,6 +92,7 @@ const FormCreerPartie = function () {
         </form>
 
         {error && <div className="error">Erreur: {error}</div>}
+        </div>
     </>
 }
 

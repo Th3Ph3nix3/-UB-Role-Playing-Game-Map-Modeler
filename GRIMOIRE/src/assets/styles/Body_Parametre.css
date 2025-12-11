@@ -16,24 +16,26 @@
     /* ============================ Choix des options ============================ */
 
     .ChoixOptionsContainer {
-        background-color: rgb(155, 143, 143, 0.9);
+        background-color: #9B8F8F;
         width: 25vw;
         height: 100vh;
-        border-right: solid 2px #403636;
+        margin-left: 2%;
+        border: solid 2px #403636;
+
+        border-radius: 24px;
+
+        display: flex;
+        justify-content: center;
     }
 
     .OptionContainer {
         display: grid;
         justify-content: center;
 
-        grid-column: 1;
-
-        height: 500px;
+        height: 65%;
 
         padding-top: 50px;
     }
-
-
 
     .changerNomUtilisateurOption button,
     .changerMotDePasseOption button,
@@ -53,13 +55,14 @@
         font-size: 20px;
 
         cursor: pointer;
-        transition: color 0.2s ease-in-out;
+        transition: all 0.2s ease-in-out;
     }
 
     .changerNomUtilisateurOption button:hover,
     .changerMotDePasseOption button:hover,
     .supprimerCompteOption button:hover {
         color: #C4BABA;
+        background-color: #403636;
     }
 
     /* ============================ Paramètre container ============================ */
@@ -77,306 +80,6 @@
 
         margin-left: 5%;
         margin-bottom: 10%;
-    }
-
-    /* ============================ Changement de nom d'utilisateur ============================ */
-    .ChangerNomUtilisateurContainer {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-
-        flex-wrap: wrap;
-
-        gap: 10%;
-    }
-
-    .ChangerNomUtilisateurContainer h1 {
-        width: 100%;
-        text-align: center;
-        margin-bottom: 5%;
-    }
-
-    .ChangerNomUtilisateurContainer input {
-        background: #9B8F8F;
-    }
-
-    .ChangerNomUtilisateurContainer input:focus {
-        outline: none;
-    }
-
-    .ChangerNomUtilisateurContainer input::placeholder {
-        font-family: 'Gugi', sans-serif;
-    }
-
-    .AncienNomUtilisateurParametres {
-        display: flex;
-        flex-direction: column;
-        width: 45%;
-    }
-
-    .inputAncienNomUtilisateur {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        font-family: 'Gugi', sans-serif;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    .NouveauNomUtilisateurParametres {
-        display: flex;
-        flex-direction: column;
-        width: 45%;
-    }
-
-    .inputNouveauNomUtilisateur {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        font-family: 'Gugi', sans-serif;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    .MotDePasseChangerNomUtilisateur {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-
-        margin-top: 10%;
-    }
-
-    .inputMDPChangerNomUtilisateur {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    /* ============================ Changement de mot de passe ============================ */
-    .ChangerMdpContainer {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-
-        flex-wrap: wrap;
-
-        gap: 10%;
-    }
-
-    .ChangerMdpContainer h1 {
-        width: 100%;
-        text-align: center;
-        margin-bottom: 5%;
-    }
-
-    .ChangerMdpContainer input {
-        background: #9B8F8F;
-    }
-
-    .ChangerMdpContainer input:focus {
-        outline: none;
-    }
-
-    .ChangerMdpContainer input::placeholder {
-        font-family: 'Gugi', sans-serif;
-    }
-
-    .AncienMdpParametre {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .inputAncienMdp {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        font-family: 'Gugi', sans-serif;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    .NouveauMdpParametre {
-        display: flex;
-        flex-direction: column;
-        width: 45%;
-
-        margin-top: 10%;
-    }
-
-    .inputNouveauMdp {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        font-family: 'Gugi', sans-serif;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    .ConfirmerNouveauMdpParametre {
-        display: flex;
-        flex-direction: column;
-        width: 45%;
-
-        margin-top: 10%;
-    }
-
-    .inputConfirmerNouveauMdp {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    /* ============================ Suppression du compte ============================ */
-    .SupprimerCompteContainer {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-
-        flex-wrap: wrap;
-
-        gap: 10%;
-    }
-
-    .SupprimerCompteContainer h1 {
-        width: 100%;
-        text-align: center;
-        margin-bottom: 5%;
-    }
-
-    .SupprimerCompteContainer input {
-        background: #9B8F8F;
-    }
-
-    .SupprimerCompteContainer input:focus {
-        outline: none;
-    }
-
-    .SupprimerCompteContainer input::placeholder {
-        font-family: 'Gugi', sans-serif;
-    }
-
-    .NomUtilisateurSupprimerCompte {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .inputNomUtilisateurSupprimerCompte {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        font-family: 'Gugi', sans-serif;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    .MdpSupprimerCompte {
-        display: flex;
-        flex-direction: column;
-        width: 45%;
-
-        margin-top: 10%;
-    }
-
-    .inputMdpSupprimerCompte {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        font-family: 'Gugi', sans-serif;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    .ConfirmerMdpSupprimerCompte {
-        display: flex;
-        flex-direction: column;
-        width: 45%;
-
-        margin-top: 10%;
-    }
-
-    .inputConfirmerMdpSupprimerCompte {
-        height: 40px;
-        font-size: 18px;
-        padding: 5px;
-
-        border: none;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        border-bottom: solid 5px #403636;
-    }
-
-    /* ============================ Bouton de confirmation ============================ */
-    .divBoutonConfirmation {
-        display: flex;
-        align-items: column;
-        justify-content: center;
-
-        flex-wrap: wrap;
-        margin-top: 10%;
-
-        width: 70%;
-        height: auto;
-    }
-
-    .BoutonConfirmationParametres {
-        background-color: #726666;
-        color: #403636;
-
-        font-family: 'Gugi', sans-serif;
-        font-size: 24px;
-        padding: 8px;
-        border-radius: 8px;
-        border: none;
-
-        width: 70%;
-        height: 50px;
-
-        cursor: pointer;
-
-        transition: all 0.2s ease-in-out;
-    }
-
-    .BoutonConfirmationParametres:hover {
-        color: #C4BABA;
     }
 
     .LabelWarningBoutonConfirmation {
@@ -424,5 +127,109 @@
         top: 50%;
         transform: translateX(69%) translateY(-35%);
         transition: all 0.5s ease;
+    }
+
+    /* ============================ Form ============================ */
+
+    form {
+        display: flex;
+        flex-direction: column;
+        margin-top: 70px;
+        font-family: 'Gugi', sans-serif;
+        font-size: 24px;
+        color: #403636;
+    }
+
+    form input {
+        background: #9B8F8F;
+        color: #403636;
+        resize: none;
+        border: none;
+        font-family: 'Gugi', sans-serif;
+        font-size: 24px;
+
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        border-bottom: 4px solid #403636;
+
+        height: 40px;
+        width: 500px;
+        max-width: 800px;
+
+        padding: 10px;
+        z-index: 100;
+        margin-bottom: 60px;
+    }
+
+    form input:focus {
+        border-color: #403636;
+        outline: none;
+        background-color: #9B8F8F;
+        border: 2px solid;
+        border-bottom: 4px solid;
+    }
+
+    form input::placeholder {
+        font-family: 'Gugi', sans-serif;
+        font-size: 12px;
+    }
+
+    form button.Validation {
+        align-self: center;
+        width: 180px;
+        height: 40px;
+
+        font-family: 'Gugi', sans-serif;
+        font-size: 18px;
+
+        background-color: #403636;
+        color: #C4BABA;
+
+        border-radius: 16px;
+    }
+
+    form button.Validation:hover {
+        background-color: #9B8F8F;
+        color: #403636;
+        border-color: #403636;
+        border: 2px solid;
+        transition: all 0.4s ease;
+    }
+
+    .Password {
+        display: flex;
+        width: 500px;
+    }
+
+    .Password input {
+        border-top-right-radius: 0px;
+    }
+
+    .Password button {
+        height: 40px;
+        width: 70px;
+
+        border-top-right-radius: 16px;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        border-bottom-right-radius: 0px;
+
+        background-color: #403636;
+
+        transition: all 0.4s ease;
+    }
+
+    .Password button svg {
+        margin: auto;
+        fill: #C4BABA;
+
+        height: 25px;
+        width: auto;
+    }
+
+    .Password button:hover {
+        background-color: #2b2424;
+        box-shadow: inset 0 4px 8px #1a151580;
+        transform: scale(0.98);
     }
 }

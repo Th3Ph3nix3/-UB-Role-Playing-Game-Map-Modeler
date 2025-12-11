@@ -16,7 +16,7 @@ const Body = function () {
             </div>
             <div className="rightDiceReinitialiserMdp">
                 <Dice />
-            </div>
+            </div> 
         </div>
     </main>
 }

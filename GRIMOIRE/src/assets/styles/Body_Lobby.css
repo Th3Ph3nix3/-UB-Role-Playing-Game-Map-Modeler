@@ -8,7 +8,6 @@
     height: 100vh;
 
     .mainContainerLobby {
-        margin-bottom: 100px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -22,47 +21,24 @@
         font-size: 32px;
     }
 
+    .RejoindrePartieLabel {
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        background: transparent;
+        font-size: 32px;
+    }
+
+    .CreerPartieLabel {
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        background: transparent;
+        font-size: 32px;
+    }
 
     /* =========================== STYLES GENERAUX =========================== */
-    .SaisirMdpPartieTextarea,
-    .SaisirIdPartieTextarea,
-    .CreerPartieSaisirMdpPartieTextarea {
-        background: #9B8F8F;
-        color: #403636;
-        resize: none;
-        border: none;
-
-        font-family: 'Gugi', sans-serif;
-        font-size: 24px;
-
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
-        border-bottom: 8px solid #403636;
-
-        height: 60px;
-        width: 100%;
-        max-width: 800px;
-
-        padding: 10px;
-        z-index: 100;
-    }
-
-    .SaisirMdpPartieTextarea:focus,
-    .SaisirIdPartieTextarea:focus,
-    .CreerPartieSaisirMdpPartieTextarea:focus {
-        outline: none;
-    }
-
-    .SaisirMdpPartieTextarea::placeholder,
-    .SaisirIdPartieTextarea::placeholder,
-    .CreerPartieSaisirMdpPartieTextarea::placeholder {
-        font-family: 'Gugi', sans-serif;
-        font-size: 24px;
-    }
-
-    .CreerPartieButton,
-    .PartiesRecentesButton,
-    .RejoindrePartieButton {
+    .PartiesRecentesButton {
         background: transparent;
         border: 2px solid #403636;
         border-top-left-radius: 16px;
@@ -84,51 +60,79 @@
         /* juste au dessus des textearea */
     }
 
-    .CreerPartieButton:active,
-    .PartiesRecentesButton:active,
-    .RejoindrePartieButton:active {
+    .PartiesRecentesButton:active {
         background-color: #726666;
         outline: none;
     }
 
-    /* =========================== CREATION DE PARTIE =========================== */
-
-    .creerPartieDiv {
-        display: flex;
-        text-align: center;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        width: 55%;
-        max-width: 800px;
-        margin: auto;
-        margin-top: 2%;
-
-        background: transparent;
-    }
-
-    .creerPartieLabel {
-        align-self: flex-start;
-    }
-
-    .creerPartieSaisie {
+    span {
+        text-decoration: none;
+        color: #403636;
         position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: right;
+        display: inline-block;
+    }
 
+    span:hover {
+        color: #000000;
+    }
+
+    span::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -4px;
+        width: 0%;
+        height: 2px;
+        background-color: #000000;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    span:hover::after {
         width: 100%;
     }
 
-    .CreerPartieSaisirMdpPartieTextarea {
-        box-sizing: border-box;
-        margin-top: 5%;
+    /* =========================== CREATION DE PARTIE =========================== */
+
+    .BodyCreerPartie {
+
+        display: flex;
+        text-align: start;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        width: 55%;
+
+
+        background: none;
     }
 
-    .CreerPartieButton {
-        position: absolute;
-        right: 0;
-        bottom: 0;
+    .CreerPartieDiv {
+
+        display: flex;
+        text-align: start;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        width: 55%;
+        max-width: 800px;
+
+        margin: auto;
+        margin-top: 2%;
+
+        background: none;
+    }
+
+    .CreerPartieLabel {
+        align-self: center;
+        margin-bottom: -50px;
+    }
+
+    .Validation {
+        margin-top: 5%;
+        margin-bottom: 5%;
     }
 
     /* =========================== LIGNE DE SEPARATION =========================== */
@@ -143,41 +147,42 @@
 
     /* =========================== REJOINDRE UNE PARTIE =========================== */
 
-    .rejoindrePartieDiv {
+    .BodyRejoindrePartie {
+
         display: flex;
-        text-align: center;
+        text-align: start;
         align-items: center;
         justify-content: center;
         flex-direction: column;
+
+        width: 55%;
+    }
+
+    .RejoindrePartieDiv {
+
+        display: flex;
+        text-align: start;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
         width: 55%;
         max-width: 800px;
+
         margin: auto;
-
-        background: transparent;
-    }
-
-    .rejoindrePartieLabel {
-        align-self: flex-start;
-    }
-
-    .saisirIdPartie {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: right;
         margin-top: 2%;
-
-        width: 100%;
     }
 
-    .PartiesRecentesButton {
-        position: absolute;
-        right: 0;
-        bottom: 0;
+    .RejoindrePartieLabel {
+        align-self: center;
+        margin-bottom: -50px;
+    }
+
+    .Validation {
+        margin-top: 5%;
     }
 
     .PartiesRecentesButton.open {
-        /*style du bouton quand le menu avec les parties recentes est ouvert*/
         border-radius: 0;
     }
 
@@ -226,26 +231,6 @@
         padding-bottom: 0;
     }
 
-    .saisirMdpPartie {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: right;
-        margin-top: 5%;
-
-        width: 100%;
-    }
-
-    .SaisirMdpPartieTextarea {
-        box-sizing: border-box;
-    }
-
-    .RejoindrePartieButton {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-    }
-
     /* ============================ Dices ============================ */
 
     .leftDiceLobby {
@@ -276,6 +261,8 @@
     .rightDiceLobby {
         pointer-events: none;
     }
+
+    /* ============================ Form ============================ */
 
     form {
         display: flex;

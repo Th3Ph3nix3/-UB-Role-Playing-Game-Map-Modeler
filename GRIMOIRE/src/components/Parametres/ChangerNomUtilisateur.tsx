@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { useState, useEffect } from "react";
+import { WarningIcon } from "@phosphor-icons/react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -98,6 +99,15 @@ export function ChangerNomUtilisateur() {
 
             <button className="Validation" type="submit">Confirmer</button>
         </form>
+
+        <div className="LabelWarningBoutonConfirmation">
+            <span className="WarningIconBoutonConfirmation">
+                <WarningIcon weight="bold" size={64} fill="#403636" />
+            </span>
+            <b>
+                Attention : cette action est irreversible
+            </b>
+        </div>
 
         {error && <div className="error">Erreur: {error}</div>}
     </>)

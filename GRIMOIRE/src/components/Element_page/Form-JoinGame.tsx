@@ -9,7 +9,7 @@ import { z } from "zod";
 
 const formSchema = z.object({
     idpartie: z
-        .int()
+        .string()
         .min(1, "Veuillez rentrer un identifiant valide"),
     password: z
         .string()
@@ -76,42 +76,47 @@ const FormJoinGame = function () {
     }, [submittedData]);
 
     return <>
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <TextField
-                label="Identifiant de partie"
-                Labelregister="idpartie"
-                placeholder="Rentrer l'identifiant de Partie"
-                required
-                register={register}
-                erreur={{ message: errors.idpartie?.message, visible: !!errors.idpartie }}
-            />
+        <div className="BodyRejoindrePartie">
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div className="TextFieldIdPartie">
+                    <TextField
+                        label="Identifiant de partie"
+                        Labelregister="idpartie"
+                        placeholder="Rentrer l'identifiant de Partie"
+                        required
+                        register={register}
+                        erreur={{ message: errors.idpartie?.message, visible: !!errors.idpartie }}
+                    />
 
-            <button
-                className={`PartiesRecentesButton ${isOpen ? "open" : ""}`}
-                onClick={() => setIsOpen(!isOpen)}
-                type="button"
-            >
-                {isOpen ? "Selectionnez" : "Historique"}
-            </button>
+                    {/* <button
+                        className={`PartiesRecentesButton ${isOpen ? "open" : ""}`}
+                        onClick={() => setIsOpen(!isOpen)}
+                        type="button"
+                    >
+                        {isOpen ? "Selectionnez" : "Historique"}
+                    </button> */}
 
-            <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
-                <p onClick={() => recentePartieChoisie()}>{partieRecente1}</p>
-                <p onClick={() => recentePartieChoisie()}>{partieRecente2}</p>
-                <p onClick={() => recentePartieChoisie()}>{partieRecente3}</p>
-            </div>
-            <PasswordInput
-                label="Mot de passe de la partie"
-                Labelregister="password"
-                placeholder="Rentrez le mot de passe de la partie"
-                required
-                register={register}
-                erreur={{ message: errors.password?.message, visible: !!errors.password }}
-            />
+                </div>
 
-            <button className="Validation" type="submit">Rejoindre la partie</button>
-        </form>
+                <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
+                    <p onClick={() => recentePartieChoisie()}>{partieRecente1}</p>
+                    <p onClick={() => recentePartieChoisie()}>{partieRecente2}</p>
+                    <p onClick={() => recentePartieChoisie()}>{partieRecente3}</p>
+                </div>
+                <PasswordInput
+                    label="Mot de passe de la partie"
+                    Labelregister="password"
+                    placeholder="Rentrez le mot de passe de la partie"
+                    required
+                    register={register}
+                    erreur={{ message: errors.password?.message, visible: !!errors.password }}
+                />
 
-        {error && <div className="error">Erreur: {error}</div>}
+                <button className="Validation" type="submit">Rejoindre la partie</button>
+            </form>
+
+            {error && <div className="error">Erreur: {error}</div>}
+        </div >
     </>
 }
 

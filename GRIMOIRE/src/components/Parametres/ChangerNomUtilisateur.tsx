@@ -8,6 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import TextField from "@components/text-field";
 import PasswordInput from "@components/passwordInput";
 
+import { useUserInfo } from "@components/context/UserInfoContext";
+
 const formSchema = z.object({
     AncienPseudo: z
         .string()
@@ -23,6 +25,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export function ChangerNomUtilisateur() {
+
+    const userinfo = useUserInfo();
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -48,7 +52,7 @@ export function ChangerNomUtilisateur() {
                 })
             }
 
-            fetch('http://localhost/api/users', requestOptions)
+            fetch('http://localhost/api/users/' + userinfo?.id_user, requestOptions)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`Erreur HTTP: ${response.status}`);

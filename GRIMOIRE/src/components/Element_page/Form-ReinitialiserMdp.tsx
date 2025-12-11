@@ -8,6 +8,8 @@ import { Code } from "@components/code.tsx";
 
 import { z } from "zod";
 
+import { useUserInfo } from "@components/context/UserInfoContext";
+
 const formSchema = z.object({
     ancienMpd: z
         .string()
@@ -25,6 +27,9 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export default function ReinitialiseMdpForm() {
+    
+    const userinfo = useUserInfo();
+    
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
     });
@@ -36,6 +41,38 @@ export default function ReinitialiseMdpForm() {
         setSubmittedData(data);
         setError(null);
     };
+
+    useEffect(() => {
+        if (submittedData) {
+            const requestOptions = {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    password: submittedData.NewMdp
+                })
+            }
+
+            fetch('http://localhost/api/users/' + userinfo?.id_user, requestOptions)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Erreur HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Succès:", data);
+                    // Réinitialise le formulaire après succès
+                    setSubmittedData(null);
+                    setError(null);
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                    setError(error.message);
+                });
+        }
+    }, [submittedData]);
 
     return (
         <>

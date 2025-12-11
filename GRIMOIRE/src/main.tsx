@@ -15,7 +15,7 @@ import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
 
-import { UserInfoProvider } from './context/UserInfoContext';
+import { UserInfoProvider } from '@components/context/UserInfoContext';
 import FormJoinGame from '@components/Element_page/Form-JoinGame';
 import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
 

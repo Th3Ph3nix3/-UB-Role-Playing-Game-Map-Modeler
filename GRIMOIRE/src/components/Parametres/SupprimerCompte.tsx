@@ -8,6 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import TextField from "@components/text-field";
 import PasswordInput from "@components/passwordInput";
 
+import { useUserInfo } from "@components/context/UserInfoContext";
+
 const formSchema = z.object({
     Pseudo: z
         .string()
@@ -25,6 +27,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export function SupprimerCompte() {
+
+    const userinfo = useUserInfo();
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -45,13 +49,9 @@ export function SupprimerCompte() {
                 headers: {
                     'Content-Type': 'application/json', // Ajoute le header
                 },
-                body: JSON.stringify({
-                    username: submittedData.Pseudo,
-                    password: submittedData.Password
-                })
             };
 
-            fetch('http://localhost/api/users', requestOptions)
+            fetch('http://localhost/api/users/' + userinfo?.id_user, requestOptions)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`Erreur HTTP: ${response.status}`);
@@ -111,7 +111,7 @@ export function SupprimerCompte() {
                 Attention : cette action est irreversible
             </b>
         </div>
-    
+
         {error && <div className="error">Erreur: {error}</div>}
     </>;
 }

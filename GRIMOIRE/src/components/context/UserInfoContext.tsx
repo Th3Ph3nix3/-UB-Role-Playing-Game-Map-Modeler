@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { getUserInfoFromCookie } from "../utils/cookies";
+import { getUserInfoFromCookie } from "@components/utils/cookies";
 
-type UserInfo = { pseudo: string; mail: string } | null;
+export type UserInfo = { pseudo: string; mail: string; id_user: number } | null;
 
 const UserInfoContext = createContext<UserInfo>(null);
 

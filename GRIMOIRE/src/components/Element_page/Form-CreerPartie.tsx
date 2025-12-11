@@ -7,6 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { z } from "zod";
 
+import { useUserInfo } from "@components/context/UserInfoContext";
+
 const formSchema = z.object({
     GameName: z
         .string()
@@ -19,6 +21,9 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const FormCreerPartie = function () {
+
+    const userinfo = useUserInfo();
+
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
     });
@@ -40,7 +45,7 @@ const FormCreerPartie = function () {
                     'Content-Type': 'application/json', // Ajoute le header
                 },
                 body: JSON.stringify({
-                    id_mj: null,
+                    id_mj: userinfo?.id_user,
                     game_name: submittedData.GameName, // Attention: "subjects" selon ta DB
                     password: submittedData.password,
                     log: null

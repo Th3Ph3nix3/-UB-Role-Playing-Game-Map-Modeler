@@ -172,8 +172,9 @@ try {
 
             $displayName = $user['username'];
             $mail = $user['mail'];
+            $id_user = $user['id_user'];
 
-            $cookieValue = $displayName . '|' . $mail;
+            $cookieValue = $displayName . '|' . $mail . '|' . $id_user;
 
             setcookie(
                 "user_info",

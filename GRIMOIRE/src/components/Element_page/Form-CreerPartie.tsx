@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { useNavigate } from "react-router-dom";
+
 import { z } from "zod";
 
 import { useUserInfo } from "@components/context/UserInfoContext";
@@ -21,6 +23,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const FormCreerPartie = function () {
+
+    const navigate = useNavigate();
 
     const userinfo = useUserInfo();
 
@@ -64,6 +68,7 @@ const FormCreerPartie = function () {
                     // Réinitialise le formulaire après succès
                     setSubmittedData(null);
                     setError(null);
+                    navigate('/map')
                 })
                 .catch(error => {
                     console.error("Erreur:", error);

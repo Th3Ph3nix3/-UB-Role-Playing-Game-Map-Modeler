@@ -7,10 +7,6 @@
     visibility: hidden;
 }
 
-<<<<<<< Updated upstream
 .leaflet-marker-icon svg {
-=======
-.leaflet-marker-pane svg {
->>>>>>> Stashed changes
     aspect-ratio: 1/1;
 }

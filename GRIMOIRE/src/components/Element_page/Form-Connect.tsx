@@ -2,6 +2,8 @@ import { z } from "zod";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { useState, useEffect } from "react";
 
+import { useNavigate } from "react-router-dom";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import TextField from "@components/text-field";
@@ -19,6 +21,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const LoginForm = function () {
+
+    const navigate = useNavigate();
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -57,6 +61,7 @@ const LoginForm = function () {
                     // Réinitialise le formulaire après succès
                     setSubmittedData(null);
                     setError(null);
+                    navigate('/lobby')
                 })
                 .catch(error => {
                     console.error("Erreur:", error);

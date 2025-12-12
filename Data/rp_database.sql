@@ -5,14 +5,14 @@ USE rp_database;
 -- Création des tables --
 
 CREATE TABLE Users(
-    id_user INT PRIMARY KEY,
+    id_user INT AUTO_INCREMENT PRIMARY KEY,
     mail VARCHAR(100) NOT NULL UNIQUE,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Contacts(
-    id_contact INT PRIMARY KEY,
+    id_contact INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL,
     subjects VARCHAR(100) NOT NULL,
     message VARCHAR(500) NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE Contacts(
 );
 
 CREATE TABLE Player_Lists(
-	id_list INT PRIMARY KEY,
+	id_list INT AUTO_INCREMENT PRIMARY KEY,
     id_game INT NOT NULL,
     id_player INT NOT NULL,
     FOREIGN KEY (id_game) REFERENCES Games(id_game),
@@ -29,7 +29,7 @@ CREATE TABLE Player_Lists(
 );
 
 CREATE TABLE Games(
-	id_game INT PRIMARY KEY,
+	id_game INT AUTO_INCREMENT PRIMARY KEY,
     id_mj INT,
     game_name VARCHAR(50),
     password VARCHAR(50),
@@ -38,7 +38,7 @@ CREATE TABLE Games(
 );
 
 CREATE TABLE Maps(
-    id_map INT PRIMARY KEY,
+    id_map INT AUTO_INCREMENT PRIMARY KEY,
     map_name VARCHAR(100),
     file_location VARCHAR(150) NOT NULL UNIQUE,
     id_game INT NOT NULL UNIQUE,
@@ -46,7 +46,7 @@ CREATE TABLE Maps(
 );
 
 CREATE TABLE Characters(
-	id_character INT PRIMARY KEY,
+	id_character INT AUTO_INCREMENT PRIMARY KEY,
     id_map INT NOT NULL,
     id_user INT NOT NULL,
     name VARCHAR(50) NOT NULL,
@@ -59,7 +59,7 @@ CREATE TABLE Characters(
 );
 
 CREATE TABLE Statistics(
-	id_stat INT PRIMARY KEY,
+	id_stat INT AUTO_INCREMENT PRIMARY KEY,
     id_character INT NOT NULL,
     nom_stat VARCHAR(50) NOT NULL,
     val_min INT NOT NULL,
@@ -69,7 +69,7 @@ CREATE TABLE Statistics(
 );
 
 CREATE TABLE Markers(
-	id_marker INT PRIMARY KEY,
+	id_marker INT AUTO_INCREMENT PRIMARY KEY,
     id_map INT NOT NULL,
     id_category VARCHAR(50) NOT NULL,
     maker_name VARCHAR(50) NOT NULL,
@@ -83,12 +83,11 @@ CREATE TABLE Markers(
 );
 
 CREATE TABLE Category(
-	id_category int NOT NULL UNIQUE,
+	id_category INT AUTO_INCREMENT PRIMARY KEY,
     label VARCHAR(50) NOT NULL UNIQUE,
     default_icon VARCHAR(50) NOT NULL UNIQUE,
     default_color VARCHAR(8) NOT NULL UNIQUE
 );
-
 
 -- Données fictives --
 

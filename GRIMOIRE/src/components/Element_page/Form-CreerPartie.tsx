@@ -54,7 +54,7 @@ const FormCreerPartie = function () {
                 })
             };
 
-            fetch('http://localhost/api/Games', requestOptions)
+            fetch('http://localhost/api/games', requestOptions)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`Erreur HTTP: ${response.status}`);

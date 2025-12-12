@@ -1,11 +1,11 @@
-export enum OverlayStates {
-    View = 'View',
-    Edit = 'Edit',
-}
-
-export enum EditWindowStates {
+export enum RightWindowStates {
     Cursor = 'Cursor',
     Marker = 'Marker',
+}
+
+export enum LeftWindowStates {
+    None = 'None',
+    Maps = 'Maps',
 }
 
 export enum MarkerStates {

@@ -6,7 +6,7 @@ import { v4 as uuid } from 'uuid';
 import L from 'leaflet';
 
 import type { MarkerData } from '@data/Maps/Types.ts';
-import { EditWindowStates, MarkerStates } from '@data/Maps/States';
+import { RightWindowStates, MarkerStates } from '@data/Maps/States';
 
 import { Map } from '@components/Maps/Map/Map.tsx';
 import { Overlay } from '@components/Maps/Overlay/Overlay.tsx';
@@ -59,10 +59,10 @@ export function Maps({ mapPath }: { mapPath: string }) {
 
     // --- Map Control ---
     const [isView, setIsView] = useState<boolean>(true);
-    const [activeTool, setActiveTool] = useState<EditWindowStates>(EditWindowStates.Cursor);
+    const [activeTool, setActiveTool] = useState<RightWindowStates>(RightWindowStates.Cursor);
 
     function onMarkerClick(marker: MarkerData) {
-        if (activeTool === EditWindowStates.Marker) return;
+        if (activeTool === RightWindowStates.Marker) return;
 
         const { id, position, isDraggable, state, ...extracted } = marker;
 
@@ -83,7 +83,7 @@ export function Maps({ mapPath }: { mapPath: string }) {
     }, [selectedMarkerId, isView]);
 
     useEffect(() => {
-        if (activeTool === EditWindowStates.Marker) {
+        if (activeTool === RightWindowStates.Marker) {
             setMarkers(prev => prev.map(m => { return {...m, state: MarkerStates.Deactivated}; }));
             setSelectedMarkerId(null);
             setMarkerDraft({
@@ -123,7 +123,7 @@ export function Maps({ mapPath }: { mapPath: string }) {
                     },
                     isView: isView,
                     setIsView: state => {
-                        setActiveTool(EditWindowStates.Cursor);
+                        setActiveTool(RightWindowStates.Cursor);
                         setIsView(state);
                     }
                 }}

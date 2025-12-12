@@ -9,7 +9,7 @@ const Body = function () {
     const divCreerPartie = function () {
         return (
             <div className="CreerPartieDiv">
-                <p className="CreerPartieLabel">Créer une partie</p>
+                <p className="CreerPartieLabel">Creer une partie</p>
                 <FormCreerPartie />
                 <p className="RejoindrePartieIndication">
                     Vous voulez{' '}
@@ -17,7 +17,7 @@ const Body = function () {
                         onClick={() => toggleIsOnJoinGame(!isOnJoinGame)}
                         style={{ cursor: 'pointer' }}
                     >
-                        rejoindre une partie déjà créée ?
+                        rejoindre une partie deja creee ?
                     </span>
                 </p>
             </div>
@@ -35,7 +35,7 @@ const Body = function () {
                         onClick={() => toggleIsOnJoinGame(!isOnJoinGame)}
                         style={{ cursor: 'pointer' }}
                     >
-                        créer une partie ?
+                        creer une partie ?
                     </span>
                 </p>
             </div>

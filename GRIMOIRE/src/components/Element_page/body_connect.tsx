@@ -9,7 +9,7 @@ const Body = function () {
         <p>Les champs de caractere suivis d’une etoile (*) sont obligatoires.</p>
         <LoginForm/>
         <p>J'ai perdu mon <Link to="/ReinitialiserMdp">mot de passe</Link></p>
-        <p>Vous n'avez pas encore un compte ? Vous pouvez en <Link to="/Register">creer en un maintenant</Link></p>
+        <p className="create_account_p">Vous n'avez pas encore un compte ? Vous pouvez en <Link to="/Register">creer en un maintenant</Link></p>
 
         <div className="leftDiceSeConnecter">
             <Dice />

@@ -81,22 +81,25 @@ export default function RegisterForm() {
     return (
         <>
             <form onSubmit={handleSubmit(onSubmit)}>
-                <TextField
-                    label="Nom d'utilisateur"
-                    Labelregister="pseudo"
-                    placeholder="Rentrez votre nom d'utilisateur"
-                    required
-                    register={register}
-                    erreur={{message: errors.pseudo?.message, visible: !!errors.pseudo}}
-                />
-                <TextField
-                    label="Adresse Mail"
-                    Labelregister="mail"
-                    placeholder="Rentrez votre Adresse Mail"
-                    required
-                    register={register}
-                    erreur={{message: errors.mail?.message, visible: !!errors.mail}}
-                />
+                <div className="infoRegister">
+                    <TextField
+                        label="Nom d'utilisateur"
+                        Labelregister="pseudo"
+                        placeholder="Rentrez votre nom d'utilisateur"
+                        required
+                        register={register}
+                        erreur={{message: errors.pseudo?.message, visible: !!errors.pseudo}}
+                    />
+                    <TextField
+                        label="Adresse Mail"
+                        Labelregister="mail"
+                        placeholder="Rentrez votre Adresse Mail"
+                        required
+                        register={register}
+                        erreur={{message: errors.mail?.message, visible: !!errors.mail}}
+                    />
+                </div>
+                
                 <div className="Container_Password">
                     <PasswordInput
                         label="Mot de passe"

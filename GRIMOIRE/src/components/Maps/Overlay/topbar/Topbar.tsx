@@ -3,7 +3,7 @@ import './topbar.css';
 import type { ComponentProps } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { EditWindowStates } from '@data/Maps/States';
+import { RightWindowStates } from '@data/Maps/States';
 
 import { Container, ContainerPart } from '@components/Common/Containers/Containers.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton.tsx';
@@ -14,7 +14,7 @@ import * as Icons from '@components/Common/SVG/index.ts';
 export type TopbarProps = {
     activeTool: string,
     isView: boolean,
-    setActiveTool(action: EditWindowStates): void,
+    setActiveTool(action: RightWindowStates): void,
     setIsView(state: boolean): void,
 }
 
@@ -63,14 +63,14 @@ export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain
                     </ContainerPart>
                     <ContainerPart direction='row'>
                         <IconButton 
-                            switched={activeTool === EditWindowStates.Cursor}
-                            onClick={() => setActiveTool(EditWindowStates.Cursor)}
+                            switched={activeTool === RightWindowStates.Cursor}
+                            onClick={() => setActiveTool(RightWindowStates.Cursor)}
                         >
                             <Icons.Cursor />
                         </IconButton>
                         <IconButton 
-                            switched={activeTool === EditWindowStates.Marker} 
-                            onClick={() => setActiveTool(EditWindowStates.Marker)}
+                            switched={activeTool === RightWindowStates.Marker} 
+                            onClick={() => setActiveTool(RightWindowStates.Marker)}
                         >
                             <Icons.Add />
                         </IconButton>

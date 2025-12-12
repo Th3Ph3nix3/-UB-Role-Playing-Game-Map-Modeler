@@ -44,9 +44,10 @@ export function Maps({ mapPath }: { mapPath: string }) {
     }, [markerDraft]);
 
     const handleRemoveMarker = useCallback(() => {
+        console.log(selectedMarkerId);
         setMarkers(prev => prev.filter(m => m.id !== selectedMarkerId));
         setSelectedMarkerId(null);
-    }, []);
+    }, [selectedMarkerId]);
 
     const updateMarker = useCallback((updatedDraft: MarkerDraftData) => {
         if (!selectedMarkerId) return;

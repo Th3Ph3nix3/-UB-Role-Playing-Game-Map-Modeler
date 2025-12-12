@@ -21,7 +21,11 @@ export function MarkerLayer({ markers, onMarkerClick }: MarkerLayerProps) {
                 position={m.position}
                 icon={createSvgIcon(
                     m.iconId,
+<<<<<<< Updated upstream
                     m.title ?? '',
+=======
+                    m.title,
+>>>>>>> Stashed changes
                     m.color,
                     [styles.icon,
                     (m.state === MarkerStates.Selected) ? styles.selected : null,

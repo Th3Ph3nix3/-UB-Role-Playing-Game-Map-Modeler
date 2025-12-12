@@ -139,7 +139,6 @@ try {
 
     // Route spéciale /api/login
     if ($resource === 'login') {
-        file_put_contents('login.log', "login hit\n", FILE_APPEND);
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             sendResponse(405, null, 'Méthode non autorisée');
@@ -258,7 +257,6 @@ try {
             // Hashage du mot de passe pour les utilisateurs
             if ($resource === 'users' && isset($data['password'])) {
                 $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
-                // FIXME: Voir pour comparer le mot de passe envoyé avec le mot de passe hashé existant lors d'une connexion
             }
 
             $new_id = $model->create($data);

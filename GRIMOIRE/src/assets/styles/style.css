@@ -8,6 +8,8 @@
 
 html {
     overflow-x: hidden;
+    height: 100%;
+    margin: 0;
 }
 
 * {

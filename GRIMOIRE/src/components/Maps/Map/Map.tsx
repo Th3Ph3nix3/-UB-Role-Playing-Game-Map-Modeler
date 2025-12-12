@@ -5,7 +5,7 @@ import { MapContainer, ImageOverlay } from 'react-leaflet';
 import * as L from 'leaflet';
 
 import { useImage } from '@hooks/useImage';
-import { ToolState } from '@data/Maps/States';
+import { RightWindowStates } from '@data/Maps/States';
 import type { MarkerData } from '@data/Maps/Types.ts';
 
 import { AddMarkerOnClick } from './AddMarkerOnClick';
@@ -14,7 +14,7 @@ import { MarkerLayer } from './MarkerLayer';
 type MapProps = {
     mapPath: string,
     markers: MarkerData[],
-    activeTool: ToolState,
+    activeTool: RightWindowStates,
     handleAddMarker(latlng: L.LatLng): void,
     onMarkerClick(m: MarkerData): void
 }
@@ -50,7 +50,7 @@ export function Map({ mapPath, markers, activeTool, handleAddMarker, onMarkerCli
                 />
 
                 <AddMarkerOnClick 
-                    enabled={activeTool === ToolState.Marker} 
+                    enabled={activeTool === RightWindowStates.Marker} 
                     onAdd={handleAddMarker} 
                 />
 

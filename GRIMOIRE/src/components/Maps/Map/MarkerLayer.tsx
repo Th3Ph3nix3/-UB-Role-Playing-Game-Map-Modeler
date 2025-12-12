@@ -1,7 +1,7 @@
 import styles from './markerLayer.module.css';
 
 import type { MarkerData } from "@data/Maps/Types";
-import { MarkerState } from '@data/Maps/States';
+import { MarkerStates } from '@data/Maps/States';
 
 import { Marker } from "react-leaflet";
 import { createSvgIcon } from "./createSvgIcon";
@@ -15,18 +15,22 @@ export function MarkerLayer({ markers, onMarkerClick }: MarkerLayerProps) {
 
     return (
         <>
-        {markers.map((m) => (
+        {markers.map(m => (
             <Marker
                 key={m.id}
                 position={m.position}
                 icon={createSvgIcon(
                     m.iconId,
+                    m.title ?? '',
                     m.color,
                     [styles.icon,
-                    (m.state === MarkerState.Selected) ? styles.selected : null,
-                    (m.state === MarkerState.Deactivated) ? styles.deactivated : null].join(' ').trim()
+                    (m.state === MarkerStates.Selected) ? styles.selected : null,
+                    (m.state === MarkerStates.Deactivated) ? styles.deactivated : null].join(' ').trim()
                 )}
-                eventHandlers={{ click: () => onMarkerClick(m) }}
+                eventHandlers={{ 
+                    click: () => onMarkerClick(m),
+                    dragend: e => m.position = e.target.getLatLng(),
+                 }}
                 draggable={m.isDraggable}
                 riseOnHover
             >

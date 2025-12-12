@@ -1,21 +1,46 @@
 .icon {
-    svg {
+    position: relative;
+    
+    > * {
         transition: all 150ms;
     }
 
-    &.selected svg {
+    > label {
+        position: absolute;
+
+        opacity: 0;
+
+        bottom: -200%;
+        left: -100%;
+
+        width: 300%;
+        height: 200%;
+
+        font-family: var(--main-font);
+        font-size: calc(var(--scale, 20px) * 0.75);
+        text-align: center;
+    }
+
+    &:hover > label {
+        opacity: 1;
+    }
+
+    &.selected > label {
+        opacity: 1;
+    }
+
+    &.selected > svg {
         transform: scale(1.5) translateY(-20%);
     }
 
-    &:hover svg {
+    &:hover > svg {
         transform: scale(1.5) translateY(-20%);
-        opacity: 1;
     }
 
     &.deactivated {
         pointer-events: none;
 
-        svg {
+        > svg {
             opacity: 0.5;
         }
     }

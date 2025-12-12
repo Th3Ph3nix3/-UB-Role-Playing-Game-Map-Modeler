@@ -1,14 +1,12 @@
-import TextField from "@components/text-field.tsx";
-import PasswordInput from "@components/passwordInput";
 
 import { useState, useEffect } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { z } from "zod";
 import { useNavigate } from "react-router-dom";
 
-import { z } from "zod";
-
+import TextField from "@components/text-field.tsx";
+import PasswordInput from "@components/passwordInput";
 import { useUserInfo } from "@components/context/UserInfoContext";
 
 const formSchema = z.object({
@@ -17,7 +15,7 @@ const formSchema = z.object({
         .min(1, "Veuillez rentrer un nom de partie valide"),
     password: z
         .string()
-        .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+        .min(1, "Le mot de passe doit contenir au moins 12 caractères"),
 })
 
 type FormData = z.infer<typeof formSchema>;
@@ -68,7 +66,8 @@ const FormCreerPartie = function () {
                     // Réinitialise le formulaire après succès
                     setSubmittedData(null);
                     setError(null);
-                    navigate('/map')
+
+                    navigate('/Maps');
                 })
                 .catch(error => {
                     console.error("Erreur:", error);

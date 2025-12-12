@@ -5,7 +5,7 @@ import type { TopbarProps } from './topbar/Topbar.tsx';
 import type { MarkerViewProps } from './windows/MarkerView/MarkerView.tsx';
 import type { MarkerEditorProps } from './windows/MarkerEditor/MarkerEditor.tsx';
 
-import { ToolState } from '@data/Maps/States.ts'
+import { RightWindowStates } from '@data/Maps/States.ts'
 
 import { Animate } from '@components/Common/Animation/Animate.tsx';
 
@@ -44,7 +44,7 @@ export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, Mark
             </Animate>
 
             <Animate
-                show={TopBarProps.activeTool === ToolState.Marker && !TopBarProps.isView}
+                show={TopBarProps.activeTool === RightWindowStates.Marker && !TopBarProps.isView}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},

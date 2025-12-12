@@ -1,10 +1,15 @@
-export enum ToolState {
+export enum RightWindowStates {
     Cursor = 'Cursor',
     Marker = 'Marker',
 }
 
-export enum MarkerState {
-    Idle = 1,
-    Selected = 2,
-    Deactivated = 3,
+export enum LeftWindowStates {
+    None = 'None',
+    Maps = 'Maps',
+}
+
+export enum MarkerStates {
+    Idle = 'Idle',
+    Selected = 'Selected',
+    Deactivated = 'Deactivated',
 }

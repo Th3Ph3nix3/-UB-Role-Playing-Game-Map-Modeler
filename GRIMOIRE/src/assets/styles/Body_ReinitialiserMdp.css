@@ -13,6 +13,66 @@
         flex-direction: column;
     }
 
+    .inputAncienMdp {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .NouveauMdpReinitialiserMdp {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+
+        margin-top: 10%;
+    }
+
+    .inputNouveauMdp {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        font-family: 'Gugi', sans-serif;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .ConfirmerNouveauMdpReinitialiserMdp {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+
+        margin-top: 10%;
+    }
+
+    .inputConfirmerNouveauMdp {
+        height: 40px;
+        font-size: 18px;
+        padding: 5px;
+
+        border: none;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border-bottom: solid 5px #403636;
+    }
+
+    .ensemble .Container_Password {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
     /* ============================ Dices ============================ */
 
     .leftDiceReinitialiserMdp {
@@ -64,7 +124,6 @@
         font-size: 24px;
 
         border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
         border-bottom: 4px solid #403636;
 
         height: 40px;

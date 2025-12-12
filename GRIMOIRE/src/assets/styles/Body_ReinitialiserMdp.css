@@ -101,7 +101,12 @@
         border-bottom: solid 5px #403636;
     }
 
-
+    .ensemble .Container_Password {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
 
     /* ============================ Dices ============================ */
 
@@ -152,7 +157,6 @@
         font-size: 24px;
 
         border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
         border-bottom: 4px solid #403636;
 
         height: 40px;

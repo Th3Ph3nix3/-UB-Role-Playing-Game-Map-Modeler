@@ -38,7 +38,7 @@ export default function ReinitialiseMdpForm() {
 
     return (
         <>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form className="ensemble" onSubmit={handleSubmit(onSubmit)}>
                 <div className="Container_Password">
                     <PasswordInput
                         label="Ancien mot de passe"

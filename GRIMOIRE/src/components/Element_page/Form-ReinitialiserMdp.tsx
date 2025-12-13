@@ -4,11 +4,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { WarningIcon } from "@phosphor-icons/react";
 
 import PasswordInput from "@components/passwordInput";
-import { Code } from "@components/code.tsx";
 
 import { z } from "zod";
 
-import { useUserInfo } from "@components/context/UserInfoContext";
+import { useUser } from "@components/context/UserInfoContext";
 
 const formSchema = z.object({
     ancienMpd: z
@@ -27,8 +26,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export default function ReinitialiseMdpForm() {
-    
-    const userinfo = useUserInfo();
+
+    const {user} = useUser();
     
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -54,7 +53,7 @@ export default function ReinitialiseMdpForm() {
                 })
             }
 
-            fetch('http://localhost/api/users/' + userinfo?.id_user, requestOptions)
+            fetch('http://localhost/api/users/' + user?.id_user, requestOptions)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`Erreur HTTP: ${response.status}`);
@@ -116,13 +115,6 @@ export default function ReinitialiseMdpForm() {
             </div>
 
             {error && <div className="error">Erreur: {error}</div>}
-            {submittedData && (
-                <div style={{ marginTop: '40px' }}>
-                    <Code label="Données du formulaire">
-                        {JSON.stringify(submittedData, null, 2)}
-                    </Code>
-                </div>
-            )}
         </>
     );
 }

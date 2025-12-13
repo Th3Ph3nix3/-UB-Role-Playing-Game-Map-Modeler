@@ -7,229 +7,209 @@
     font-size: 24px;
     height: 100vh;
     display: flex;
+}
 
-    input {
-        font-family: 'Gugi', sans-serif;
-        color: #403636;
-    }
+/* input direct dans .Parametres */
+.Parametres input {
+    font-family: 'Gugi', sans-serif;
+    color: #403636;
+}
 
-    /* ============================ Choix des options ============================ */
+/* ============================ Choix des options ============================ */
 
-    .ChoixOptionsContainer {
-        background-color: #9B8F8F;
-        width: 25vw;
-        height: 100vh;
-        margin-left: 2%;
-        border: solid 2px #403636;
+.Parametres .ChoixOptionsContainer {
+    background-color: #9B8F8F;
+    width: 25vw;
+    height: 100vh;
+    margin-left: 2%;
+    border: solid 2px #403636;
+    border-radius: 24px;
+    display: flex;
+    justify-content: center;
+}
 
-        border-radius: 24px;
+.Parametres .OptionContainer {
+    display: grid;
+    justify-content: center;
+    height: 65%;
+    padding-top: 50px;
+}
 
-        display: flex;
-        justify-content: center;
-    }
+.Parametres .changerNomUtilisateurOption button,
+.Parametres .changerMotDePasseOption button,
+.Parametres .supprimerCompteOption button {
+    background-color: #726666;
+    border: none;
+    border-radius: 8px;
+    margin: 10px;
+    width: 80%;
+    height: 65%;
+    text-align: center;
+    padding: auto;
+    font-family: 'Gugi', sans-serif;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
 
-    .OptionContainer {
-        display: grid;
-        justify-content: center;
+.Parametres .changerNomUtilisateurOption button:hover,
+.Parametres .changerMotDePasseOption button:hover,
+.Parametres .supprimerCompteOption button:hover {
+    color: #C4BABA;
+    background-color: #403636;
+}
 
-        height: 65%;
+/* ============================ Paramètre container ============================ */
 
-        padding-top: 50px;
-    }
+.Parametres .ParametreContainer {
+    width: 50vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: transparent;
+    margin-left: 5%;
+    margin-bottom: 10%;
+    margin-top: 10%;
+}
 
-    .changerNomUtilisateurOption button,
-    .changerMotDePasseOption button,
-    .supprimerCompteOption button {
-        background-color: #726666;
-        border: none;
-        border-radius: 8px;
+.Parametres .LabelWarningBoutonConfirmation {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 70%;
+    margin-left: 8px;
+    margin-top: 10px;
+}
 
-        margin: 10px;
+.Parametres .LabelWarningBoutonConfirmation b {
+    font-size: 24px;
+    color: #403636;
+}
 
-        width: 80%;
-        height: 65%;
-        text-align: center;
-        padding: auto;
+.Parametres .WarningIconBoutonConfirmation {
+    display: flex;
+    align-items: center;
+}
 
-        font-family: 'Gugi', sans-serif;
-        font-size: 20px;
+/* ============================ Dices ============================ */
 
-        cursor: pointer;
-        transition: all 0.2s ease-in-out;
-    }
+.Parametres .leftDiceParametres {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width: 75%;
+    height: auto;
+    left: 0;
+    top: 50%;
+    transform: translateX(-41%) translateY(-40%);
+    transition: all 0.5s ease;
+    filter: blur(10px);
+}
 
-    .changerNomUtilisateurOption button:hover,
-    .changerMotDePasseOption button:hover,
-    .supprimerCompteOption button:hover {
-        color: #C4BABA;
-        background-color: #403636;
-    }
+.Parametres .rightDiceParametres {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width: 75%;
+    height: auto;
+    right: 0;
+    top: 50%;
+    transform: translateX(69%) translateY(-35%);
+    transition: all 0.5s ease;
+}
 
-    /* ============================ Paramètre container ============================ */
-    .ParametreContainer {
-        width: 50vw;
+/* ============================ Form ============================ */
 
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+.Parametres form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 70px;
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+    color: #403636;
+}
 
-        position: relative;
+.Parametres form input {
+    background: #9B8F8F;
+    color: #403636;
+    resize: none;
+    border: none;
+    font-family: 'Gugi', sans-serif;
+    font-size: 24px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom: 4px solid #403636;
+    height: 40px;
+    width: 500px;
+    max-width: 800px;
+    padding: 10px;
+    z-index: 100;
+    margin-bottom: 60px;
+}
 
-        background: transparent;
+.Parametres form input:focus {
+    border-color: #403636;
+    outline: none;
+    background-color: #9B8F8F;
+    border: 2px solid;
+    border-bottom: 4px solid;
+}
 
-        margin-left: 5%;
-        margin-bottom: 10%;
-    }
+.Parametres form input::placeholder {
+    font-family: 'Gugi', sans-serif;
+    font-size: 12px;
+}
 
-    .LabelWarningBoutonConfirmation {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        width: 70%;
-        margin-left: 8px;
-        margin-top: 10px;
-    }
+.Parametres form button.Validation {
+    align-self: center;
+    width: 180px;
+    height: 40px;
+    font-family: 'Gugi', sans-serif;
+    font-size: 18px;
+    background-color: #403636;
+    color: #C4BABA;
+    border-radius: 16px;
+}
 
-    .LabelWarningBoutonConfirmation b {
-        font-size: 24px;
-        color: #403636;
-    }
+.Parametres form button.Validation:hover {
+    background-color: #9B8F8F;
+    color: #403636;
+    border-color: #403636;
+    border: 2px solid;
+    transition: all 0.4s ease;
+}
 
-    .WarningIconBoutonConfirmation {
-        display: flex;
-        align-items: center;
-    }
+.Parametres .Password {
+    display: flex;
+    width: 500px;
+}
 
-    /* ============================ Dices ============================ */
+.Parametres .Password input {
+    border-top-right-radius: 0px;
+}
 
-    .leftDiceParametres {
-        opacity: 1;
-        stroke: #403636;
-        position: absolute;
-        width: 75%;
-        height: auto;
-        left: 0;
-        top: 50%;
-        transform: translateX(-41%) translateY(-40%);
-        transition: all 0.5s ease;
+.Parametres .Password button {
+    height: 40px;
+    width: 70px;
+    border-top-right-radius: 16px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+    background-color: #403636;
+    transition: all 0.4s ease;
+}
 
-        filter: blur(10px);
-    }
+.Parametres .Password button svg {
+    margin: auto;
+    fill: #C4BABA;
+    height: 25px;
+    width: auto;
+}
 
-    .rightDiceParametres {
-        opacity: 1;
-        stroke: #403636;
-        position: absolute;
-        width: 75%;
-        height: auto;
-        right: 0;
-        top: 50%;
-        transform: translateX(69%) translateY(-35%);
-        transition: all 0.5s ease;
-    }
-
-    /* ============================ Form ============================ */
-
-    form {
-        display: flex;
-        flex-direction: column;
-        margin-top: 70px;
-        font-family: 'Gugi', sans-serif;
-        font-size: 24px;
-        color: #403636;
-    }
-
-    form input {
-        background: #9B8F8F;
-        color: #403636;
-        resize: none;
-        border: none;
-        font-family: 'Gugi', sans-serif;
-        font-size: 24px;
-
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
-        border-bottom: 4px solid #403636;
-
-        height: 40px;
-        width: 500px;
-        max-width: 800px;
-
-        padding: 10px;
-        z-index: 100;
-        margin-bottom: 60px;
-    }
-
-    form input:focus {
-        border-color: #403636;
-        outline: none;
-        background-color: #9B8F8F;
-        border: 2px solid;
-        border-bottom: 4px solid;
-    }
-
-    form input::placeholder {
-        font-family: 'Gugi', sans-serif;
-        font-size: 12px;
-    }
-
-    form button.Validation {
-        align-self: center;
-        width: 180px;
-        height: 40px;
-
-        font-family: 'Gugi', sans-serif;
-        font-size: 18px;
-
-        background-color: #403636;
-        color: #C4BABA;
-
-        border-radius: 16px;
-    }
-
-    form button.Validation:hover {
-        background-color: #9B8F8F;
-        color: #403636;
-        border-color: #403636;
-        border: 2px solid;
-        transition: all 0.4s ease;
-    }
-
-    .Password {
-        display: flex;
-        width: 500px;
-    }
-
-    .Password input {
-        border-top-right-radius: 0px;
-    }
-
-    .Password button {
-        height: 40px;
-        width: 70px;
-
-        border-top-right-radius: 16px;
-        border-top-left-radius: 0px;
-        border-bottom-left-radius: 0px;
-        border-bottom-right-radius: 0px;
-
-        background-color: #403636;
-
-        transition: all 0.4s ease;
-    }
-
-    .Password button svg {
-        margin: auto;
-        fill: #C4BABA;
-
-        height: 25px;
-        width: auto;
-    }
-
-    .Password button:hover {
-        background-color: #2b2424;
-        box-shadow: inset 0 4px 8px #1a151580;
-        transform: scale(0.98);
-    }
+.Parametres .Password button:hover {
+    background-color: #2b2424;
+    box-shadow: inset 0 4px 8px #1a151580;
+    transform: scale(0.98);
 }

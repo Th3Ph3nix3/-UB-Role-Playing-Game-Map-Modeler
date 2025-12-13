@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 import TextField from "@components/text-field.tsx";
 import PasswordInput from "@components/passwordInput";
-import { useUserInfo } from "@components/context/UserInfoContext";
+import { useUser } from "@components/context/UserInfoContext";
 
 const formSchema = z.object({
     GameName: z
@@ -22,9 +22,9 @@ type FormData = z.infer<typeof formSchema>;
 
 const FormCreerPartie = function () {
 
-    const navigate = useNavigate();
+    const {user} = useUser();
 
-    const userinfo = useUserInfo();
+    const navigate = useNavigate();
 
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -47,10 +47,10 @@ const FormCreerPartie = function () {
                     'Content-Type': 'application/json', // Ajoute le header
                 },
                 body: JSON.stringify({
-                    id_mj: userinfo?.id_user,
+                    id_mj: user?.id_user,
                     game_name: submittedData.GameName, // Attention: "subjects" selon ta DB
                     password: submittedData.password,
-                    log: null
+                    log: 'cacoucacou'
                 })
             };
 

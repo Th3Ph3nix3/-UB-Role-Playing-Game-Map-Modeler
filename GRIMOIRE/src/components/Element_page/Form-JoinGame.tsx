@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { useNavigate } from "react-router-dom";
+
 import TextField from "@components/text-field.tsx";
 import PasswordInput from "@components/passwordInput";
 
@@ -19,6 +21,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const FormJoinGame = function () {
+
+    const navigate = useNavigate();
 
     const partieRecente1 = "partie1";
     const partieRecente2 = "partie2";
@@ -48,14 +52,9 @@ const FormJoinGame = function () {
                 method: 'GET', // Utilise POST au lieu de PUT
                 headers: {
                     'Content-Type': 'application/json', // Ajoute le header
-                },
-                body: JSON.stringify({
-                    id_game: submittedData.idpartie,
-                    password: submittedData.password
-                })
+                }
             };
-
-            fetch('http://localhost/api/games', requestOptions)
+            fetch('http://localhost/api/games/' + submittedData.idpartie, requestOptions)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`Erreur HTTP: ${response.status}`);
@@ -63,10 +62,16 @@ const FormJoinGame = function () {
                     return response.json();
                 })
                 .then(data => {
-                    console.log("Succès:", data);
-                    // Réinitialise le formulaire après succès
-                    setSubmittedData(null);
-                    setError(null);
+                    if(submittedData.password ==  data.data.password)
+                    {
+                        setSubmittedData(null);
+                        setError(null);
+                        navigate('/maps');
+                    }
+                    else
+                    {
+                        throw new Error(`Le mot de passe n'est pas correcte`);
+                    }
                 })
                 .catch(error => {
                     console.error("Erreur:", error);

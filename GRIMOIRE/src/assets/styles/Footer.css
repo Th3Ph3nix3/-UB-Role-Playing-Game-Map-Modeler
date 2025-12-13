@@ -22,6 +22,7 @@ footer .element_footer {
     justify-content: space-between;
     align-items: center;
     padding-top: 2%;
+    padding-bottom: 2%;
 }
 
 footer ul {
@@ -64,11 +65,11 @@ footer .reseau {
 
 footer .gauche {
     width: 25%;
-    padding-left: 10%;
+    padding-left: 2%;
 }
 
 footer .droite {
-    padding-right: 10%;
+    padding-right: 4%;
 }
 
 footer .centre {

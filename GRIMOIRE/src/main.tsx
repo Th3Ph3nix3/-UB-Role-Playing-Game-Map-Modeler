@@ -15,7 +15,7 @@ import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
 
-import { UserInfoProvider } from '@components/context/UserInfoContext';
+import { UserProvider } from '@components/context/UserInfoContext';
 import FormJoinGame from '@components/Element_page/Form-JoinGame';
 import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
 
@@ -64,8 +64,8 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <UserInfoProvider>
+    <UserProvider>
       <RouterProvider router={router} />
-    </UserInfoProvider>
+    </UserProvider>
   </StrictMode>
 );

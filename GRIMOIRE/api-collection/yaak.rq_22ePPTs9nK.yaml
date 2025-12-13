@@ -1,0 +1,18 @@
+type: http_request
+model: http_request
+id: rq_22ePPTs9nK
+createdAt: 2025-12-12T13:47:36.813447600
+updatedAt: 2025-12-12T13:47:53.064044700
+workspaceId: wk_p3jbod6jok
+folderId: null
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: ''
+sortPriority: 3000.0
+url: ${[ BASE_URL ]}/
+urlParameters: []

@@ -2,8 +2,8 @@
 
 :root {
     height: 100vh;
-
     --scale: min(20px, 2.5dvw);
+    background-color: #C4BABA;
 }
 
 html {

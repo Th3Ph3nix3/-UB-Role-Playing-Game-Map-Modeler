@@ -169,25 +169,6 @@ try {
 
         if (password_verify($password, $user['password'])) {
 
-            $displayName = $user['username'];
-            $mail = $user['mail'];
-            $id_user = $user['id_user'];
-
-            $cookieValue = $displayName . '|' . $mail . '|' . $id_user;
-
-            setcookie(
-                "user_info",
-                $cookieValue,
-                [
-                    "expires" => time() + 7 * 24 * 60 * 60, // 7 jours
-                    "path" => "/",
-                    "domain" => "",        // adapte si besoin
-                    "secure" => false,     // true si HTTPS
-                    "httponly" => false,     // <-- lisible par JS (PAS httpOnly)
-                    "samesite" => "Lax",
-                ]
-            );
-
             sendResponse(200, [
                 'id_user' => $user['id_user'],
                 'username' => $user['username']

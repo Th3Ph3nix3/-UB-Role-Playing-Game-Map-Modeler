@@ -1,22 +1,32 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { getUserInfoFromCookie } from "@components/utils/cookies";
+export type UserInfo = {
+  pseudo: string;
+  mail: string;
+  id_user: number;
+} | null;
 
-export type UserInfo = { pseudo: string; mail: string; id_user: number } | null;
+import { createContext, useContext, useState, type ReactNode } from "react";
 
-const UserInfoContext = createContext<UserInfo>(null);
+type UserContextValue = {
+  user: UserInfo;
+  setUser: (user: UserInfo) => void;
+};
 
-export const UserInfoProvider = ({ children }: { children: React.ReactNode }) => {
-  const [userInfo, setUserInfo] = useState<UserInfo>(null);
+const UserContext = createContext<UserContextValue | undefined>(undefined);
 
-  useEffect(() => {
-    setUserInfo(getUserInfoFromCookie());
-  }, []);
+export const UserProvider = ({ children }: { children: ReactNode }) => {
+  const [user, setUser] = useState<UserInfo>(null);
 
   return (
-    <UserInfoContext.Provider value={userInfo}>
+    <UserContext.Provider value={{ user, setUser }}>
       {children}
-    </UserInfoContext.Provider>
+    </UserContext.Provider>
   );
 };
 
-export const useUserInfo = () => useContext(UserInfoContext);
+export const useUser = () => {
+  const ctx = useContext(UserContext);
+  if (!ctx) {
+    throw new Error("useUser must be used within a UserProvider");
+  }
+  return ctx;
+};

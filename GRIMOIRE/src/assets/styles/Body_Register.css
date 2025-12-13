@@ -165,7 +165,7 @@ main {
         height: auto;
         left: 0;
         top: 50%;
-        transform: translateX(-33%) translateY(-52%);
+        transform: translateX(-47%) translateY(-40%);
         transition: all 0.5s ease;
         pointer-events: none;
     }
@@ -178,7 +178,7 @@ main {
         height: auto;
         right: 0;
         top: 50%;
-        transform: translateX(70%) translateY(-30%);
+        transform: translateX(80%) translateY(-20%);
         transition: all 0.5s ease;
         pointer-events: none;
     }
@@ -192,6 +192,10 @@ main {
     .rightDiceSeConnecter svg {
         width: 60%;
         height: auto;
+    }
+
+    .ReinitialiserMdp{
+        margin-bottom: 15vh;
     }
 
 }

@@ -9,6 +9,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import TextField from "@components/text-field";
 import PasswordInput from "@components/passwordInput";
 
+import { useUser } from "@components/context/UserInfoContext";
+
 const formSchema = z.object({
     AdresseMail: z
         .email("Veuillez rentrer un mail valide")
@@ -21,6 +23,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const LoginForm = function () {
+
+    const { setUser } = useUser();
 
     const navigate = useNavigate();
 
@@ -58,7 +62,18 @@ const LoginForm = function () {
                 })
                 .then(data => {
                     console.log("Succès:", data);
-                    // Réinitialise le formulaire après succès
+
+                    const { id_user, username } = data.data as {
+                        id_user: number;
+                        username: string;
+                    };
+
+                    setUser({
+                        id_user: id_user,
+                        pseudo: username,
+                        mail: submittedData.AdresseMail,
+                    });
+
                     setSubmittedData(null);
                     setError(null);
                     navigate('/lobby')

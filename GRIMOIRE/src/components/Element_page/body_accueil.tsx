@@ -8,7 +8,7 @@ const Body = function () {
         <h2 className='Titre'>Accueil</h2>
         <h3 className='Sous-Titre'>Voici l'histoire de notre univers</h3>
         <section className="HistoireAccueil">
-            <p>On raconte qu’autrefois, au coeur des Royaumes Oublies, existait un livre aux pages sans fin : le Grimoire.
+            <p>On raconte qu’autrefois, au coeur des Royaumes Oubliés, existait un livre aux pages sans fin : le Grimoire.
                 Ni simple manuscrit, ni banal artefact, il conservait les souvenirs des terres explorees par des milliers d’aventuriers.</p>
 
             <p>Ceux qui l’ouvraient decouvraient des cites mouvantes, des provinces inconnues, des forets magiques ou maudites…

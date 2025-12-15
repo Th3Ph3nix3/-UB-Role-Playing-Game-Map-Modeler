@@ -1,6 +1,8 @@
 .Titre,
 .Sous-Titre {
     margin-top: 2%;
+    font-family: 'Texturina';
+    font-size: 32px;
 }
 .HistoireAccueil {
     display: flex;
@@ -17,9 +19,9 @@
 .HistoireAccueil p,
 .HistoireAccueil ul {
   text-indent: 1.5em;
-  font-size: 18px;
+  font-size: 22px;
   margin-bottom: -0.5em;
-  font-family: 'Gugi';
+  font-family: 'Texturina';
 }
 
 .HistoireAccueil p:first-child {

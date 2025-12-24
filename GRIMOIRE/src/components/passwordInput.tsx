@@ -29,6 +29,7 @@ const PasswordInput = function ({ label, register, required, initialValue, place
                     MozTextSecurity: Visible ? "none" : "disc",
                 } as React.CSSProperties}
                 {...register(Labelregister)}
+                autoComplete="off"
             />
             <button type="button" onClick={() => setVisible(!Visible)}>{Visible ? <EyeIcon /> : <EyeClosedIcon />}</button>
         </div>

@@ -16,7 +16,7 @@ function afficherPage(nomPage: string) {
         case "boutonSupprimerCompte":
             return <SupprimerCompte />;
         default:
-            return <ChangerNomUtilisateur />; // page par défaut c'est la premiere page dans l'ordre des onglets
+            return <ChangerNomUtilisateur />; // page par défaut au moment de l'affichage
     }
 }
 

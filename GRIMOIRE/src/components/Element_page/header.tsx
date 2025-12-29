@@ -19,7 +19,7 @@ const Header = function () {
                             <Link to="/">
                                 <Icons.Logo />   
                             </Link>
-                            <p>Tous les chemins menent aux JDR</p>
+                            <p>Tous les chemins mènent aux JDR</p>
                         </div>
 
                         <ul className="menu-droite">
@@ -34,7 +34,7 @@ const Header = function () {
                                         </a>
                                         <ul>
                                             <li><Link to="/Connect">Se connecter</Link></li>
-                                            <li><Link to="/Parametres">Parametre</Link></li>
+                                            <li><Link to="/Parametres">Paramètres</Link></li>
                                         </ul>
                                     </li>
                                 </ul>

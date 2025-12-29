@@ -32,11 +32,11 @@ const Body = function () {
                 <li>des cartes interactives pensées pour les campagnes de JDR,</li>
                 <li>des lieux attendant d’être parcourus,</li>
                 <li>des secrets sur le point d’être révélés,</li>
-                <li>des quetes prêtes à être vécues.</li>
+                <li>des quêtes prêtes à être vécues.</li>
 
             </ul>
-            <p>Chaque joueur peut enrichir ses pages, imaginer de nouvelles regions, raconter ses affrontements
-                et laisser une marque que d’autres decouvriront a leur tour.
+            <p>Chaque joueur peut enrichir ses pages, imaginer de nouvelles régions, raconter ses affrontements
+                et laisser une marque que d’autres découvriront à leur tour.
             </p>
         </section>
         <div className="leftDiceAccueil">

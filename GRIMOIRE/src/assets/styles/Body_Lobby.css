@@ -40,11 +40,10 @@
     /* =========================== STYLES GENERAUX =========================== */
     .PartiesRecentesButton {
         background: transparent;
-        border: 2px solid #403636;
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
 
-        border-bottom: 8px solid #403636;
+        border-top-right-radius: 16px;
+        border-bottom: 4px solid #403636;
+        border-left: 2px solid #403636;
 
         display: flex;
         justify-content: center;
@@ -57,7 +56,12 @@
         font-size: 24px;
 
         z-index: 110;
-        /* juste au dessus des textearea */
+
+        /* espacement prenant la taille de la police pour le label du textinput */
+        margin-top: 30px;
+
+        background-color: #9b8f8f;
+        
     }
 
     .PartiesRecentesButton:active {
@@ -147,6 +151,19 @@
 
     /* =========================== REJOINDRE UNE PARTIE =========================== */
 
+    .TextFieldIdPartie {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .InputWithHistory {
+        display: flex;
+        align-items: stretch;
+        width: 500px;
+        max-width: 800px;
+    }
+
     .BodyRejoindrePartie {
 
         display: flex;
@@ -182,13 +199,21 @@
         margin-top: 5%;
     }
 
+    /* ============================ Historique ============================ */
+
+    .PartiesRecentesButton {
+        position: relative;
+        right: 0;
+
+        height: 40px;
+    }
+
     .PartiesRecentesButton.open {
         border-radius: 0;
     }
 
     .PartiesRecentesMenu {
-        position: absolute;
-        bottom: 100%;
+        position: relative;
         background: #9B8F8F;
         padding: 10px;
 
@@ -282,16 +307,14 @@
         font-size: 24px;
 
         border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
         border-bottom: 4px solid #403636;
 
         height: 40px;
-        width: 500px;
+        width: 100%;
         max-width: 800px;
 
         padding: 10px;
         z-index: 100;
-        margin-bottom: 60px;
     }
 
     form input:focus {

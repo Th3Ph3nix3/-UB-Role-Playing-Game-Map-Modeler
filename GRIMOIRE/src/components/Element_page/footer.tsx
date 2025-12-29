@@ -8,7 +8,7 @@ const Footer = function () {
 
             <div className="gauche">
                 <a href="https://creativecommons.org/" target="_blank" rel="noopener noreferrer">Grimoire  © 2025</a>
-                <p>Par Hugo Linard, Remi Rees, Teo Latacz et Noa Chenel</p>
+                <p>Par Hugo Linard, Rémi Rees, Téo Latacz et Noa Chenel</p>
             </div>
 
             <div className="centre">

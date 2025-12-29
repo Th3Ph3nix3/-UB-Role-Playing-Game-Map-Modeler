@@ -62,14 +62,12 @@ const FormJoinGame = function () {
                     return response.json();
                 })
                 .then(data => {
-                    if(submittedData.password ==  data.data.password)
-                    {
+                    if (submittedData.password == data.data.password) {
                         setSubmittedData(null);
                         setError(null);
                         navigate('/maps');
                     }
-                    else
-                    {
+                    else {
                         throw new Error(`Le mot de passe n'est pas correcte`);
                     }
                 })
@@ -84,30 +82,34 @@ const FormJoinGame = function () {
         <div className="BodyRejoindrePartie">
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className="TextFieldIdPartie">
-                    <TextField
-                        label="Identifiant de partie"
-                        Labelregister="idpartie"
-                        placeholder="Rentrer l'identifiant de Partie"
-                        required
-                        register={register}
-                        erreur={{ message: errors.idpartie?.message, visible: !!errors.idpartie }}
-                    />
+                    <div className="InputWithHistory">
+                        <TextField
+                            label="Identifiant de partie"
+                            Labelregister="idpartie"
+                            placeholder="Rentrer l'identifiant de Partie"
+                            required
+                            register={register}
+                            erreur={{ message: errors.idpartie?.message, visible: !!errors.idpartie }}
+                        />
 
-                    {/* <button
-                        className={`PartiesRecentesButton ${isOpen ? "open" : ""}`}
-                        onClick={() => setIsOpen(!isOpen)}
-                        type="button"
-                    >
-                        {isOpen ? "Selectionnez" : "Historique"}
-                    </button> */}
+                        <button
+                            className={`PartiesRecentesButton ${isOpen ? "open" : ""}`}
+                            onClick={() => setIsOpen(!isOpen)}
+                            type="button"
+                        >
+                            Historique
+                        </button>
+                    </div>
 
+                    <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
+                        <p onClick={recentePartieChoisie}>{partieRecente1}</p>
+                        <p onClick={recentePartieChoisie}>{partieRecente2}</p>
+                        <p onClick={recentePartieChoisie}>{partieRecente3}</p>
+                    </div>
                 </div>
 
-                <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
-                    <p onClick={() => recentePartieChoisie()}>{partieRecente1}</p>
-                    <p onClick={() => recentePartieChoisie()}>{partieRecente2}</p>
-                    <p onClick={() => recentePartieChoisie()}>{partieRecente3}</p>
-                </div>
+
+
                 <PasswordInput
                     label="Mot de passe de la partie"
                     Labelregister="password"

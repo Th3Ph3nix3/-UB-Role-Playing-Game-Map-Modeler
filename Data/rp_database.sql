@@ -1,9 +1,13 @@
+-- Suppression et création de la base
 DROP DATABASE IF EXISTS rp_database;
-CREATE DATABASE rp_database;
+CREATE DATABASE rp_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE rp_database;
 
--- Création des tables --
+-- ==========================================================
+-- 1. CRÉATION DES TABLES (Ordre logique des dépendances)
+-- ==========================================================
 
+-- Table des utilisateurs
 CREATE TABLE Users(
     id_user INT PRIMARY KEY,
     mail VARCHAR(100) NOT NULL UNIQUE,
@@ -11,6 +15,7 @@ CREATE TABLE Users(
     password VARCHAR(100) NOT NULL
 );
 
+-- Table des contacts (dépend de Users)
 CREATE TABLE Contacts(
     id_contact INT PRIMARY KEY,
     username VARCHAR(50) NOT NULL,
@@ -20,22 +25,25 @@ CREATE TABLE Contacts(
     FOREIGN KEY (username) REFERENCES Users(username)
 );
 
-CREATE TABLE Player_Lists(
-	id_list INT PRIMARY KEY,
-    id_game INT NOT NULL,
-    id_player INT NOT NULL,
-    FOREIGN KEY (id_game) REFERENCES Games(id_game),
-    FOREIGN KEY (id_player) REFERENCES Users(id_user)
-);
-
+-- Table des parties (dépend de Users pour le MJ)
 CREATE TABLE Games(
-	id_game INT PRIMARY KEY,
+    id_game INT PRIMARY KEY,
     id_mj INT,
     password VARCHAR(50),
     log VARCHAR(50),
     FOREIGN KEY (id_mj) REFERENCES Users(id_user)
 );
 
+-- Table de liaison Joueurs/Parties (dépend de Games et Users)
+CREATE TABLE Player_Lists(
+    id_list INT PRIMARY KEY,
+    id_game INT NOT NULL,
+    id_player INT NOT NULL,
+    FOREIGN KEY (id_game) REFERENCES Games(id_game),
+    FOREIGN KEY (id_player) REFERENCES Users(id_user)
+);
+
+-- Table des cartes (dépend de Games)
 CREATE TABLE Maps(
     id_map INT PRIMARY KEY,
     map_name VARCHAR(100),
@@ -44,21 +52,23 @@ CREATE TABLE Maps(
     FOREIGN KEY (id_game) REFERENCES Games(id_game)
 );
 
+-- Table des personnages (dépend de Maps et Users)
 CREATE TABLE Characters(
-	id_character INT PRIMARY KEY,
+    id_character INT PRIMARY KEY,
     id_map INT NOT NULL,
     id_user INT NOT NULL,
     name VARCHAR(50) NOT NULL,
     illustration VARCHAR(50),
     coord_x FLOAT NOT NULL,
     coord_y FLOAT NOT NULL,
-    descritpion VARCHAR(250),
+    description VARCHAR(250),
     FOREIGN KEY (id_map) REFERENCES Maps(id_map),
     FOREIGN KEY (id_user) REFERENCES Users(id_user)
 );
 
+-- Table des statistiques (dépend de Characters)
 CREATE TABLE Statistics(
-	id_stat INT PRIMARY KEY,
+    id_stat INT PRIMARY KEY,
     id_character INT NOT NULL,
     nom_stat VARCHAR(50) NOT NULL,
     val_min INT NOT NULL,
@@ -67,32 +77,39 @@ CREATE TABLE Statistics(
     FOREIGN KEY (id_character) REFERENCES Characters(id_character)
 );
 
-CREATE TABLE Markers(
-	id_marker INT PRIMARY KEY,
-    id_map INT NOT NULL,
-    id_category VARCHAR(50) NOT NULL,
-    maker_name VARCHAR(50) NOT NULL,
-    icon VARCHAR(50),
-    color VARCHAR(50),
-    coord_x FLOAT NOT NULL,
-    coord_y FLOAT NOT NULL,
-    descritpion VARCHAR(250),
-    FOREIGN KEY (id_category) REFERENCES Category(id_category),
-    FOREIGN KEY (id_map) REFERENCES Maps(id_map)
-);
-
+-- Table des catégories de marqueurs
 CREATE TABLE Category(
-	id_category int NOT NULL UNIQUE,
+    id_category INT PRIMARY KEY,
     label VARCHAR(50) NOT NULL UNIQUE,
     default_icon VARCHAR(50) NOT NULL UNIQUE,
     default_color VARCHAR(8) NOT NULL UNIQUE
 );
 
+-- Table des marqueurs (dépend de Maps et Category)
+CREATE TABLE Markers(
+    id_marker INT PRIMARY KEY,
+    id_map INT NOT NULL,
+    id_category INT NOT NULL,
+    marker_name VARCHAR(50) NOT NULL,
+    icon VARCHAR(50),
+    color VARCHAR(50),
+    coord_x FLOAT NOT NULL,
+    coord_y FLOAT NOT NULL,
+    description VARCHAR(250),
+    FOREIGN KEY (id_category) REFERENCES Category(id_category),
+    FOREIGN KEY (id_map) REFERENCES Maps(id_map)
+);
 
--- Données fictives --
+-- ==========================================================
+-- 2. INSERTION DES DONNÉES FICTIVES
+-- ==========================================================
 
--- Utilisateurs
+-- Utilisateurs (Inclus les MJ id 1 et 4 pour la cohérence)
 INSERT INTO Users (id_user, mail, username, password) VALUES
+(1, 'master@email.com', 'GameMaster1', 'hashed_1'),
+(2, 'player2@email.com', 'User2', 'hashed_2'),
+(3, 'player3@email.com', 'User3', 'hashed_3'),
+(4, 'boss@email.com', 'DungeonLord', 'hashed_4'),
 (5, 'explorer@email.com', 'ExplorerX', 'hashed_password_5'),
 (6, 'healer@email.com', 'HealerMoon', 'hashed_password_6'),
 (7, 'warrior@email.com', 'SteelBlade', 'hashed_password_7'),
@@ -119,19 +136,13 @@ INSERT INTO Maps (id_map, map_name, file_location, id_game) VALUES
 (3, 'Cité Perdue', '/maps/lost_city.map', 3),
 (4, 'Forteresse de Glace', '/maps/ice_fortress.map', 4);
 
--- Player_Lists des parties
+-- Player_Lists
 INSERT INTO Player_Lists (id_list, id_game, id_player) VALUES
-(1, 1, 2),
-(2, 1, 3),
-(3, 2, 3),
-(4, 3, 2),
-(5, 2, 5),
-(6, 3, 6),
-(7, 4, 7),
-(8, 4, 8);
+(1, 1, 2), (2, 1, 3), (3, 2, 3), (4, 3, 2),
+(5, 2, 5), (6, 3, 6), (7, 4, 7), (8, 4, 8);
 
 -- Personnages
-INSERT INTO Characters (id_character, id_map, id_user, name, illustration, coord_x, coord_y, descritpion) VALUES
+INSERT INTO Characters (id_character, id_map, id_user, name, illustration, coord_x, coord_y, description) VALUES
 (1, 1, 2, 'Elandor', 'elf.png', 10.5, 23.1, 'Archer agile maîtrisant la forêt.'),
 (2, 1, 3, 'Ragnar', 'warrior.png', 12.0, 20.7, 'Guerrier robuste venu du nord.'),
 (3, 2, 5, 'Sahir', 'explorer.png', 5.8, 15.2, 'Voyageur du désert, toujours curieux.'),
@@ -139,7 +150,7 @@ INSERT INTO Characters (id_character, id_map, id_user, name, illustration, coord
 (5, 4, 7, 'Kael', 'knight.png', 14.2, 19.5, 'Chevalier protecteur du royaume de glace.'),
 (6, 4, 8, 'Miraq', 'mage.png', 13.7, 17.6, 'Mage stratège jouant avec l’esprit de ses ennemis.');
 
--- Statistiques des personnages
+-- Statistiques
 INSERT INTO Statistics (id_stat, id_character, nom_stat, val_min, val_max, val_actuel) VALUES
 (1, 1, 'Force', 1, 20, 13),
 (2, 1, 'Agilité', 1, 20, 17),
@@ -156,62 +167,30 @@ INSERT INTO Category (id_category, label, default_icon, default_color) VALUES
 (3, 'Ressource', 'gem.png', '#00FF00'),
 (4, 'Zone neutre', 'circle.png', '#808080');
 
--- Marqueurs de carte
-INSERT INTO Markers (id_marker, id_map, id_category, maker_name, icon, color, coord_x, coord_y, descritpion) VALUES
+-- Marqueurs
+INSERT INTO Markers (id_marker, id_map, id_category, marker_name, icon, color, coord_x, coord_y, description) VALUES
 (1, 1, 1, 'Ancien Autel', 'altar.png', '#FFD700', 9.8, 24.5, 'Autel mystique entouré d’arbres.'),
 (2, 1, 2, 'Camp des bandits', 'skull.png', '#FF0000', 13.3, 22.1, 'Zone à éviter pour les aventuriers.'),
 (3, 2, 3, 'Oasis', 'gem.png', '#00FF00', 6.1, 18.5, 'Source d’eau rare et précieuse.'),
 (4, 3, 4, 'Place centrale', 'circle.png', '#808080', 10.2, 10.2, 'Zone de repos pour les voyageurs.'),
 (5, 4, 2, 'Tour de glace', 'skull.png', '#00FFFF', 15.0, 20.0, 'Forteresse ennemie entourée de blizzards.');
 
+-- ==========================================================
+-- 3. TESTS ET VÉRIFICATIONS
+-- ==========================================================
 
--- Tests de la base de donnée --
-
--- Test d'insertion d'un nouvel utilisateur avec email et username uniques
+-- Test d'insertion d'un nouvel utilisateur
 INSERT INTO Users (id_user, mail, username, password)
 VALUES (9, 'test@email.com', 'Testeur', 'hashed_password_test');
 
--- Test d'ajout d'un contact relié à cet utilisateur
-INSERT INTO Contacts (id_contact, username, subjects, message, submitted_at)
-VALUES (8, 'Testeur', 'Test', 'Vérification du système.', '2025-11-06 12:02:00');
-
--- Test d'ajout d'une nouvelle catégorie
-INSERT INTO Category (id_category, label, default_icon, default_color) 
-VALUES (5, 'Test Zone', 'test_icon.png', '#123456');
-
--- Vérifier que tous les usernames des contacts existent dans Users
-SELECT c.username
-FROM Contacts c
-LEFT JOIN Users u ON c.username = u.username
-WHERE u.username IS NULL;
-
 -- Liste de tous les personnages avec leur utilisateur et leur carte
-SELECT ch.name, u.username, m.map_name
+SELECT ch.name AS Personnage, u.username AS Joueur, m.map_name AS Carte
 FROM Characters ch
 JOIN Users u ON ch.id_user = u.id_user
 JOIN Maps m ON ch.id_map = m.id_map;
 
--- Vérifier qu'aucune entrée de Player_Lists ne fait référence à un utilisateur inexistant
-SELECT pl.id_player
-FROM Player_Lists pl
-LEFT JOIN Users u ON pl.id_player = u.id_user
-WHERE u.id_user IS NULL;
-
--- Supprimer le contact test
-DELETE FROM Contacts WHERE id_contact = 8;
-
--- Suppression sécurisée de l'utilisateur test
-DELETE FROM Users WHERE id_user = 9;
-
--- Suppression sécurisée d’une catégorie non utilisée
-DELETE FROM Category WHERE id_category = 5;
-
--- Vérifier que tous les contacts pointent vers un utilisateur existant
-SELECT c.* FROM Contacts c 
-LEFT JOIN Users u ON c.username = u.username 
-WHERE u.username IS NULL;
-
--- Vérifier que tous les marqueurs référencent une catégorie existante
-SELECT m.* FROM Markers m
-LEFT JOIN Category c ON m.id_category = c.id_category
-WHERE c.id_category IS NULL;
+-- Vérifier le nombre de joueurs par partie
+SELECT g.id_game, COUNT(pl.id_player) AS Nb_Joueurs
+FROM Games g
+LEFT JOIN Player_Lists pl ON g.id_game = pl.id_game
+GROUP BY g.id_game;

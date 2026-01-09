@@ -22,7 +22,7 @@ type FormData = z.infer<typeof formSchema>;
 
 const FormCreerPartie = function () {
 
-    const {user} = useUser();
+    const { user } = useUser();
 
     const navigate = useNavigate();
 
@@ -77,30 +77,32 @@ const FormCreerPartie = function () {
     }, [submittedData]); // Se déclenche quand submittedData change
 
     return <>
-    <div className="BodyCreerPartie">
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <TextField
-                label="Nom de la partie"
-                Labelregister="GameName"
-                placeholder="Rentrez le nom de votre partie"
-                required
-                register={register}
-                erreur={{ message: errors.GameName?.message, visible: !!errors.GameName }}
-            />
+        <div className="BodyCreerPartie">
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div className="InputGameName">
+                    <TextField
+                        label="Nom de la partie"
+                        Labelregister="GameName"
+                        placeholder="Rentrez le nom de votre partie"
+                        required
+                        register={register}
+                        erreur={{ message: errors.GameName?.message, visible: !!errors.GameName }}
+                    />
+                </div>
 
-            <PasswordInput
-                label="Mot de passe de la partie"
-                Labelregister="password"
-                placeholder="Rentrez le mot de passe pour votre partie"
-                required
-                register={register}
-                erreur={{ message: errors.password?.message, visible: !!errors.password }}
-            />
+                <PasswordInput
+                    label="Mot de passe de la partie"
+                    Labelregister="password"
+                    placeholder="Rentrez le mot de passe pour votre partie"
+                    required
+                    register={register}
+                    erreur={{ message: errors.password?.message, visible: !!errors.password }}
+                />
 
-            <button className="Validation" type="submit">Creer la partie</button>
-        </form>
+                <button className="Validation" type="submit">Creer la partie</button>
+            </form>
 
-        {error && <div className="error">Erreur: {error}</div>}
+            {error && <div className="error">Erreur: {error}</div>}
         </div>
     </>
 }

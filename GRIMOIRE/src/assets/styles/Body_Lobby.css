@@ -352,6 +352,10 @@
         transition: all 0.4s ease;
     }
 
+    form .InputGameName input{
+        border-top-right-radius: 16px;
+    }
+
     .Password {
         display: flex;
         width: 500px;

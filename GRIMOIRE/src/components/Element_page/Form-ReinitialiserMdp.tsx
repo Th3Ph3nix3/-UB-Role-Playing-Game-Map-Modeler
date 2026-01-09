@@ -110,7 +110,7 @@ export default function ReinitialiseMdpForm() {
                     <WarningIcon weight="bold" size={64} fill="#403636" />
                 </span>
                 <b>
-                    Attention : cette action est irreversible
+                    Attention : cette action est irréversible
                 </b>
             </div>
 

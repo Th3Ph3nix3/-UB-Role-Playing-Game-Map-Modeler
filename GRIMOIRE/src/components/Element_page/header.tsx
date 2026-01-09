@@ -4,7 +4,16 @@ import { Link } from 'react-router-dom';
 
 import * as Icons from '@components/Common/SVG/index.ts';
 
+import { useUser } from "@components/context/UserInfoContext";
+
 const Header = function () {
+
+    const userInfo = useUser();
+
+    const Deconnection = function() {
+        userInfo.user = null
+    }
+
     return (
         <header>
             <div id="element_header">
@@ -33,8 +42,8 @@ const Header = function () {
                                         </svg>
                                         </a>
                                         <ul>
-                                            <li><Link to="/Connect">Se connecter</Link></li>
-                                            <li><Link to="/Parametres">Paramètres</Link></li>
+                                            {userInfo.user == null ? <li><Link to="/Connect">Se connecter</Link></li> : <li><Link to="/Connect" onClick={Deconnection}>Se déconnecter</Link></li>}
+                                            {userInfo.user != null ? <li><Link to="/Parametres">Paramètres</Link></li> : null}
                                         </ul>
                                     </li>
                                 </ul>

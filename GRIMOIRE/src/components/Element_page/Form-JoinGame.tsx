@@ -82,7 +82,13 @@ const FormJoinGame = function () {
         <div className="BodyRejoindrePartie">
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className="TextFieldIdPartie">
+                    <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
+                        <p onClick={recentePartieChoisie}>{partieRecente1}</p>
+                        <p onClick={recentePartieChoisie}>{partieRecente2}</p>
+                        <p onClick={recentePartieChoisie}>{partieRecente3}</p>
+                    </div>
                     <div className="InputWithHistory">
+
                         <TextField
                             label="Identifiant de partie"
                             Labelregister="idpartie"
@@ -99,12 +105,6 @@ const FormJoinGame = function () {
                         >
                             Historique
                         </button>
-                    </div>
-
-                    <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
-                        <p onClick={recentePartieChoisie}>{partieRecente1}</p>
-                        <p onClick={recentePartieChoisie}>{partieRecente2}</p>
-                        <p onClick={recentePartieChoisie}>{partieRecente3}</p>
                     </div>
                 </div>
 

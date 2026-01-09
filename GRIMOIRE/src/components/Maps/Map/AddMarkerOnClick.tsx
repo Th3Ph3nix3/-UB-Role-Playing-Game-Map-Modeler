@@ -1,15 +1,25 @@
-import { useEffect } from "react";
+import React from "react";
 import { useMapEvents } from "react-leaflet";
 
-export function AddMarkerOnClick({ enabled, onAdd }: { enabled: boolean; onAdd: (latlng: L.LatLng) => void; }) {
+import { RightWindowStates } from "@data/Maps/States";
+
+import { useMapContext, useOverlayContext } from "@components/Maps/MapsProvider";
+
+export function AddMarkerOnClick() {
+
+    const { addMarker } = useMapContext();
+    const { rightWindowState } = useOverlayContext();
+
+    const enabled = React.useMemo(() => rightWindowState === RightWindowStates.Marker, [rightWindowState]);
+
     const map = useMapEvents({
         click(e) {
             if (!enabled) return;
-            onAdd(e.latlng);
+            addMarker(e.latlng);
         },
     });
 
-    useEffect(() => {
+    React.useEffect(() => {
         const container = map.getContainer();
 
         if (!container) return;

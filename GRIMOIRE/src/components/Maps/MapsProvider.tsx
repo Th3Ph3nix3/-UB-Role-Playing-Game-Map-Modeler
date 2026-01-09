@@ -7,19 +7,26 @@ import L from 'leaflet';
 import { v4 as uuid } from 'uuid';
 
 
+interface InputContextType {
+    selectedMarkerId: string | null,
+    setSelectedMarkerId: (newMarkerId: string | null) => void,
+}
+
+const InputContext = React.createContext<InputContextType | undefined>(undefined);
+
 
 interface MapContextType {
     markers: MarkerData[],
-
+    
     markerDraft: MarkerDraftData,
     setMarkerDraft: (newMarkerData: MarkerDraftData) => void,
-
-    selectedMarkerId: string | null,
-    setSelectedMarkerId: (newMarkerId: string | null) => void,
-
+    
+    
     addMarker: (latlng: L.LatLng) => void,
-    updateMarker: () => void,
+    updateMarker: (partial: Partial<Omit<MarkerData, 'id'>>) => void,
     removeMarker: () => void,
+
+    updateMarkerDraft: (partial: Partial<MarkerDraftData>) => void,
 }
 
 const MapContext = React.createContext<MapContextType | undefined>(undefined);
@@ -30,18 +37,25 @@ interface OverlayContextType {
     isView: boolean,
 
     rightWindowState: RightWindowStates,
+    setRightWindowState: (newState: RightWindowStates) => void,
     
     leftWindowState: LeftWindowStates,
+    setLeftWindowState: (newState: LeftWindowStates) => void,
     
     switchIsView:() => void,
-    changeLeftWindowState: (newState: LeftWindowStates) => void,
-    changeRightWindowState: (newState: RightWindowStates) => void,
 }
 
 const OverlayContext = React.createContext<OverlayContextType | undefined>(undefined);
 
 export function MapsProvider({ children }: { children: React.ReactNode }) {
     
+    // ================ InputContext ================
+
+    // ====== States ======
+
+    const [selectedMarkerId, setSelectedMarkerId] = React.useState<string | null>(null);
+
+
     // ================ MapContext ================
 
     // ====== States ======
@@ -55,8 +69,6 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         color: '#403636',
         iconId: 'marker',
     });
-
-    const [selectedMarkerId, setSelectedMarkerId] = React.useState<string | null>(null);
 
     // ====== Functions ======
 
@@ -78,15 +90,15 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         ]);
     }, [markerDraft]);
 
-    const updateMarker = React.useCallback(() => {
+    const updateMarker = React.useCallback((partial: Partial<Omit<MarkerData, 'id'>>) => {
         if (!selectedMarkerId) return;
         setMarkers(prev => 
             prev.map(marker => 
                 marker.id === selectedMarkerId ? 
-                { ...marker, ...markerDraft } : 
+                { ...marker, ...partial } : 
                 marker
         ));
-    }, [selectedMarkerId, markerDraft])
+    }, [selectedMarkerId])
     
     const removeMarker = React.useCallback(() => {
         if (!selectedMarkerId) return;
@@ -98,39 +110,22 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         setSelectedMarkerId(null);
     }, [selectedMarkerId]);
 
+    const updateMarkerDraft = React.useCallback((partial: Partial<MarkerDraftData>) => {
+        setMarkerDraft(prev =>
+            ({...prev, ...partial})
+        );
+    }, [])
 
     // ================ OveralayContext ================
 
     // ====== States ======
 
-    const [isView, setIsView] = React.useState<boolean>(false);
+    const [isView, setIsView] = React.useState<boolean>(true);
 
     const [rightWindowState, setRightWindowState] = React.useState<RightWindowStates>(RightWindowStates.Cursor);
     const [leftWindowState, setLeftWindowState] = React.useState<LeftWindowStates>(LeftWindowStates.None);
 
     // ====== Functions ======
-
-    const changeRightWindowState = React.useCallback((newState: RightWindowStates) => {
-        setRightWindowState(newState);
-        
-        setMarkers(prev => 
-            prev.map(marker => { 
-                return {...marker, state: MarkerStates.Deactivated};
-        }));
-        
-        setSelectedMarkerId(null);
-        setMarkerDraft({
-            title: '',
-            subtitle: undefined,
-            description: undefined,
-            color: '#403636',
-            iconId: 'marker',
-        });
-    }, []);
-
-    const changeLeftWindowState = React.useCallback((newState: LeftWindowStates) => {
-        setLeftWindowState(newState);
-    }, [])
 
     const switchIsView = React.useCallback(() => {
         setIsView(prev => !prev);
@@ -140,29 +135,43 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
     // ================ useEffect ================
 
     React.useEffect(() => {
+        if (rightWindowState === RightWindowStates.Marker) setSelectedMarkerId(null);
+
         setMarkers(prev => 
-            prev.map(marker => 
-                marker.id === selectedMarkerId ?
-                {...marker, isDraggable: isView ? false : true, state: MarkerStates.Selected} : 
-                {...marker, isDraggable: false, state: MarkerStates.Idle}
-        ));
-    }, [selectedMarkerId, isView])
+            prev.map(marker => ({
+                ...marker,
+                isDraggable: marker.id === selectedMarkerId ? !isView : false,
+                state: rightWindowState === RightWindowStates.Marker ? MarkerStates.Deactivated : marker.id === selectedMarkerId ? MarkerStates.Selected : MarkerStates.Idle
+            }))
+        );
+    }, [selectedMarkerId, isView, rightWindowState]);
 
     return (
+        <InputContext.Provider value={{
+            selectedMarkerId, setSelectedMarkerId
+        }}>
         <MapContext.Provider value={{
             markers, addMarker, updateMarker, removeMarker,
-            markerDraft, setMarkerDraft,
-            selectedMarkerId, setSelectedMarkerId,
+            markerDraft, setMarkerDraft, updateMarkerDraft,
         }}>
         <OverlayContext.Provider value={{
             isView, switchIsView,
-            rightWindowState, changeRightWindowState,
-            leftWindowState, changeLeftWindowState,
+            rightWindowState, setRightWindowState,
+            leftWindowState, setLeftWindowState,
         }}>
             {children}
         </OverlayContext.Provider>
         </MapContext.Provider>
+        </InputContext.Provider>
     )
+}
+
+export function useInputContext() {
+    const context = React.useContext(InputContext);
+    if (!context) {
+        throw new Error('useInputContext must be used within MapsProvider');
+    }
+    return context;
 }
 
 export function useMapContext() {

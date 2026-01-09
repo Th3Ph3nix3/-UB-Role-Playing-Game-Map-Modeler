@@ -1,9 +1,6 @@
 import './overlay.css';
 
 import type { ComponentProps } from 'react';
-import type { TopbarProps } from './topbar/Topbar.tsx';
-import type { MarkerViewProps } from './windows/MarkerView/MarkerView.tsx';
-import type { MarkerEditorProps } from './windows/MarkerEditor/MarkerEditor.tsx';
 
 import { RightWindowStates } from '@data/Maps/States.ts'
 
@@ -12,25 +9,21 @@ import { Animate } from '@components/Common/Animation/Animate.tsx';
 import { Topbar } from './topbar/Topbar.tsx';
 import { MarkerEditor } from './windows/MarkerEditor/MarkerEditor.tsx';
 import { MarkerView } from './windows/MarkerView/MarkerView.tsx';
+import { useInputContext, useOverlayContext } from '@components/Maps/MapsProvider.tsx';
 
-type OverlayProps = ComponentProps<'div'> & {
-    TopBarProps: TopbarProps,
-    MarkerViewProps: MarkerViewProps,
-    MarkerCreatorProps: MarkerEditorProps,
-    MarkerEditorProps: MarkerEditorProps,
-    isMarkerClicked: string | null,
-}
+export function Overlay({ ...remain }: ComponentProps<'div'>) {
 
-export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, MarkerEditorProps, isMarkerClicked, ...remain }: OverlayProps) {
+    const { selectedMarkerId } = useInputContext();
+    const { isView, rightWindowState } = useOverlayContext();
+
+    
 
     return (
         <div id='map-overlay' {...remain}>
-            <Topbar
-                {...TopBarProps}
-            />
+            <Topbar />
 
             <Animate
-                show={isMarkerClicked && TopBarProps.isView ? true : false}
+                show={selectedMarkerId && isView ? true : false}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},
@@ -39,12 +32,11 @@ export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, Mark
             >
                 <MarkerView
                     id='marker-view'
-                    {...MarkerViewProps}
                 />
             </Animate>
 
             <Animate
-                show={TopBarProps.activeTool === RightWindowStates.Marker && !TopBarProps.isView}
+                show={rightWindowState === RightWindowStates.Marker && !isView}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},
@@ -52,13 +44,12 @@ export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, Mark
                 }}
             >
                 <MarkerEditor
-                    id='marker-editor' 
-                    {...MarkerCreatorProps}
+                    id='marker-creator'
                 />
             </Animate>
 
             <Animate
-                show={isMarkerClicked && !TopBarProps.isView ? true : false}
+                show={selectedMarkerId && !isView ? true : false}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},
@@ -66,8 +57,8 @@ export function Overlay({ TopBarProps, MarkerViewProps, MarkerCreatorProps, Mark
                 }}
             >
                 <MarkerEditor
-                    id='marker-creator' 
-                    {...MarkerEditorProps}
+                    id='marker-editor'
+                    isEditing
                 />
             </Animate>
         </div>

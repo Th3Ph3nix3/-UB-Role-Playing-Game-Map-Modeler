@@ -1,11 +1,9 @@
 import styles from '../windows.module.css';
 import './markerEditor.css';
 
-import type { ComponentProps } from 'react';
+import * as React from 'react';
 
-import type { MarkerDraftData } from '@data/Maps/Types';
-
-import { useState } from 'react';
+import type { MarkerData } from '@data/Maps/Types.ts';
 
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
@@ -13,16 +11,14 @@ import { Container, ContainerPart } from "@components/Common/Containers/Containe
 import { LabelFrame } from '@components/Common/LabelFrame/LabelFrame.tsx';
 import { TextInputField, TextAreaField } from '@components/Common/Fields/Fields.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton';
+import { useMapContext } from '@components/Maps/MapsProvider.tsx';
 import * as Icons from '@components/Common/SVG';
 
 import { IconPreview } from './IconPreview.tsx'
 import { IconPicker, ColorPicker } from './Pickers.tsx';
 
-export type MarkerEditorProps = ComponentProps<'div'> & {
-    markerDraft: MarkerDraftData,
-    isEditing: boolean,
-    onDraftChange(partial: Partial<MarkerDraftData>): void,
-    onMarkerDelete?(): void
+export type MarkerEditorProps = React.ComponentProps<'div'> & {
+    isEditing?: boolean
 };
 
 enum ModsStates {
@@ -30,11 +26,18 @@ enum ModsStates {
     Colors = 'Colors',
 }
 
-export function MarkerEditor({ markerDraft, isEditing, onDraftChange, onMarkerDelete, ...remain }: MarkerEditorProps) {
+export function MarkerEditor({ isEditing = false, ...remain }: MarkerEditorProps) {
 
-    const [activeMod, setActiveMod] = useState<ModsStates>(ModsStates.Icons);
+    const { markerDraft, removeMarker, updateMarkerDraft, updateMarker } = useMapContext();
+
+    const [activeMod, setActiveMod] = React.useState<ModsStates>(ModsStates.Icons);
 
     const SelectedIcon = ICONS.find(icon => icon.id === markerDraft.iconId) ?? ICONS[0];
+
+    const updating = React.useCallback((partial: Partial<Omit<MarkerData, 'id'>>) => {
+        if (isEditing) updateMarker(partial);
+        else updateMarkerDraft(partial);
+    }, []);
 
     return (
         <Container direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
@@ -48,7 +51,7 @@ export function MarkerEditor({ markerDraft, isEditing, onDraftChange, onMarkerDe
                 <IconButton><Icons.Lock /></IconButton>
                 <IconButton><Icons.Duplicate /></IconButton>
                 <IconButton><Icons.Save /></IconButton>
-                <IconButton onClick={onMarkerDelete}><Icons.Delete /></IconButton>
+                <IconButton onClick={removeMarker}><Icons.Delete /></IconButton>
             </ContainerPart>
             : null
             }
@@ -60,25 +63,25 @@ export function MarkerEditor({ markerDraft, isEditing, onDraftChange, onMarkerDe
                     <IconPicker 
                         icons={ICONS} 
                         defaultActiveValue={SelectedIcon.id}
-                        PickIcon={id => onDraftChange({ iconId: id })}
+                        PickIcon={id => updating({ iconId: id })}
                         className='picker'
                     />
                     :
                     <ColorPicker
                         colors={SWATCHES} 
                         defaultActiveValue={markerDraft.color}
-                        PickColor={color => { onDraftChange({ color: color }); }}
+                        PickColor={color => { updating({ color: color }); }}
                         className='picker'
                     />
                     }
                     <div className='modsButtons'>
                         <button 
-                            className={(activeMod === ModsStates.Icons) ? 'active' : ''}
-                            onClick={() => setActiveMod(ModsStates.Icons)}
+                            className={ (activeMod === ModsStates.Icons) ? 'active' : '' }
+                            onClick={ () => setActiveMod(ModsStates.Icons) }
                         ><Icons.Marker /></button>
                         <button
-                            className={(activeMod === ModsStates.Colors) ? 'active' : ''}
-                            onClick={() => setActiveMod(ModsStates.Colors)}
+                            className={ (activeMod === ModsStates.Colors) ? 'active' : '' }
+                            onClick={ () => setActiveMod(ModsStates.Colors) }
                         ><Icons.Palette /></button>
                     </div>
                 </div>
@@ -89,21 +92,21 @@ export function MarkerEditor({ markerDraft, isEditing, onDraftChange, onMarkerDe
                     <TextInputField 
                         placeholder="Entrez un titre"
                         value={markerDraft.title ?? ''}
-                        onTextChange={newTitle => {onDraftChange({ title: newTitle })}}
+                        onTextChange={newTitle => { updating({ title: newTitle }) }}
                     />
                 </LabelFrame>
                 <LabelFrame label='Sous-Titre' isCollapsable>
                     <TextInputField 
                         placeholder="Entrez un sous-titre"
                         value={markerDraft.subtitle ?? ''}
-                        onTextChange={newSubTitle => {onDraftChange({ subtitle: newSubTitle })}}    
+                        onTextChange={newSubTitle => { updating({ subtitle: newSubTitle }) }}    
                     />
                 </LabelFrame>
                 <LabelFrame label='Description' isCollapsable>
                     <TextAreaField
                         placeholder="Entrez une description"
                         value={markerDraft.description ?? ''}
-                        onTextChange={newDesc => {onDraftChange({ description: newDesc })}}
+                        onTextChange={newDesc => { updating({ description: newDesc }) }}
                     />
                 </LabelFrame>
             </LabelFrame>

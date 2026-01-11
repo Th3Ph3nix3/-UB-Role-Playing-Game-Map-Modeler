@@ -1,7 +1,7 @@
 .Titre,
 .Sous-Titre {
     margin-top: 2%;
-    font-family: 'Texturina';
+    font-family: var(--texturina-font);
     font-size: 32px;
 }
 .HistoireAccueil {

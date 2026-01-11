@@ -5,7 +5,7 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
 
     /* ============================ Dices ============================ */
 
@@ -21,7 +21,7 @@ main {
         display: flex;
         flex-direction: column;
         margin-top: 70px;
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 24px;
         color: #403636;
     }
@@ -31,7 +31,7 @@ main {
         color: #403636;
         resize: none;
         border: none;
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 24px;
 
         border-top-left-radius: 16px;
@@ -57,7 +57,7 @@ main {
     }
 
     form input::placeholder {
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 12px;
     }
 
@@ -66,7 +66,7 @@ main {
         width: 180px;
         height: 40px;
 
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 18px;
 
         background-color: #403636;

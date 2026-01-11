@@ -9,7 +9,7 @@
     textarea,
     select,
     button {
-        font-family: "gugi", serif;
+        font-family: var(--texturina-font);
     }
 
 
@@ -25,7 +25,7 @@
     h1 {
         color: #403636;
         margin-top: 2%;
-        font-family: "Gugi", serif;
+        font-family: var(--texturina-font);
         font-size: 32px;
     }
 
@@ -42,7 +42,7 @@
         width: 100%;
         color: #403636;
         font-weight: 500;
-        font-family: "Gugi", serif;
+        font-family: var(--texturina-font);
         font-size: 24px;
     }
 

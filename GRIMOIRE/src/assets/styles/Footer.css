@@ -34,7 +34,7 @@ footer Link,
 footer p {
     text-decoration: none;
     color: #C4BABA;
-    font-family: "Gugi", serif;
+    font-family: var(--texturina-font);
     font-size: 20px;
     position: relative;
     transition: color 0.3s;

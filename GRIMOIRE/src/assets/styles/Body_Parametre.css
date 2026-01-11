@@ -3,7 +3,7 @@
     padding: 0;
     background: #C4BABA;
     color: #403636;
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     font-size: 24px;
     height: 100vh;
     display: flex;
@@ -11,7 +11,7 @@
 
 /* input direct dans .Parametres */
 .Parametres input {
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     color: #403636;
 }
 
@@ -46,7 +46,7 @@
     height: 65%;
     text-align: center;
     padding: auto;
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     font-size: 20px;
     cursor: pointer;
     transition: all 0.2s ease-in-out;
@@ -126,7 +126,7 @@
     display: flex;
     flex-direction: column;
     margin-top: 70px;
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     font-size: 24px;
     color: #403636;
 }
@@ -136,7 +136,7 @@
     color: #403636;
     resize: none;
     border: none;
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     font-size: 24px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
@@ -158,7 +158,7 @@
 }
 
 .Parametres form input::placeholder {
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     font-size: 12px;
 }
 
@@ -166,7 +166,7 @@
     align-self: center;
     width: 180px;
     height: 40px;
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     font-size: 18px;
     background-color: #403636;
     color: #C4BABA;

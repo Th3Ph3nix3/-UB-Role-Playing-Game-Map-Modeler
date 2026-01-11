@@ -3,7 +3,7 @@
     padding: 0;
     background: #C4BABA;
     color: #403636;
-    font-family: 'Gugi', sans-serif;
+    font-family: var(--texturina-font);
     font-size: 24px;
     height: 100vh;
 
@@ -52,7 +52,7 @@
         height: 60px;
         width: 230px;
 
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 24px;
 
         z-index: 110;
@@ -235,7 +235,7 @@
         height: fit-content;
         width: 230px;
 
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 24px;
 
         display: none;
@@ -299,7 +299,7 @@
         display: flex;
         flex-direction: column;
         margin-top: 70px;
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 24px;
         color: #403636;
     }
@@ -309,7 +309,7 @@
         color: #403636;
         resize: none;
         border: none;
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 24px;
 
         border-top-left-radius: 16px;
@@ -332,7 +332,7 @@
     }
 
     form input::placeholder {
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 12px;
     }
 
@@ -341,7 +341,7 @@
         width: 180px;
         height: 40px;
 
-        font-family: 'Gugi', sans-serif;
+        font-family: var(--texturina-font);
         font-size: 18px;
 
         background-color: #403636;

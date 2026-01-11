@@ -43,7 +43,7 @@ header #menu a,
 header #menu Link {
     text-decoration: none;
     color: #C4BABA;
-    font-family: "Gugi", serif;
+    font-family: var(--texturina-font);
     font-size: 24px;
     position: relative;
     transition: color 0.3s ease;
@@ -129,7 +129,7 @@ header #menu-accordeon Link {
     text-decoration: none;
     color: #C4BABA;
     padding: 8px;
-    font-family: "Gugi", serif;
+    font-family: var(--texturina-font);
     font-size: 16px;
     white-space: nowrap;
 }
@@ -188,7 +188,7 @@ header .centre svg:hover {
 }
 
 header .centre p {
-    font-family: "Gugi", serif;
+    font-family: var(--texturina-font);
     font-size: 14px;
     color: #C4BABA;
 }

@@ -17,11 +17,11 @@ const InputContext = React.createContext<InputContextType | undefined>(undefined
 
 interface MapContextType {
     markers: MarkerData[],
-    
+
     markerDraft: MarkerDraftData,
     setMarkerDraft: (newMarkerData: MarkerDraftData) => void,
-    
-    
+
+
     addMarker: (latlng: L.LatLng) => void,
     updateMarker: (partial: Partial<Omit<MarkerData, 'id'>>) => void,
     removeMarker: () => void,
@@ -38,23 +38,22 @@ interface OverlayContextType {
 
     rightWindowState: RightWindowStates,
     setRightWindowState: (newState: RightWindowStates) => void,
-    
+
     leftWindowState: LeftWindowStates,
     setLeftWindowState: (newState: LeftWindowStates) => void,
-    
-    switchIsView:() => void,
+
+    switchIsView: () => void,
 }
 
 const OverlayContext = React.createContext<OverlayContextType | undefined>(undefined);
 
 export function MapsProvider({ children }: { children: React.ReactNode }) {
-    
+
     // ================ InputContext ================
 
     // ====== States ======
 
     const [selectedMarkerId, setSelectedMarkerId] = React.useState<string | null>(null);
-
 
     // ================ MapContext ================
 
@@ -74,45 +73,46 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
 
     const addMarker = React.useCallback((latLng: L.LatLng) => {
         setMarkers(prev => [...prev,
-            {
-                id: uuid().toString(),
-                position: [latLng.lat, latLng.lng],
+        {
+            id: uuid().toString(),
+            position: [latLng.lat, latLng.lng],
 
-                title: markerDraft.title ?? '',
-                subtitle: markerDraft.subtitle ?? '',
-                description: markerDraft.description ?? '',
-                color: markerDraft.color,
-                iconId: markerDraft.iconId,
+            title: markerDraft.title ?? '',
+            subtitle: markerDraft.subtitle ?? '',
+            description: markerDraft.description ?? '',
+            color: markerDraft.color,
+            iconId: markerDraft.iconId,
 
-                isDraggable: false,
-                state: MarkerStates.Deactivated,
-            },
+            isDraggable: false,
+            state: MarkerStates.Created,
+        },
         ]);
+
     }, [markerDraft]);
 
     const updateMarker = React.useCallback((partial: Partial<Omit<MarkerData, 'id'>>) => {
         if (!selectedMarkerId) return;
-        setMarkers(prev => 
-            prev.map(marker => 
-                marker.id === selectedMarkerId ? 
-                { ...marker, ...partial } : 
-                marker
-        ));
+        setMarkers(prev =>
+            prev.map(marker =>
+                marker.id === selectedMarkerId ?
+                    { ...marker, ...partial } :
+                    marker
+            ));
     }, [selectedMarkerId])
-    
+
     const removeMarker = React.useCallback(() => {
         if (!selectedMarkerId) return;
-        setMarkers(prev => 
-            prev.filter(marker => 
+        setMarkers(prev =>
+            prev.filter(marker =>
                 marker.id !== selectedMarkerId
-        ));
+            ));
 
         setSelectedMarkerId(null);
     }, [selectedMarkerId]);
 
     const updateMarkerDraft = React.useCallback((partial: Partial<MarkerDraftData>) => {
         setMarkerDraft(prev =>
-            ({...prev, ...partial})
+            ({ ...prev, ...partial })
         );
     }, [])
 
@@ -137,7 +137,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
     React.useEffect(() => {
         if (rightWindowState === RightWindowStates.Marker) setSelectedMarkerId(null);
 
-        setMarkers(prev => 
+        setMarkers(prev =>
             prev.map(marker => ({
                 ...marker,
                 isDraggable: marker.id === selectedMarkerId ? !isView : false,
@@ -146,22 +146,75 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         );
     }, [selectedMarkerId, isView, rightWindowState]);
 
+    // =============== Liaison BDD ================
+
+    React.useEffect(() => {
+        const newMarkers = markers.filter(
+            marker => marker.state === MarkerStates.Created
+        );
+
+        if (newMarkers.length === 0) return;
+
+        newMarkers.forEach(marker => {
+            const requestOptions = {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    id_marker: marker.id,
+                    id_map: 1,
+                    icon_id: marker.iconId,
+                    color: marker.color,
+                    title: marker.title,
+                    subtitle: marker.subtitle,
+                    description: marker.description,
+                    coord_x: marker.position[0],
+                    coord_y: marker.position[1],
+                })
+            };
+
+            fetch('http://localhost/api/markers', requestOptions)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Erreur HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Succès:", data);
+                })
+                .then(() => {
+                    setMarkers(prev =>
+                        prev.map(m =>
+                            m.id === marker.id
+                                ? { ...m, state: MarkerStates.Deactivated }
+                                : m
+                        )
+                    );
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                });
+        });
+    }, [markers]);
+
     return (
         <InputContext.Provider value={{
             selectedMarkerId, setSelectedMarkerId
         }}>
-        <MapContext.Provider value={{
-            markers, addMarker, updateMarker, removeMarker,
-            markerDraft, setMarkerDraft, updateMarkerDraft,
-        }}>
-        <OverlayContext.Provider value={{
-            isView, switchIsView,
-            rightWindowState, setRightWindowState,
-            leftWindowState, setLeftWindowState,
-        }}>
-            {children}
-        </OverlayContext.Provider>
-        </MapContext.Provider>
+            <MapContext.Provider value={{
+                markers, addMarker, updateMarker, removeMarker,
+                markerDraft, setMarkerDraft, updateMarkerDraft,
+            }}>
+                <OverlayContext.Provider value={{
+                    isView, switchIsView,
+                    rightWindowState, setRightWindowState,
+                    leftWindowState, setLeftWindowState,
+                }}>
+                    {children}
+                </OverlayContext.Provider>
+            </MapContext.Provider>
         </InputContext.Provider>
     )
 }

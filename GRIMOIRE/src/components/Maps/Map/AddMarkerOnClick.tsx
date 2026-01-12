@@ -7,7 +7,7 @@ import { useMapContext, useOverlayContext } from "@components/Maps/MapsProvider"
 
 export function AddMarkerOnClick() {
 
-    const { addMarker } = useMapContext();
+    const { addMarker} = useMapContext();
     const { rightWindowState } = useOverlayContext();
 
     const enabled = React.useMemo(() => rightWindowState === RightWindowStates.Marker, [rightWindowState]);

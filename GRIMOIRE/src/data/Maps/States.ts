@@ -9,6 +9,7 @@ export enum LeftWindowStates {
 }
 
 export enum MarkerStates {
+    Created = 'Created',
     Idle = 'Idle',
     Selected = 'Selected',
     Deactivated = 'Deactivated',

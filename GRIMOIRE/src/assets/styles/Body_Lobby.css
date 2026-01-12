@@ -99,17 +99,18 @@
     /* =========================== CREATION DE PARTIE =========================== */
 
     .BodyCreerPartie {
-
+        margin-top: 15%;
         display: flex;
         text-align: start;
         align-items: center;
         justify-content: center;
         flex-direction: column;
-
         width: 55%;
-
-
         background: none;
+    }
+
+    .InputGameName {
+        margin-bottom: 10%;
     }
 
     .CreerPartieDiv {
@@ -157,7 +158,6 @@
         flex-wrap: wrap;
         justify-content: flex-end;
         position: relative;
-        margin-top: 20%;
         margin-bottom: 10%;
         z-index: 10000;
     }
@@ -178,6 +178,8 @@
         flex-direction: column;
 
         width: 55%;
+
+        margin-top: 15%;
     }
 
     .RejoindrePartieDiv {

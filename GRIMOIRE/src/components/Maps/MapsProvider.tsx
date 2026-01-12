@@ -129,6 +129,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
 
     const switchIsView = React.useCallback(() => {
         setIsView(prev => !prev);
+        setRightWindowState(RightWindowStates.Cursor);
     }, []);
 
 
@@ -141,7 +142,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
             prev.map(marker => ({
                 ...marker,
                 isDraggable: marker.id === selectedMarkerId ? !isView : false,
-                state: rightWindowState === RightWindowStates.Marker && !isView ? MarkerStates.Deactivated : marker.id === selectedMarkerId ? MarkerStates.Selected : MarkerStates.Idle
+                state: rightWindowState === RightWindowStates.Marker ? MarkerStates.Deactivated : marker.id === selectedMarkerId ? MarkerStates.Selected : MarkerStates.Idle
             }))
         );
     }, [selectedMarkerId, isView, rightWindowState]);

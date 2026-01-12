@@ -16,8 +16,6 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
     const { selectedMarkerId } = useInputContext();
     const { isView, rightWindowState } = useOverlayContext();
 
-    
-
     return (
         <div id='map-overlay' {...remain}>
             <Topbar />

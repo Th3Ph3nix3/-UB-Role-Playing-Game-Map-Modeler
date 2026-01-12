@@ -1,37 +1,51 @@
 import styles from './markerLayer.module.css';
 
+import React from 'react';
+import { Marker } from "react-leaflet";
+
 import type { MarkerData } from "@data/Maps/Types";
 import { MarkerStates } from '@data/Maps/States';
 
-import { Marker } from "react-leaflet";
+import { useInputContext, useMapContext } from '@components/Maps/MapsProvider';
+
 import { createSvgIcon } from "./createSvgIcon";
 
-type MarkerLayerProps = {
-    markers: MarkerData[],
-    onMarkerClick(m: MarkerData): void,
-}
+export function MarkerLayer() {
 
-export function MarkerLayer({ markers, onMarkerClick }: MarkerLayerProps) {
+    const { selectedMarkerId, setSelectedMarkerId } = useInputContext();
+    const { markers, setMarkerDraft } = useMapContext();
+
+    const onMarkerClick = React.useCallback((marker: MarkerData) => {
+        const { id, position, isDraggable, state, ...extracted } = marker;
+
+        if (id === selectedMarkerId) {
+            setSelectedMarkerId(null);
+            return;
+        }
+
+        setSelectedMarkerId(id);
+        setMarkerDraft(extracted);
+    }, [selectedMarkerId]);
 
     return (
         <>
-        {markers.map(m => (
+        {markers.map(marker => (
             <Marker
-                key={m.id}
-                position={m.position}
+                key={marker.id}
+                position={marker.position}
                 icon={createSvgIcon(
-                    m.iconId,
-                    m.title ?? '',
-                    m.color,
+                    marker.iconId,
+                    marker.title ?? '',
+                    marker.color,
                     [styles.icon,
-                    (m.state === MarkerStates.Selected) ? styles.selected : null,
-                    (m.state === MarkerStates.Deactivated) ? styles.deactivated : null].join(' ').trim()
+                    (marker.state === MarkerStates.Selected) ? styles.selected : null,
+                    (marker.state === MarkerStates.Deactivated) ? styles.deactivated : null].join(' ').trim()
                 )}
                 eventHandlers={{ 
-                    click: () => onMarkerClick(m),
-                    dragend: e => m.position = e.target.getLatLng(),
+                    click: () => onMarkerClick(marker),
+                    dragend: e => marker.position = e.target.getLatLng(),
                  }}
-                draggable={m.isDraggable}
+                draggable={marker.isDraggable}
                 riseOnHover
             >
             </Marker>

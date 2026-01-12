@@ -1,36 +1,30 @@
 import './map.css'
 
-import { useMemo } from 'react';
+import React from 'react';
 import { MapContainer, ImageOverlay } from 'react-leaflet';
 import * as L from 'leaflet';
 
 import { useImage } from '@hooks/useImage';
-import { RightWindowStates } from '@data/Maps/States';
-import type { MarkerData } from '@data/Maps/Types.ts';
 
 import { AddMarkerOnClick } from './AddMarkerOnClick';
 import { MarkerLayer } from './MarkerLayer';
 
 type MapProps = {
-    mapPath: string,
-    markers: MarkerData[],
-    activeTool: RightWindowStates,
-    handleAddMarker(latlng: L.LatLng): void,
-    onMarkerClick(m: MarkerData): void
+    mapPath: string
 }
 
-export function Map({ mapPath, markers, activeTool, handleAddMarker, onMarkerClick }: MapProps) {
+export function Map({ mapPath }: MapProps) {
 
     const imgPath = mapPath;
     const { src: imgUrl, imgSize } = useImage(imgPath);
 
-    const imgBounds = useMemo(() => {
+    const imgBounds = React.useMemo(() => {
         if (!imgSize) return null;
 
         return new L.LatLngBounds([0, 0], [imgSize.height, imgSize.width]);
     }, [imgSize]);
 
-    const center = useMemo(() => (imgBounds ? imgBounds.getCenter() : new L.LatLng(0, 0)), [imgBounds]);
+    const center = React.useMemo(() => (imgBounds ? imgBounds.getCenter() : new L.LatLng(0, 0)), [imgBounds]);
 
     return (
         <>
@@ -49,15 +43,9 @@ export function Map({ mapPath, markers, activeTool, handleAddMarker, onMarkerCli
                     bounds={imgBounds!} 
                 />
 
-                <AddMarkerOnClick 
-                    enabled={activeTool === RightWindowStates.Marker} 
-                    onAdd={handleAddMarker} 
-                />
+                <AddMarkerOnClick />
 
-                <MarkerLayer 
-                    markers={markers}
-                    onMarkerClick={onMarkerClick}
-                />
+                <MarkerLayer />
 
             </MapContainer>
         )}

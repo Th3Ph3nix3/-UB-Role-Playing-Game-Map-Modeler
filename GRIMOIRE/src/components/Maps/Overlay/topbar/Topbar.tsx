@@ -1,6 +1,6 @@
 import './topbar.css';
 
-import type { ComponentProps } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { RightWindowStates } from '@data/Maps/States';
@@ -9,24 +9,20 @@ import { Container, ContainerPart } from '@components/Common/Containers/Containe
 import { IconButton } from '@components/Common/IconButton/IconButton.tsx';
 import { ToggleButton } from '@components/Common/ToggleButton/ToggleButton';
 import { Animate } from '@components/Common/Animation/Animate';
+import { useOverlayContext } from '@components/Maps/MapsProvider';
 import * as Icons from '@components/Common/SVG/index.ts'; 
 
-export type TopbarProps = {
-    activeTool: string,
-    isView: boolean,
-    setActiveTool(action: RightWindowStates): void,
-    setIsView(state: boolean): void,
-}
-
-export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain }: TopbarProps & ComponentProps<'div'>) {
+export function Topbar({ ...remain }: React.ComponentProps<'div'>) {
 
     const navigate = useNavigate();
 
+    const { isView, switchIsView, rightWindowState, setRightWindowState } = useOverlayContext();
+
     return (
-        <div id='topbar' {...remain}>
-            <Container id='homebar' direction='row' theme={isView ? 'bright-1' : 'dark-2'}>
+        <div id='topbar' { ...remain }>
+            <Container id='homebar' direction='row' theme={ isView ? 'bright-1' : 'dark-2' }>
                 <ContainerPart direction='row'>
-                    <IconButton onClick={() => navigate('/lobby')}>
+                    <IconButton onClick={ () => navigate('/lobby') }>
                         <Icons.Home /></IconButton>
                     <IconButton isSwitch>
                         <Icons.Setting /></IconButton>
@@ -34,7 +30,7 @@ export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain
                         <Icons.Help /></IconButton>
                 </ContainerPart>
             </Container>
-            <Container id='layerbar' direction='row' theme={isView ? 'bright-2' : 'dark-1'}>
+            <Container id='layerbar' direction='row' theme={ isView ? 'bright-2' : 'dark-1' }>
                 <ContainerPart direction='row'>
                     <IconButton isSwitch>
                         <Icons.Marker /></IconButton>
@@ -46,13 +42,13 @@ export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain
             </Container>
             <div id='toolbar'>
             <Animate
-                show={!isView}
+                show={ !isView }
                 animation={{
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0%)' },
                     in: '500ms'
                 }}
-                unmountOnExit={true}
+                unmountOnExit={ true }
             >
                 <Container direction='row' theme='dark-1' divise>
                     <ContainerPart direction='row'>
@@ -63,14 +59,14 @@ export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain
                     </ContainerPart>
                     <ContainerPart direction='row'>
                         <IconButton 
-                            switched={activeTool === RightWindowStates.Cursor}
-                            onClick={() => setActiveTool(RightWindowStates.Cursor)}
+                            switched={ rightWindowState === RightWindowStates.Cursor }
+                            onClick={ () => setRightWindowState(RightWindowStates.Cursor) }
                         >
                             <Icons.Cursor />
                         </IconButton>
                         <IconButton 
-                            switched={activeTool === RightWindowStates.Marker} 
-                            onClick={() => setActiveTool(RightWindowStates.Marker)}
+                            switched={ rightWindowState === RightWindowStates.Marker } 
+                            onClick={ () => setRightWindowState(RightWindowStates.Marker) }
                         >
                             <Icons.Add />
                         </IconButton>
@@ -78,10 +74,10 @@ export function Topbar({ activeTool, isView, setActiveTool, setIsView, ...remain
                 </Container>
             </Animate>
             </div>
-            <Container id='switchbar' direction='row' theme={isView ? 'bright-1' : 'dark-2'}>
+            <Container id='switchbar' direction='row' theme={ isView ? 'bright-1' : 'dark-2' }>
                 <ToggleButton 
                     className='toggle'
-                    onCheckedChange={state => setIsView(!state)}
+                    onCheckedChange={ switchIsView }
                 />
             </Container>
         </div>

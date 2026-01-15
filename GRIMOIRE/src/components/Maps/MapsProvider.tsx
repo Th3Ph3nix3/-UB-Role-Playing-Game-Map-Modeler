@@ -106,7 +106,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
             prev.filter(marker =>
                 marker.id !== selectedMarkerId
             ));
-
+        DeleteMarkerBDD();
         setSelectedMarkerId(null);
     }, [selectedMarkerId]);
 
@@ -198,6 +198,91 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
                 });
         });
     }, [markers]);
+
+    React.useEffect(() => {
+        const requestOptions = {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        }
+        fetch('http://localhost/api/markers?id_map=1', requestOptions)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Succès:", data);
+
+                const apiItems = data.data?.items ?? [];
+
+                const loadedMarkers: MarkerData[] = apiItems.map((item: any) => ({
+                    id: item.id_marker,
+                    position: [item.coord_x, item.coord_y],
+                    title: item.title ?? '',
+                    subtitle: item.subtitle ?? '',
+                    description: item.description ?? '',
+                    color: item.color,
+                    iconId: item.icon_id,
+                    isDraggable: false,
+                    state: MarkerStates.Idle,
+                }));
+
+                setMarkers(loadedMarkers);
+            })
+            .catch(error => {
+                console.error("Erreur:", error);
+            });
+    }, [])
+
+const DeleteMarkerBDD = async (): Promise<void> => {
+    if (!selectedMarkerId) {
+        console.error("Aucun marker sélectionné");
+        return;
+    }
+
+    try {
+        const getRes = await fetch(
+            `http://localhost/api/markers?id_marker=${selectedMarkerId}`,
+            {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' },
+            }
+        );
+
+        if (!getRes.ok) {
+            throw new Error(`Erreur GET: ${getRes.status} - ${getRes.statusText}`);
+        }
+
+        const getData = await getRes.json();
+        const Marker_idBDD = getData.data?.items?.[0]?.id;
+
+        if (!Marker_idBDD) {
+            throw new Error("Marker non trouvé dans la base de données");
+        }
+
+        const delRes = await fetch(
+            `http://localhost/api/markers/${Marker_idBDD}`,
+            {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+            }
+        );
+
+        if (!delRes.ok) {
+            throw new Error(`Erreur DELETE: ${delRes.status} - ${delRes.statusText}`);
+        }
+
+        const deleteData = await delRes.json();
+        console.log("Suppression réussie:", deleteData);
+
+    } catch (error) {
+        console.error("Erreur lors de la suppression:", error);
+    }
+};
+
 
     return (
         <InputContext.Provider value={{

@@ -31,7 +31,7 @@ $TABLES_CONFIG = [
     'maps' => ['table' => 'Maps', 'pk' => 'id_map'],
     'characters' => ['table' => 'Characters', 'pk' => 'id_character'],
     'statistics' => ['table' => 'Statistics', 'pk' => 'id_stat'],
-    'markers' => ['table' => 'Markers', 'pk' => 'id_marker'],
+    'markers' => ['table' => 'Markers', 'pk' => 'id'],
     'categories' => ['table' => 'Category', 'pk' => 'id_category'],
     'player_lists' => ['table' => 'Player_Lists', 'pk' => 'id_list']
 ];

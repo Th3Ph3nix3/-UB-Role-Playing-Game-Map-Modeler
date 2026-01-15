@@ -28,7 +28,7 @@ export function AddMarkerOnClick() {
         return () => {
             container.style.cursor = "";
         };
-    }, [map, enabled]);
+    }, [enabled]);
 
     return null;
 }

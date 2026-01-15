@@ -129,6 +129,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
 
     const switchIsView = React.useCallback(() => {
         setIsView(prev => !prev);
+        setRightWindowState(RightWindowStates.Cursor);
     }, []);
 
 

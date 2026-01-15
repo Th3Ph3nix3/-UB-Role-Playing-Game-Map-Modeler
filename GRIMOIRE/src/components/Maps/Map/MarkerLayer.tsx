@@ -29,27 +29,27 @@ export function MarkerLayer() {
 
     return (
         <>
-        {markers.map(marker => (
-            <Marker
-                key={marker.id}
-                position={marker.position}
-                icon={createSvgIcon(
-                    marker.iconId,
-                    marker.title ?? '',
-                    marker.color,
-                    [styles.icon,
-                    (marker.state === MarkerStates.Selected) ? styles.selected : null,
-                    (marker.state === MarkerStates.Deactivated) ? styles.deactivated : null].join(' ').trim()
-                )}
-                eventHandlers={{ 
-                    click: () => onMarkerClick(marker),
-                    dragend: e => marker.position = e.target.getLatLng(),
-                 }}
-                draggable={marker.isDraggable}
-                riseOnHover
-            >
-            </Marker>
-        ))}
+            {markers.map(marker => (
+                <Marker
+                    key={marker.id}
+                    position={marker.position}
+                    icon={createSvgIcon(
+                        marker.iconId,
+                        marker.title ?? '',
+                        marker.color,
+                        [styles.icon,
+                        (marker.state === MarkerStates.Selected) ? styles.selected : null,
+                        (marker.state === MarkerStates.Deactivated) ? styles.deactivated : null].join(' ').trim()
+                    )}
+                    eventHandlers={{
+                        click: () => onMarkerClick(marker),
+                        dragend: e => marker.position = e.target.getLatLng(),
+                    }}
+                    draggable={marker.isDraggable}
+                    riseOnHover
+                >
+                </Marker>
+            ))}
         </>
     );
 }

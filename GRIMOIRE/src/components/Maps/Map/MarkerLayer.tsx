@@ -39,7 +39,7 @@ export function MarkerLayer() {
                         marker.color,
                         [styles.icon,
                         (marker.state === MarkerStates.Selected) ? styles.selected : null,
-                        (marker.state === MarkerStates.Deactivated) ? styles.deactivated : null].join(' ').trim()
+                        (marker.state === MarkerStates.Deactivated || marker.state === MarkerStates.Created) ? styles.deactivated : null].join(' ').trim()
                     )}
                     eventHandlers={{
                         click: () => onMarkerClick(marker),

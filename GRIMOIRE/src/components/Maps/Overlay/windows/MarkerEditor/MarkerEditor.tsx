@@ -36,7 +36,7 @@ export function MarkerEditor({ isEditing = false, ...remain }: MarkerEditorProps
 
     const updating = React.useCallback((partial: Partial<Omit<MarkerData, 'id'>>) => {
         if (isEditing) updateMarker(partial);
-        else updateMarkerDraft(partial);
+        updateMarkerDraft(partial);
     }, []);
 
     return (

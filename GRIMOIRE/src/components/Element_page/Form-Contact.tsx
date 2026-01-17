@@ -37,9 +37,10 @@ export function ContactForm() {
         setError(null);
     };
 
+    const [randNum, setRandNum] = useState<number>(20);
     const resetFields = () => {
-        let randNum = Math.floor(Math.random()) + 1;
-        randNum % 2 === 0 && reset();
+        setRandNum(Math.floor(Math.random() * 20) + 1); // nombre aléatoire entre 1 et 20 
+        randNum <= 5 && reset();
     }
 
     // Utilisation de useEffect pour envoyer la requête après la soumission
@@ -114,6 +115,8 @@ export function ContactForm() {
 
                         <button type="reset" className="Dice" onClick={resetFields}>
                             <Icons.D20 className="dice-logo-svg" />
+                            <p className="randNum">{randNum}</p>
+
                         </button>
                     </div>
                 </div>

@@ -38,7 +38,7 @@
         text-align: left;
     }
 
-    form label{
+    form label {
         width: 100%;
         color: #403636;
         font-weight: 500;
@@ -110,13 +110,26 @@
         display: inline-flex;
         justify-content: center;
         align-items: center;
+        position: relative;
     }
+
+    .randNum {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 18px;
+        font-weight: bold;
+        color: #C4BABA;
+        margin: 0;
+    }
+
 
     form button[type="submit"]:hover,
     .Dice:hover {
         background-color: #726666;
     }
-    
+
     #message::-webkit-scrollbar {
         width: 12px;
     }
@@ -135,7 +148,7 @@
     #message::-webkit-scrollbar-thumb:hover {
         background: #403636;
     }
-    
+
     #message {
         flex: 1;
         min-width: 0;

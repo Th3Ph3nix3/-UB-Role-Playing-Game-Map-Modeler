@@ -4,7 +4,7 @@
     font-family: var(--texturina-font);
     font-size: 32px;
 }
-.HistoireAccueil {
+.DescAccueil {
     display: flex;
     text-align: left;
     justify-content: center;
@@ -16,23 +16,45 @@
     margin-bottom: 5%;
 }
 
-.HistoireAccueil p,
-.HistoireAccueil ul {
+.DescAccueil p,
+.DescAccueil ul {
   text-indent: 1.5em;
   font-size: 22px;
   margin-bottom: -0.5em;
   font-family: 'Texturina';
 }
 
-.HistoireAccueil p:first-child {
+.DescAccueil p:first-child {
   text-indent: 0;
 }
 
-.HistoireAccueil ul {
+.DescAccueil ul {
     list-style: none;
     margin-top: 20px;
     margin-bottom: 20px;
     text-align: left;
+}
+
+.MarkerAccueil {
+    display: inline-block;
+    width: 3%;
+    height: 3%;
+}
+
+.MarkerAccueilText {
+    display: inline-block;
+    width: 2%;
+    height: 2%;
+    margin-right: 4%;
+    margin-left: -4.5%;
+}
+
+.AddAccueilText {
+    display: inline-block;
+    width: 2%;
+    height: 2%;
+    margin-right: 4%;
+    margin-left: -4.5%;
 }
 
 .leftDiceAccueil {

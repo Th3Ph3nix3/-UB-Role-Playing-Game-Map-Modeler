@@ -97,7 +97,7 @@
         transition: fill 0.3s;
     }
 
-    form button[type="dice"] {
+    .Dice {
         background-color: #9B8F8F;
         border: none;
         padding: 10%;
@@ -113,7 +113,7 @@
     }
 
     form button[type="submit"]:hover,
-    form button[type="dice"]:hover {
+    .Dice:hover {
         background-color: #726666;
     }
     
@@ -146,7 +146,7 @@
         scrollbar-color: #726666 #C4BABA;
     }
 
-    form button[type="dice"] {
+    .Dice {
         margin-top: 12px;
     }
 

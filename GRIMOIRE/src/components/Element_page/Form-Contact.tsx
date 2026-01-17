@@ -25,8 +25,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export function ContactForm() {
-    const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
-        resolver: zodResolver(formSchema),
+    const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
+        resolver: zodResolver(formSchema), defaultValues: { mail: '', subject: '', message: '' }
     });
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
@@ -36,6 +36,11 @@ export function ContactForm() {
         setSubmittedData(data);
         setError(null);
     };
+
+    const resetFields = () => {
+        let randNum = Math.floor(Math.random()) + 1;
+        randNum % 2 === 0 && reset();
+    }
 
     // Utilisation de useEffect pour envoyer la requête après la soumission
     useEffect(() => {
@@ -93,7 +98,7 @@ export function ContactForm() {
                     erreur={{ message: errors.subject?.message, visible: !!errors.subject }}
                 />
 
-                <label>Exprimez-vous ! <span style={{color: 'red'}}> *</span></label>
+                <label>Exprimez-vous ! <span style={{ color: 'red' }}> *</span></label>
 
                 <div className="message_button">
                     <textarea
@@ -107,7 +112,7 @@ export function ContactForm() {
                             <Icons.Envoyer className="send-logo-svg" />
                         </button>
 
-                        <button type="Dice">
+                        <button type="reset" className="Dice" onClick={resetFields}>
                             <Icons.D20 className="dice-logo-svg" />
                         </button>
                     </div>

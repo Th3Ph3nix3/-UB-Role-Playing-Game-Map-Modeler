@@ -1,4 +1,5 @@
 import styles from '../windows.module.css';
+import './mapsEditor.css';
 
 import type { ComponentProps } from 'react';
 
@@ -11,7 +12,7 @@ type MapsEditorProps = ComponentProps<'div'> & {
 export function MapsEditor({ isView, ...remain }: MapsEditorProps) {
     return (
         <Container direction='column' theme={isView ? 'bright-2' : 'dark-2'} divise className={styles.Window} {...remain}>
-            
+            <input type="file" accept=".jpg, .jpeg, .png" />
         </Container>
     )
 }

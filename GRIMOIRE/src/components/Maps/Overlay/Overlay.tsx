@@ -2,11 +2,12 @@ import './overlay.css';
 
 import type { ComponentProps } from 'react';
 
-import { RightWindowStates } from '@data/Maps/States.ts'
+import { LeftWindowStates, RightWindowStates } from '@data/Maps/States.ts'
 
 import { Animate } from '@components/Common/Animation/Animate.tsx';
 
 import { Topbar } from './topbar/Topbar.tsx';
+import { MapsEditor } from './windows/MapsEditor/MapsEditor.tsx';
 import { MarkerEditor } from './windows/MarkerEditor/MarkerEditor.tsx';
 import { MarkerView } from './windows/MarkerView/MarkerView.tsx';
 import { useInputContext, useOverlayContext } from '@components/Maps/MapsProvider.tsx';
@@ -14,11 +15,27 @@ import { useInputContext, useOverlayContext } from '@components/Maps/MapsProvide
 export function Overlay({ ...remain }: ComponentProps<'div'>) {
 
     const { selectedMarkerId } = useInputContext();
-    const { isView, rightWindowState } = useOverlayContext();
+    const { isView, rightWindowState, leftWindowState } = useOverlayContext();
 
     return (
         <div id='map-overlay' {...remain}>
-            <Topbar />
+            <Topbar 
+                id='topbar'
+            />
+
+            <Animate
+                show={ leftWindowState === LeftWindowStates.Maps }
+                animation={{ 
+                    from: { transform: 'translateX(-120%)' },
+                    to: { transform: 'translateX(0)'},
+                    in: '500ms'
+                }}
+            >
+                <MapsEditor
+                    id='maps-editor' 
+                    isView={isView} 
+                />
+            </Animate>
 
             <Animate
                 show={selectedMarkerId && isView ? true : false}

@@ -3,7 +3,7 @@ import './topbar.css';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { RightWindowStates } from '@data/Maps/States';
+import { LeftWindowStates, RightWindowStates } from '@data/Maps/States';
 
 import { Container, ContainerPart } from '@components/Common/Containers/Containers.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton.tsx';
@@ -16,7 +16,7 @@ export function Topbar({ ...remain }: React.ComponentProps<'div'>) {
 
     const navigate = useNavigate();
 
-    const { isView, switchIsView, rightWindowState, setRightWindowState } = useOverlayContext();
+    const { isView, switchIsView, leftWindowState, setLeftWindowState, rightWindowState, setRightWindowState } = useOverlayContext();
 
     return (
         <div id='topbar' { ...remain }>
@@ -36,7 +36,13 @@ export function Topbar({ ...remain }: React.ComponentProps<'div'>) {
                         <Icons.Marker /></IconButton>
                     <IconButton isSwitch>
                         <Icons.Workplace /></IconButton>
-                    <IconButton isSwitch>
+                    <IconButton 
+                        switched={ leftWindowState === LeftWindowStates.Maps }
+                        onClick={ () => {
+                            if (leftWindowState === LeftWindowStates.Maps) setLeftWindowState(LeftWindowStates.None);
+                            else setLeftWindowState(LeftWindowStates.Maps);
+                        }}
+                    >
                         <Icons.Map /></IconButton>
                 </ContainerPart>
             </Container>

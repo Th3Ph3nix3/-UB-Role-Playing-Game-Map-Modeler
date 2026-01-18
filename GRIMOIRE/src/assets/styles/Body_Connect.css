@@ -127,15 +127,9 @@ main {
     a,
     Link {
         text-decoration: none;
-        color: #403636;
         position: relative;
         display: inline-block;
         font-weight: bold;
-    }
-
-    a:hover,
-    Link:hover {
-        color: #000000;
     }
 
     a::after,

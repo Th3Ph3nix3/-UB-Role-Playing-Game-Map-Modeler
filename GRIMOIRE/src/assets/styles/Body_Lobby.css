@@ -71,13 +71,10 @@
 
     span {
         text-decoration: none;
-        color: #403636;
+        color: #000000;
         position: relative;
         display: inline-block;
-    }
-
-    span:hover {
-        color: #000000;
+        font-weight: bold
     }
 
     span::after {

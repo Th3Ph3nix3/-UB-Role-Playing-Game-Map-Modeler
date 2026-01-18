@@ -10,6 +10,7 @@ import PasswordInput from "@components/passwordInput";
 import { z } from "zod";
 
 import { useUser } from "@components/context/UserInfoContext";
+import { useGame } from "@components/context/GameInfoContext";
 
 const formSchema = z.object({
     idpartie: z
@@ -34,6 +35,7 @@ const FormJoinGame = function () {
     const navigate = useNavigate();
 
     const { user } = useUser();
+    const { setGame } = useGame();
 
     const { register, handleSubmit, formState: { errors }, setValue } = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -109,6 +111,12 @@ const FormJoinGame = function () {
                 // 3) Tout est OK → reset + navigation
                 setSubmittedData(null);
                 setError(null);
+
+                setGame({
+                    id_game: dataGame.data.id_game,   // adapte selon ta réponse API
+                    password: dataGame.data.password,
+                });
+
                 navigate("/maps");
             } catch (error: any) {
                 console.error("Erreur:", error);

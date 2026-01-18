@@ -16,6 +16,8 @@ import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
 
 import { UserProvider } from '@components/context/UserInfoContext';
+import { GameProvider } from "@components/context/GameInfoContext";
+
 import FormJoinGame from '@components/Element_page/Form-JoinGame';
 import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
 
@@ -54,18 +56,20 @@ const router = createBrowserRouter([
   },
   {
     path: "/RejoindrePartie",
-    element: <FormJoinGame/>
+    element: <FormJoinGame />
   },
   {
     path: "/CreerPartie",
-    element: <FormCreerPartie/>
+    element: <FormCreerPartie />
   }
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <UserProvider>
-      <RouterProvider router={router} />
+      <GameProvider>
+        <RouterProvider router={router} />
+      </GameProvider>
     </UserProvider>
   </StrictMode>
 );

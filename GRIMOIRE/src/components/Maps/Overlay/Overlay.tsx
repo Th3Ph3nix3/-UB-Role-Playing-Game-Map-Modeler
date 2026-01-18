@@ -11,20 +11,54 @@ import { MarkerEditor } from './windows/MarkerEditor/MarkerEditor.tsx';
 import { MarkerView } from './windows/MarkerView/MarkerView.tsx';
 import { useInputContext, useOverlayContext } from '@components/Maps/MapsProvider.tsx';
 
+import { useGame } from "@components/context/GameInfoContext";
+
 export function Overlay({ ...remain }: ComponentProps<'div'>) {
 
     const { selectedMarkerId } = useInputContext();
-    const { isView, rightWindowState } = useOverlayContext();
+    const { isView, rightWindowState, isHelpOpen, setIsHelpOpen } = useOverlayContext();
+
+    const { game } = useGame();
 
     return (
         <div id='map-overlay' {...remain}>
             <Topbar />
 
             <Animate
+                show={isHelpOpen}
+                animation={{
+                    from: { transform: 'translateX(-120%)' },
+                    to: { transform: 'translateX(0)' },
+                    in: '500ms',
+                }}
+                unmountOnExit={true}
+            >
+                <div id="help-overlay" className="help-overlay">
+                    <div className="help-header">
+                        <h2>Informations de la partie</h2>
+                        <button
+                            className="help-close"
+                            onClick={() => setIsHelpOpen(false)}
+                        >
+                            ×
+                        </button>
+                    </div>
+                    <div className="help-content">
+                        <p>
+                            <strong>ID de la partie :</strong> {game?.id_game}
+                        </p>
+                        <p>
+                            <strong>Mot de passe :</strong> {game?.password}
+                        </p>
+                    </div>
+                </div>
+            </Animate>
+
+            <Animate
                 show={selectedMarkerId && isView ? true : false}
-                animation={{ 
+                animation={{
                     from: { transform: 'translateX(120%)' },
-                    to: { transform: 'translateX(0)'},
+                    to: { transform: 'translateX(0)' },
                     in: '500ms'
                 }}
             >
@@ -35,9 +69,9 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
 
             <Animate
                 show={rightWindowState === RightWindowStates.Marker && !isView}
-                animation={{ 
+                animation={{
                     from: { transform: 'translateX(120%)' },
-                    to: { transform: 'translateX(0)'},
+                    to: { transform: 'translateX(0)' },
                     in: '500ms'
                 }}
             >
@@ -48,9 +82,9 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
 
             <Animate
                 show={selectedMarkerId && !isView ? true : false}
-                animation={{ 
+                animation={{
                     from: { transform: 'translateX(120%)' },
-                    to: { transform: 'translateX(0)'},
+                    to: { transform: 'translateX(0)' },
                     in: '500ms'
                 }}
             >

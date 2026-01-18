@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_22ePPTs9nK
 createdAt: 2025-12-12T13:47:36.813447600
-updatedAt: 2026-01-15T17:28:37.358759400
+updatedAt: 2026-01-18T15:24:55.171889500
 workspaceId: wk_p3jbod6jok
 folderId: null
 authentication: {}
@@ -14,5 +14,5 @@ headers: []
 method: GET
 name: ''
 sortPriority: 3000.0
-url: ${[ BASE_URL ]}/markers
+url: ${[ BASE_URL ]}/player_lists
 urlParameters: []

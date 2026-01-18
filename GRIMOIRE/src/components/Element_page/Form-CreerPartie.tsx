@@ -38,43 +38,90 @@ const FormCreerPartie = function () {
         setError(null);
     };
 
+    // Fonction utilitaire pour formater la date et l'heure
+    const getNowDateTime = () => {
+        const d = new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        const hours = String(d.getHours()).padStart(2, "0");
+        const minutes = String(d.getMinutes()).padStart(2, "0");
+        const seconds = String(d.getSeconds()).padStart(2, "0");
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    };
+
     // Utilisation de useEffect pour envoyer la requête après la soumission
     useEffect(() => {
-        if (submittedData) {
-            const requestOptions = {
-                method: 'POST', // Utilise POST au lieu de PUT
-                headers: {
-                    'Content-Type': 'application/json', // Ajoute le header
-                },
-                body: JSON.stringify({
-                    id_mj: user?.id_user,
-                    game_name: submittedData.GameName, // Attention: "subjects" selon ta DB
-                    password: submittedData.password,
-                    log: 'cacoucacou'
-                })
-            };
+        if (!submittedData || !user?.id_user) return;
 
-            fetch('http://localhost/api/games', requestOptions)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Erreur HTTP: ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    console.log("Succès:", data);
-                    // Réinitialise le formulaire après succès
-                    setSubmittedData(null);
-                    setError(null);
-
-                    navigate('/Maps');
-                })
-                .catch(error => {
-                    console.error("Erreur:", error);
-                    setError(error.message);
+        const createGame = async () => {
+            try {
+                // 1) Création de la partie
+                const resGame = await fetch("http://localhost/api/games", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        id_mj: user.id_user,
+                        game_name: submittedData.GameName,
+                        password: submittedData.password,
+                        log: "cacoucacou",
+                    }),
                 });
-        }
-    }, [submittedData]); // Se déclenche quand submittedData change
+
+                if (!resGame.ok) {
+                    throw new Error(`Erreur HTTP games: ${resGame.status}`);
+                }
+
+                const dataGame = await resGame.json();
+                // Selon ton API, dataGame.data contient l’élément créé
+                const newGame = dataGame.data;
+                const idGame = newGame?.id_game;
+
+                if (!idGame) {
+                    throw new Error("Impossible de récupérer l'id de la partie créée");
+                }
+
+                // 2) Ajout du MJ dans Player_Lists (il participe aussi)
+                const now = getNowDateTime();
+
+                const resPlayerList = await fetch(
+                    "http://localhost/api/player_lists",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            id_game: idGame,
+                            id_player: user.id_user,
+                            last_connection: now,
+                        }),
+                    }
+                );
+
+                if (!resPlayerList.ok) {
+                    throw new Error(
+                        `Erreur HTTP player_lists: ${resPlayerList.status}`
+                    );
+                }
+
+                const dataPlayerList = await resPlayerList.json();
+                console.log("Player_Lists insert:", dataPlayerList);
+
+                // Tout s'est bien passé
+                setSubmittedData(null);
+                setError(null);
+                navigate("/Maps");
+            } catch (e: any) {
+                console.error("Erreur:", e);
+                setError(e.message ?? "Erreur lors de la création de la partie");
+            }
+        };
+
+        createGame();
+    }, [submittedData, user?.id_user, navigate]);
 
     return <>
         <div className="BodyCreerPartie">

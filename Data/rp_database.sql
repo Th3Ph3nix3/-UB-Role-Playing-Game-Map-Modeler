@@ -52,6 +52,7 @@ CREATE TABLE Player_Lists (
     id_list INT AUTO_INCREMENT PRIMARY KEY,
     id_game INT NOT NULL,
     id_player INT NOT NULL,
+    last_connection DATETIME NOT NULL,
     FOREIGN KEY (id_game) REFERENCES Games(id_game),
     FOREIGN KEY (id_player) REFERENCES Users(id_user),
     UNIQUE (id_game, id_player)
@@ -141,15 +142,16 @@ INSERT INTO Maps (map_name, file_location, id_game) VALUES
 ('Forteresse de Glace', '/maps/ice_fortress.map', 4);
 
 -- PLAYER LISTS
-INSERT INTO Player_Lists (id_game, id_player) VALUES
-(1, 2),
-(1, 3),
-(2, 3),
-(3, 2),
-(2, 1),
-(3, 4),
-(4, 3),
-(4, 4);
+INSERT INTO Player_Lists (id_game, id_player, last_connection) VALUES
+(1, 2, '2025-12-01 18:30:00'),
+(1, 3, '2025-11-20 21:15:00'),
+(2, 3, '2025-11-18 14:05:00'),
+(3, 2, '2025-11-10 09:45:00'),
+(2, 1, '2025-11-05 16:20:00'),
+(3, 4, '2025-10-30 11:10:00'),
+(4, 3, '2025-10-25 22:00:00'),
+(4, 4, '2025-10-22 08:55:00');
+
 
 -- CHARACTERS
 INSERT INTO Characters (id_map, id_user, name, illustration, coord_x, coord_y, description) VALUES

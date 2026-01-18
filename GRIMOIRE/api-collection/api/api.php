@@ -183,6 +183,97 @@ try {
         sendResponse(404, null, 'Ressource non trouvée');
     }
 
+    // Route spéciale: /api/games/recent?player_id=ID&limit=3
+    if ($resource === 'games' && isset($_GET['recent'])) {
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            sendResponse(405, null, 'Méthode non autorisée');
+        }
+
+        $playerId = isset($_GET['player_id']) ? (int) $_GET['player_id'] : 0;
+        if ($playerId <= 0) {
+            sendResponse(400, null, 'player_id manquant ou invalide');
+        }
+
+        $limit = isset($_GET['limit']) ? (int) $_GET['limit'] : 3;
+        if ($limit <= 0) {
+            $limit = 3;
+        }
+
+        $sql = "
+        SELECT 
+            g.id_game,
+            g.game_name,
+            pl.last_connection
+        FROM Player_Lists pl
+        JOIN Games g ON g.id_game = pl.id_game
+        WHERE pl.id_player = :player_id
+        ORDER BY pl.last_connection DESC
+        LIMIT :limit
+        ";
+
+        try {
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':player_id', $playerId, PDO::PARAM_INT);
+            $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+            $stmt->execute();
+            $rows = $stmt->fetchAll();
+
+            sendResponse(200, $rows, 'Parties récentes récupérées avec succès');
+        } catch (PDOException $e) {
+            error_log("Erreur games/recent: " . $e->getMessage());
+            sendResponse(500, null, 'Erreur lors de la récupération des parties récentes');
+        }
+    }
+
+    // Route spéciale: /api/player_lists/join
+    if ($resource === 'player_lists' && $id === 'join') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            sendResponse(405, null, 'Méthode non autorisée');
+        }
+
+        $data = getRequestData();
+        $idGame = isset($data['id_game']) ? (int) $data['id_game'] : 0;
+        $idPlayer = isset($data['id_player']) ? (int) $data['id_player'] : 0;
+
+        if ($idGame <= 0 || $idPlayer <= 0) {
+            sendResponse(400, null, 'id_game ou id_player manquant');
+        }
+
+        // last_connection optionnel : si non fourni, NOW()
+        $now = $data['last_connection'] ?? null;
+
+        // UPSERT via ON DUPLICATE KEY UPDATE
+        $sql = "
+        INSERT INTO Player_Lists (id_game, id_player, last_connection)
+        VALUES (:id_game, :id_player, :last_connection)
+        ON DUPLICATE KEY UPDATE last_connection = :last_connection_update
+    ";
+
+        try {
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_game', $idGame, PDO::PARAM_INT);
+            $stmt->bindValue(':id_player', $idPlayer, PDO::PARAM_INT);
+
+            if ($now) {
+                $stmt->bindValue(':last_connection', $now);
+                $stmt->bindValue(':last_connection_update', $now);
+            } else {
+                // Si tu préfères laisser MySQL gérer la date/heure
+                $stmt->bindValue(':last_connection', date('Y-m-d H:i:s'));
+                $stmt->bindValue(':last_connection_update', date('Y-m-d H:i:s'));
+            }
+
+            $stmt->execute();
+
+            sendResponse(200, null, 'Participation enregistrée / mise à jour');
+        } catch (PDOException $e) {
+            error_log("Erreur player_lists/join: " . $e->getMessage());
+            sendResponse(500, null, 'Erreur lors de la mise à jour de Player_Lists');
+        }
+    }
+
+
+
 
     // Créer le modèle pour cette table
     $config = $TABLES_CONFIG[$resource];

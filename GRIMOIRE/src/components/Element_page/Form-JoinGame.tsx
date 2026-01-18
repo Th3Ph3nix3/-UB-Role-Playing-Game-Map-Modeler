@@ -9,6 +9,8 @@ import PasswordInput from "@components/passwordInput";
 
 import { z } from "zod";
 
+import { useUser } from "@components/context/UserInfoContext";
+
 const formSchema = z.object({
     idpartie: z
         .string()
@@ -20,15 +22,20 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
+
+type PartieRecente = {
+    id_game: number;
+    game_name: string | null;
+    last_connection: string | null;
+};
+
 const FormJoinGame = function () {
 
     const navigate = useNavigate();
 
-    const partieRecente1 = "partie1";
-    const partieRecente2 = "partie2";
-    const partieRecente3 = "partie3";
+    const { user } = useUser();
 
-    const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+    const { register, handleSubmit, formState: { errors }, setValue } = useForm<FormData>({
         resolver: zodResolver(formSchema),
     });
 
@@ -41,61 +48,150 @@ const FormJoinGame = function () {
     };
 
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [partiesRecentes, setPartiesRecentes] = useState<PartieRecente[]>([]);
 
-    function recentePartieChoisie() {
-        setIsOpen(!isOpen);
-    }
+    // Fonction utilitaire pour formater la date et l'heure
+    const getNowDateTime = () => {
+        const d = new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        const hours = String(d.getHours()).padStart(2, "0");
+        const minutes = String(d.getMinutes()).padStart(2, "0");
+        const seconds = String(d.getSeconds()).padStart(2, "0");
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    };
 
     useEffect(() => {
-        if (submittedData) {
-            const requestOptions = {
-                method: 'GET', // Utilise POST au lieu de PUT
-                headers: {
-                    'Content-Type': 'application/json', // Ajoute le header
+        if (!submittedData || !user?.id_user) return;
+
+        const checkAndJoin = async () => {
+            try {
+                // 1) Vérifier le mot de passe de la partie
+                const resGame = await fetch(
+                    "http://localhost/api/games/" + submittedData.idpartie,
+                    {
+                        method: "GET",
+                        headers: { "Content-Type": "application/json" },
+                    }
+                );
+
+                if (!resGame.ok) {
+                    throw new Error(`Erreur HTTP: ${resGame.status}`);
                 }
-            };
-            fetch('http://localhost/api/games/' + submittedData.idpartie, requestOptions)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Erreur HTTP: ${response.status}`);
+
+                const dataGame = await resGame.json();
+
+                if (submittedData.password !== dataGame.data.password) {
+                    throw new Error("Le mot de passe n'est pas correct");
+                }
+
+
+                const nowDateTime = getNowDateTime();
+
+                const resJoin = await fetch(
+                    "http://localhost/api/player_lists/join",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            id_game: Number(submittedData.idpartie),
+                            id_player: user.id_user,
+                            last_connection: nowDateTime,
+                        }),
                     }
-                    return response.json();
-                })
-                .then(data => {
-                    if (submittedData.password == data.data.password) {
-                        setSubmittedData(null);
-                        setError(null);
-                        navigate('/maps');
-                    }
-                    else {
-                        throw new Error(`Le mot de passe n'est pas correcte`);
-                    }
-                })
-                .catch(error => {
-                    console.error("Erreur:", error);
-                    setError(error.message);
-                });
-        }
-    }, [submittedData]);
+                );
+
+                if (!resJoin.ok) {
+                    throw new Error(`Erreur HTTP join: ${resJoin.status}`);
+                }
+
+                // 3) Tout est OK → reset + navigation
+                setSubmittedData(null);
+                setError(null);
+                navigate("/maps");
+            } catch (error: any) {
+                console.error("Erreur:", error);
+                setError(error.message ?? "Erreur lors de la connexion à la partie");
+            }
+        };
+
+        checkAndJoin();
+    }, [submittedData, user?.id_user, navigate]);
+
+
+    useEffect(() => {
+        if (!user?.id_user) return;
+
+        const requestOptions = {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        };
+        fetch("http://localhost/api/games?recent=1&player_id=" + user.id_user + "&limit=3", requestOptions)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then((data) => {
+                console.log("Réponse games recent:", data);
+                setPartiesRecentes(data.data ?? []);
+            })
+            .catch((error) => {
+                console.error("Erreur:", error);
+            });
+    }, [user?.id_user]);
 
     return <>
         <div className="BodyRejoindrePartie">
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className="TextFieldIdPartie">
+                    {/* Menu déroulant des parties récentes */}
                     <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
-                        <p onClick={recentePartieChoisie}>{partieRecente1}</p>
-                        <p onClick={recentePartieChoisie}>{partieRecente2}</p>
-                        <p onClick={recentePartieChoisie}>{partieRecente3}</p>
-                    </div>
-                    <div className="InputWithHistory">
+                        {partiesRecentes.length === 0 && (
+                            <div className="PartieRecenteItem">
+                                Aucune partie récente trouvée
+                            </div>
+                        )}
 
+                        {partiesRecentes.map((game) => (
+                            <button
+                                key={game.id_game}
+                                type="button"
+                                className="PartieRecenteItem"
+                                onClick={() => {
+                                    setValue("idpartie", String(game.id_game), {
+                                        shouldValidate: true,
+                                        shouldDirty: true,
+                                    });
+                                    setIsOpen(false);
+                                }}
+                            >
+                                {game.game_name ?? "Partie sans nom"} (#{game.id_game})
+                                {game.last_connection && (
+                                    <span className="PartieDate">
+                                        {" "}
+                                        - Dernière connexion : {game.last_connection}
+                                    </span>
+                                )}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="InputWithHistory">
                         <TextField
                             label="Identifiant de partie"
                             Labelregister="idpartie"
                             placeholder="Rentrer l'identifiant de Partie"
                             required
                             register={register}
-                            erreur={{ message: errors.idpartie?.message, visible: !!errors.idpartie }}
+                            erreur={{
+                                message: errors.idpartie?.message,
+                                visible: !!errors.idpartie,
+                            }}
                         />
 
                         <button

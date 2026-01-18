@@ -83,6 +83,14 @@
     margin-left: -8%;
 }
 
+.SvgCursorAccueil {
+    display: inline-block;
+    width: 4%;
+    height: auto;
+    margin-right: 9%;
+    margin-left: -8%;
+}
+
 .leftDiceAccueil {
     opacity: 1;
     stroke: #403636;

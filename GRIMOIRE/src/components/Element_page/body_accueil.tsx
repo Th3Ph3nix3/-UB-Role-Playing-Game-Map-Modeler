@@ -10,19 +10,21 @@ import ModeLectureMarqueur from "../../assets/images/ModeLectureMarqueur.png";
 import ModeCreationMarqueur from "../../assets/images/ModeCreationMarqueur.png";
 import infoPartie from "../../assets/images/InfoPartie.png";
 
+import * as Icons from '@components/Common/SVG/index.ts';
+
 const Body = function () {
 
     return <main>
 
         <h2 className='Titre'>Accueil</h2>
         <section className="DescAccueil">
-            <p> Bienvenue sur le site du Grimoire ! Sur ce site servant de support, vous pourrez devenir le meilleur rôliste de la Terre du Milieu, tout en gardant une organisation parfaite de vos parties.
+            <p> Bienvenue sur Grimoire ! Sur ce site servant de support, vous pourrez devenir le meilleur rôliste de la Terre du Milieu, tout en gardant une organisation parfaite de vos parties.
 
                 <br />
                 <br />
 
                 <h3>Comment ça fonctionne ?</h3>
-                <p> Tout d'abord, vous devez créer un compte utilisateur pour pouvoir utiliser tout ce site.
+                <p> Tout d'abord, vous devez créer un compte utilisateur pour pouvoir utiliser toutes les fonctionnalités offertes par le site.
                     Une fois ceci fait, vous aurez accès à la page de lobby, vous permettant ainsi de créer ou rejoindre une partie en cours.
                     Celui ayant créé la partie doit être le maître du jeu sur le plateau. </p>
                 <br />
@@ -39,24 +41,19 @@ const Body = function () {
                     <br />
 
                     <div className="imageTextBlock">
-                        <img src={explicationMarqueur}
-                            alt="Explication des marqueurs"
-                            className="ExplicationMarqueurImage"
+                        <img src={infoPartie}
+                            alt="Informations de la partie"
+                            className="InfoPartieImage"
                         />
                         <div className="TextBlock">
-                            <br />Cliquez sur un marqueur existant pour afficher ses informations et
-                            utiliser les icônes au-dessus de celles-ci afin de le masquer, l'enregistrer, le supprimer, ...
+                            En cliquant sur l'icône en point d'interrogation <span className="SvgHelpText"><SvgHelp /></span>, vous pourrez avoir accès aux informations de la partie en cours.
+                            L'ID de votre partie et le mot de passe étant essentiel pour que vos joueurs rejoignent la partie.
                         </div>
                     </div>
-                    <div className="imageTextBlock">
-                        <img src={ModeLectureMarqueur}
-                            alt="Mode lecture des marqueurs"
-                            className="ModeLectureMarqueurImage"
-                        />
-                        <div className="TextBlock">
-                            <br />En mode lecture, cliquer sur un marqueur affiche ses informations.
-                        </div>
-                    </div>
+
+                    <br />En mode écriture, vous pouvez créer ou modifier un marqueur (titre, description, couleur, position, icône).
+                    <br />
+                    <br />
 
                     <div className="imageTextBlock">
                         <img src={ModeCreationMarqueur}
@@ -64,20 +61,34 @@ const Body = function () {
                             className="ModeCreationMarqueurImage"
                         />
                         <div className="TextBlock">
-                            <br />En mode écriture, vous pouvez créer ou modifier un marqueur (titre, description, couleur, position, icône).
 
                             <br />En cliquant sur l'icône <span className="AddAccueilText"><SvgAdd /></span>,
-                            vous pourrez placer des marqueurs <span className="MarkerAccueilText"><SvgMarker /></span> sur la carte.
+                            vous pourrez créer des marqueurs <span className="MarkerAccueilText"><SvgMarker /></span> pour ensuite à l'aide de
+                            votre souris les placer sur la carte.
                             Ces marqueurs peuvent représenter des points d'intérêt, des quêtes ou des personnages non-joueurs.
                         </div>
                     </div>
+
                     <div className="imageTextBlock">
-                        <img src={infoPartie}
-                            alt="Informations de la partie"
-                            className="InfoPartieImage"
+                        <img src={explicationMarqueur}
+                            alt="Explication des marqueurs"
+                            className="ExplicationMarqueurImage"
                         />
                         <div className="TextBlock">
-                            En cliquant sur l'icône en point d'interrogation <span className="SvgHelpText"><SvgHelp /></span>, vous pourrez avoir accès aux informations de la partie en cours.
+                            <br />En cliquant sur l'icône <span className="SvgCursorAccueil"><Icons.Cursor/></span> et en selectionnant un marqueur
+                            existant il vous sera possible d'afficher ses informations et de changer ce dernier comme bon vous semble.
+                            En tenant le click gauche enfoncer sur le marqueur dans ce mode permet de le changer de place.
+                        </div>
+                    </div>
+
+
+                    <div className="imageTextBlock">
+                        <img src={ModeLectureMarqueur}
+                            alt="Mode lecture des marqueurs"
+                            className="ModeLectureMarqueurImage"
+                        />
+                        <div className="TextBlock">
+                            <br />En mode lecture, cliquer sur un marqueur affiche ses informations.
                         </div>
                     </div>
                 </p>

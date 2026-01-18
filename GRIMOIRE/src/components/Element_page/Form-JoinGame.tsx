@@ -88,7 +88,6 @@ const FormJoinGame = function () {
                     throw new Error("Le mot de passe n'est pas correct");
                 }
 
-
                 const nowDateTime = getNowDateTime();
 
                 const resJoin = await fetch(
@@ -115,6 +114,7 @@ const FormJoinGame = function () {
                 setGame({
                     id_game: dataGame.data.id_game,   // adapte selon ta réponse API
                     password: dataGame.data.password,
+                    game_name : dataGame.data.game_name,
                 });
 
                 navigate("/maps");

@@ -45,6 +45,9 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
                     </div>
                     <div className="help-content">
                         <p>
+                            <strong>Nom de la partie :</strong> {game?.game_name}
+                        </p>
+                        <p>
                             <strong>ID de la partie :</strong> {game?.id_game}
                         </p>
                         <p>

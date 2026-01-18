@@ -1,5 +1,6 @@
 export type GameInfo = {
   id_game: number;
+  game_name : string | null;
   password: string | null;
 } | null;
 

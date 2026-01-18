@@ -107,7 +107,7 @@ export default function ReinitialiseMdpForm() {
 
             <div className="LabelWarningBoutonConfirmation">
                 <span className="WarningIconBoutonConfirmation">
-                    <WarningIcon weight="bold" size={64} fill="#403636" />
+                    <WarningIcon weight="bold" size={48} fill="#403636" />
                 </span>
                 <b>
                     Attention : cette action est irréversible

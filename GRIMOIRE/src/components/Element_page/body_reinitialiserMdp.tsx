@@ -10,7 +10,7 @@ const Body = function () {
             <div className="champsReinitialiserMdp">
                 <ReinitialiseMdpForm />
             </div>
-            <p className='retour'>J'ai retrouvé mon mot de passe, <Link to="/Connect">retourner en arrière</Link></p>
+            <p className='retour'>J'ai retrouvé mon mot de passe, <Link to="/Connect" className="link">retourner en arrière</Link></p>
             <div className="leftDiceReinitialiserMdp">
                 <Dice />
             </div>

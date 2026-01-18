@@ -3,6 +3,12 @@ import '@styles/Body_Accueil.css';
 
 import SvgMarker from '@components/Common/SVG/Marker.tsx';
 import SvgAdd from '@components/Common/SVG/Add';
+import SvgHelp from '@components/Common/SVG/Help';
+
+import explicationMarqueur from "../../assets/images/ExplicationMarqueur.png";
+import ModeLectureMarqueur from "../../assets/images/ModeLectureMarqueur.png";
+import ModeCreationMarqueur from "../../assets/images/ModeCreationMarqueur.png";
+import infoPartie from "../../assets/images/InfoPartie.png";
 
 const Body = function () {
 
@@ -10,49 +16,86 @@ const Body = function () {
 
         <h2 className='Titre'>Accueil</h2>
         <section className="DescAccueil">
-            <p>
-                Bienvenue sur le site du Grimoire !
-                Sur ce site servant de support, vous pourrez devenir le meilleur rôliste de la Terre du Milieu,
-                tout en gardant une organisation parfaite de vos parties.
+            <p> Bienvenue sur le site du Grimoire ! Sur ce site servant de support, vous pourrez devenir le meilleur rôliste de la Terre du Milieu, tout en gardant une organisation parfaite de vos parties.
 
                 <br />
                 <br />
 
                 <h3>Comment ça fonctionne ?</h3>
-                <p>
-                    Tout d'abord, vous devez créer un compte utilisateur pour pouvoir utiliser tout ce site.
+                <p> Tout d'abord, vous devez créer un compte utilisateur pour pouvoir utiliser tout ce site.
                     Une fois ceci fait, vous aurez accès à la page de lobby, vous permettant ainsi de créer ou rejoindre une partie en cours.
-                    Celui ayant créé la partie doit être le maître du jeu sur le plateau.
-                </p>
-
+                    Celui ayant créé la partie doit être le maître du jeu sur le plateau. </p>
                 <br />
                 <br />
 
-                <h3>Les marqueurs <div className="MarkerAccueil"><SvgMarker /></div></h3>
+                <h3>La carte</h3>
                 <p>
-                    Une fois sur la partie, vous pourrez interagir avec l'interface de la carte (se déplacer avec le curseur, interagir avec les boutons sur les côtés de l'écran).
-                    Pour passer en mode "écriture" sur la carte, vous devrez cliquer sur le switch dans l'angle supérieur droit de l'écran, ce qui fera passer l'interface en mode sombre.
-                    En cliquant sur le <div className="AddAccueilText"><SvgAdd /></div> apparu nouvellement, vous pourrez ajouter des marqueurs <div className="MarkerAccueilText"><SvgMarker /></div> sur la carte, 
-                    représentant ainsi des points d'intérêts, des quêtes, ou encore des personnages non-joueurs. En cliquant sur un marqueur en mode lecture, un pop-up montrant les informations du marqueur s'affichera, et en mode écriture, le pop-up d'ajout de marqueur s'affichera.
-                    vous permettant d'accéder à des informations supplémentaires sur le marqueur (sa description, son titre),
-                    et de le modifier (sa couleur, sa position, son icône). Il n'y a pas de limites au nombre de marqueurs ajoutés.
 
-                    Vous pouvez également changer la carte en important la vôtre depuis votre appareil.
+                    Une fois sur la carte, vous pouvez vous déplacer librement et utiliser les boutons situés sur les côtés de l'écran.
+                    Pour ajouter des marqueurs, activez le mode écriture grâce au bouton situé en haut à droite :
+                    l'interface passera alors en mode sombre.
+
+                    <br />
+                    <br />
+
+                    <div className="imageTextBlock">
+                        <img src={explicationMarqueur}
+                            alt="Explication des marqueurs"
+                            className="ExplicationMarqueurImage"
+                        />
+                        <div className="TextBlock">
+                            <br />Cliquez sur un marqueur existant pour afficher ses informations et
+                            utiliser les icônes au-dessus de celles-ci afin de le masquer, l'enregistrer, le supprimer, ...
+                        </div>
+                    </div>
+                    <div className="imageTextBlock">
+                        <img src={ModeLectureMarqueur}
+                            alt="Mode lecture des marqueurs"
+                            className="ModeLectureMarqueurImage"
+                        />
+                        <div className="TextBlock">
+                            <br />En mode lecture, cliquer sur un marqueur affiche ses informations.
+                        </div>
+                    </div>
+
+                    <div className="imageTextBlock">
+                        <img src={ModeCreationMarqueur}
+                            alt="Mode création des marqueurs"
+                            className="ModeCreationMarqueurImage"
+                        />
+                        <div className="TextBlock">
+                            <br />En mode écriture, vous pouvez créer ou modifier un marqueur (titre, description, couleur, position, icône).
+
+                            <br />En cliquant sur l'icône <span className="AddAccueilText"><SvgAdd /></span>,
+                            vous pourrez placer des marqueurs <span className="MarkerAccueilText"><SvgMarker /></span> sur la carte.
+                            Ces marqueurs peuvent représenter des points d'intérêt, des quêtes ou des personnages non-joueurs.
+                        </div>
+                    </div>
+                    <div className="imageTextBlock">
+                        <img src={infoPartie}
+                            alt="Informations de la partie"
+                            className="InfoPartieImage"
+                        />
+                        <div className="TextBlock">
+                            En cliquant sur l'icône en point d'interrogation <span className="SvgHelpText"><SvgHelp /></span>, vous pourrez avoir accès aux informations de la partie en cours.
+                        </div>
+                    </div>
                 </p>
 
                 <br />
                 <br />
 
                 <h3>Les différentes pages du site</h3>
-                <p>
-                    Les pages du site ont des noms et fonctionnalités explicites :<br />
-                    - La page "Accueil" (page actuelle) présente les fonctionnalités du site,<br />
-                    - La page "Lobby" permet de créer ou rejoindre une partie,<br />
-                    - La page "Connexion" permet de se connecter ou créer un compte utilisateur,<br />
-                    - La page "Paramètres" permet de modifier les informations de votre compte utilisateur<br />
+                <p> Les pages du site ont des noms et fonctionnalités explicites :
+                    <br /> - La page "Accueil" (page actuelle) présente les fonctionnalités du site,
+                    <br /> - La page "Lobby" permet de créer ou rejoindre une partie,
+                    <br /> - La page "Connexion" permet de se connecter ou créer un compte utilisateur,
+                    <br /> - La page "Paramètres" permet de modifier les informations de votre compte utilisateur
+                    <br />
                 </p>
             </p>
         </section>
+
         <div className="leftDiceAccueil">
             <Dice />
         </div>
@@ -60,7 +103,7 @@ const Body = function () {
         <div className="rightDiceAccueil">
             <Dice />
         </div>
-    </main>
+    </main >
 }
 
 export default Body

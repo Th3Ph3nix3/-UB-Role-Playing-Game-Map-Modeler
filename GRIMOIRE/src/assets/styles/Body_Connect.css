@@ -130,6 +130,7 @@ main {
         color: #403636;
         position: relative;
         display: inline-block;
+        font-weight: bold;
     }
 
     a:hover,

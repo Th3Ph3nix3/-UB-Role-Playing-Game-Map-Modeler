@@ -55,6 +55,12 @@
         margin-top: 10%;
     }
 
+    .WarningIconBoutonConfirmation {
+        display: inline;
+        align-items: center;
+        gap: 12px;
+    }
+
     .inputConfirmerNouveauMdp {
         height: 40px;
         font-size: 18px;

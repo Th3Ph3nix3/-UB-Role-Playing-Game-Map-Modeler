@@ -9,7 +9,7 @@ const Body = function () {
         <p>Les champs de caractère suivis d’une étoile <span style={{color: 'red'}}>*</span> sont obligatoires.</p>
         <LoginForm/>
         <p>J'ai perdu mon <Link to="/ReinitialiserMdp">mot de passe</Link></p>
-        <p className="create_account_p">Vous n'avez pas encore de compte ? Vous pouvez en <b><Link to="/Register">créer en un maintenant</Link></b></p>
+        <p className="create_account_p">Vous n'avez pas encore de compte ? Vous pouvez en <Link to="/Register">créer en un maintenant</Link></p>
 
         <div className="leftDiceSeConnecter">
             <Dice />

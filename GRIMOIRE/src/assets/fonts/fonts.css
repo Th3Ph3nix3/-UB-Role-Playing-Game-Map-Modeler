@@ -1,6 +1,7 @@
 :root {
     --title-font: Mirienda;
     --main-font: Gildeon;
+    --texturina-font: 'Texturina', serif;
 }
 
 @font-face {
@@ -23,6 +24,6 @@
 @font-face {
     font-family: "Texturina";
     src: url("./Texturina-VariableFont_wght.ttf") format("truetype");
-    font-weight: 600;
+    font-weight: 400 900;
     font-style: normal;
 }

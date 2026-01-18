@@ -27,6 +27,8 @@ interface MapContextType {
     removeMarker: () => void,
 
     updateMarkerDraft: (partial: Partial<MarkerDraftData>) => void,
+
+    UpdateMarkerBDD: () => void,
 }
 
 const MapContext = React.createContext<MapContextType | undefined>(undefined);
@@ -238,51 +240,119 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
             });
     }, [])
 
-const DeleteMarkerBDD = async (): Promise<void> => {
-    if (!selectedMarkerId) {
-        console.error("Aucun marker sélectionné");
-        return;
-    }
+    const DeleteMarkerBDD = async (): Promise<void> => {
+        if (!selectedMarkerId) {
+            console.error("Aucun marker sélectionné");
+            return;
+        }
 
-    try {
-        const getRes = await fetch(
-            `http://localhost/api/markers?id_marker=${selectedMarkerId}`,
-            {
-                method: 'GET',
-                headers: { 'Content-Type': 'application/json' },
+        try {
+            const getRes = await fetch(
+                `http://localhost/api/markers?id_marker=${selectedMarkerId}`,
+                {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' },
+                }
+            );
+
+            if (!getRes.ok) {
+                throw new Error(`Erreur GET: ${getRes.status} - ${getRes.statusText}`);
             }
-        );
 
-        if (!getRes.ok) {
-            throw new Error(`Erreur GET: ${getRes.status} - ${getRes.statusText}`);
-        }
+            const getData = await getRes.json();
+            const Marker_idBDD = getData.data?.items?.[0]?.id;
 
-        const getData = await getRes.json();
-        const Marker_idBDD = getData.data?.items?.[0]?.id;
-
-        if (!Marker_idBDD) {
-            throw new Error("Marker non trouvé dans la base de données");
-        }
-
-        const delRes = await fetch(
-            `http://localhost/api/markers/${Marker_idBDD}`,
-            {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
+            if (!Marker_idBDD) {
+                throw new Error("Marker non trouvé dans la base de données");
             }
-        );
 
-        if (!delRes.ok) {
-            throw new Error(`Erreur DELETE: ${delRes.status} - ${delRes.statusText}`);
+            const delRes = await fetch(
+                `http://localhost/api/markers/${Marker_idBDD}`,
+                {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                }
+            );
+
+            if (!delRes.ok) {
+                throw new Error(`Erreur DELETE: ${delRes.status} - ${delRes.statusText}`);
+            }
+
+            const deleteData = await delRes.json();
+            console.log("Suppression réussie:", deleteData);
+
+        } catch (error) {
+            console.error("Erreur lors de la suppression:", error);
+        }
+    };
+
+    const UpdateMarkerBDD = React.useCallback(async () => {
+        if (!selectedMarkerId) {
+            console.error("Aucun marker sélectionné");
+            return;
         }
 
-        const deleteData = await delRes.json();
-        console.log("Suppression réussie:", deleteData);
+        // Récupérer le marker dans le state (titre, description, position, etc.)
+        const markerToUpdate = markers.find(m => m.id === selectedMarkerId);
+        if (!markerToUpdate) {
+            console.error("Marker sélectionné introuvable dans le state");
+            return;
+        }
 
-    } catch (error) {
-        console.error("Erreur lors de la suppression:", error);
-    }
-};
+        try {
+            // 1) GET pour retrouver l'id numérique en BDD à partir de id_marker (UUID)
+            const getRes = await fetch(
+                `http://localhost/api/markers?id_marker=${selectedMarkerId}`,
+                {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' },
+                }
+            );
+
+            if (!getRes.ok) {
+                throw new Error(`Erreur GET: ${getRes.status} - ${getRes.statusText}`);
+            }
+
+            const getData = await getRes.json();
+            const markerIdBDD = getData.data?.items?.[0]?.id;
+
+            if (!markerIdBDD) {
+                throw new Error("Marker non trouvé dans la base de données");
+            }
+
+            // 2) Préparer les données à mettre à jour
+            const body = {
+                id_marker: markerToUpdate.id,       // UUID
+                id_map: 1,                          // à adapter si dynamique
+                icon_id: markerToUpdate.iconId,
+                color: markerToUpdate.color,
+                title: markerToUpdate.title,
+                subtitle: markerToUpdate.subtitle,
+                description: markerToUpdate.description,
+                coord_x: markerToUpdate.position[0],
+                coord_y: markerToUpdate.position[1],
+            };
+
+            const putRes = await fetch(
+                `http://localhost/api/markers/${markerIdBDD}`,
+                {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body),
+                }
+            );
+
+            if (!putRes.ok) {
+                throw new Error(`Erreur PUT: ${putRes.status} - ${putRes.statusText}`);
+            }
+
+            const putData = await putRes.json();
+            console.log("Mise à jour réussie:", putData);
+        } catch (error) {
+            console.error("Erreur lors de la mise à jour:", error);
+        }
+    }, [selectedMarkerId, markers]);
+
 
 
     return (
@@ -292,6 +362,7 @@ const DeleteMarkerBDD = async (): Promise<void> => {
             <MapContext.Provider value={{
                 markers, addMarker, updateMarker, removeMarker,
                 markerDraft, setMarkerDraft, updateMarkerDraft,
+                UpdateMarkerBDD,
             }}>
                 <OverlayContext.Provider value={{
                     isView, switchIsView,

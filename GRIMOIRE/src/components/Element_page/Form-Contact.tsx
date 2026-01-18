@@ -38,10 +38,22 @@ export function ContactForm() {
     };
 
     const [randNum, setRandNum] = useState<number>(20);
-    const resetFields = () => {
-        setRandNum(Math.floor(Math.random() * 20) + 1); // nombre aléatoire entre 1 et 20 
-        randNum <= 5 && reset();
-    }
+
+    const sleep = (ms: number) =>
+        new Promise(resolve => setTimeout(resolve, ms));
+
+    const resetFields = async () => {
+        let finalValue = randNum;
+
+        for (let i = 0; i < 20; i++) {
+            finalValue = Math.floor(Math.random() * 20) + 1;
+            setRandNum(finalValue);
+            await sleep(50);
+        }
+
+        finalValue <= 5 && reset(); // reset tous les champs du formulaire si le nombre est inférieur ou égal à 5
+    };
+
 
     // Utilisation de useEffect pour envoyer la requête après la soumission
     useEffect(() => {
@@ -113,7 +125,7 @@ export function ContactForm() {
                             <Icons.Envoyer className="send-logo-svg" />
                         </button>
 
-                        <button type="reset" className="Dice" onClick={resetFields}>
+                        <button type="button" className="Dice" onClick={resetFields}>
                             <Icons.D20 className="dice-logo-svg" />
                             <p className="randNum">{randNum}</p>
 

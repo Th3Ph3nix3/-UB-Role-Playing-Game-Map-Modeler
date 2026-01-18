@@ -28,7 +28,7 @@ enum ModsStates {
 
 export function MarkerEditor({ isEditing = false, ...remain }: MarkerEditorProps) {
 
-    const { markerDraft, removeMarker, updateMarkerDraft, updateMarker, UpdateMarkerBDD } = useMapContext();
+    const { markerDraft, removeMarker, updateMarkerDraft, updateMarker} = useMapContext();
 
     const [activeMod, setActiveMod] = React.useState<ModsStates>(ModsStates.Icons);
 
@@ -50,7 +50,7 @@ export function MarkerEditor({ isEditing = false, ...remain }: MarkerEditorProps
                 <IconButton><Icons.Player /></IconButton>
                 <IconButton><Icons.Lock /></IconButton>
                 <IconButton><Icons.Duplicate /></IconButton>
-                <IconButton onClick={UpdateMarkerBDD}><Icons.Save /></IconButton>
+                <IconButton><Icons.Save /></IconButton>
                 <IconButton onClick={removeMarker}><Icons.Delete /></IconButton>
             </ContainerPart>
             : null

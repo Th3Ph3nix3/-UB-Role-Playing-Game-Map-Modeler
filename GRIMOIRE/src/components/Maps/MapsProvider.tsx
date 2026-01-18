@@ -27,8 +27,6 @@ interface MapContextType {
     removeMarker: () => void,
 
     updateMarkerDraft: (partial: Partial<MarkerDraftData>) => void,
-
-    UpdateMarkerBDD: () => void,
 }
 
 const MapContext = React.createContext<MapContextType | undefined>(undefined);
@@ -56,6 +54,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
     // ====== States ======
 
     const [selectedMarkerId, setSelectedMarkerId] = React.useState<string | null>(null);
+    const saveTimeoutRef = React.useRef<number | null>(null);
 
     // ================ MapContext ================
 
@@ -92,15 +91,34 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
 
     }, [markerDraft]);
 
-    const updateMarker = React.useCallback((partial: Partial<Omit<MarkerData, 'id'>>) => {
+    const updateMarker = React.useCallback((partial: Partial<Omit<MarkerData, "id">>) => {
         if (!selectedMarkerId) return;
-        setMarkers(prev =>
-            prev.map(marker =>
-                marker.id === selectedMarkerId ?
-                    { ...marker, ...partial } :
-                    marker
-            ));
-    }, [selectedMarkerId])
+
+        setMarkers((prev) =>
+            prev.map((marker) =>
+                marker.id === selectedMarkerId ? { ...marker, ...partial } : marker
+            )
+        );
+
+        // Annule le timeout précédent s'il existe
+        if (saveTimeoutRef.current !== null) {
+            clearTimeout(saveTimeoutRef.current);
+        }
+
+        // Programme un nouveau timeout de 5s
+        const timeoutId = window.setTimeout(() => {
+            // On utilise l'id courant au moment de l'exécution
+            if (!selectedMarkerId) {
+                console.error("Aucun marker sélectionné au moment de la sauvegarde");
+                return;
+            }
+            UpdateMarkerBDD(selectedMarkerId);
+        }, 5000);
+
+        saveTimeoutRef.current = timeoutId;
+    },
+        [selectedMarkerId]
+    );
 
     const removeMarker = React.useCallback(() => {
         if (!selectedMarkerId) return;
@@ -286,7 +304,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
-    const UpdateMarkerBDD = React.useCallback(async () => {
+    const UpdateMarkerBDD = React.useCallback(async (selectedMarkerId: string) => {
         if (!selectedMarkerId) {
             console.error("Aucun marker sélectionné");
             return;
@@ -362,7 +380,6 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
             <MapContext.Provider value={{
                 markers, addMarker, updateMarker, removeMarker,
                 markerDraft, setMarkerDraft, updateMarkerDraft,
-                UpdateMarkerBDD,
             }}>
                 <OverlayContext.Provider value={{
                     isView, switchIsView,

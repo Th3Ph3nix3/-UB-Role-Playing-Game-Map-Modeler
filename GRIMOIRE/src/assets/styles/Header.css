@@ -1,0 +1,212 @@
+/* =========================== HEADER GLOBAL =========================== */
+header {
+    background-color: #403636;
+    color: #C4BABA;
+    width: 100%;
+    padding-top: 10px;
+}
+
+/* =========================== MENU =========================== */
+header .element_menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .element_menu ul {
+    list-style: none;
+    align-items: center;
+}
+
+header .menu-gauche {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+header .menu-gauche li {
+    margin-left: 100px;
+}
+
+header .menu-droite {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+header .menu-droite li {
+    margin-right: 125px;
+}
+
+/* =========================== LIENS DU MENU =========================== */
+header #menu a,
+header #menu Link {
+    text-decoration: none;
+    color: #C4BABA;
+    font-family: var(--texturina-font);
+    font-size: 24px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+header #menu a:hover,
+header #menu a.active,
+header #menu Link:hover,
+header #menu Link.active {
+    color: #F6EFEF;
+}
+
+header .menu-gauche a::after,
+header .connect a::after,
+header #menu a.active::after,
+header .menu-gauche Link::after,
+header .connect Link::after,
+header #menu Link.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: #F6EFEF;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+header #menu a.active::after,
+header #menu Link.active::after {
+    width: 100%;
+}
+
+header .menu-gauche a::after,
+header .connect a::after,
+header .menu-gauche Link::after,
+header .connect Link::after {
+    width: 0%;
+}
+
+header .menu-gauche a:hover::after,
+header .connect a:hover::after,
+header .menu-gauche Link:hover::after,
+header .connect Link:hover::after {
+    width: 100%;
+}
+
+/* ========================== Menu Accordeon ========================== */
+header #menu-accordeon {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-align: center;
+    width: 0;
+    z-index: 10000;
+}
+
+header #menu-accordeon ul {
+    position: absolute;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+}
+
+header #menu-accordeon li li {
+    max-height: 0;
+    overflow: hidden;
+    transition: all .5s ease;
+    border-radius: 0;
+    background: #403636;
+    border: none;
+    margin: 0;
+}
+
+header #menu-accordeon a,
+header #menu-accordeon Link {
+    display: block;
+    text-decoration: none;
+    color: #C4BABA;
+    padding: 8px;
+    font-family: var(--texturina-font);
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+header #menu-accordeon ul li a,
+header #menu-accordeon li:hover li a,
+header #menu-accordeon li:hover Link {
+    font-size: 1em;
+}
+
+header #menu-accordeon li li:hover,
+header #menu-accordeon li li:hover a,
+header #menu-accordeon li li:hover Link {
+    background-color: #9B8F8F;
+    color: #403636;
+}
+
+header #menu-accordeon ul li:last-child {
+    border-radius: 0 0 6px 6px;
+    border: none;
+}
+
+header #menu-accordeon ul li:first-child {
+    border-radius: 6px 6px 0 0;
+    border: none;
+}
+
+header #menu-accordeon li:hover li {
+    max-height: 15em;
+}
+
+header #menu-accordeon:hover ul,
+header #menu-accordeon:hover li li {
+    max-height: 500px;
+    border: 1px solid #000000;
+}
+
+/* =========================== LOGO CENTRAL =========================== */
+header .centre {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100px;
+}
+
+header .centre svg {
+    width: calc(var(--scale, 20px) * 20);
+    fill: #C4BABA;
+    transition: fill 0.3s ease;
+}
+
+header .centre svg:hover {
+    fill: #F6EFEF;
+}
+
+header .centre p {
+    font-family: var(--texturina-font);
+    font-size: 14px;
+    color: #C4BABA;
+}
+
+/* =========================== ICÔNE UTILISATEUR (profil) =========================== */
+header #menu svg {
+    vertical-align: middle;
+    fill: #C4BABA;
+    transition: fill 0.3s ease;
+}
+
+header #menu a:hover svg,
+header #menu Link:hover svg {
+    fill: #F6EFEF;
+}
+
+/* =========================== TRANSITION VISUELLE =========================== */
+header .transition {
+    background: linear-gradient(to bottom, #403636, #C4BABA);
+    height: 50px;
+}

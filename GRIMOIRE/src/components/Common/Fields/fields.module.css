@@ -1,0 +1,27 @@
+.textField {
+    display: inline;
+    overflow: hidden;
+
+    width: 100%;
+
+    padding: calc(var(--scale, 20px) * 0.25);
+
+    outline: none;
+
+    border: none;
+    border-radius: calc(var(--scale, 20px) * 0.4);
+
+    resize: none;
+
+    font-family: Arial;
+    font-size: 0.75em;
+
+    &::placeholder {
+        text-align: start;
+
+        color: inherit;
+        opacity: 0.5;
+
+        font-family: inherit;
+    }
+}

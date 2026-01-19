@@ -19,3 +19,13 @@ University development project in collaboration with Cozhmisus, Un3xpct3d5 and N
 ### Files
 - Each time you want to work on the files, don't forget to fetch then pull.
 - Each time you make a change, don't forget to commit to main and then push your changes to make sure everyone has access to them.
+
+AHHHHHHHHH I WANNA CRY AND SLEEP - FAUT PAS OUBLIER DE METTRE A JOUR LES EMPLACEMENT
+
+Once it's done, launch the database in the ./Data/rp_database.sql with UwAmp or WampServer in order to make it usable in real time.
+
+Then, put the APIs file (from ./GRIMOIRE/api_collection/api) in the "www" folder of your Database server (for example at the "C:\UwAmp\www" location)
+
+Then, you can open the project in Windows' File explorer, open the "GRIMOIRE" folder, then right click, and select "Open with Terminal".
+When it's done, enter the command "npm run dev". That will launch a local server, accessible from your web browser at the following address : http://94.238.166.154:8080/
+

@@ -1,0 +1,123 @@
+.Titre,
+.Sous-Titre {
+    margin-top: 2%;
+    font-family: var(--texturina-font);
+    font-size: 32px;
+}
+
+.DescAccueil {
+    display: flex;
+    text-align: left;
+    justify-content: center;
+    flex-direction: column;
+    line-height: 1.6;
+    margin-top: 2%;
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-bottom: 5%;
+}
+
+.imageTextBlock {
+    display: flex;
+    align-items:center;
+    margin-bottom: 30px;
+}
+
+.imageTextBlock img {
+    flex-shrink: 0;
+    width: 300px;
+    height: auto;
+    margin-right: 5%;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+    border: 2px solid #403636;
+    border-radius: 12px;
+}
+
+.TextBlock {
+    flex: 1;
+    margin-bottom: 5%;
+}
+
+.DescAccueil p,
+.DescAccueil ul {
+    text-indent: 1.5em;
+    font-size: 22px;
+    margin-bottom: -0.5em;
+    font-family: var(--texturina-font);
+}
+
+.DescAccueil p:first-child {
+    text-indent: 0;
+}
+
+.DescAccueil ul {
+    list-style: none;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.SvgHelpText {
+    display: inline-block;
+    width: 4%;
+    height: auto;
+    margin-right: 8%;
+    margin-left: -8%;
+}
+
+.MarkerAccueilText {
+    display: inline-block;
+    width: 3%;
+    height: auto;
+    margin-right: 8%;
+    margin-left: -8%;
+}
+
+.AddAccueilText {
+    display: inline-block;
+    width: 3%;
+    height: auto;
+    margin-right: 9%;
+    margin-left: -8%;
+}
+
+.SvgCursorAccueil {
+    display: inline-block;
+    width: 4%;
+    height: auto;
+    margin-right: 9%;
+    margin-left: -8%;
+}
+
+.leftDiceAccueil {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width: 75%;
+    height: auto;
+    left: 0;
+    top: 50%;
+    transform: translateX(-41%) translateY(20%);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.rightDiceAccueil {
+    opacity: 1;
+    stroke: #403636;
+    position: absolute;
+    width: 75%;
+    height: auto;
+    right: 0;
+    top: 50%;
+    transform: translateX(69%) translateY(-10%);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.leftDiceAccueil,
+.rightDiceAccueil {
+    pointer-events: none;
+}

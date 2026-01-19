@@ -1,0 +1,120 @@
+footer {
+    background-color: #403636;
+}
+
+footer .transition {
+    background: linear-gradient(to top, #403636, #C4BABA);
+    height: 50px;
+}
+
+footer .reseau a {
+    fill: #C4BABA;
+    transition: fill 0.5;
+}
+
+footer svg {
+    width: 42px;
+    height: 42px;
+}
+
+footer .element_footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2%;
+    padding-bottom: 2%;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer a,
+footer Link,
+footer p {
+    text-decoration: none;
+    color: #C4BABA;
+    font-family: var(--texturina-font);
+    font-size: 20px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+footer p {
+    text-align: justify;
+}
+
+footer .menu ul,
+footer .reseau ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer .menu {
+    margin-top: 5%;
+    width: 150%;
+}
+
+footer .reseau {
+    width: 150%;
+    padding: 5% 5% 0 5%;
+    margin-top: 5%;
+}
+
+footer .gauche {
+    width: 25%;
+    padding-left: 2%;
+}
+
+footer .droite {
+    padding-right: 4%;
+}
+
+footer .centre {
+    padding-right: 12%;
+}
+
+footer a:hover,
+footer #menu a.active,
+footer a:hover svg,
+footer Link:hover,
+footer #menu Link.active,
+footer Link:hover svg {
+    color: #F6EFEF;
+    fill: #F6EFEF;
+}
+
+footer .gauche a::after,
+footer #menu a.active::after,
+footer .menu a::after,
+footer .droite a::after,
+footer #menu Link.active::after,
+footer .menu Link::after,
+footer .droite Link::after,
+footer .gauche Link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10%;
+    width: 0;
+    height: 2px;
+    background-color: #F6EFEF;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+footer #menu a.active::after,
+footer #menu Link.active::after {
+    width: 100%;
+}
+
+footer .gauche a:hover::after,
+footer .droite a:hover::after,
+footer .menu a:hover::after,
+footer .gauche Link:hover::after,
+footer .droite Link:hover::after,
+footer .menu Link:hover::after {
+    width: 100%;
+}

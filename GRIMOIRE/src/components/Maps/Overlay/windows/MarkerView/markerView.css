@@ -1,0 +1,24 @@
+#marker-view {
+    justify-self: end;
+
+    max-height: 100%;
+    height: fit-content;
+    width: calc(var(--scale, 20px) * 16);
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
+    label:not(:last-child) {
+        font-family: var(--main-font);
+
+        &:first-child {
+            font-size: calc(var(--scale, 20px) * 1.2);
+        }
+    }
+
+    label.placeholder,
+    p.placeholder {
+        opacity: 50%;
+    }
+}

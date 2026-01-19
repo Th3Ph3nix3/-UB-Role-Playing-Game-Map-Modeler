@@ -1,64 +1,73 @@
--- Suppression et création de la base
 DROP DATABASE IF EXISTS rp_database;
 CREATE DATABASE rp_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE rp_database;
 
--- ==========================================================
--- 1. CRÉATION DES TABLES (Ordre logique des dépendances)
--- ==========================================================
-
--- Table des utilisateurs
-CREATE TABLE Users(
-    id_user INT PRIMARY KEY,
+-- =========================
+-- TABLE USERS
+-- =========================
+CREATE TABLE Users (
+    id_user INT AUTO_INCREMENT PRIMARY KEY,
     mail VARCHAR(100) NOT NULL UNIQUE,
     username VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(100) NOT NULL
+    password VARCHAR(255) NOT NULL
 );
 
--- Table des contacts (dépend de Users)
-CREATE TABLE Contacts(
-    id_contact INT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
-    subjects VARCHAR(100) NOT NULL,
-    message VARCHAR(500) NOT NULL,
-    submitted_at DATETIME,
-    FOREIGN KEY (username) REFERENCES Users(username)
-);
-
--- Table des parties (dépend de Users pour le MJ)
-CREATE TABLE Games(
-    id_game INT PRIMARY KEY,
-    id_mj INT,
+-- =========================
+-- TABLE GAMES
+-- =========================
+CREATE TABLE Games (
+    id_game INT AUTO_INCREMENT PRIMARY KEY,
+    id_mj INT NOT NULL,
+    game_name VARCHAR(50),
     password VARCHAR(50),
-    log VARCHAR(50),
+    log VARCHAR(100),
     FOREIGN KEY (id_mj) REFERENCES Users(id_user)
 );
 
--- Table de liaison Joueurs/Parties (dépend de Games et Users)
-CREATE TABLE Player_Lists(
-    id_list INT PRIMARY KEY,
-    id_game INT NOT NULL,
-    id_player INT NOT NULL,
-    FOREIGN KEY (id_game) REFERENCES Games(id_game),
-    FOREIGN KEY (id_player) REFERENCES Users(id_user)
+-- =========================
+-- TABLE CATEGORY
+-- =========================
+CREATE TABLE Category (
+    id_category INT AUTO_INCREMENT PRIMARY KEY,
+    label VARCHAR(50) NOT NULL UNIQUE,
+    default_icon VARCHAR(50) NOT NULL,
+    default_color VARCHAR(8) NOT NULL
 );
 
--- Table des cartes (dépend de Games)
-CREATE TABLE Maps(
-    id_map INT PRIMARY KEY,
+-- =========================
+-- TABLE MAPS
+-- =========================
+CREATE TABLE Maps (
+    id_map INT AUTO_INCREMENT PRIMARY KEY,
     map_name VARCHAR(100),
-    file_location VARCHAR(150) NOT NULL UNIQUE,
-    id_game INT NOT NULL UNIQUE,
+    image_data LONGTEXT NULL,
+    image_type VARCHAR(50) NULL,
+    id_game INT NOT NULL,
     FOREIGN KEY (id_game) REFERENCES Games(id_game)
 );
 
--- Table des personnages (dépend de Maps et Users)
-CREATE TABLE Characters(
-    id_character INT PRIMARY KEY,
+-- =========================
+-- TABLE PLAYER_LISTS
+-- =========================
+CREATE TABLE Player_Lists (
+    id_list INT AUTO_INCREMENT PRIMARY KEY,
+    id_game INT NOT NULL,
+    id_player INT NOT NULL,
+    last_connection DATETIME NOT NULL,
+    FOREIGN KEY (id_game) REFERENCES Games(id_game),
+    FOREIGN KEY (id_player) REFERENCES Users(id_user),
+    UNIQUE (id_game, id_player)
+);
+
+-- =========================
+-- TABLE CHARACTERS
+-- =========================
+CREATE TABLE Characters (
+    id_character INT AUTO_INCREMENT PRIMARY KEY,
     id_map INT NOT NULL,
     id_user INT NOT NULL,
     name VARCHAR(50) NOT NULL,
-    illustration VARCHAR(50),
+    illustration VARCHAR(100),
     coord_x FLOAT NOT NULL,
     coord_y FLOAT NOT NULL,
     description VARCHAR(250),
@@ -66,9 +75,11 @@ CREATE TABLE Characters(
     FOREIGN KEY (id_user) REFERENCES Users(id_user)
 );
 
--- Table des statistiques (dépend de Characters)
-CREATE TABLE Statistics(
-    id_stat INT PRIMARY KEY,
+-- =========================
+-- TABLE STATISTICS
+-- =========================
+CREATE TABLE Statistics (
+    id_stat INT AUTO_INCREMENT PRIMARY KEY,
     id_character INT NOT NULL,
     nom_stat VARCHAR(50) NOT NULL,
     val_min INT NOT NULL,
@@ -77,120 +88,93 @@ CREATE TABLE Statistics(
     FOREIGN KEY (id_character) REFERENCES Characters(id_character)
 );
 
--- Table des catégories de marqueurs
-CREATE TABLE Category(
-    id_category INT PRIMARY KEY,
-    label VARCHAR(50) NOT NULL UNIQUE,
-    default_icon VARCHAR(50) NOT NULL UNIQUE,
-    default_color VARCHAR(8) NOT NULL UNIQUE
+-- =========================
+-- TABLE CONTACTS
+-- =========================
+CREATE TABLE Contacts (
+    id_contact INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    subjects VARCHAR(100) NOT NULL,
+    message VARCHAR(500) NOT NULL,
+    submitted_at DATETIME,
+    FOREIGN KEY (username) REFERENCES Users(username)
 );
 
--- Table des marqueurs (dépend de Maps et Category)
-CREATE TABLE Markers(
-    id_marker INT PRIMARY KEY,
+-- =========================
+-- TABLE MARKERS
+-- =========================
+CREATE TABLE Markers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_marker VARCHAR(64) NOT NULL UNIQUE,
     id_map INT NOT NULL,
-    id_category INT NOT NULL,
-    marker_name VARCHAR(50) NOT NULL,
-    icon VARCHAR(50),
-    color VARCHAR(50),
-    coord_x FLOAT NOT NULL,
-    coord_y FLOAT NOT NULL,
+    title VARCHAR(250),
+    subtitle VARCHAR(250),
     description VARCHAR(250),
-    FOREIGN KEY (id_category) REFERENCES Category(id_category),
+    color VARCHAR(50) NOT NULL,
+    icon_id VARCHAR(50) NOT NULL,
+    coord_x DOUBLE NOT NULL,
+    coord_y DOUBLE NOT NULL,
     FOREIGN KEY (id_map) REFERENCES Maps(id_map)
 );
 
--- ==========================================================
--- 2. INSERTION DES DONNÉES FICTIVES
--- ==========================================================
+-- ======================================================
+-- DONNÉES DE TEST
+-- ======================================================
 
--- Utilisateurs (Inclus les MJ id 1 et 4 pour la cohérence)
-INSERT INTO Users (id_user, mail, username, password) VALUES
-(1, 'master@email.com', 'GameMaster1', 'hashed_1'),
-(2, 'player2@email.com', 'User2', 'hashed_2'),
-(3, 'player3@email.com', 'User3', 'hashed_3'),
-(4, 'boss@email.com', 'DungeonLord', 'hashed_4'),
-(5, 'explorer@email.com', 'ExplorerX', 'hashed_password_5'),
-(6, 'healer@email.com', 'HealerMoon', 'hashed_password_6'),
-(7, 'warrior@email.com', 'SteelBlade', 'hashed_password_7'),
-(8, 'strategist@email.com', 'MindMaster', 'hashed_password_8');
+-- USERS
+INSERT INTO Users (mail, username, password) VALUES
+('explorer@email.com', 'ExplorerX', 'hashed_password_1'),
+('healer@email.com', 'HealerMoon', 'hashed_password_2'),
+('warrior@email.com', 'SteelBlade', 'hashed_password_3'),
+('strategist@email.com', 'MindMaster', 'hashed_password_4');
 
--- Contacts
-INSERT INTO Contacts (id_contact, username, subjects, message, submitted_at) VALUES
-(4, 'ExplorerX', 'Problème de connexion', 'Impossible de rejoindre la partie du MJ.', '2025-10-05 18:22:00'),
-(5, 'SteelBlade', 'Suggestion', 'Serait-il possible d’ajouter un mode nuit sur la carte ?', '2025-10-06 13:55:00'),
-(6, 'HealerMoon', 'Bug d’affichage', 'Les statistiques de mon personnage ne se mettent pas à jour.', '2025-10-07 11:40:00'),
-(7, 'MindMaster', 'Idée de scénario', 'Et si on jouait une campagne spatiale ?', '2025-10-08 16:15:00');
+-- GAMES
+INSERT INTO Games (id_mj, game_name, password, log) VALUES
+(1, 'Campagne Forêt', 'gamepass1', 'log_game_1.txt'),
+(2, 'Désert Maudit', 'gamepass2', 'log_game_2.txt'),
+(3, 'Cité Perdue', NULL, 'log_game_3.txt'),
+(1, 'Forteresse de Glace', 'secretpass', 'log_game_4.txt');
 
--- Parties
-INSERT INTO Games (id_game, id_mj, password, log) VALUES
-(1, 1, 'gamepass1', 'log_game_1.txt'),
-(2, 1, 'gamepass2', 'log_game_2.txt'),
-(3, 4, NULL, 'log_game_3.txt'),
-(4, 1, 'secretpass', 'log_game_4.txt');
+-- MAPS
+INSERT INTO Maps (map_name, image_data, image_type, id_game) VALUES
+('Forêt Enchantée', NULL, NULL, 1),
+('Désert Maudit', NULL, NULL, 2),
+('Cité Perdue', NULL, NULL, 3),
+('Forteresse de Glace', NULL, NULL, 4);
 
--- Cartes
-INSERT INTO Maps (id_map, map_name, file_location, id_game) VALUES
-(1, 'Forêt Enchantée', '/maps/forest_enchanted.map', 1),
-(2, 'Désert Maudit', '/maps/desert_cursed.map', 2),
-(3, 'Cité Perdue', '/maps/lost_city.map', 3),
-(4, 'Forteresse de Glace', '/maps/ice_fortress.map', 4);
+-- PLAYER LISTS
+INSERT INTO Player_Lists (id_game, id_player, last_connection) VALUES
+(1, 2, '2025-12-01 18:30:00'),
+(1, 3, '2025-11-20 21:15:00'),
+(2, 3, '2025-11-18 14:05:00'),
+(3, 2, '2025-11-10 09:45:00'),
+(2, 1, '2025-11-05 16:20:00'),
+(3, 4, '2025-10-30 11:10:00'),
+(4, 3, '2025-10-25 22:00:00'),
+(4, 4, '2025-10-22 08:55:00');
 
--- Player_Lists
-INSERT INTO Player_Lists (id_list, id_game, id_player) VALUES
-(1, 1, 2), (2, 1, 3), (3, 2, 3), (4, 3, 2),
-(5, 2, 5), (6, 3, 6), (7, 4, 7), (8, 4, 8);
+-- CHARACTERS
+INSERT INTO Characters (id_map, id_user, name, illustration, coord_x, coord_y, description) VALUES
+(1, 2, 'Elandor', 'elf.png', 10.5, 23.1, 'Archer agile maîtrisant la forêt'),
+(1, 3, 'Ragnar', 'warrior.png', 12.0, 20.7, 'Guerrier robuste venu du nord'),
+(2, 1, 'Sahir', 'explorer.png', 5.8, 15.2, 'Voyageur du désert'),
+(3, 2, 'Lunara', 'healer.png', 8.4, 9.9, 'Guérisseuse mystique'),
+(4, 3, 'Kael', 'knight.png', 14.2, 19.5, 'Chevalier de glace'),
+(4, 4, 'Miraq', 'mage.png', 13.7, 17.6, 'Mage stratège');
 
--- Personnages
-INSERT INTO Characters (id_character, id_map, id_user, name, illustration, coord_x, coord_y, description) VALUES
-(1, 1, 2, 'Elandor', 'elf.png', 10.5, 23.1, 'Archer agile maîtrisant la forêt.'),
-(2, 1, 3, 'Ragnar', 'warrior.png', 12.0, 20.7, 'Guerrier robuste venu du nord.'),
-(3, 2, 5, 'Sahir', 'explorer.png', 5.8, 15.2, 'Voyageur du désert, toujours curieux.'),
-(4, 3, 6, 'Lunara', 'healer.png', 8.4, 9.9, 'Guérisseuse capable de purifier les malédictions.'),
-(5, 4, 7, 'Kael', 'knight.png', 14.2, 19.5, 'Chevalier protecteur du royaume de glace.'),
-(6, 4, 8, 'Miraq', 'mage.png', 13.7, 17.6, 'Mage stratège jouant avec l’esprit de ses ennemis.');
+-- STATISTICS
+INSERT INTO Statistics (id_character, nom_stat, val_min, val_max, val_actuel) VALUES
+(1, 'Force', 1, 20, 13),
+(1, 'Agilité', 1, 20, 17),
+(2, 'Force', 1, 20, 18),
+(3, 'Intelligence', 1, 20, 15),
+(4, 'Sagesse', 1, 20, 19),
+(5, 'Endurance', 1, 20, 16),
+(6, 'Charisme', 1, 20, 14);
 
--- Statistiques
-INSERT INTO Statistics (id_stat, id_character, nom_stat, val_min, val_max, val_actuel) VALUES
-(1, 1, 'Force', 1, 20, 13),
-(2, 1, 'Agilité', 1, 20, 17),
-(3, 2, 'Force', 1, 20, 18),
-(4, 3, 'Intelligence', 1, 20, 15),
-(5, 4, 'Sagesse', 1, 20, 19),
-(6, 5, 'Endurance', 1, 20, 16),
-(7, 6, 'Charisme', 1, 20, 14);
-
--- Catégories de marqueurs
-INSERT INTO Category (id_category, label, default_icon, default_color) VALUES
-(1, 'Point d’intérêt', 'star.png', '#FFD700'),
-(2, 'Danger', 'skull.png', '#FF0000'),
-(3, 'Ressource', 'gem.png', '#00FF00'),
-(4, 'Zone neutre', 'circle.png', '#808080');
-
--- Marqueurs
-INSERT INTO Markers (id_marker, id_map, id_category, marker_name, icon, color, coord_x, coord_y, description) VALUES
-(1, 1, 1, 'Ancien Autel', 'altar.png', '#FFD700', 9.8, 24.5, 'Autel mystique entouré d’arbres.'),
-(2, 1, 2, 'Camp des bandits', 'skull.png', '#FF0000', 13.3, 22.1, 'Zone à éviter pour les aventuriers.'),
-(3, 2, 3, 'Oasis', 'gem.png', '#00FF00', 6.1, 18.5, 'Source d’eau rare et précieuse.'),
-(4, 3, 4, 'Place centrale', 'circle.png', '#808080', 10.2, 10.2, 'Zone de repos pour les voyageurs.'),
-(5, 4, 2, 'Tour de glace', 'skull.png', '#00FFFF', 15.0, 20.0, 'Forteresse ennemie entourée de blizzards.');
-
--- ==========================================================
--- 3. TESTS ET VÉRIFICATIONS
--- ==========================================================
-
--- Test d'insertion d'un nouvel utilisateur
-INSERT INTO Users (id_user, mail, username, password)
-VALUES (9, 'test@email.com', 'Testeur', 'hashed_password_test');
-
--- Liste de tous les personnages avec leur utilisateur et leur carte
-SELECT ch.name AS Personnage, u.username AS Joueur, m.map_name AS Carte
-FROM Characters ch
-JOIN Users u ON ch.id_user = u.id_user
-JOIN Maps m ON ch.id_map = m.id_map;
-
--- Vérifier le nombre de joueurs par partie
-SELECT g.id_game, COUNT(pl.id_player) AS Nb_Joueurs
-FROM Games g
-LEFT JOIN Player_Lists pl ON g.id_game = pl.id_game
-GROUP BY g.id_game;
+-- CATEGORY
+INSERT INTO Category (label, default_icon, default_color) VALUES
+('Point d’intérêt', 'star.png', '#FFD700'),
+('Danger', 'skull.png', '#FF0000'),
+('Ressource', 'gem.png', '#00FF00'),
+('Zone neutre', 'circle.png', '#808080');

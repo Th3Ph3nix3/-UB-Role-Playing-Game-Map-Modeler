@@ -1,0 +1,400 @@
+.Lobby {
+    margin: 0;
+    padding: 0;
+    background: #C4BABA;
+    color: #403636;
+    font-family: var(--texturina-font);
+    font-size: 24px;
+    height: 100vh;
+
+    .mainContainerLobby {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .LobbyLabel {
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        background: transparent;
+        font-size: 32px;
+    }
+
+    .RejoindrePartieLabel {
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        background: transparent;
+        font-size: 32px;
+    }
+
+    .CreerPartieLabel {
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        background: transparent;
+        font-size: 32px;
+    }
+
+    /* =========================== STYLES GENERAUX =========================== */
+    .PartiesRecentesButton {
+        background: transparent;
+
+        position: relative;
+        right: 0;
+
+        height: 40px;
+        width: 230px;
+
+        border-top-right-radius: 16px;
+        border-bottom: 4px solid #403636;
+        border-left: 2px solid #403636;
+        border-right: none;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+
+        font-family: var(--texturina-font);
+        font-size: 24px;
+
+        z-index: 110;
+
+        background-color: #9b8f8f;
+
+        align-self: flex-end;
+        flex-shrink: 0;
+    }
+
+    .PartiesRecentesButton:active {
+        background-color: #726666;
+        outline: none;
+    }
+
+    span {
+        text-decoration: none;
+        color: #000000;
+        position: relative;
+        display: inline-block;
+        font-weight: bold
+    }
+
+    span::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -4px;
+        width: 0%;
+        height: 2px;
+        background-color: #000000;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    span:hover::after {
+        width: 100%;
+    }
+
+    /* =========================== CREATION DE PARTIE =========================== */
+
+    .BodyCreerPartie {
+        margin-top: 15%;
+        display: flex;
+        text-align: start;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        width: 55%;
+        background: none;
+    }
+
+    .InputGameName {
+        margin-bottom: 10%;
+    }
+
+    .CreerPartieDiv {
+
+        display: flex;
+        text-align: start;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        width: 55%;
+        max-width: 800px;
+
+        margin: auto;
+        margin-top: 2%;
+
+        background: none;
+    }
+
+    .CreerPartieLabel {
+        align-self: center;
+        margin-bottom: -50px;
+    }
+
+    .Validation {
+        margin-top: 5%;
+        margin-bottom: 5%;
+    }
+
+    /* =========================== LIGNE DE SEPARATION =========================== */
+    .ligneDeSeparationLobby {
+        height: 2px;
+        color: #403636;
+        background: #403636;
+        width: 60%;
+        margin: 5% 20%;
+    }
+
+
+    /* =========================== REJOINDRE UNE PARTIE =========================== */
+
+    .TextFieldIdPartie {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        position: relative;
+        margin-bottom: 10%;
+        z-index: 10000;
+    }
+
+    .InputWithHistory {
+        display: flex;
+        align-items: stretch;
+        width: 500px;
+        max-width: 800px;
+    }
+
+    .BodyRejoindrePartie {
+
+        display: flex;
+        text-align: start;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        width: 55%;
+
+        margin-top: 15%;
+    }
+
+    .RejoindrePartieDiv {
+
+        display: flex;
+        text-align: start;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        width: 55%;
+        max-width: 800px;
+
+        margin: auto;
+        margin-top: 2%;
+    }
+
+    .RejoindrePartieLabel {
+        align-self: center;
+        margin-bottom: -50px;
+    }
+
+    .Validation {
+        margin-top: 5%;
+    }
+
+    /* ============================ Historique ============================ */
+    .PartiesRecentesButton.open {
+        border-radius: 0;
+        border-right: 2px solid #403636;
+    }
+
+    .PartiesRecentesMenu {
+        position: absolute;
+        bottom: 49%;
+        background: #9B8F8F;
+        padding: 10px;
+
+        border: 2px solid #403636;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+        height: fit-content;
+        width: 230px;
+
+        font-family: var(--texturina-font);
+        font-size: 24px;
+
+        display: none;
+    }
+
+    .PartiesRecentesMenu.visible {
+        display: flex;
+    }
+
+    .PartiesRecentesMenu p {
+        cursor: pointer;
+        border-bottom: 1px solid #403636;
+        width: 100%;
+        padding-bottom: 4px;
+    }
+
+    .PartiesRecentesMenu p:hover {
+        color: #000000;
+    }
+
+    /*supprime la ligne pour le dernier element*/
+    .PartiesRecentesMenu p:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .PartieRecenteItem {
+        padding-bottom: 2%;
+    }
+
+    /* ============================ Dices ============================ */
+
+    .leftDiceLobby {
+        opacity: 1;
+        stroke: #403636;
+        position: absolute;
+        width: 75%;
+        height: auto;
+        left: 0;
+        top: 50%;
+        transform: translateX(-41%) translateY(-40%);
+        transition: all 0.5s ease;
+    }
+
+    .rightDiceLobby {
+        opacity: 1;
+        stroke: #403636;
+        position: absolute;
+        width: 75%;
+        height: auto;
+        right: 0;
+        top: 50%;
+        transform: translateX(69%) translateY(-35%);
+        transition: all 0.5s ease;
+    }
+
+    .leftDiceLobby,
+    .rightDiceLobby {
+        pointer-events: none;
+    }
+
+    /* ============================ Form ============================ */
+
+    form {
+        display: flex;
+        flex-direction: column;
+        margin-top: 70px;
+        font-family: var(--texturina-font);
+        font-size: 24px;
+        color: #403636;
+    }
+
+    form input {
+        background: #9B8F8F;
+        color: #403636;
+        resize: none;
+        border: none;
+        font-family: var(--texturina-font);
+        font-size: 24px;
+
+        border-top-left-radius: 16px;
+        border-bottom: 4px solid #403636;
+
+        height: 40px;
+        width: 100%;
+        max-width: 800px;
+
+        padding: 10px;
+        z-index: 100;
+    }
+
+    form input:focus {
+        border-color: #403636;
+        outline: none;
+        background-color: #9B8F8F;
+        border: 2px solid;
+        border-bottom: 4px solid;
+    }
+
+    form input::placeholder {
+        font-family: var(--texturina-font);
+        font-size: 12px;
+    }
+
+    form button.Validation {
+        align-self: center;
+        width: 180px;
+        height: 40px;
+
+        font-family: var(--texturina-font);
+        font-size: 18px;
+
+        background-color: #403636;
+        color: #C4BABA;
+
+        border-radius: 16px;
+    }
+
+    form button.Validation:hover {
+        background-color: #9B8F8F;
+        color: #403636;
+        border-color: #403636;
+        border: 2px solid;
+        transition: all 0.4s ease;
+    }
+
+    form .InputGameName input {
+        border-top-right-radius: 16px;
+    }
+
+    .Password {
+        display: flex;
+        width: 500px;
+    }
+
+    .Password input {
+        border-top-right-radius: 0px;
+    }
+
+    .Password button {
+        height: 40px;
+        width: 70px;
+
+        border-top-right-radius: 16px;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        border-bottom-right-radius: 0px;
+
+        background-color: #403636;
+
+        transition: all 0.4s ease;
+    }
+
+    .Password button svg {
+        margin: auto;
+        fill: #C4BABA;
+
+        height: 25px;
+        width: auto;
+    }
+
+    .Password button:hover {
+        background-color: #2b2424;
+        box-shadow: inset 0 4px 8px #1a151580;
+        transform: scale(0.98);
+    }
+}

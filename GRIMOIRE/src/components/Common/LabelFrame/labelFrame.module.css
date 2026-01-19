@@ -1,0 +1,34 @@
+.LabelFrame {
+    display: grid;
+    grid-template-rows: auto 1fr;
+
+    > .title {
+        display: grid;
+
+        > label {
+            grid-column: 1;
+            grid-row: 1;
+
+            margin-left: 3px;
+        }
+
+        > button {
+            grid-column: 1;
+            grid-row: 1;
+
+            display: flex;
+            justify-content: end;
+
+            > svg {
+                height: calc(var(--scale, 20px) * 0.5) !important;
+                width: calc(var(--scale, 20px) * 0.5) !important;
+
+                transition: transform 150ms;
+            }
+
+            &.active svg {
+                transform: rotate(-90deg);
+            }
+        }
+    }
+}

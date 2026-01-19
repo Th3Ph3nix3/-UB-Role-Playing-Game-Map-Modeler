@@ -1,0 +1,29 @@
+:root {
+    --title-font: Mirienda;
+    --main-font: Gildeon;
+    --texturina-font: 'Texturina', serif;
+}
+
+@font-face {
+    font-family: Gildeon;
+    src: url(./Gildeon.otf);
+}
+
+@font-face {
+    font-family: Mirienda;
+    src: url(./Merienda-VariableFont_wght.ttf);
+}
+
+@font-face {
+    font-family: "Gugi";
+    src: url("./Gugi-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Texturina";
+    src: url("./Texturina-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 900;
+    font-style: normal;
+}

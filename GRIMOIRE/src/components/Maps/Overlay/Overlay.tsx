@@ -11,16 +11,13 @@ import { MapsEditor } from './windows/MapsEditor/MapsEditor.tsx';
 import { MarkerEditor } from './windows/MarkerEditor/MarkerEditor.tsx';
 import { MarkerView } from './windows/MarkerView/MarkerView.tsx';
 import { useInputContext, useOverlayContext } from '@components/Maps/MapsProvider.tsx';
-
-import { useGame } from "@components/context/GameInfoContext";
+import { HelpWindow } from './windows/HelpWindow/HelpWindow.tsx';
 
 export function Overlay({ ...remain }: ComponentProps<'div'>) {
 
     const { selectedMarkerId } = useInputContext();
 
-    const { isView, rightWindowState, isHelpOpen, setIsHelpOpen, leftWindowState } = useOverlayContext();
-
-    const { game } = useGame();
+    const { isView, rightWindowState, leftWindowState } = useOverlayContext();
 
     return (
         <div id='map-overlay' {...remain}>
@@ -43,7 +40,7 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
             </Animate>
 
             <Animate
-                show={isHelpOpen}
+                show={ leftWindowState === LeftWindowStates.Help }
                 animation={{
                     from: { transform: 'translateX(-120%)' },
                     to: { transform: 'translateX(0)' },
@@ -51,28 +48,9 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
                 }}
                 unmountOnExit={true}
             >
-                <div id="help-overlay" className="help-overlay">
-                    <div className="help-header">
-                        <h2>Informations de la partie</h2>
-                        <button
-                            className="help-close"
-                            onClick={() => setIsHelpOpen(false)}
-                        >
-                            ×
-                        </button>
-                    </div>
-                    <div className="help-content">
-                        <p>
-                            <strong>Nom de la partie :</strong> {game?.game_name}
-                        </p>
-                        <p>
-                            <strong>ID de la partie :</strong> {game?.id_game}
-                        </p>
-                        <p>
-                            <strong>Mot de passe :</strong> {game?.password}
-                        </p>
-                    </div>
-                </div>
+                <HelpWindow
+                    id='help-overlay'
+                />
             </Animate>
 
             <Animate

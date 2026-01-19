@@ -46,9 +46,6 @@ interface OverlayContextType {
     setLeftWindowState: (newState: LeftWindowStates) => void,
 
     switchIsView: () => void,
-
-    isHelpOpen: boolean;
-    setIsHelpOpen: (open: boolean) => void;
 }
 
 const OverlayContext = React.createContext<OverlayContextType | undefined>(undefined);
@@ -151,7 +148,6 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
     // ====== States ======
 
     const [isView, setIsView] = React.useState<boolean>(true);
-    const [isHelpOpen, setIsHelpOpen] = React.useState<boolean>(false);
 
     const [rightWindowState, setRightWindowState] = React.useState<RightWindowStates>(RightWindowStates.Cursor);
     const [leftWindowState, setLeftWindowState] = React.useState<LeftWindowStates>(LeftWindowStates.None);
@@ -397,7 +393,6 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
                     isView, switchIsView,
                     rightWindowState, setRightWindowState,
                     leftWindowState, setLeftWindowState,
-                    isHelpOpen, setIsHelpOpen,
                 }}>
                     {children}
                 </OverlayContext.Provider>

@@ -5,6 +5,10 @@ export enum RightWindowStates {
 
 export enum LeftWindowStates {
     None = 'None',
+    Settings = 'Settings',
+    Help = 'Help',
+    Markers = 'Markers',
+    Layers = 'Layers',
     Maps = 'Maps',
 }
 

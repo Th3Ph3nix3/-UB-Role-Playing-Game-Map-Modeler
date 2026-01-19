@@ -17,7 +17,7 @@ const formSchema = z.object({
         .min(1, "Veuillez rentrer un nom de partie valide"),
     password: z
         .string()
-        .min(1, "Le mot de passe doit contenir au moins 12 caractères"),
+        .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
 })
 
 type FormData = z.infer<typeof formSchema>;

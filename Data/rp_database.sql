@@ -40,7 +40,8 @@ CREATE TABLE Category (
 CREATE TABLE Maps (
     id_map INT AUTO_INCREMENT PRIMARY KEY,
     map_name VARCHAR(100),
-    file_location VARCHAR(150) NOT NULL UNIQUE,
+    image_data LONGTEXT NULL,
+    image_type VARCHAR(50) NULL,
     id_game INT NOT NULL,
     FOREIGN KEY (id_game) REFERENCES Games(id_game)
 );
@@ -135,11 +136,11 @@ INSERT INTO Games (id_mj, game_name, password, log) VALUES
 (1, 'Forteresse de Glace', 'secretpass', 'log_game_4.txt');
 
 -- MAPS
-INSERT INTO Maps (map_name, file_location, id_game) VALUES
-('Forêt Enchantée', '/maps/forest_enchanted.map', 1),
-('Désert Maudit', '/maps/desert_cursed.map', 2),
-('Cité Perdue', '/maps/lost_city.map', 3),
-('Forteresse de Glace', '/maps/ice_fortress.map', 4);
+INSERT INTO Maps (map_name, image_data, image_type, id_game) VALUES
+('Forêt Enchantée', NULL, NULL, 1),
+('Désert Maudit', NULL, NULL, 2),
+('Cité Perdue', NULL, NULL, 3),
+('Forteresse de Glace', NULL, NULL, 4);
 
 -- PLAYER LISTS
 INSERT INTO Player_Lists (id_game, id_player, last_connection) VALUES
@@ -151,7 +152,6 @@ INSERT INTO Player_Lists (id_game, id_player, last_connection) VALUES
 (3, 4, '2025-10-30 11:10:00'),
 (4, 3, '2025-10-25 22:00:00'),
 (4, 4, '2025-10-22 08:55:00');
-
 
 -- CHARACTERS
 INSERT INTO Characters (id_map, id_user, name, illustration, coord_x, coord_y, description) VALUES

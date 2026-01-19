@@ -25,7 +25,7 @@ export function InputFileField({ onFileChange, onChange, className, ...remain }:
         <input 
             ref={inputRef}
             type="file" 
-            accept=".jpg, .jpeg, .png"
+            accept="image/jpeg,image/png,image/gif,image/webp"
             onChange={ e => {
                 onFileChange?.(e.target.files ? e.target.files[0] : null);
                 onChange?.(e);

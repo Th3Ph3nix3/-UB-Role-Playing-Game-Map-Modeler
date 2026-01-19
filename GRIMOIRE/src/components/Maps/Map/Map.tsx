@@ -14,7 +14,7 @@ export function Map() {
 
     const { mapImg } = useMapContext();
 
-    const img = useImage(mapImg.url!);
+    const img = useImage(mapImg.url ?? null);
     const mapRef = React.useRef<any>(null);
 
     const imgBounds = img.imgSize.width > 0 && img.imgSize.height > 0 ? new L.LatLngBounds([0, 0], [img.imgSize.height, img.imgSize.width]) : null;

@@ -3,7 +3,6 @@ import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import TextField from "@components/text-field.tsx";
-import { Code } from "@components/code.tsx";
 import * as Icons from '@components/Common/SVG/index.ts'
 
 import { z } from "zod";
@@ -54,6 +53,17 @@ export function ContactForm() {
         finalValue <= 5 && reset(); // reset tous les champs du formulaire si le nombre est inférieur ou égal à 5
     };
 
+    const getNowDateTime = () => {
+        const d = new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        const hours = String(d.getHours()).padStart(2, "0");
+        const minutes = String(d.getMinutes()).padStart(2, "0");
+        const seconds = String(d.getSeconds()).padStart(2, "0");
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    };
+
 
     // Utilisation de useEffect pour envoyer la requête après la soumission
     useEffect(() => {
@@ -64,9 +74,10 @@ export function ContactForm() {
                     'Content-Type': 'application/json', // Ajoute le header
                 },
                 body: JSON.stringify({
-                    mail: submittedData.mail,
-                    subjects: submittedData.subject, // Attention: "subjects" selon ta DB
-                    message: submittedData.message
+                    subjects: submittedData.subject,
+                    message: submittedData.message,
+                    submitted_at: getNowDateTime(),
+                    username: submittedData.mail,
                 })
             };
 
@@ -82,6 +93,8 @@ export function ContactForm() {
                     // Réinitialise le formulaire après succès
                     setSubmittedData(null);
                     setError(null);
+                    reset();
+                    window.alert("Mail envoyé avec succès")
                 })
                 .catch(error => {
                     console.error("Erreur:", error);
@@ -137,13 +150,6 @@ export function ContactForm() {
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}
-            {submittedData && (
-                <div style={{ marginTop: '40px' }}>
-                    <Code label="Données du formulaire">
-                        {JSON.stringify(submittedData, null, 2)}
-                    </Code>
-                </div>
-            )}
         </>
     );
 }

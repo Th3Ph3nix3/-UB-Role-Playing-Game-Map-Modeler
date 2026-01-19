@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
 export function useImage(src: string) {
-    const [loadedSrc, setLoadedSrc] = useState<string>("");
-    const [imgSize, setImgSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
+    const [newImg, setNewImg] = useState<{url: string, imgSize: { width: number, height: number }}>({url: "", imgSize: { width: 0, height: 0 }});
 
     useEffect(() => {
         if (!src) return;
@@ -11,8 +10,8 @@ export function useImage(src: string) {
         img.src = src;
 
         img.onload = () => {
-            setLoadedSrc(img.src);
-            setImgSize({ width: img.naturalWidth, height: img.naturalHeight });
+            setNewImg({ url: img.src, imgSize: { width: img.naturalWidth, height: img.naturalHeight }})
+            URL.revokeObjectURL(src);
         };
 
         return () => {
@@ -20,5 +19,5 @@ export function useImage(src: string) {
         };
     }, [src]);
 
-    return { src: loadedSrc, imgSize };
+    return newImg;
 }

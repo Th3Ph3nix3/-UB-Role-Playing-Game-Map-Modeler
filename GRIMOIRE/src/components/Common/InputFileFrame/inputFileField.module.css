@@ -1,0 +1,17 @@
+.InputFileButton {
+    content: "Add a File";
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border: none;
+    border-radius: calc(var(--scale, 20px) * 0.4);
+
+    cursor: pointer;
+
+}
+
+.inputFile {
+    display: none;
+}

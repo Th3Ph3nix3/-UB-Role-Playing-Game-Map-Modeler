@@ -1,4 +1,4 @@
-import type { MarkerData, MarkerDraftData } from '@data/Maps/Types';
+import type { MapData, MarkerData, MarkerDraftData } from '@data/Maps/Types';
 import { RightWindowStates, MarkerStates, LeftWindowStates } from '@data/Maps/States';
 
 import React from 'react';
@@ -21,14 +21,14 @@ interface MapContextType {
     markerDraft: MarkerDraftData,
     setMarkerDraft: (newMarkerData: MarkerDraftData) => void,
     
+    mapImg: MapData,
+    setMapImg: (newMap: MapData) => void,
     
     addMarker: (latlng: L.LatLng) => void,
     updateMarker: (partial: Partial<Omit<MarkerData, 'id'>>) => void,
     removeMarker: () => void,
 
     updateMarkerDraft: (partial: Partial<MarkerDraftData>) => void,
-    
-    updateSelectedMarker: () => void,
 }
 
 const MapContext = React.createContext<MapContextType | undefined>(undefined);
@@ -71,6 +71,8 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         color: '#403636',
         iconId: 'marker',
     });
+
+    const [mapImg, setMapImg] = React.useState<MapData>({ id: '', name : '', url: null });
 
     // ====== Functions ======
 
@@ -118,17 +120,6 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         );
     }, [])
 
-    const updateSelectedMarker = React.useCallback(() => {
-        if (!selectedMarkerId) return;
-        setMarkers(prev => 
-            prev.map(marker => ({
-                ...marker,
-                isDraggable: marker.id === selectedMarkerId ? !isView : false,
-                state: marker.id === selectedMarkerId ? MarkerStates.Selected : MarkerStates.Idle
-            }))
-        );
-    }, [selectedMarkerId]);
-
     // ================ OveralayContext ================
 
     // ====== States ======
@@ -142,18 +133,23 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
 
     const switchIsView = React.useCallback(() => {
         setIsView(prev => !prev);
-
         setRightWindowState(RightWindowStates.Cursor);
-        setMarkers(prev => 
-            prev.map(marker => ({
-                ...marker,
-                isDraggable: false
-            }))
-        );
     }, []);
 
 
     // ================ useEffect ================
+
+    React.useEffect(() => {
+        if (rightWindowState === RightWindowStates.Marker) setSelectedMarkerId(null);
+
+        setMarkers(prev => 
+            prev.map(marker => ({
+                ...marker,
+                isDraggable: marker.id === selectedMarkerId ? !isView : false,
+                state: rightWindowState === RightWindowStates.Marker ? MarkerStates.Deactivated : marker.id === selectedMarkerId ? MarkerStates.Selected : MarkerStates.Idle
+            }))
+        );
+    }, [selectedMarkerId, isView, rightWindowState]);
 
     return (
         <InputContext.Provider value={{
@@ -162,7 +158,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         <MapContext.Provider value={{
             markers, addMarker, updateMarker, removeMarker,
             markerDraft, setMarkerDraft, updateMarkerDraft,
-            updateSelectedMarker,
+            mapImg, setMapImg,
         }}>
         <OverlayContext.Provider value={{
             isView, switchIsView,

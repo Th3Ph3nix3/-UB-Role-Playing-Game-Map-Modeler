@@ -13,7 +13,7 @@ import { createSvgIcon } from "./createSvgIcon";
 export function MarkerLayer() {
 
     const { selectedMarkerId, setSelectedMarkerId } = useInputContext();
-    const { markers, updateSelectedMarker, setMarkerDraft } = useMapContext();
+    const { markers, setMarkerDraft } = useMapContext();
 
     const onMarkerClick = React.useCallback((marker: MarkerData) => {
         const { id, position, isDraggable, state, ...extracted } = marker;
@@ -28,7 +28,6 @@ export function MarkerLayer() {
         setSelectedMarkerId(id);
         setMarkerDraft(extracted);
 
-        updateSelectedMarker();
     }, [selectedMarkerId]);
 
     return (

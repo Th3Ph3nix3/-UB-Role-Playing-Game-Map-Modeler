@@ -51,7 +51,7 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
             </Animate>
 
             <Animate
-                show={rightWindowState === RightWindowStates.Marker && !isView}
+                show={rightWindowState === RightWindowStates.Marker && !isView ? true : false}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},
@@ -64,7 +64,7 @@ export function Overlay({ ...remain }: ComponentProps<'div'>) {
             </Animate>
 
             <Animate
-                show={selectedMarkerId && !isView ? true : false}
+                show={rightWindowState === RightWindowStates.Cursor && selectedMarkerId && !isView ? true : false}
                 animation={{ 
                     from: { transform: 'translateX(120%)' },
                     to: { transform: 'translateX(0)'},

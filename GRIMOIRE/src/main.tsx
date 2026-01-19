@@ -48,7 +48,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/Maps",
-    element: <Maps mapPath='/Bald.jpg' />
+    element: <Maps />
   }
 ]);
 

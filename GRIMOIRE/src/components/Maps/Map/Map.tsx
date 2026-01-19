@@ -1,35 +1,36 @@
 import './map.css'
 
-import React from 'react';
-import { MapContainer, ImageOverlay } from 'react-leaflet';
+import * as React from 'react';
 import * as L from 'leaflet';
+import { MapContainer, ImageOverlay } from 'react-leaflet';
 
 import { useImage } from '@hooks/useImage';
 
 import { AddMarkerOnClick } from './AddMarkerOnClick';
 import { MarkerLayer } from './MarkerLayer';
+import { useMapContext } from '../MapsProvider';
 
-type MapProps = {
-    mapPath: string
-}
+export function Map() {
 
-export function Map({ mapPath }: MapProps) {
+    const { mapImg } = useMapContext();
 
-    const imgPath = mapPath;
-    const { src: imgUrl, imgSize } = useImage(imgPath);
+    const img = useImage(mapImg.url!);
+    const mapRef = React.useRef<any>(null);
 
-    const imgBounds = React.useMemo(() => {
-        if (!imgSize) return null;
+    const imgBounds = img.imgSize.width > 0 && img.imgSize.height > 0 ? new L.LatLngBounds([0, 0], [img.imgSize.height, img.imgSize.width]) : null;
+    const center = imgBounds ? imgBounds.getCenter() : new L.LatLng(0, 0);
 
-        return new L.LatLngBounds([0, 0], [imgSize.height, imgSize.width]);
-    }, [imgSize]);
-
-    const center = React.useMemo(() => (imgBounds ? imgBounds.getCenter() : new L.LatLng(0, 0)), [imgBounds]);
+    React.useEffect(() => {
+        if (mapRef.current && imgBounds) {
+            mapRef.current.setMaxBounds(imgBounds);
+        }
+    }, [imgBounds]);
 
     return (
         <>
-        {imgSize && imgSize.width > 0 && imgSize.height > 0 && (
+        {img.imgSize && img.imgSize.width > 0 && img.imgSize.height > 0 && (
             <MapContainer 
+                ref={mapRef}
                 bounds={imgBounds!} 
                 maxBounds={imgBounds!}
                 maxBoundsViscosity={1} 
@@ -39,7 +40,7 @@ export function Map({ mapPath }: MapProps) {
             >
 
                 <ImageOverlay 
-                    url={imgUrl} 
+                    url={img.url} 
                     bounds={imgBounds!} 
                 />
 
@@ -51,4 +52,4 @@ export function Map({ mapPath }: MapProps) {
         )}
         </>
     )
-}
+}   

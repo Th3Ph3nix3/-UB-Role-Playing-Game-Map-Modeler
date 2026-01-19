@@ -1,0 +1,44 @@
+#help-overlay {
+  height: fit-content;
+  width: calc(var(--scale, 20px) * 16);
+}
+
+#help-overlay .help-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: calc(var(--scale, 20px) * 0.3);
+
+  h2 {
+    font-size: 1em;
+    margin: 0;
+  }
+}
+
+#help-overlay .help-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+
+  font-size: 1.4em;
+  line-height: 1;
+  padding: 0;
+}
+
+#help-overlay .help-content {
+  display: grid;
+  grid-auto-rows: auto;
+  row-gap: calc(var(--scale, 20px) * 0.4);
+
+  p {
+    margin: 0;
+    font-size: 0.9em;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}

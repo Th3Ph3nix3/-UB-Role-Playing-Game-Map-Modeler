@@ -16,7 +16,7 @@ export function Topbar({ ...remain }: React.ComponentProps<'div'>) {
 
     const navigate = useNavigate();
 
-    const { isView, switchIsView, leftWindowState, setLeftWindowState, rightWindowState, setRightWindowState, isHelpOpen, setIsHelpOpen } = useOverlayContext();
+    const { isView, switchIsView, leftWindowState, setLeftWindowState, rightWindowState, setRightWindowState } = useOverlayContext();
 
     return (
         <div id='topbar' {...remain}>
@@ -24,18 +24,41 @@ export function Topbar({ ...remain }: React.ComponentProps<'div'>) {
                 <ContainerPart direction='row'>
                     <IconButton onClick={() => navigate('/lobby')}>
                         <Icons.Home /></IconButton>
-                    <IconButton isSwitch>
+                    <IconButton 
+                        switched={leftWindowState === LeftWindowStates.Settings}
+                        onClick={() => {
+                            if (leftWindowState === LeftWindowStates.Settings) setLeftWindowState(LeftWindowStates.None);
+                            else setLeftWindowState(LeftWindowStates.Settings);
+                        }}
+                    >
                         <Icons.Setting /></IconButton>
-                    <IconButton isSwitch switched={isHelpOpen}
-                        onClick={() => setIsHelpOpen(!isHelpOpen)}>
+                    <IconButton 
+                        switched={leftWindowState === LeftWindowStates.Help}
+                        onClick={() => {
+                            if (leftWindowState === LeftWindowStates.Help) setLeftWindowState(LeftWindowStates.None);
+                            else setLeftWindowState(LeftWindowStates.Help);
+                        }}
+                    >
                         <Icons.Help /></IconButton>
                 </ContainerPart>
             </Container>
             <Container id='layerbar' direction='row' theme={isView ? 'bright-2' : 'dark-1'}>
                 <ContainerPart direction='row'>
-                    <IconButton isSwitch>
+                    <IconButton
+                        switched={leftWindowState === LeftWindowStates.Markers}
+                        onClick={() => {
+                            if (leftWindowState === LeftWindowStates.Markers) setLeftWindowState(LeftWindowStates.None);
+                            else setLeftWindowState(LeftWindowStates.Markers);
+                        }} 
+                    >
                         <Icons.Marker /></IconButton>
-                    <IconButton isSwitch>
+                    <IconButton 
+                        switched={leftWindowState === LeftWindowStates.Layers}
+                        onClick={() => {
+                            if (leftWindowState === LeftWindowStates.Layers) setLeftWindowState(LeftWindowStates.None);
+                            else setLeftWindowState(LeftWindowStates.Layers);
+                        }}
+                    >
                         <Icons.Workplace /></IconButton>
                     <IconButton
                         switched={leftWindowState === LeftWindowStates.Maps}

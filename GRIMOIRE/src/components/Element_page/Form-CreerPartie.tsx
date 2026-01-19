@@ -7,7 +7,9 @@ import { useNavigate } from "react-router-dom";
 
 import TextField from "@components/text-field.tsx";
 import PasswordInput from "@components/passwordInput";
+
 import { useUser } from "@components/context/UserInfoContext";
+import { useGame } from "@components/context/GameInfoContext";
 
 const formSchema = z.object({
     GameName: z
@@ -23,6 +25,7 @@ type FormData = z.infer<typeof formSchema>;
 const FormCreerPartie = function () {
 
     const { user } = useUser();
+    const { setGame } = useGame();
 
     const navigate = useNavigate();
 
@@ -114,6 +117,12 @@ const FormCreerPartie = function () {
                 setSubmittedData(null);
                 setError(null);
                 navigate("/Maps");
+
+                setGame({
+                    id_game: idGame,
+                    password: newGame.password,
+                    game_name : newGame.game_name,
+                });
             } catch (e: any) {
                 console.error("Erreur:", e);
                 setError(e.message ?? "Erreur lors de la création de la partie");

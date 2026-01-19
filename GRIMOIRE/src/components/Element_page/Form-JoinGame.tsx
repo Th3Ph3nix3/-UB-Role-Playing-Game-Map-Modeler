@@ -112,7 +112,7 @@ const FormJoinGame = function () {
                 setError(null);
 
                 setGame({
-                    id_game: dataGame.data.id_game,   // adapte selon ta réponse API
+                    id_game: dataGame.data.id_game,
                     password: dataGame.data.password,
                     game_name : dataGame.data.game_name,
                 });

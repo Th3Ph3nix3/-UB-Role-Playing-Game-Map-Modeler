@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const liens = document.querySelectorAll("#menu a");
+    const liens = document.querySelectorAll("#menu Link");
 
     const pageActuelle = window.location.pathname.split("/").pop();
 

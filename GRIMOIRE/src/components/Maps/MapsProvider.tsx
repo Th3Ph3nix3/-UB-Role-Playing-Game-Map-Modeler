@@ -6,6 +6,7 @@ import L from 'leaflet';
 
 import { v4 as uuid } from 'uuid';
 
+import { useGame } from "@components/context/GameInfoContext";
 
 interface InputContextType {
     selectedMarkerId: string | null,
@@ -53,6 +54,8 @@ interface OverlayContextType {
 const OverlayContext = React.createContext<OverlayContextType | undefined>(undefined);
 
 export function MapsProvider({ children }: { children: React.ReactNode }) {
+
+    const { game } = useGame();
 
     // ================ InputContext ================
 
@@ -192,7 +195,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
                 },
                 body: JSON.stringify({
                     id_marker: marker.id,
-                    id_map: 1,
+                    id_map: game?.id_game,
                     icon_id: marker.iconId,
                     color: marker.color,
                     title: marker.title,
@@ -235,7 +238,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
                 'Content-Type': 'application/json',
             }
         }
-        fetch('http://localhost/api/markers?id_map=1', requestOptions)
+        fetch('http://localhost/api/markers?id_map=' + game?.id_game, requestOptions)
             .then(response => {
                 if (!response.ok) {
                     throw new Error(`Erreur HTTP: ${response.status}`);

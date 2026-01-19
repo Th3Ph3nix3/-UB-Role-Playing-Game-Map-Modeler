@@ -26,7 +26,7 @@ const Body = function () {
                 <h3>Comment ça fonctionne ?</h3>
                 <p> Tout d'abord, vous devez créer un compte utilisateur pour pouvoir utiliser toutes les fonctionnalités offertes par le site.
                     Une fois ceci fait, vous aurez accès à la page de lobby, vous permettant ainsi de créer ou rejoindre une partie en cours.
-                    Celui ayant créé la partie doit être le maître du jeu sur le plateau. </p>
+                    Celui ayant créé la partie devant être le maître du jeu sur le plateau. </p>
                 <br />
                 <br />
 

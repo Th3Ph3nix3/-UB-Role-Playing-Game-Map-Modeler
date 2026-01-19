@@ -13,3 +13,9 @@ export type MarkerData = {
 }
 
 export type MarkerDraftData = Omit<MarkerData, 'id' | 'position' | 'isDraggable' | 'state'>;
+
+export type MapData = {
+    id: string,
+    name: string,
+    url: string | null
+}

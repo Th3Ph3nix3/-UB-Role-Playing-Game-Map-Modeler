@@ -31,7 +31,8 @@
 
     #marker-creator,
     #marker-editor,
-    #marker-view {
+    #marker-view,
+    #maps-editor {
         grid-row: 2;
         grid-column: 1;
     }

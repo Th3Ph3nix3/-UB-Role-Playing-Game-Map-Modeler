@@ -19,12 +19,15 @@ export function MarkerLayer() {
         const { id, position, isDraggable, state, ...extracted } = marker;
 
         if (id === selectedMarkerId) {
+            marker.state = MarkerStates.Idle;
+            marker.isDraggable = false;
             setSelectedMarkerId(null);
             return;
         }
 
         setSelectedMarkerId(id);
         setMarkerDraft(extracted);
+
     }, [selectedMarkerId]);
 
     return (

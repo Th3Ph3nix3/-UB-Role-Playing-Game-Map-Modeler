@@ -43,6 +43,9 @@ npm run dev
 
 4. That will launch a local server, accessible from your web browser at the following address : http://localhost:5173
 
+#### Other method : 
+You can access the website with this link : http://sae-grimoire.duckdns.org:8080/
+
 
 ### The website
 When connecting to the website, you will arrive on the homepage, presenting the main functionalities of the map:

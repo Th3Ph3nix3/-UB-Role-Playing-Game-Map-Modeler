@@ -272,7 +272,97 @@ try {
         }
     }
 
+    // Route spéciale: /api/maps (GET liste avec id_game)
+    if ($resource === 'maps' && !$id && $_SERVER['REQUEST_METHOD'] === 'GET') {
+        $id_game = $_GET['id_game'] ?? null;
+        if (!$id_game || !is_numeric($id_game)) {
+            sendResponse(400, null, 'id_game requis');
+        }
 
+        try {
+            $stmt = $db->prepare("
+            SELECT id_map, map_name 
+            FROM Maps 
+            WHERE id_game = ? 
+            ORDER BY id_map DESC
+            LIMIT 10
+        ");
+            $stmt->execute([$id_game]);
+            $maps = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            // Ajoute image_url pour React
+            foreach ($maps as &$map) {
+                $map['image_url'] = "/api/maps/image/{$map['id_map']}";
+            }
+
+            sendResponse(200, ['items' => $maps]);
+        } catch (PDOException $e) {
+            error_log("Erreur maps list: " . $e->getMessage());
+            sendResponse(500, null, 'Erreur BDD');
+        }
+    }
+
+    // Route spéciale: /api/maps/upload (POST multipart pour image)
+    if ($resource === 'maps' && $id === 'upload') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            sendResponse(405, null, 'Méthode non autorisée');
+        }
+
+        if (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+            sendResponse(400, null, 'Fichier image manquant ou invalide');
+        }
+
+        $file = $_FILES['image'];
+        $id_game = $_POST['id_game'] ?? null;
+        $map_name = $_POST['map_name'] ?? pathinfo($file['name'], PATHINFO_FILENAME);
+
+        if (!in_array($file['type'], ['image/jpeg', 'image/png', 'image/gif', 'image/webp'])) {
+            sendResponse(400, null, 'Format non supporté (JPEG/PNG/GIF/WebP)');
+        }
+
+        try {
+            $imageData = base64_encode(file_get_contents($file['tmp_name']));
+
+            $stmt = $db->prepare("
+            INSERT INTO Maps (map_name, image_data, image_type, id_game) 
+            VALUES (?, ?, ?, ?)
+        ");
+            $stmt->execute([$map_name, $imageData, $file['type'], (int) $id_game]);
+            $id_map = $db->lastInsertId();
+
+            sendResponse(201, [
+                'id_map' => $id_map,
+                'image_url' => "/api/maps/image/$id_map"  // Relatif pour React
+            ], 'Map uploadée avec succès');
+        } catch (PDOException $e) {
+            sendResponse(500, null, 'Erreur BDD: ' . $e->getMessage());
+        }
+    }
+
+    // Route spéciale: /api/maps/image/{id} (GET pour servir l'image)
+    if ($resource === 'maps' && $id === 'image' && isset($_GET['id'])) {
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            sendResponse(405, null, 'Méthode non autorisée');
+        }
+
+        $id_map = (int) $_GET['id'];   // /api/maps/image?id=11
+        if (!$id_map) {
+            sendResponse(404, null, 'ID map invalide');
+        }
+
+        $stmt = $db->prepare("SELECT image_data, image_type FROM Maps WHERE id_map = ?");
+        $stmt->execute([$id_map]);
+        $map = $stmt->fetch();
+
+        if (!$map || empty($map['image_data'])) {
+            http_response_code(404);
+            exit('Image non trouvée');
+        }
+
+        header('Content-Type: ' . $map['image_type']);
+        echo base64_decode($map['image_data']);
+        exit();
+    }
 
 
     // Créer le modèle pour cette table

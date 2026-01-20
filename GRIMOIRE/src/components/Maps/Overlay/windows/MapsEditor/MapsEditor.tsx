@@ -14,12 +14,19 @@ type MapsEditorProps = ComponentProps<'div'> & {
 
 export function MapsEditor({ isView, ...remain }: MapsEditorProps) {
 
-    const { setMapImg } = useMapContext();
+    const { uploadMapImage } = useMapContext();
 
-    const handleMapImgChange = (file: File | null) => {
+    const handleMapImgChange = async (file: File | null) => {
         if (file) {
-            const mapImgURL = URL.createObjectURL(file);
-            setMapImg({ id: uuid().toString(), name: file.name, url: mapImgURL });
+            if (file.size > 5 * 1024 * 1024) {  // 5MB
+                alert('Image trop lourde (max 5MB)');
+                return;
+            }
+            try {
+                await uploadMapImage(file);
+            } catch (error) {
+                console.error(' Upload échoué:', error);
+            }
         }
     }
 

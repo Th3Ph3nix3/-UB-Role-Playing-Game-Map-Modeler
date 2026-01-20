@@ -30,6 +30,8 @@ interface MapContextType {
     removeMarker: () => void,
 
     updateMarkerDraft: (partial: Partial<MarkerDraftData>) => void,
+
+    uploadMapImage: (file: File) => void,
 }
 
 const MapContext = React.createContext<MapContextType | undefined>(undefined);
@@ -348,7 +350,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
             // 2) Préparer les données à mettre à jour
             const body = {
                 id_marker: markerToUpdate.id,       // UUID
-                id_map: 1,                          // à adapter si dynamique
+                id_map: game?.id_game,                          // à adapter si dynamique
                 icon_id: markerToUpdate.iconId,
                 color: markerToUpdate.color,
                 title: markerToUpdate.title,
@@ -378,7 +380,52 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
         }
     }, [selectedMarkerId, markers]);
 
+    const uploadMapImage = React.useCallback(async (file: File) => {
+        const formData = new FormData();
+        formData.append('image', file);
+        formData.append('map_name', file.name);
+        formData.append('id_game', game?.id_game?.toString() || '');
 
+        try {
+            const res = await fetch('http://localhost/api/maps/upload', {
+                method: 'POST',
+                body: formData,
+            });
+            const data = await res.json();
+
+            if (data.status === 'success') {
+                setMapImg({
+                    id: data.data.id_map.toString(),
+                    name: file.name,
+                    url: `http://localhost/api/maps/image?id=${data.data.id_map}`
+                });
+                console.log('Map uploadée:', data.data);
+            } else {
+                console.error('Upload échoué:', data);
+            }
+        } catch (error) {
+            console.error('Erreur:', error);
+        }
+    }, [game?.id_game]);
+
+    React.useEffect(() => {
+        if (!game?.id_game) return;
+
+        fetch(`http://localhost/api/maps?id_game=${game.id_game}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.data?.items?.length > 0) {
+                    const firstMap = data.data.items[0];
+                    setMapImg({
+                        id: firstMap.id_map.toString(),
+                        name: firstMap.map_name || firstMap.map_name,
+                        url: `http://localhost/api/maps/image?id=${firstMap.id_map}`
+                    });
+                    console.log('Map chargée:', firstMap);
+                }
+            })
+            .catch(err => console.error('Chargement maps échoué:', err));
+    }, [game?.id_game]);
 
     return (
         <InputContext.Provider value={{
@@ -387,7 +434,7 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
             <MapContext.Provider value={{
                 markers, addMarker, updateMarker, removeMarker,
                 markerDraft, setMarkerDraft, updateMarkerDraft,
-                mapImg, setMapImg,
+                mapImg, setMapImg, uploadMapImage,
             }}>
                 <OverlayContext.Provider value={{
                     isView, switchIsView,

@@ -1,13 +1,13 @@
 /* =========================== HEADER GLOBAL =========================== */
-header {
+/* header {
     background-color: #403636;
     color: #C4BABA;
     width: 100%;
     padding-top: 10px;
-}
+} */
 
 /* =========================== MENU =========================== */
-header .element_menu {
+/* header .element_menu {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -36,10 +36,10 @@ header .menu-droite {
 
 header .menu-droite li {
     margin-right: 125px;
-}
+} */
 
 /* =========================== LIENS DU MENU =========================== */
-header #menu a,
+/* header #menu a,
 header #menu Link {
     text-decoration: none;
     color: #C4BABA;
@@ -90,10 +90,10 @@ header .connect a:hover::after,
 header .menu-gauche Link:hover::after,
 header .connect Link:hover::after {
     width: 100%;
-}
+} */
 
 /* ========================== Menu Accordeon ========================== */
-header #menu-accordeon {
+/* header #menu-accordeon {
     position: relative;
     padding: 0;
     margin: 0;
@@ -165,10 +165,10 @@ header #menu-accordeon:hover ul,
 header #menu-accordeon:hover li li {
     max-height: 500px;
     border: 1px solid #000000;
-}
+} */
 
 /* =========================== LOGO CENTRAL =========================== */
-header .centre {
+/* header .centre {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -191,10 +191,10 @@ header .centre p {
     font-family: var(--texturina-font);
     font-size: 14px;
     color: #C4BABA;
-}
+} */
 
 /* =========================== ICÔNE UTILISATEUR (profil) =========================== */
-header #menu svg {
+/* header #menu svg {
     vertical-align: middle;
     fill: #C4BABA;
     transition: fill 0.3s ease;
@@ -203,10 +203,10 @@ header #menu svg {
 header #menu a:hover svg,
 header #menu Link:hover svg {
     fill: #F6EFEF;
-}
+} */
 
 /* =========================== TRANSITION VISUELLE =========================== */
-header .transition {
+/* header .transition {
     background: linear-gradient(to bottom, #403636, #C4BABA);
     height: 50px;
-}
+} */

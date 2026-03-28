@@ -1,4 +1,4 @@
-.Lobby {
+/*.Lobby {
     margin: 0;
     padding: 0;
     background: #C4BABA;
@@ -35,10 +35,10 @@
         justify-content: center;
         background: transparent;
         font-size: 32px;
-    }
+    }*/
 
     /* =========================== STYLES GENERAUX =========================== */
-    .PartiesRecentesButton {
+    /*.PartiesRecentesButton {
         background: transparent;
 
         position: relative;
@@ -95,11 +95,11 @@
 
     span:hover::after {
         width: 100%;
-    }
+    }*/
 
     /* =========================== CREATION DE PARTIE =========================== */
 
-    .BodyCreerPartie {
+    /*.BodyCreerPartie {
         margin-top: 15%;
         display: flex;
         text-align: start;
@@ -139,21 +139,21 @@
     .Validation {
         margin-top: 5%;
         margin-bottom: 5%;
-    }
+    }*/
 
     /* =========================== LIGNE DE SEPARATION =========================== */
-    .ligneDeSeparationLobby {
+    /*.ligneDeSeparationLobby {
         height: 2px;
         color: #403636;
         background: #403636;
         width: 60%;
         margin: 5% 20%;
-    }
+    }*/
 
 
     /* =========================== REJOINDRE UNE PARTIE =========================== */
 
-    .TextFieldIdPartie {
+    /*.TextFieldIdPartie {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
@@ -205,10 +205,10 @@
 
     .Validation {
         margin-top: 5%;
-    }
+    }*/
 
     /* ============================ Historique ============================ */
-    .PartiesRecentesButton.open {
+    /*.PartiesRecentesButton.open {
         border-radius: 0;
         border-right: 2px solid #403636;
     }
@@ -252,18 +252,18 @@
     }
 
     /*supprime la ligne pour le dernier element*/
-    .PartiesRecentesMenu p:last-child {
+    /*.PartiesRecentesMenu p:last-child {
         border-bottom: none;
         padding-bottom: 0;
     }
 
     .PartieRecenteItem {
         padding-bottom: 2%;
-    }
+    }*/
 
     /* ============================ Dices ============================ */
 
-    .leftDiceLobby {
+    /*.leftDiceLobby {
         opacity: 1;
         stroke: #403636;
         position: absolute;
@@ -290,11 +290,11 @@
     .leftDiceLobby,
     .rightDiceLobby {
         pointer-events: none;
-    }
+    }*/
 
     /* ============================ Form ============================ */
 
-    form {
+    /*form {
         display: flex;
         flex-direction: column;
         margin-top: 70px;
@@ -397,4 +397,4 @@
         box-shadow: inset 0 4px 8px #1a151580;
         transform: scale(0.98);
     }
-}
+}*/

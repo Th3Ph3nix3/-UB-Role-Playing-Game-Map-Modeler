@@ -1,4 +1,4 @@
-.Contact {
+/* .Contact {
     background-color: #C4BABA;
 
     form>div {
@@ -189,11 +189,11 @@
         height: 4px;
         width: 100%;
         padding-right: 20px;
-    }
+    }*/
 
     /* ============================ Dices ============================ */
 
-    .leftDiceContact {
+    /*.leftDiceContact {
         opacity: 1;
         stroke: #403636;
         position: absolute;
@@ -227,4 +227,4 @@
         width: 60%;
         height: auto;
     }
-}
+} */

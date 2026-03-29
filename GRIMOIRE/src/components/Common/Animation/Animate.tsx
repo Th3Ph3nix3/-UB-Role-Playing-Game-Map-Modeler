@@ -14,63 +14,65 @@ type AnimateProps = {
 }
 
 export function Animate({ show, animation, children, onEnter, onExit, unmountOnExit = true }: AnimateProps) {
-    const child = Children.only(children);
-
-    const [render, setRender] = useState<boolean>(false);
-    const elRef = useRef<HTMLElement | null>(null);
     
-    const trans = Object.keys(animation.to)
-    .map(key => [key.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), animation.in].join(' ').trim())
-    .join(', ').trim();
+    const child = Children.only(children);
+    const [render, setRender] = useState<boolean>(show); // Initialize with current show state
+    const elRef = useRef<HTMLElement | null>(null);
 
-    const animatedEl = cloneElement(child as any, { 
+    const trans = Object.keys(animation.to)
+        .map(key => [key.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), animation.in].join(' ').trim())
+        .join(', ').trim();
+
+    const animatedEl = cloneElement(child as any, {
         ref: elRef,
         style: {
             ...(child as any).props?.style ?? {},
             ...animation.from,
-            transition: trans 
+            transition: trans
         },
     });
 
-    const onEnd = (e: TransitionEvent) => {
-        e.currentTarget?.removeEventListener('transitionend', onEnd as EventListener);
-        setRender((show));
-        onExit?.()
-
-    }   
-
     useEffect(() => {
-        if (show) setRender(true);
-
-        const el = elRef.current;
-        if (!el) return;
-
         if (show) {
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    Object.assign(el.style, animation.to as any);
-                    onEnter?.();
-                });
-            });
-        }
-        else {
-            el.addEventListener('transitionend', onEnd as EventListener);
-
-            Object.assign(el.style, animation.from as any);
-        }
-        
-        return () => {
+            setRender(true);
             const el = elRef.current;
             if (!el) return;
 
-            el.removeEventListener('transitionend', onEnd as EventListener);
+            requestAnimationFrame(() => {
+                Object.assign(el.style, animation.to as any);
+                onEnter?.();
+            });
         }
-    }, [show, render, animation.from, animation.to, animation.in, unmountOnExit, onEnter, onExit]);
+    }, [show]);
+
+    // Separate effect for exit animation
+    useEffect(() => {
+        if (!show && render) {
+            const el = elRef.current;
+            if (!el) return;
+
+            const handleTransitionEnd = (e: TransitionEvent) => {
+                e.stopPropagation();
+                setRender(false);
+                onExit?.();
+            };
+
+            Object.assign(el.style, animation.from as any);
+            el.addEventListener('transitionend', handleTransitionEnd);
+
+            return () => {
+                el.removeEventListener('transitionend', handleTransitionEnd);
+            };
+        }
+    }, [show, render]);
+
+    if (unmountOnExit) {
+        return render ? animatedEl : null;
+    }
 
     return (
-        unmountOnExit ? render ? animatedEl : null :
-        <Activity mode={render ? 'visible' : 'hidden' }>
+        <Activity mode={render ? 'visible' : 'hidden'}>
             {animatedEl}
         </Activity>
-    )
+    );
 }

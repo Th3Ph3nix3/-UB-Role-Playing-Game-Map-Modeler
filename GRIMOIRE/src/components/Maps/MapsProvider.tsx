@@ -144,6 +144,8 @@ export function MapsProvider({ children }: { children: React.ReactNode }) {
 
         setMarkers(prev => 
             prev.map(marker => ({
+            
+            
                 ...marker,
                 isDraggable: marker.id === selectedMarkerId ? !isView : false,
                 state: rightWindowState === RightWindowStates.Marker ? MarkerStates.Deactivated : marker.id === selectedMarkerId ? MarkerStates.Selected : MarkerStates.Idle

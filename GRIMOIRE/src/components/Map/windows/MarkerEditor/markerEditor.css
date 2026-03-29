@@ -1,0 +1,139 @@
+#marker-editor,
+#marker-creator {
+    justify-self: end;
+
+    max-height: 100%;
+    height: fit-content;
+    width: calc(var(--scale, 20px) * 16);
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
+    .actions {
+        display: flex;
+        flex-direction: row;
+        justify-content: start;
+
+        gap: calc(var(--scale, 20px) * 0.4);
+
+        svg {
+            height: calc(var(--scale, 20px) * 0.85);
+            width: calc(var(--scale, 20px) * 0.85);
+        }
+    }
+
+    .part {
+        position: relative;
+
+        justify-content: stretch;
+
+        padding-top: calc(var(--scale, 20px) * 0.4);
+
+        &.display {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+    
+            gap: calc(var(--scale, 20px) * 0.5);
+
+            > .preview {
+                padding: calc(var(--scale, 20px) * 0.2);
+                outline: solid calc(var(--scale, 20px) * 0.1) var(--dark1-color);
+                outline-offset: calc(var(--scale, 20px) * 0.1 * -1);
+
+                width: 100%;
+
+                border-radius: calc(var(--scale, 20px) * 0.5);
+    
+                > canvas {
+                    border-radius: calc(var(--scale, 20px) * 0.5);
+                }
+
+                > button {
+    
+                    > svg {
+                        color: var(--bright2-color);
+                    }
+    
+                    &.active > svg {
+                        color: var(--dark2-color);
+                    }
+                }
+            }
+
+            > .mods {
+                display: grid;
+                grid-template-rows: 1fr;
+
+                gap: calc(var(--scale, 20px) * 0.4);
+
+                > label {
+                    font-size: 0.8em;
+                }
+
+                > .modsButtons,
+                > .picker {
+                    grid-row: 1;
+                    grid-column: 1;
+                }
+                
+                > .picker {
+                    aspect-ratio: 1/1;
+
+                    height: calc(var(--scale, 20px) * 5.94);
+
+                    z-index: 2;
+                    align-self: flex-end;
+                }
+
+                > .modsButtons {
+                    display: flex;
+                    flex-direction: row;
+                    justify-items: start;
+                    align-items: stretch;
+
+                    height: 50%;
+
+                    > button {
+                        align-items: flex-start;
+        
+                        padding: calc(var(--scale, 20px) * 0.25) calc(var(--scale, 20px) * 0.4);
+                        border-radius: calc(var(--scale, 20px) * 0.41);
+        
+                        background-color: var(--dark1-color);
+
+                        &.active {
+                            background-color: var(--bright1-color);
+        
+                            > svg {
+                                color: var(--dark1-color);
+                            }
+                        }
+
+                        > svg {
+                            height: calc(var(--scale, 20px) * 0.7);
+                            width: calc(var(--scale, 20px) * 0.7);
+                        }
+                    }
+                }
+            }
+        }
+
+        &.content {
+            display: grid;
+            grid-auto-rows: auto;
+            
+            gap: calc(var(--scale, 20px) * 0.6);
+
+            input[type='text'],
+            textarea {
+                background-color: var(--dark3-color);
+                color: var(--bright3-color);
+            }
+            
+            > :last-child textarea {
+                height: calc(var(--scale, 20px) * 6);
+            }
+        }
+    }
+}

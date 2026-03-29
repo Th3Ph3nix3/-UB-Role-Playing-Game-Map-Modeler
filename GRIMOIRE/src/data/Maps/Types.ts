@@ -14,8 +14,10 @@ export type MarkerData = {
 
 export type MarkerDraftData = Omit<MarkerData, 'id' | 'position' | 'isDraggable' | 'state'>;
 
-export type MapData = {
+export type MapImageData = {
     id: string,
     name: string,
-    url: string | null
+    url: string,
+    width: number,
+    height: number,
 }

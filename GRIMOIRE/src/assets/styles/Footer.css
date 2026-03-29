@@ -68,12 +68,46 @@ footer h2 {
     color: #A5BECA;
     margin-bottom: 5%;
     margin-top: 10%;
-    font-family: var(--title-font); /* Montserrat pour les titres */
-    font-variant: small-caps;       /* ← donne l'effet "Legal", "About us" */
+    font-family: var(--title-font);
+    font-variant: small-caps;
     font-weight: 600;
     letter-spacing: 0.05em;
 }
 
 .icon {
     margin-right: 5%;
+}
+
+/* Responsive */
+/* Tablette : 2 colonnes */
+@media (max-width: 850px) {
+    .Links {
+        flex-wrap: wrap;
+    }
+
+    .Legal,
+    .Question,
+    .AboutUs,
+    .Social {
+        width: 45%;
+    }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 480px) {
+    .Links {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .Legal,
+    .Question,
+    .AboutUs,
+    .Social {
+        width: 100%;
+    }
+
+    footer h2 {
+        margin-top: 5%;
+    }
 }

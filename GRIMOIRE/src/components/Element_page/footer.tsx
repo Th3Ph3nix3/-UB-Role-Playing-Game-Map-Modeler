@@ -36,7 +36,7 @@ const Footer = function () {
                         <h2>Stay Tuned</h2>
                         <p className='signNewsletter'>Sign up to our newsletter</p>
                         <div className='Icons'>
-                            <a className="icon" href="https://github.com/Th3Ph3nix3>"><FaGithub size={30} /></a>
+                            <a className="icon" href="https://github.com/Th3Ph3nix3"><FaGithub size={30} /></a>
                             <a className="icon" href='https://x.com/debian'><FaXTwitter size={30} /></a>
                             <a className="icon" href='https://www.instagram.com/etii_bde?igsh=amMydTNwdWV2N2Rh/'><FaInstagram size={30} /></a>
                         </div>

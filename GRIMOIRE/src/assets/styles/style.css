@@ -1,3 +1,43 @@
-*{
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
     background-color: #0e1322;
+}
+
+:root {
+    height: 100vh;
+    --scale: min(20px, 2.5dvw);
+}
+
+html {
+    overflow-x: hidden;
+    height: 100%;
+    margin: 0;
+}
+
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    background-color: transparent;
+    border: none;
+
+    transition: all 150ms;
+}
+
+svg {
+    fill: currentColor;
+}
+
+Link {
+    text-decoration: none;
+    font-weight: bold;
+    color: #000000;
 }

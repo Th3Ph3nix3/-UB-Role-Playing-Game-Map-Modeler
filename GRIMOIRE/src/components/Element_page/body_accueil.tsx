@@ -16,7 +16,7 @@ const Body = function () {
 
     return <main>
 
-        <h2 className='Titre'>Accueil</h2>
+        {/* <h2 className='Titre'>Accueil</h2>
         <section className="DescAccueil">
             <p> Bienvenue sur Grimoire ! Sur ce site servant de support, vous pourrez devenir le meilleur rôliste de la Terre du Milieu, tout en gardant une organisation parfaite de vos parties.
 
@@ -113,7 +113,7 @@ const Body = function () {
 
         <div className="rightDiceAccueil">
             <Dice />
-        </div>
+        </div> */}
     </main >
 }
 

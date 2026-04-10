@@ -1,4 +1,4 @@
-/* :root {
+:root {
     --dark1-color: #2F2727;
     --dark2-color: #403636;
     --dark3-color: #5D5151;
@@ -11,4 +11,4 @@
     --shaddark-color: color-mix(in srgb, var(--dark1-color), transparent 50%);
     --shadbright-color: color-mix(in srgb, var(--bright1-color), transparent 50%);
 } 
-     */
+    

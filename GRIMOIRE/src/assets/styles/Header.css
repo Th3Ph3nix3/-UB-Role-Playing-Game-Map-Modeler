@@ -1,3 +1,79 @@
+/* Agencement des éléments */
+
+.headband{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2% 3%;
+    background: #0C1422;
+}
+
+.Option {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.headLink,
+.headLinkButton {
+    white-space: nowrap;
+}
+
+hr {
+    height: 30px;
+    border-left: 1px solid #BFD0D9;
+    margin: 0;
+    opacity: 50%;
+}
+
+/* Style de la Police */
+
+.headLink {
+    color: #EEF4F6;
+    font-family: var(--header-font);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    font-weight: bold;
+    text-shadow: 
+        0 0 5px #EEF4F64D,
+        0 0 5px #EEF4F64D,
+        0 0 5px #EEF4F64D,
+        0 0 5px #EEF4F64D;
+}
+
+.headLinkButton {
+    color: #1E2C34;
+    font-family: var(--header-font);
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 16px;
+    background-color: #F5AB9E;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 
+        0 0 10px rgba(245, 171, 158, 0.6),
+        inset 0 0 10px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* =========================== HEADER GLOBAL =========================== */
 /* header {
     background-color: #403636;

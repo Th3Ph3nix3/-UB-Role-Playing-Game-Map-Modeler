@@ -5,7 +5,7 @@ footer {
     width: 100%;
 }
 
-footer .transition {
+.transition {
     background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5)) !important;
     height: 50px;
 }

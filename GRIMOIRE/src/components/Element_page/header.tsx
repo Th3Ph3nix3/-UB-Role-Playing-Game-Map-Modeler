@@ -15,7 +15,7 @@ const Header = function ({ type }: { type: number }) {
                 <a href="/" className='logo'>
                     <Icons.NewLogo />
                 </a>
-                <div className='Option'>
+                <div className='option'>
                     <a href="/explore" className='headLink'>Explore</a>
                     <a href="/contact" className='headLink'>Contact</a>
                     <hr />
@@ -37,9 +37,28 @@ const Header = function ({ type }: { type: number }) {
     }
 
     else if (type == 3) {
-        return <header>
+        return (
+            <header>
+                <div className='headband_3'>
+                    <a href="/" className='logo'>
+                        <Icons.NewLogo />
+                    </a>
 
-        </header>;
+                    <div className='textualLink'>
+                        <div className='optionWorld'>
+                            <a href="/signup" className='headLinkButton_3'>Join a world</a>
+                            <a href="/explore" className='headLink_3'>Your worlds</a>
+                            <a href="/contact" className='headLink_3'>Explore other worlds</a>
+                        </div>
+
+                        <div className='other'>
+                            <a href="/contact" className='headLink_3'>Contact</a>
+                            <a href="/login" className='headLink_3'>Log out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+        );
     }
 
     else {

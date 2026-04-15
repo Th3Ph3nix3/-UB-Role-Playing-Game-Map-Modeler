@@ -1,4 +1,4 @@
-/* Agencement des éléments */
+/* Agencement des éléments pour header n°1 */
 
 .headband {
     display: flex;
@@ -8,7 +8,7 @@
     background: #0C1422;
 }
 
-.Option {
+.option {
     display: flex;
     gap: 25px;
     align-items: center;
@@ -27,9 +27,38 @@ hr {
     opacity: 50%;
 }
 
+/* Agencement des éléments pour header n°3 */
+
+.headband_3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2% 3%;
+    background: #0C1422;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.textualLink {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-left: 40px;
+}
+
+.optionWorld,
+.other {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    white-space: nowrap;
+}
+
 /* Style de la Police */
 
-.headLink {
+.headLink, 
+.headLink_3 {
     color: #EEF4F6;
     font-family: var(--header-font);
     font-size: 1.2rem;
@@ -44,7 +73,8 @@ hr {
         0 0 6px rgba(238, 244, 246, 0.20);
 }
 
-.headLinkButton {
+.headLinkButton,
+.headLinkButton_3 {
     color: #1E2C34;
     font-family: var(--header-font);
     font-size: 1.2rem;
@@ -62,10 +92,55 @@ hr {
 }
 
 
+/* Animation de survol et d'interaction avec les liens */
 
+/* Animation pour les liens textuels */
+.headLink, .headLink_3 {
+    transition: all 0.3s ease;
+}
 
+.headLink:hover, .headLink_3:hover {
+    color: #F5AB9E;
+    text-shadow:
+        0 0 8px rgba(245, 171, 158, 0.6),
+        0 0 12px rgba(245, 171, 158, 0.4);
+    transform: translateY(-1px);
+}
 
+/* Animation pour les boutons */
+.headLinkButton, .headLinkButton_3 {
+    transition: all 0.3s ease;
+}
 
+.headLinkButton:hover, .headLinkButton_3:hover {
+    background-color: #f7c7b9;
+    box-shadow:
+        0 0 12px rgba(245, 171, 158, 0.8),
+        0 0 24px rgba(245, 171, 158, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Animation pour les liens textuels */
+.headLink:active, .headLink_3:active {
+    transform: translateY(0);
+    text-shadow: none;
+}
+
+/* Animation pour les boutons */
+.headLinkButton:active, .headLinkButton_3:active {
+    transform: translateY(0);
+    box-shadow:
+        0 0 6px rgba(245, 171, 158, 0.6),
+        inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
 
 
 

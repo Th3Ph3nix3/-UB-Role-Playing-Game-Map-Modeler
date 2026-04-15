@@ -8,31 +8,35 @@ import * as Icons from '@components/Common/SVG/index.ts';
 // si type = 2, on affiche le header pour la page de lobby, etc. 
 // Cela permet d'avoir un seul composant pour gérer tous les headers de l'application et d'éviter la duplication de code.
 
-const Header = function({type}: {type: number}){
-    if (type == 1){
+const Header = function ({ type }: { type: number }) {
+    if (type == 1) {
         return <header>
             <div className='headband'>
-               <a href="/" className='logo'>
+                <a href="/" className='logo'>
                     <Icons.NewLogo />
                 </a>
                 <div className='Option'>
                     <a href="/explore" className='headLink'>Explore</a>
                     <a href="/contact" className='headLink'>Contact</a>
-                    <hr/>
+                    <hr />
                     <a href="/login" className='headLink'>Log in</a>
                     <a href="/signup" className='headLinkButton'>Sign in</a>
-                </div> 
+                </div>
             </div>
         </header>;
     }
 
-    else if (type == 2){
+    else if (type == 2) {
         return <header>
-
+            <div className='headband'>
+                <a href="/" className='logo'>
+                    <Icons.NewLogo />
+                </a>
+            </div>
         </header>;
     }
 
-    else if (type == 3){
+    else if (type == 3) {
         return <header>
 
         </header>;
@@ -40,7 +44,7 @@ const Header = function({type}: {type: number}){
 
     else {
         return <header>
-            <h1 style={{margin: '3%', textAlign: 'center', color: 'red'}}>Erreur de type de Header</h1>
+            <h1 style={{ margin: '3%', textAlign: 'center', color: 'red' }}>Erreur de type de Header</h1>
         </header>;
     }
 }
@@ -75,7 +79,7 @@ export default Header;
 
 //                         <div className="centre">
 //                             <Link to="/">
-//                                 <Icons.Logo />   
+//                                 <Icons.Logo />
 //                             </Link>
 //                             <p>Tous les chemins mènent aux JDR</p>
 //                         </div>

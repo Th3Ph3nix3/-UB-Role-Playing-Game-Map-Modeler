@@ -10,7 +10,7 @@ import Footer from "@components/Element_page/footer";
 const Accueil = function () {
     return <>
     <StarBackground />
-    <Header type={1} />
+    <Header type={2} />
     <Body/>
     <Footer/>
     </>

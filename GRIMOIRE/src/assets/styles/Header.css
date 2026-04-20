@@ -1,3 +1,17 @@
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar{
+    height: 2px;
+    width: 27px;
+    background-color: #C4BABA;
+    margin: 5px 0;
+    opacity: 0.8;
+    transition: all 0.3s ease-in-out;
+}
+
 /* Agencement des éléments pour header n°1 */
 
 .headband {
@@ -13,6 +27,8 @@
     gap: 25px;
     align-items: center;
     white-space: nowrap;
+
+    transition: all 0.5s ease-in-out;
 }
 
 .headLink,
@@ -45,6 +61,8 @@ hr {
     align-items: center;
     width: 100%;
     margin-left: 40px;
+
+    transition: all 0.3s ease-in-out;
 }
 
 .optionWorld,
@@ -142,7 +160,69 @@ hr {
     transform: scale(1.05);
 }
 
+.textualLink--open, .option--open  {
+    transform: translate(0) !important;
+}
 
+.hamburger--open .bar:nth-child(1){
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger--open .bar:nth-child(2){
+    opacity: 0;
+}
+
+.hamburger--open .bar:nth-child(3){
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Responsive pour les tablettes */
+@media (max-width: 1024px) {
+    .textualLink, .option {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        background-color: #0C1422;
+        width: 100%;
+        padding: 10px 0 25px;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 33px;
+        flex-direction: column;
+        gap: 15px;
+
+        transform: translateY(-200%);
+    }
+
+    .optionWorld,
+    .other {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .other {
+        padding-top: 20px;
+        width: 80%;
+    }
+
+    .textualLink {
+        margin-left: 0;
+    }
+
+    hr{
+        width: 80px;
+        height: 1px;
+        border-top: 1px solid #BFD0D9;
+        border-left: none;
+        margin: 10px 0;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
 
 
 

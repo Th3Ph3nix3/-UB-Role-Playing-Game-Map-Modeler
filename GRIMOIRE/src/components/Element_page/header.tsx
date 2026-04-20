@@ -1,5 +1,5 @@
+import { useState } from 'react';
 import '@styles/Header.css';
-
 import * as Icons from '@components/Common/SVG/index.ts';
 
 // L'idée du fonctionnement du composant du header est d'avoir un seul composant qui gère différents types de header selon la page 
@@ -8,35 +8,56 @@ import * as Icons from '@components/Common/SVG/index.ts';
 // si type = 2, on affiche le header pour la page de lobby, etc. 
 // Cela permet d'avoir un seul composant pour gérer tous les headers de l'application et d'éviter la duplication de code.
 
+const Hamburger = ({ onClick, isOpen }: { onClick: () => void, isOpen: boolean }) => {
+    return (
+        <div className={`hamburger ${isOpen ? 'hamburger--open' : ''}`} onClick={onClick}>
+            <div className="bar"></div>
+            <div className="bar"></div>
+            <div className="bar"></div>
+        </div>
+    );
+};
+
 const Header = function ({ type }: { type: number }) {
-    if (type == 1) {
-        return <header>
-            <div className='headband'>
-                <a href="/" className='logo'>
-                    <Icons.NewLogo />
-                </a>
-                <div className='option'>
-                    <a href="/explore" className='headLink'>Explore</a>
-                    <a href="/contact" className='headLink'>Contact</a>
-                    <hr />
-                    <a href="/login" className='headLink'>Log in</a>
-                    <a href="/signup" className='headLinkButton'>Sign in</a>
+    const [isOpen, setIsOpen] = useState(false);
+
+    const toggleMenu = () => setIsOpen(prev => !prev);
+
+    if (type === 1) {
+        return (
+            <header>
+                <div className='headband'>
+                    <a href="/" className='logo'>
+                        <Icons.NewLogo />
+                    </a>
+
+                    <div className={`option ${isOpen ? 'option--open' : ''}`}>
+                        <a href="/explore" className='headLink'>Explore</a>
+                        <a href="/contact" className='headLink'>Contact</a>
+                        <hr />
+                        <a href="/login" className='headLink'>Log in</a>
+                        <a href="/signup" className='headLinkButton'>Sign in</a>
+                    </div>
+
+                    <Hamburger onClick={toggleMenu} isOpen={isOpen} />
                 </div>
-            </div>
-        </header>;
+            </header>
+        );
     }
 
-    else if (type == 2) {
-        return <header>
-            <div className='headband'>
-                <a href="/" className='logo'>
-                    <Icons.NewLogo />
-                </a>
-            </div>
-        </header>;
+    else if (type === 2) {
+        return (
+            <header>
+                <div className='headband'>
+                    <a href="/" className='logo'>
+                        <Icons.NewLogo />
+                    </a>
+                </div>
+            </header>
+        );
     }
 
-    else if (type == 3) {
+    else if (type === 3) {
         return (
             <header>
                 <div className='headband_3'>
@@ -44,7 +65,7 @@ const Header = function ({ type }: { type: number }) {
                         <Icons.NewLogo />
                     </a>
 
-                    <div className='textualLink'>
+                    <div className={`textualLink ${isOpen ? 'textualLink--open' : ''}`}>
                         <div className='optionWorld'>
                             <a href="/signup" className='headLinkButton_3'>Join a world</a>
                             <a href="/explore" className='headLink_3'>Your worlds</a>
@@ -56,17 +77,23 @@ const Header = function ({ type }: { type: number }) {
                             <a href="/login" className='headLink_3'>Log out</a>
                         </div>
                     </div>
+
+                    <Hamburger onClick={toggleMenu} isOpen={isOpen} />
                 </div>
             </header>
         );
     }
 
     else {
-        return <header>
-            <h1 style={{ margin: '3%', textAlign: 'center', color: 'red' }}>Erreur de type de Header</h1>
-        </header>;
+        return (
+            <header>
+                <h1 style={{ margin: '3%', textAlign: 'center', color: 'red' }}>
+                    Erreur de type de Header
+                </h1>
+            </header>
+        );
     }
-}
+};
 
 export default Header;
 

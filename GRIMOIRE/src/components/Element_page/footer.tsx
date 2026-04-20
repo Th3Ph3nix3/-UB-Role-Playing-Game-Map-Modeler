@@ -49,7 +49,7 @@ const Footer = function () {
                     ...
                 </div>
             </div>
-            <p className='MentionsLegales'>Copyright ©2026 Grimoire. All rights reserved.</p>
+            <p className='MentionsLegales'>Copyright ©2026 Atlas. All rights reserved.</p>
         </div>
     </footer>;
 }

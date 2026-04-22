@@ -1,123 +1,175 @@
-/* .Titre,
-.Sous-Titre {
-    margin-top: 2%;
-    font-family: var(--texturina-font);
-    font-size: 32px;
+/* Mise en page général */
+.Contenue-Main-Page {
+    margin: 0 auto;
+    width: fit-content;
 }
 
-.DescAccueil {
+/* Mise en style du titre de la page */
+.Titre-Main-Page {
+    font-family: var(--title-font);
+    font-size: 1.4rem;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.03em;
+    color: var(--text1-color);
+    text-shadow:
+        0 0 8px rgba(238, 244, 246, 0.2),
+        0 0 20px rgba(238, 244, 246, 0.2),
+        0 0 40px rgba(238, 244, 246, 0.2);
+}
+
+/* Mise en style du bouton call to action */
+.Call-To-Action {
+    color: var(--text2-color);
+    background-color: var(--background-button-calltoaction-color);
+    width: 261px;
+    height: 49px;
+    border-radius: 16px;
+    font-family: var(--header-font);
+    font-size: 1.4rem;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.03em;
+    margin-top: 4rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.Call-To-Action:hover {
+    transform: scale(0.98);
+    box-shadow: 0 0 8px rgba(238, 244, 246, 0.2),
+        0 0 20px rgba(238, 244, 246, 0.2),
+        0 0 40px rgba(238, 244, 246, 0.2);
+    border-color: rgba(238, 244, 246, 0.8);
+}
+
+/* Mise en page générale des 3 sous section de la page */
+.Main-Page-Section1,
+.Main-Page-Section2,
+.Main-Page-Section3 {
+    margin-top: 4rem;
+    font-family: var(--main-font);
+    font-size: 1rem;
+    font-weight: 100;
+    font-style: normal;
+    letter-spacing: 0.03em;
+    color: var(--text1-color);
+    width: 70rem;
+}
+
+.Main-Page-Section1 h1,
+.Main-Page-Section2 h1,
+.Main-Page-Section3 h1 {
+    font-family: var(--title-font);
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.03em;
+    color: var(--text3-color);
+}
+
+.Main-Page-Section1 p,
+.Main-Page-Section2 p,
+.Main-Page-Section3 p {
+    margin-top: 1.5rem;
+}
+
+/* Effet de lumière de l'image univert */
+.Image-Glow-Container {
+    position: relative;
     display: flex;
-    text-align: left;
     justify-content: center;
-    flex-direction: column;
-    line-height: 1.6;
-    margin-top: 2%;
-    margin-left: 25%;
-    margin-right: 25%;
-    margin-bottom: 5%;
 }
 
-.imageTextBlock {
+.Image-Glow-Container::before {
+    content: '';
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center,
+            rgba(83, 123, 141, 0.6) 0%,
+            rgba(53, 75, 90, 0.35) 40%,
+            rgba(20, 34, 43, 0.1) 65%,
+            transparent 80%);
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(60px);
+}
+
+.Image-Glow-Container img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    display: block;
+    margin: 0 auto;
+    width: fit-content;
+    margin-top: 4rem;
+}
+
+/* Mise en page des images supperposées */
+.Image-Superposee,
+.Image-Superposee-Inverse {
+    position: relative;
+    width: fit-content;
+    margin-bottom: 5rem;
+}
+
+.Image-Superposee img:nth-child(1),
+.Image-Superposee-Inverse img:nth-child(1) {
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.Image-Superposee img:nth-child(2),
+.Image-Superposee-Inverse img:nth-child(2) {
+    position: absolute;
+    bottom: -80px;
+    right: -250px;
+    z-index: 1;
+}
+
+.Image-Superposee-Inverse img:nth-child(2) {
+    z-index: 3;
+}
+
+/* Mise en page des legends sous les images superposee */
+.Texte-Legend {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text4-color);
+}
+
+/* Mise en page des boutons de bas de page */
+.Bas-De-Page {
     display: flex;
-    align-items:center;
-    margin-bottom: 30px;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
 }
 
-.imageTextBlock img {
-    flex-shrink: 0;
-    width: 300px;
-    height: auto;
-    margin-right: 5%;
-
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-
-    border: 2px solid #403636;
-    border-radius: 12px;
+.Bas-De-Page p,
+.Bas-De-Page a {
+    font-family: var(--main-font);
+    font-size: 1rem;
+    font-weight: 100;
+    font-style: normal;
+    letter-spacing: 0.03em;
+    color: var(--text1-color);
 }
 
-.TextBlock {
-    flex: 1;
-    margin-bottom: 5%;
+.Bas-De-Page a {
+    font-size: 1.5rem;
+    font-weight: 400;
 }
 
-.DescAccueil p,
-.DescAccueil ul {
-    text-indent: 1.5em;
-    font-size: 22px;
-    margin-bottom: -0.5em;
-    font-family: var(--texturina-font);
+.Bas-De-Page a:hover {
+    color: var(--text5-color);
+    text-shadow:
+        0 0 8px rgba(245, 171, 158, 0.6),
+        0 0 12px rgba(245, 171, 158, 0.4);
 }
-
-.DescAccueil p:first-child {
-    text-indent: 0;
-}
-
-.DescAccueil ul {
-    list-style: none;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    text-align: left;
-}
-
-.SvgHelpText {
-    display: inline-block;
-    width: 4%;
-    height: auto;
-    margin-right: 8%;
-    margin-left: -8%;
-}
-
-.MarkerAccueilText {
-    display: inline-block;
-    width: 3%;
-    height: auto;
-    margin-right: 8%;
-    margin-left: -8%;
-}
-
-.AddAccueilText {
-    display: inline-block;
-    width: 3%;
-    height: auto;
-    margin-right: 9%;
-    margin-left: -8%;
-}
-
-.SvgCursorAccueil {
-    display: inline-block;
-    width: 4%;
-    height: auto;
-    margin-right: 9%;
-    margin-left: -8%;
-}
-
-.leftDiceAccueil {
-    opacity: 1;
-    stroke: #403636;
-    position: absolute;
-    width: 75%;
-    height: auto;
-    left: 0;
-    top: 50%;
-    transform: translateX(-41%) translateY(20%);
-    transition: all 0.5s ease;
-    pointer-events: none;
-}
-
-.rightDiceAccueil {
-    opacity: 1;
-    stroke: #403636;
-    position: absolute;
-    width: 75%;
-    height: auto;
-    right: 0;
-    top: 50%;
-    transform: translateX(69%) translateY(-10%);
-    transition: all 0.5s ease;
-    pointer-events: none;
-}
-
-.leftDiceAccueil,
-.rightDiceAccueil {
-    pointer-events: none;
-} */

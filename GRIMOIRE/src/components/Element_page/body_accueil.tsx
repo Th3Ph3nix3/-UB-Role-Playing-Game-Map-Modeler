@@ -1,120 +1,98 @@
-import Dice from '@components/Dice';
 import '@styles/Body_Accueil.css';
 
-import SvgMarker from '@components/Common/SVG/Marker.tsx';
-import SvgAdd from '@components/Common/SVG/Add';
-import SvgHelp from '@components/Common/SVG/Help';
+import Univert from '@images/Univert.png';
+import Illu_map1 from '@images/Illu_map1.png';
+import Illu_map2 from '@images/Illu_map2.png';
+import Map_medieval from '@images/Illu_Map_medieval.png';
+import Map_futurist from '@images/Illu_Map_futurist.png';
 
-import explicationMarqueur from "../../assets/images/ExplicationMarqueur.png";
-import ModeLectureMarqueur from "../../assets/images/ModeLectureMarqueur.png";
-import ModeCreationMarqueur from "../../assets/images/ModeCreationMarqueur.png";
-import infoPartie from "../../assets/images/InfoPartie.png";
+import { Link } from 'react-router-dom';
 
-import * as Icons from '@components/Common/SVG/index.ts';
+export const Body_Disconnect = function () {
 
-const Body = function () {
-
-    return <main>
-
-        {/* <h2 className='Titre'>Accueil</h2>
-        <section className="DescAccueil">
-            <p> Bienvenue sur Grimoire ! Sur ce site servant de support, vous pourrez devenir le meilleur rôliste de la Terre du Milieu, tout en gardant une organisation parfaite de vos parties.
-
-                <br />
-                <br />
-
-                <h3>Comment ça fonctionne ?</h3>
-                <p> Tout d'abord, vous devez créer un compte utilisateur pour pouvoir utiliser toutes les fonctionnalités offertes par le site.
-                    Une fois ceci fait, vous aurez accès à la page de lobby, vous permettant ainsi de créer ou rejoindre une partie en cours.
-                    Celui ayant créé la partie devant être le maître du jeu sur le plateau. </p>
-                <br />
-                <br />
-
-                <h3>La carte</h3>
-                <p>
-
-                    Une fois sur la carte, vous pouvez vous déplacer librement et utiliser les boutons situés sur les côtés de l'écran.
-                    Pour ajouter des marqueurs, activez le mode écriture grâce au bouton situé en haut à droite :
-                    l'interface passera alors en mode sombre.
-
-                    <br />
-                    <br />
-
-                    <div className="imageTextBlock">
-                        <img src={infoPartie}
-                            alt="Informations de la partie"
-                            className="InfoPartieImage"
-                        />
-                        <div className="TextBlock">
-                            En cliquant sur l'icône en point d'interrogation <span className="SvgHelpText"><SvgHelp /></span>, vous pourrez avoir accès aux informations de la partie en cours.
-                            L'ID de votre partie et le mot de passe étant essentiel pour que vos joueurs rejoignent la partie.
-                        </div>
-                    </div>
-
-                    <br />En mode écriture, vous pouvez créer ou modifier un marqueur (titre, description, couleur, position, icône).
-                    <br />
-                    <br />
-
-                    <div className="imageTextBlock">
-                        <img src={ModeCreationMarqueur}
-                            alt="Mode création des marqueurs"
-                            className="ModeCreationMarqueurImage"
-                        />
-                        <div className="TextBlock">
-
-                            <br />En cliquant sur l'icône <span className="AddAccueilText"><SvgAdd /></span>,
-                            vous pourrez créer des marqueurs <span className="MarkerAccueilText"><SvgMarker /></span> pour ensuite à l'aide de
-                            votre souris les placer sur la carte.
-                            Ces marqueurs peuvent représenter des points d'intérêt, des quêtes ou des personnages non-joueurs.
-                        </div>
-                    </div>
-
-                    <div className="imageTextBlock">
-                        <img src={explicationMarqueur}
-                            alt="Explication des marqueurs"
-                            className="ExplicationMarqueurImage"
-                        />
-                        <div className="TextBlock">
-                            <br />En cliquant sur l'icône <span className="SvgCursorAccueil"><Icons.Cursor/></span> et en selectionnant un marqueur
-                            existant il vous sera possible d'afficher ses informations et de changer ce dernier comme bon vous semble.
-                            En tenant le click gauche enfoncer sur le marqueur dans ce mode permet de le changer de place.
-                        </div>
-                    </div>
-
-
-                    <div className="imageTextBlock">
-                        <img src={ModeLectureMarqueur}
-                            alt="Mode lecture des marqueurs"
-                            className="ModeLectureMarqueurImage"
-                        />
-                        <div className="TextBlock">
-                            <br />En mode lecture, cliquer sur un marqueur affiche ses informations.
-                        </div>
-                    </div>
-                </p>
-
-                <br />
-                <br />
-
-                <h3>Les différentes pages du site</h3>
-                <p> Les pages du site ont des noms et fonctionnalités explicites :
-                    <br /> - La page "Accueil" (page actuelle) présente les fonctionnalités du site,
-                    <br /> - La page "Lobby" permet de créer ou rejoindre une partie,
-                    <br /> - La page "Connexion" permet de se connecter ou créer un compte utilisateur,
-                    <br /> - La page "Paramètres" permet de modifier les informations de votre compte utilisateur
-                    <br />
-                </p>
+    return <main className='Contenue-Main-Page'>
+        <div className='Titre-Main-Page' >
+            <h1>Keep your worlds within reach.</h1>
+            <h1>Plan, reveal, and develop strategies as you play.</h1>
+            <h1>For your party, in real time.</h1>
+            <button className='Call-To-Action'>Create your account</button>
+        </div>
+        <section className='Main-Page-Section1'>
+            <h1>Bring all your worlds into one place</h1>
+            <p>Texte super émotionnel de pourquoi on a fait ce truc (et du lorem)</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam,
+                quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint  occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum.
+            </p>
+            <div className='Image-Glow-Container'>
+                <img src={Univert} alt="Univert" />
+            </div>
+        </section>
+        <section className='Main-Page-Section2'>
+            <h1>Give life to your map</h1>
+            <p>Texte super émotionnel de pourquoi on a fait ce truc (et du lorem)</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam,
+                quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint  occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum.
+            </p>
+            <div className='Image-Superposee'>
+                <img src={Illu_map1} alt="Illustration d'une carte de jeu" />
+                <img src={Illu_map2} alt="Illusctation d'une carte de jeu" />
+            </div>
+            <p className='Texte-Legend'>Exemple of a map</p>
+            <p>Texte super émotionnel de pourquoi on a fait ce truc (et du lorem)</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam,
+                quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint  occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum.
             </p>
         </section>
-
-        <div className="leftDiceAccueil">
-            <Dice />
+        <section className='Main-Page-Section3'>
+            <h1>Change the theme to match your universe</h1>
+            <p>Texte super émotionnel de pourquoi on a fait ce truc (et du lorem)</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam,
+                quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint  occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum.
+            </p>
+            <div className='Image-Superposee-Inverse'>
+                <img src={Map_medieval} alt="Illustration d'une carte avec le theme medieval" />
+                <img src={Map_futurist} alt="Illustration d'une carte avec le theme futurist" />
+            </div>
+            <p className='Texte-Legend'>Theme "Medieval" and "Futurist"</p>
+            <p>Texte super émotionnel de pourquoi on a fait ce truc (et du lorem)</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim  veniam,
+                quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea  commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate  velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint  occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum.
+            </p>
+        </section>
+        <div className='Bas-De-Page'>
+            <button className='Call-To-Action'>Create your account</button>
+            <p>or <Link to="">Log in</Link></p>
         </div>
-
-        <div className="rightDiceAccueil">
-            <Dice />
-        </div> */}
     </main >
 }
 
-export default Body
+export const Body_Connect = function () {
+    return <main>
+
+    </main>
+}

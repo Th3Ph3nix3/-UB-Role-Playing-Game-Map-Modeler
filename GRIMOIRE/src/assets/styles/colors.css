@@ -8,6 +8,14 @@
     --bright2-color: #D9D2D2;
     --bright1-color: #F6EFEF;
 
+    --text1-color: #EEF4F6 ;
+    --text2-color: #1E2C34;
+    --text3-color: #A5BECA;
+    --text4-color: #BFD0D9;
+    --text5-color: #F5AB9E;
+
+    --background-button-calltoaction-color: #BFD0D9;
+
     --shaddark-color: color-mix(in srgb, var(--dark1-color), transparent 50%);
     --shadbright-color: color-mix(in srgb, var(--bright1-color), transparent 50%);
 }

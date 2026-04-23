@@ -4,6 +4,12 @@
     width: fit-content;
 }
 
+/* On cache le texte du telephone */
+
+.Texte-telephone {
+    display: none;
+}
+
 /* Mise en style du titre de la page */
 .Titre-Main-Page {
     font-family: var(--title-font);
@@ -172,4 +178,106 @@
     text-shadow:
         0 0 8px rgba(245, 171, 158, 0.6),
         0 0 12px rgba(245, 171, 158, 0.4);
+}
+
+/* ===========================
+   RESPONSIVE — TABLETTE (≤ 1200px)
+   =========================== */
+@media (max-width: 1200px) {
+    .Contenue-Main-Page {
+        width: 100%;
+        padding: 4rem;
+        box-sizing: border-box;
+    }
+
+    .Titre-Main-Page {
+        font-size: 1rem;
+        font-weight: 200;
+    }
+
+    .Main-Page-Section1,
+    .Main-Page-Section2,
+    .Main-Page-Section3 {
+        width: 100%;
+    }
+
+    .Image-Superposee,
+    .Image-Superposee-Inverse {
+        width: 100%;
+        margin-bottom: 4rem;
+        margin-left: 5rem ;
+    }
+ 
+    .Image-Superposee img:nth-child(1),
+    .Image-Superposee-Inverse img:nth-child(1),
+    .Image-Superposee img:nth-child(2),
+    .Image-Superposee-Inverse img:nth-child(2) {
+        width: 60%;
+        height: auto;
+    }
+ 
+    .Image-Superposee img:nth-child(2),
+    .Image-Superposee-Inverse img:nth-child(2) {
+        bottom: -20%;
+        right: 20%;
+    }
+
+    .Image-Glow-Container img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* ===========================
+   RESPONSIVE — MOBILE (≤ 640px)
+   =========================== */
+@media (max-width: 640px) {
+    .Contenue-Main-Page {
+        padding: 0 2rem;
+    }
+
+    .Titre-Main-Page {
+        font-size: 0.8rem;
+        font-weight: 100;
+        gap: 2rem;
+    }
+
+    .Main-Page-Section1 h1,
+    .Main-Page-Section2 h1,
+    .Main-Page-Section3 h1 {
+        font-size: 1.3rem;
+    }
+
+    .Call-To-Action {
+        width: 100%;
+        max-width: 261px;
+    }
+
+    .Image-Superposee,
+    .Image-Superposee-Inverse {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+        margin-bottom: 2rem;
+        margin-left: 0;
+    }
+ 
+    .Image-Superposee img:nth-child(1),
+    .Image-Superposee-Inverse img:nth-child(1),
+    .Image-Superposee img:nth-child(2),
+    .Image-Superposee-Inverse img:nth-child(2) {
+        position: static;
+        z-index: auto;
+        width: 100%;
+        height: auto;
+    }
+
+    .Texte-telephone {
+        display: block;
+    }
+
+    .Texte-Ordinateur {
+        display: none;
+    }
 }

@@ -4,11 +4,11 @@ import '@styles/Body_Accueil.css'
 
 import StarBackground from '@components/Element_page/StarBackground';
 import Header from "@components/Element_page/header";
-import { Body_Disconnect, Body_Connect } from "@components/Element_page/body_accueil"
+import Body  from "@components/Element_page/body_accueil"
 import Footer from "@components/Element_page/footer";
 
 const Accueil = function () {
-    const isConnected = false;
+    const isConnected = true;
     let type_header = 1;
 
     if (isConnected) { type_header = 3 }
@@ -16,7 +16,7 @@ const Accueil = function () {
     return <>
         <StarBackground />
         <Header type={type_header} />
-        {isConnected ? <Body_Connect /> : <Body_Disconnect />}
+        <Body/>
         <Footer />
     </>
 }

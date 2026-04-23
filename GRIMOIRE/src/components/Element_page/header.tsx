@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import '@styles/Header.css';
-import * as Icons from '@components/Common/SVG/index.ts';
 
 // L'idée du fonctionnement du composant du header est d'avoir un seul composant qui gère différents types de header selon la page 
 // où on se trouve. Le composant reçoit une props "type" qui détermine le type de header à afficher. 
@@ -28,7 +27,7 @@ const Header = function ({ type }: { type: number }) {
             <header>
                 <div className='headband'>
                     <a href="/" className='logo'>
-                        <Icons.NewLogo />
+                        <img src="src/assets/images/svg/logos/NewLogo.svg" alt="Logo" />
                     </a>
 
                     <div className={`option ${isOpen ? 'option--open' : ''}`}>
@@ -50,7 +49,7 @@ const Header = function ({ type }: { type: number }) {
             <header>
                 <div className='headband'>
                     <a href="/" className='logo'>
-                        <Icons.NewLogo />
+                        <img src="src/assets/images/svg/logos/NewLogo.svg" alt="Logo" />
                     </a>
                 </div>
             </header>
@@ -62,7 +61,7 @@ const Header = function ({ type }: { type: number }) {
             <header>
                 <div className='headband_3'>
                     <a href="/" className='logo'>
-                        <Icons.NewLogo />
+                        <img src="src/assets/images/svg/logos/NewLogo.svg" alt="Logo" />
                     </a>
 
                     <div className={`textualLink ${isOpen ? 'textualLink--open' : ''}`}>

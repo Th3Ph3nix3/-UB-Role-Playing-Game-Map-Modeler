@@ -22,7 +22,6 @@ export { default as LightOn } from "./LightOn";
 export { default as Linkedin } from "./Linkedin";
 export { default as Lock } from "./Lock";
 export { default as Logo } from "./Logo";
-export { default as NewLogo } from "./NewLogo";
 export { default as Mail } from "./Mail";
 export { default as Map } from "./Map";
 export { default as Marker } from "./Marker";

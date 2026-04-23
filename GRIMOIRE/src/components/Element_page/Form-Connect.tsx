@@ -88,6 +88,13 @@ const LoginForm = function () {
     return <>
         <form onSubmit={handleSubmit(onSubmit)}>
             <TextField
+                label="Username"
+                placeholder="Enter your text"
+                required
+                Labelregister="Username"
+                register={register}
+            />
+            <TextField
                 label="Adresse mail"
                 placeholder="Rentrez votre adresse mail"
                 required

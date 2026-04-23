@@ -1,15 +1,57 @@
 /* =========================== Main GLOBAL =========================== */
-/*main {
-    background-color: #C4BABA;
-    color: #403636;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: var(--texturina-font);*/
+main {
+  color: #eef4f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--title-font);
 
-    /* ============================ Dices ============================ */
+  h2 {
+    margin-top: 5rem;
+    margin-bottom: 2rem;
+    font-family: var(--header-font);
+    font-size: 40px;
+  }
 
-    /*.create_account_p{
+  h3 {
+    font-size: 20px;
+    color: #a5beca;
+    text-align: flex-start;
+  }
+
+  p {
+    text-align: justify;
+    padding: 0 20%;
+    font-size: 12px;
+  }
+
+  ul li {
+    font-size: 12px;
+  }
+
+  .why-creating-account {
+    p {
+      text-align: left;
+      padding: 0 10%;
+    }
+
+    ul {
+      padding: 0 10%;
+    }
+
+    ul li {
+      list-style: inside;
+      list-style-type: "- ";
+      padding: 0 1rem;
+    }
+  }
+
+  form {
+  }
+}
+/* ============================ Dices ============================ */
+
+/*.create_account_p{
         margin-bottom: 4%;
     }
 

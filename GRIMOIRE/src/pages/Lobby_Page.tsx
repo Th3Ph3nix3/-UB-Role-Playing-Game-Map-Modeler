@@ -12,18 +12,18 @@ import { useEffect } from 'react';
 
 export function Lobby() {
 
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
 
-    const userInfo = useUser();
+    // const userInfo = useUser();
 
-    useEffect(() => {
-        if (userInfo.user == null) {
-            navigate('/Connect');
-        }
-    }, [])
+    // useEffect(() => {
+    //     if (userInfo.user == null) {
+    //         navigate('/Connect');
+    //     }
+    // }, [])
 
     return <>
-        <Header />
+        <Header type={3} />
         <Body />
         <Footer />
     </>;

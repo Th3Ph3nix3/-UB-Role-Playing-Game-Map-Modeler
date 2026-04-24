@@ -66,11 +66,11 @@ const Header = function ({ type }: { type: number }) {
 
                     {/* Menu de navigation principal */}
                     <div ref={menuRef} className={`option ${isOpen ? 'option--open' : ''}`}>
-                        <a href="/explore" className='headLink'>Explore</a>
-                        <a href="/contact" className='headLink'>Contact</a>
+                        <a href="/WorkInProgress" className='headLink'>Explore</a>
+                        <a href="/WorkInProgress" className='headLink'>Contact</a>
                         <hr />
-                        <a href="/login" className='headLink'>Log in</a>
-                        <a href="/signup" className='headLinkButton'>Sign in</a>
+                        <a href="/WorkInProgress" className='headLink'>Log in</a>
+                        <a href="/WorkInProgress" className='headLinkButton'>Sign in</a>
                     </div>
 
                     <Hamburger onClick={toggleMenu} isOpen={isOpen} />
@@ -112,15 +112,15 @@ const Header = function ({ type }: { type: number }) {
 
                         {/* Liens liés aux mondes */}
                         <div className='optionWorld'>
-                            <a href="/signup" className='headLinkButton_3'>Join a world</a>
-                            <a href="/explore" className='headLink_3'>Your worlds</a>
-                            <a href="/contact" className='headLink_3'>Explore other worlds</a>
+                            <a href="/WorkInProgress" className='headLinkButton_3'>Join a world</a>
+                            <a href="/WorkInProgress" className='headLink_3'>Your worlds</a>
+                            <a href="/WorkInProgress" className='headLink_3'>Explore other worlds</a>
                         </div>
 
                         {/* Liens secondaires (contact et déconnexion) */}
                         <div className='other'>
-                            <a href="/contact" className='headLink_3'>Contact</a>
-                            <a href="/login" className='headLink_3'>Log out</a>
+                            <a href="/WorkInProgress" className='headLink_3'>Contact</a>
+                            <a href="/WorkInProgress" className='headLink_3'>Log out</a>
                         </div>
                     </div>
 

@@ -133,7 +133,7 @@ const Body = function () {
         </section>
         <div className='Bas-De-Page'>
             <button className='Call-To-Action'>Create your account</button>
-            <p>or <Link to="">Log in</Link></p>
+            <p>or <Link to="/WorkInProgress">Log in</Link></p>
         </div>
     </main >
 }

@@ -98,7 +98,7 @@ const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
                         <div className='Carousel-Item' key={i} style={{ width: `${itemWidthPercent}%` }}>
                             <div className='Image-Cercle'>
                                 <div className='Image-Cercle-Round Image-Cercle-Round-Carrousel'>
-                                    <a href="">
+                                    <a href="/WorkInProgress">
                                         <img src={world.image} alt={world.title} />
                                     </a>
                                     {overlayColor && (

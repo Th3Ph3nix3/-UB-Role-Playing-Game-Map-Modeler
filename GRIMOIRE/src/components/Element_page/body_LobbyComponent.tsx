@@ -33,19 +33,19 @@ export const Body = function () {
             <div className='Ensemble-Images'>
                 <div className='Image-Cercle'>
                     <div className='Image-Cercle-Round'>
-                        <a href=""><img src={Illu_map1} alt="Illustration d'une carte" /></a>
+                        <a href="/WorkInProgress"><img src={Illu_map1} alt="Illustration d'une carte" /></a>
                     </div>
                     <p>Join a new adventure</p>
                 </div>
                 <div className='Image-Cercle'>
                     <div className='Image-Cercle-Round'>
-                        <a href=""><img src={Map_futurist} alt="Illustration d'une carte" /></a>
+                        <a href="/WorkInProgress"><img src={Map_futurist} alt="Illustration d'une carte" /></a>
                     </div>
                     <p>Explore other realms</p>
                 </div>
                 <div className='Image-Cercle'>
                     <div className='Image-Cercle-Round'>
-                        <a href=""><img src={Map_medieval} alt="Illustation d'une carte" /></a>
+                        <a href="/WorkInProgress"><img src={Map_medieval} alt="Illustation d'une carte" /></a>
                     </div>
                     <p>Create your own world</p>
                 </div>

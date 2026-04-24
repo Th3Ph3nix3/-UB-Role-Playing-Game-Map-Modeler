@@ -123,3 +123,115 @@
     color: var(--text4-color);
     margin-top: 1.5rem;
 }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+
+/* Tablette large (max 1200px) */
+@media (max-width: 1200px) {
+    .Main-Page-Connected-Section1,
+    .Main-Page-Connected-Section2,
+    .Main-Page-Connected-Section3 {
+        width: 90vw;
+    }
+
+    .Ensemble-Images {
+        gap: 3rem;
+    }
+}
+
+/* Tablette (max 900px) */
+@media (max-width: 900px) {
+    .Contenue-Main-Page {
+        width: 100%;
+        padding: 0 1.5rem;
+        box-sizing: border-box;
+    }
+
+    .Main-Page-Connected-Section1,
+    .Main-Page-Connected-Section2,
+    .Main-Page-Connected-Section3 {
+        width: 100%;
+        margin-top: 2.5rem;
+    }
+
+    .Main-Page-Connected-Section1 h1,
+    .Main-Page-Connected-Section2 h1,
+    .Main-Page-Connected-Section3 h1 {
+        font-size: 1.3rem;
+    }
+
+    .Titre-Main-Page-Connected {
+        font-size: 1.2rem;
+    }
+
+    .Ensemble-Images {
+        gap: 2rem;
+    }
+
+    .Image-Cercle {
+        width: 160px;
+    }
+
+    .Image-Cercle-Round {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* Mobile (max 600px) */
+@media (max-width: 600px) {
+    .Contenue-Main-Page {
+        padding: 0 1rem;
+    }
+
+    .Main-Page-Connected-Section1,
+    .Main-Page-Connected-Section2,
+    .Main-Page-Connected-Section3 {
+        margin-top: 2rem;
+    }
+
+    .Main-Page-Connected-Section1 h1,
+    .Main-Page-Connected-Section2 h1,
+    .Main-Page-Connected-Section3 h1 {
+        font-size: 1.1rem;
+    }
+
+    .Titre-Main-Page-Connected {
+        font-size: 1rem;
+    }
+
+    .Ensemble-Images {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .Image-Cercle {
+        width: 140px;
+    }
+
+    .Image-Cercle-Round {
+        width: 140px;
+        height: 140px;
+    }
+
+    .Image-Cercle p {
+        font-size: 0.75rem;
+    }
+}
+
+/* Très petit mobile (max 380px) */
+@media (max-width: 380px) {
+    .Image-Cercle {
+        width: 120px;
+    }
+
+    .Image-Cercle-Round {
+        width: 120px;
+        height: 120px;
+    }
+
+    .Titre-Main-Page-Connected {
+        font-size: 0.9rem;
+    }
+}

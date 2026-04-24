@@ -1,6 +1,6 @@
 import '@styles/World_Carrousel.css'
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export interface World {
     image: string;
@@ -13,9 +13,33 @@ interface CarouselProps {
     overlayColor?: string;
 }
 
+// Hook pour détecter la taille de l'écran
+const useVisible = () => {
+    const [visible, setVisible] = useState(3);
+
+    useEffect(() => {
+        const update = () => {
+            if (window.innerWidth <= 600) setVisible(1);
+            else if (window.innerWidth <= 900) setVisible(2);
+            else setVisible(3);
+        };
+        update();
+        window.addEventListener('resize', update);
+        return () => window.removeEventListener('resize', update);
+    }, []);
+
+    return visible;
+};
+
 const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
     const [startIndex, setStartIndex] = useState(0);
-    const VISIBLE = 3;
+    const VISIBLE = useVisible();
+
+    // Recentre si le startIndex dépasse la limite après resize
+    useEffect(() => {
+        const maxIndex = Math.max(0, worlds.length - VISIBLE);
+        if (startIndex > maxIndex) setStartIndex(maxIndex);
+    }, [VISIBLE, worlds.length]);
 
     const canPrev = startIndex > 0;
     const canNext = startIndex + VISIBLE < worlds.length;
@@ -24,6 +48,32 @@ const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
     const next = () => setStartIndex(i => Math.min(worlds.length - VISIBLE, i + 1));
 
     const itemWidthPercent = 100 / VISIBLE;
+
+    // ─── Gestion du swipe tactile ───────────────────────────────
+    const touchStartX = useRef<number | null>(null);
+    const touchEndX = useRef<number | null>(null);
+    const SWIPE_THRESHOLD = 10; // px minimum pour déclencher
+
+    const onTouchStart = (e: React.TouchEvent) => {
+        touchStartX.current = e.touches[0].clientX;
+        touchEndX.current = null;
+    };
+
+    const onTouchMove = (e: React.TouchEvent) => {
+        touchEndX.current = e.touches[0].clientX;
+    };
+
+    const onTouchEnd = () => {
+        if (touchStartX.current === null || touchEndX.current === null) return;
+        const delta = touchStartX.current - touchEndX.current;
+
+        if (delta > SWIPE_THRESHOLD) next();       // swipe gauche → suivant
+        else if (delta < -SWIPE_THRESHOLD) prev();  // swipe droite → précédent
+
+        touchStartX.current = null;
+        touchEndX.current = null;
+    };
+    // ────────────────────────────────────────────────────────────
 
     return (
         <div className='Carousel-Container'>
@@ -34,7 +84,12 @@ const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
             >
                 ‹
             </button>
-            <div className='Carousel-Viewport'>
+            <div
+                className='Carousel-Viewport'
+                onTouchStart={onTouchStart}
+                onTouchMove={onTouchMove}
+                onTouchEnd={onTouchEnd}
+            >
                 <div
                     className='Carousel-Track'
                     style={{ transform: `translateX(-${startIndex * itemWidthPercent}%)` }}

@@ -1,4 +1,3 @@
-/* Carousel */
 .Carousel-Container {
     display: flex;
     align-items: center;
@@ -23,7 +22,6 @@
     justify-content: center;
 }
 
-/* Flèches */
 .Carousel-Arrow {
     background: none;
     border: none;
@@ -46,7 +44,6 @@
     pointer-events: none;
 }
 
-/* Textes */
 .World-Title {
     font-family: var(--title-font);
     font-size: 1rem;
@@ -67,4 +64,74 @@
 
 .Image-Cercle-Round-Carrousel {
     position: relative;
+}
+
+/* ─── RESPONSIVE CAROUSEL ────────────────────────────────────── */
+
+/* Tablette large (max 1200px) */
+@media (max-width: 1200px) {
+    .Carousel-Arrow {
+        font-size: 2.5rem;
+    }
+}
+
+/* Tablette (max 900px) */
+@media (max-width: 900px) {
+    .Carousel-Container {
+        gap: 0.5rem;
+    }
+
+    .Carousel-Arrow {
+        font-size: 2rem;
+        padding: 0 0.3rem;
+    }
+
+    .World-Title {
+        font-size: 0.9rem;
+    }
+
+    .Image-Cercle .World-Date {
+        font-size: 0.7rem;
+    }
+}
+
+/* Mobile (max 600px) */
+@media (max-width: 600px) {
+    .Carousel-Container {
+        gap: 0.3rem;
+        margin-top: 1rem;
+    }
+
+    .Carousel-Viewport {
+        padding-top: 1.5rem;
+    }
+
+    .Carousel-Arrow {
+        font-size: 1.6rem;
+        padding: 0 0.2rem;
+    }
+
+    .World-Title {
+        font-size: 0.8rem;
+        letter-spacing: 0.03em;
+    }
+
+    .Image-Cercle .World-Date {
+        font-size: 0.65rem;
+    }
+}
+
+/* Très petit mobile (max 380px) */
+@media (max-width: 380px) {
+    .Carousel-Arrow {
+        font-size: 1.3rem;
+    }
+
+    .World-Title {
+        font-size: 0.75rem;
+    }
+
+    .Image-Cercle .World-Date {
+        font-size: 0.6rem;
+    }
 }

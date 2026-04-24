@@ -12,7 +12,9 @@ const Body = function () {
             <h1>Keep your worlds within reach.</h1>
             <h1>Plan, reveal, and develop strategies as you play.</h1>
             <h1>For your party, in real time.</h1>
-            <button className='Call-To-Action'>Create your account</button>
+            <div className='Containeur-Call-To-Action'>
+                <a href="/WorkInProgress" className='Call-To-Action'>Create your account</a>
+            </div>
         </div>
         <section className='Main-Page-Section1'>
             <h1>Bring all your worlds into one place</h1>
@@ -132,8 +134,10 @@ const Body = function () {
             </div>
         </section>
         <div className='Bas-De-Page'>
-            <button className='Call-To-Action'>Create your account</button>
-            <p>or <Link to="/WorkInProgress">Log in</Link></p>
+            <div className='Containeur-Call-To-Action'>
+                <a href="/WorkInProgress" className='Call-To-Action'>Create your account</a>
+            </div>
+            <p>or <Link className='Lien-Redirection' to="/WorkInProgress">Log in</Link></p>
         </div>
     </main >
 }

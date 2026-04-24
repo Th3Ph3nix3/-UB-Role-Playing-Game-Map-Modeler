@@ -25,6 +25,11 @@
 }
 
 /* Mise en style du bouton call to action */
+.Containeur-Call-To-Action {
+    margin-top: 4rem;
+    width: fit-content;
+}
+
 .Call-To-Action {
     color: var(--text2-color);
     background-color: var(--background-button-calltoaction-color);
@@ -36,13 +41,15 @@
     font-weight: 400;
     font-style: normal;
     letter-spacing: 0.03em;
-    margin-top: 4rem;
     border: none;
     cursor: pointer;
     transition: all 0.2s ease;
+    text-decoration: none;
+    padding: 0.6rem ;
 }
 
-.Call-To-Action:hover {
+.Call-To-Action:hover,
+.Containeur-Call-To-Action:hover {
     transform: scale(0.98);
     box-shadow: 0 0 8px rgba(238, 244, 246, 0.2),
         0 0 20px rgba(238, 244, 246, 0.2),
@@ -159,7 +166,7 @@
 }
 
 .Bas-De-Page p,
-.Bas-De-Page a {
+.Bas-De-Page .Lien-Redirection {
     font-family: var(--main-font);
     font-size: 1rem;
     font-weight: 100;
@@ -168,12 +175,12 @@
     color: var(--text1-color);
 }
 
-.Bas-De-Page a {
+.Bas-De-Page .Lien-Redirection {
     font-size: 1.5rem;
     font-weight: 400;
 }
 
-.Bas-De-Page a:hover {
+.Bas-De-Page .Lien-Redirection:hover {
     color: var(--text5-color);
     text-shadow:
         0 0 8px rgba(245, 171, 158, 0.6),

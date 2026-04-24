@@ -23,7 +23,7 @@ const Footer = function () {
                     <a href='/Termes_of_Services'>Terms of service</a>
                     <a href='/Copywrite'>Copywrite</a>
                     <a href='/Cookies'>Cookies</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Accessibility</a>
+                    <a href='/Accessibility'>Accessibility</a>
                 </div>
 
                 {/* Colonne 2 : Aide et support */}

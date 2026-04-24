@@ -31,11 +31,11 @@ const Body = function(){
                 are used to maintain your session while you navigate the platform.
             </p>
 
-            <h2 className="h2_OtherPage">5. How Long Do Cookies Last?</h2>
+            <h2 className="h2_OtherPage">4. How Long Do Cookies Last?</h2>
             <p className="p_OtherPage">The duration of cookies varies depending on their type :</p>
                 <p className="p_OtherPage"><strong>Session cookies</strong> expire when you close your browser</p>
 
-            <h2 className="h2_OtherPage">6. Managing and Disabling Cookies</h2>
+            <h2 className="h2_OtherPage">5. Managing and Disabling Cookies</h2>
             <p className="p_OtherPage">
                 You have the right to accept or refuse cookies at any time. You can manage your cookie
                 preferences through :
@@ -57,7 +57,7 @@ const Body = function(){
                 and prevent some features from working correctly.
             </p>
 
-            <h2 className="h2_OtherPage">7. Your Rights (GDPR)</h2>
+            <h2 className="h2_OtherPage">6. Your Rights (GDPR)</h2>
             <p className="p_OtherPage">As a user based in the European Union, you have the right to :</p>
             <ul className="ul_OtherPage">
                 <li className="li_OtherPage">Be informed about the cookies we use and their purpose</li>
@@ -70,14 +70,14 @@ const Body = function(){
                 to our <strong>Privacy Policy</strong> for more details.
             </p>
 
-            <h2 className="h2_OtherPage">8. Changes to This Policy</h2>
+            <h2 className="h2_OtherPage">7. Changes to This Policy</h2>
             <p className="p_OtherPage">
                 We may update this Cookie Policy from time to time to reflect changes in our practices or
                 applicable law. When we do, we will update the date at the top of this page. We encourage
                 you to review this page periodically.
             </p>
 
-            <h2 className="h2_OtherPage">9. Contact</h2>
+            <h2 className="h2_OtherPage">8. Contact</h2>
             <p className="p_OtherPage">If you have any questions about our use of cookies, please contact us :</p>
             <ul className="ul_OtherPage">
                 <li className="li_OtherPage"><strong>Email :</strong> privacy@atlas.com</li>

@@ -1,133 +1,15 @@
 /* =========================== Main GLOBAL =========================== */
-main {
-  color: #eef4f6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: var(--title-font);
+/* main {
+    background-color: #C4BABA;
+    color: #403636;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--texturina-font); */
 
-  /* Titre de la page "Welcome to Atlas!*/
-  h2 {
-    margin-top: 5rem;
-    margin-bottom: 2rem;
-    font-family: var(--header-font);
-    font-size: 40px;
+    /* ============================ Dices ============================ */
 
-    filter: drop-shadow(0px 0px 2px #eef4f6);
-  }
-
-  h3 {
-    font-size: 20px;
-    color: #a5beca;
-    text-align: flex-start;
-  }
-
-  p {
-    text-align: justify;
-    padding: 0 20%;
-    font-size: 12px;
-
-    font-weight: 600;
-  }
-
-  ul li {
-    font-size: 12px;
-  }
-
-  .why-creating-account {
-    p {
-      text-align: left;
-      padding: 0 10%;
-    }
-
-    ul {
-      padding: 0 10%;
-    }
-
-    ul li {
-      list-style: inside;
-      list-style-type: "- ";
-      padding: 0 1rem;
-
-      font-weight: 600;
-    }
-  }
-
-  form {
-    margin-top: 3rem;
-
-    /* Label du champ de saisie */
-    div div label {
-      color: #a5beca;
-      font-weight: 600;
-      font-size: 20px;
-
-      margin-left: 20px;
-
-      font-variant: small-caps;
-    }
-
-    div:first-child div label::after {
-        content: "This is how you will appear on the site.";
-        display: block;
-        font-weight: 600;
-        font-style: italic;
-        font-size: 12px;
-        color: #f5ab9e;
-        font-variant: normal;
-
-        /* Padding pour aligner avec le label juste au dessus */
-        padding-left: 20px;
-    }
-
-    /* Champ de saisie*/
-    div input {
-      background-color: #eef4f6;
-      border: none;
-      border-radius: 12px;
-
-      height: 50px;
-      width: 700px;
-
-      margin-top: 0.5rem;
-      margin-bottom: 2rem;
-
-      filter: drop-shadow(0px 2px 5px #eef4f6);
-
-      padding-left: 20px;
-    }
-
-    div input::placeholder {
-        font-weight: 400px;
-        font-style: italic;
-        font-size: 16px;
-        vertical-align: middle;
-
-        font-family: var(--title-font);
-
-    }
-  }
-}
-/* ============================ Dices ============================ */
-
-/*.create_account_p{
-        margin-bottom: 4%;
-    }
-
-    h2{
-        margin-top: 4%;
-    }
-
-    form {
-        display: flex;
-        flex-direction: column;
-        margin-top: 70px;
-        font-family: var(--texturina-font);
-        font-size: 24px;
-        color: #403636;
-    }
-
-    form input {
+    /* form input {
         background: #9B8F8F;
         color: #403636;
         resize: none;
@@ -140,13 +22,11 @@ main {
         border-bottom: 4px solid #403636;
 
         height: 40px;
-        width: 500px;
-        max-width: 800px;
+        width: 460px;
 
         padding: 10px;
         z-index: 100;
-        margin-top: 2%;
-        margin-bottom: 60px;
+        margin-bottom: 5%;
     }
 
     form input:focus {
@@ -176,6 +56,19 @@ main {
         border-radius: 16px;
     }
 
+    form .Container_Password {
+        margin-top: 2%;
+        margin-bottom: 2%;
+
+        display: flex;
+        gap: 5%;
+    }
+
+    form .infoRegister {
+        display: flex;
+        gap: 5%;
+    }
+
     form button.Validation:hover {
         background-color: #9B8F8F;
         color: #403636;
@@ -186,7 +79,11 @@ main {
 
     .Password {
         display: flex;
-        width: 500px;
+        width: 460px;
+    }
+
+    .Password button {
+        margin-top: 2%;
     }
 
     .Password input {
@@ -221,6 +118,10 @@ main {
         transform: scale(0.98);
     }
 
+    .NoAccount{
+        margin-bottom: 5%;
+    }
+
     p {
         margin-top: 20px;
     }
@@ -228,9 +129,9 @@ main {
     a,
     Link {
         text-decoration: none;
+        color: #000000;
         position: relative;
         display: inline-block;
-        font-weight: bold;
     }
 
     a::after,
@@ -251,20 +152,20 @@ main {
         width: 100%;
     }
 
-    .leftDiceSeConnecter {
+    .leftDiceInscrire {
         opacity: 1;
         stroke: #403636;
         position: absolute;
-        width: 75%;
+        width: 90%;
         height: auto;
         left: 0;
         top: 50%;
-        transform: translateX(-31%) translateY(-45%);
+        transform: translateX(-47%) translateY(-40%);
         transition: all 0.5s ease;
         pointer-events: none;
     }
 
-    .rightDiceSeConnecter {
+    .rightDiceInscrire {
         opacity: 1;
         stroke: #403636;
         position: absolute;
@@ -272,7 +173,7 @@ main {
         height: auto;
         right: 0;
         top: 50%;
-        transform: translateX(69%) translateY(-35%);
+        transform: translateX(80%) translateY(-20%);
         transition: all 0.5s ease;
         pointer-events: none;
     }
@@ -288,4 +189,8 @@ main {
         height: auto;
     }
 
-}*/
+    .ReinitialiserMdp{
+        margin-bottom: 15vh;
+    }
+
+} */

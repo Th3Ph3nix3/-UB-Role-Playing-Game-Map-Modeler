@@ -80,20 +80,20 @@ export default function RegisterForm() {
 
     return (
         <>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)} className="form-create-user">
                 <div className="infoRegister">
                     <TextField
-                        label="Nom d'utilisateur"
+                        label="Username"
                         Labelregister="pseudo"
-                        placeholder="Rentrez votre nom d'utilisateur"
+                        placeholder="Enter your text here"
                         required
                         register={register}
                         erreur={{message: errors.pseudo?.message, visible: !!errors.pseudo}}
                     />
                     <TextField
-                        label="Adresse Mail"
+                        label="Mail adress"
                         Labelregister="mail"
-                        placeholder="Rentrez votre Adresse Mail"
+                        placeholder="Enter your text here"
                         required
                         register={register}
                         erreur={{message: errors.mail?.message, visible: !!errors.mail}}
@@ -102,23 +102,23 @@ export default function RegisterForm() {
                 
                 <div className="Container_Password">
                     <PasswordInput
-                        label="Mot de passe"
+                        label="Password"
                         Labelregister="password"
-                        placeholder="Rentrez votre mot de passe"
+                        placeholder="Enter your text here"
                         required
                         register={register}
                         erreur={{message: errors.password?.message, visible: !!errors.password}}
                     />
                     <PasswordInput
-                        label="Confirmer mot de passe"
+                        label="Confirm your password"
                         Labelregister="password2"
-                        placeholder="Rentrez votre mot de passe"
+                        placeholder="Enter your text here"
                         required
                         register={register}
                         erreur={{message: errors.password2?.message, visible: !!errors.password2}}
                     />
                 </div>
-                <button className="Validation" type="submit">S'Inscrire</button>
+                <button className="Validation" type="submit">Sign up</button>
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}

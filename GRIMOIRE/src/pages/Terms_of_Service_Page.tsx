@@ -5,7 +5,7 @@ import Body from "@components/Element_page/body_TermsService.tsx";
 import StarBackground from '@components/Element_page/StarBackground';
 
 import "@components/BackButton/Back_Button.css"
-import "@styles/Body_TermsService.css"
+import "@styles/Body_OtherPage.css"
 
 export default function TermsService() {
   return <>

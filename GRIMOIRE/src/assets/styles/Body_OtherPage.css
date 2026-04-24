@@ -1,15 +1,15 @@
-.Privacy{
+.OtherPage{
     margin: 5rem;
 }
 
-.h1_Privacy{
+.h1_OtherPage{
     color: var(--text1-color);
     font-family: var(--title-font);
     font-weight: 700;
     font-size: 40px;
 }
 
-.h2_Privacy{
+.h2_OtherPage{
     margin-top: 2rem;
     margin-bottom: 1rem;
 
@@ -19,14 +19,14 @@
     font-size: 30px;
 }
 
-.h3_Privacy{
+.h3_OtherPage{
     color: var(--text1-color);
     font-family: var(--title-font);
     font-weight: 500;
     font-size: 20px;
 }
 
-.p_Privacy{
+.p_OtherPage{
     margin-top: 1rem;
 
     color: var(--text1-color);
@@ -34,11 +34,11 @@
     font-size: 15px;
 }
 
-.ul_Privacy{
+.ul_OtherPage{
     margin-top: 1rem;
 }
 
-.li_Privacy{
+.li_OtherPage{
     margin-left: 2rem;
     margin-top: 0.4rem;
 
@@ -48,7 +48,7 @@
 }
 
 @media (max-width: 480px) {
-    .Privacy{
+    .OtherPage{
         margin: 2.5rem;
     }
 }

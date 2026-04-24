@@ -8,3 +8,10 @@
     padding-top: 1rem;
     padding-left: 7rem;
 }
+
+@media (max-width: 480px) {
+    .BackButton{
+        padding-top: 0.5rem;
+        padding-left: 3.5rem;
+    }
+}

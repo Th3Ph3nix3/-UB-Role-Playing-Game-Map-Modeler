@@ -5,6 +5,7 @@ import Body from "@components/Element_page/body_PrivacyPolicy.tsx";
 import StarBackground from '@components/Element_page/StarBackground';
 
 import "@components/BackButton/Back_Button.css"
+import "@styles/Body_PrivacyPolicy.css"
 
 export default function PrivacyPolicy() {
   return <>

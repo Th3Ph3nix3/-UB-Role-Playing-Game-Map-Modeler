@@ -1,0 +1,54 @@
+.Privacy{
+    margin: 5rem;
+}
+
+h1{
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 700;
+    font-size: 40px;
+}
+
+h2{
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 600;
+    font-size: 30px;
+}
+
+h3{
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 500;
+    font-size: 20px;
+}
+
+p{
+    margin-top: 1rem;
+
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-size: 15px;
+}
+
+ul{
+    margin-top: 1rem;
+}
+
+li{
+    margin-left: 2rem;
+    margin-top: 0.4rem;
+
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-size: 15px;
+}
+
+@media (max-width: 480px) {
+    .Privacy{
+        margin: 2.5rem;
+    }
+}

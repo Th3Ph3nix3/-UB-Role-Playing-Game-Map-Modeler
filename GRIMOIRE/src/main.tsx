@@ -65,12 +65,12 @@ const router = createBrowserRouter([
     element: <FormCreerPartie />
   },
   {
-    path: "/WorkInProgress",
-    element: <WorkInProgress/>,
-  },
-  {
     path: "/PrivacyPolicy",
     element: <PrivacyPolicy />
+  },
+  {
+    path: "/WorkInProgress",
+    element: <WorkInProgress/>,
   }
 ]);
 

@@ -17,6 +17,9 @@
     --text4-color: #BFD0D9;
     --text5-color: #F5AB9E;
 
+    --SVG1-color: #6e99ae ;
+    --SVG2-color: #BFD0D9 ;
+
     --background-button-calltoaction-color: #BFD0D9;
 
     --shaddark-color: color-mix(in srgb, var(--dark1-color), transparent 50%);

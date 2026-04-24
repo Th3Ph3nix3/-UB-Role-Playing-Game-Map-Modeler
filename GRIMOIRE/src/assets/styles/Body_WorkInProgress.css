@@ -1,0 +1,74 @@
+.Main-WorkInProgress {
+    color: var(--text1-color);
+    font-family: var(--main-font);
+    text-align: center;
+}
+
+.Main-WorkInProgress h1 {
+    font-family: var(--title-font);
+    font-size: 3rem;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.03em;
+    color: var(--text3-color);
+    text-shadow:
+        0 0 8px rgba(238, 244, 246, 0.2),
+        0 0 20px rgba(238, 244, 246, 0.2),
+        0 0 40px rgba(238, 244, 246, 0.2);
+    margin-bottom: 2rem;
+}
+
+.Petit-SVG svg {
+    height: 10rem;
+    fill: var(--SVG1-color);
+}
+
+.Travaux-SVG svg {
+    height: 2rem;
+    fill: var(--SVG2-color);
+}
+
+.Travaux-SVG,
+.Petit-SVG {
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.Petit-SVG {
+    margin-top: 0;
+    gap: 10rem;
+}
+
+.Marteau {
+    transform-origin: bottom center;
+    animation: Tourne-Tape 2s ease-in-out infinite;
+}
+
+.sens-Inverse {
+    transform: scaleX(-1);
+}
+
+.neon-svg1 {
+    filter:
+        drop-shadow(0 0 6px color-mix(in srgb, var(--SVG1-color) 80%, transparent))
+        drop-shadow(0 0 20px color-mix(in srgb, var(--SVG1-color) 50%, transparent))
+        drop-shadow(0 0 40px color-mix(in srgb, var(--SVG1-color) 30%, transparent));
+}
+
+.neon-svg2 {
+    filter:
+        drop-shadow(0 0 6px color-mix(in srgb, var(--SVG2-color) 80%, transparent))
+        drop-shadow(0 0 20px color-mix(in srgb, var(--SVG2-color) 50%, transparent))
+        drop-shadow(0 0 40px color-mix(in srgb, var(--SVG2-color) 30%, transparent));
+}
+
+@keyframes Tourne-Tape {
+    0%   { transform: rotate(0deg);   }
+    30%  { transform: rotate(-45deg); }
+    60%  { transform: rotate(10deg);  }
+    80%  { transform: rotate(-5deg);  }
+    100% { transform: rotate(0deg);   }
+}

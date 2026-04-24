@@ -95,16 +95,16 @@ const LoginForm = function () {
                 register={register}
             />
             <TextField
-                label="Adresse mail"
-                placeholder="Rentrez votre adresse mail"
+                label="Mail adress"
+                placeholder="Enter your text"
                 required
                 Labelregister="AdresseMail"
                 register={register}
                 erreur={{ message: errors.AdresseMail?.message, visible: !!errors.AdresseMail }}
             />
             <PasswordInput
-                label="Mot de passe"
-                placeholder="Rentrez votre mot de passe"
+                label="Password"
+                placeholder="Enter your text"
                 required
                 Labelregister="Password"
                 register={register}

@@ -1,14 +1,16 @@
 import '@styles/Body_Lobby.css';
 
+
+import StarBackground from '@components/Element_page/StarBackground';
 import Body from '@components/Element_page/body_LobbyComponent';
 import Header from '@components/Element_page/header';
 import Footer from '@components/Element_page/footer';
 
-import { useUser } from "@components/context/UserInfoContext";
+// import { useUser } from "@components/context/UserInfoContext";
 
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
-import { useEffect } from 'react';
+// import { useEffect } from 'react';
 
 export function Lobby() {
 
@@ -23,6 +25,7 @@ export function Lobby() {
     // }, [])
 
     return <>
+        <StarBackground />
         <Header type={3} />
         <Body />
         <Footer />

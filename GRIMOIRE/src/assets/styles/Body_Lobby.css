@@ -67,7 +67,7 @@
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-around;
-    gap: 10rem;
+    gap: 5rem;
 }
 
 /* Cartes circulaires */
@@ -115,4 +115,11 @@
     text-transform: uppercase;
     color: var(--text1-color);
     text-align: center;
+}
+
+.Section-Vide {
+    font-family: var(--main-font);
+    font-size: 0.9rem;
+    color: var(--text4-color);
+    margin-top: 1.5rem;
 }

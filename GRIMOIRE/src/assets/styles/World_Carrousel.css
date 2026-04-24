@@ -1,0 +1,70 @@
+/* Carousel */
+.Carousel-Container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.Carousel-Viewport {
+    flex: 1;
+    overflow: hidden;
+    padding-top: 3rem;
+}
+
+.Carousel-Track {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.Carousel-Item {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Flèches */
+.Carousel-Arrow {
+    background: none;
+    border: none;
+    color: var(--text1-color);
+    font-size: 3rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 0.5rem;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0;
+}
+
+.Carousel-Arrow:hover {
+    opacity: 1;
+}
+
+.Carousel-Arrow-Hidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Textes */
+.World-Title {
+    font-family: var(--title-font);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text1-color);
+    text-align: center;
+}
+
+.Image-Cercle .World-Date {
+    font-family: var(--main-font);
+    font-size: 0.75rem;
+    font-weight: 100;
+    font-style: italic;
+    color: var(--text3-color);
+    text-align: center;
+}
+
+.Image-Cercle-Round-Carrousel {
+    position: relative;
+}

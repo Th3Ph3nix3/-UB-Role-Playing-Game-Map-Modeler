@@ -1,64 +1,75 @@
-import Dice from '@components/Dice';
-import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
-import FormJoinGame from './Form-JoinGame';
-import { useState } from 'react';
+import Illu_map1 from '@images/Illu_map1.png';
+import Map_medieval from '@images/Illu_Map_medieval.png';
+import Map_futurist from '@images/Illu_Map_futurist.png';
 
-const Body = function () {
-    const [isOnJoinGame, toggleIsOnJoinGame] = useState<boolean>(false); // false pour créer, true pour rejoindre
+import WorldCarousel, { type World } from '@components/Carroussel';
 
-    const divCreerPartie = function () {
-        return (
-            <div className="CreerPartieDiv">
-                <p className="CreerPartieLabel">Créer une partie</p>
-                <FormCreerPartie />
-                <p className="RejoindrePartieIndication">
-                    Vous voulez{' '}
-                    <span
-                        onClick={() => toggleIsOnJoinGame(!isOnJoinGame)}
-                        style={{ cursor: 'pointer' }}
-                    >
-                        rejoindre une partie deja créée ?
-                    </span>
-                </p>
-            </div>
-        );
-    };
+export const Body = function () {
+    const User = 'Noa'
 
-    const divRejoindrePartie = function () {
-        return (
-            <div className="RejoindrePartieDiv">
-                <p className="RejoindrePartieLabel">Rejoindre une partie</p>
-                <FormJoinGame />
-                <p className="RejoindrePartieIndication">
-                    Vous voulez{' '}
-                    <span
-                        onClick={() => toggleIsOnJoinGame(!isOnJoinGame)}
-                        style={{ cursor: 'pointer' }}
-                    >
-                        créer une partie ?
-                    </span>
-                </p>
-            </div>
-        );
-    };
+    const LastJoined: World[] = [
+        { image: Illu_map1, title: 'WORLD 1', updatedAt: 'Updated 2 hours ago' },
+        { image: Map_futurist, title: 'WORLD 2', updatedAt: 'Updated 10 days ago' },
+        { image: Map_medieval, title: 'WORLD 3', updatedAt: 'Updated 9 months ago' },
+        { image: Illu_map1, title: 'WORLD 4', updatedAt: 'Updated 1 year ago' },
+    ];
 
-    return (
-        <div className="Lobby">
-            <div className="mainContainerLobby">
-                <h1 className="LobbyLabel">Lobby</h1>
+    const RecentWork: World[] = [
+        { image: Map_medieval, title: 'WORLD A', updatedAt: 'Updated 1 day ago' },
+        { image: Map_futurist, title: 'WORLD B', updatedAt: 'Updated 3 weeks ago' },
+        { image: Illu_map1, title: 'WORLD 1', updatedAt: 'Updated 2 hours ago' },
+        { image: Map_futurist, title: 'WORLD 2', updatedAt: 'Updated 10 days ago' },
+        { image: Map_medieval, title: 'WORLD 3', updatedAt: 'Updated 9 months ago' },
+        { image: Illu_map1, title: 'WORLD 4', updatedAt: 'Updated 1 year ago' },
+    ];
 
-                <div>{isOnJoinGame ? divRejoindrePartie() : divCreerPartie()}</div>
-
-                <div className="leftDiceLobby">
-                    <Dice />
-                </div>
-
-                <div className="rightDiceLobby">
-                    <Dice />
-                </div>
-            </div>
+    return <main className='Contenue-Main-Page'>
+        <div className='Titre-Main-Page-Connected' >
+            <h1>Hello <span>{User}</span>,</h1>
+            <h1>Nice to see you again.</h1>
         </div>
-    );
-};
+        <section className='Main-Page-Connected-Section1'>
+            <h1>Which existing adventure will you be part of today ?</h1>
+            <div className='Ensemble-Images'>
+                <div className='Image-Cercle'>
+                    <div className='Image-Cercle-Round'>
+                        <a href=""><img src={Illu_map1} alt="Illustration d'une carte" /></a>
+                    </div>
+                    <p>Join a new adventure</p>
+                </div>
+                <div className='Image-Cercle'>
+                    <div className='Image-Cercle-Round'>
+                        <a href=""><img src={Map_futurist} alt="Illustration d'une carte" /></a>
+                    </div>
+                    <p>Explore other realms</p>
+                </div>
+                <div className='Image-Cercle'>
+                    <div className='Image-Cercle-Round'>
+                        <a href=""><img src={Map_medieval} alt="Illustation d'une carte" /></a>
+                    </div>
+                    <p>Create your own world</p>
+                </div>
+            </div>
+        </section>
+        <section className='Main-Page-Connected-Section2'>
+            <h1>Last Joined world</h1>
+            <div>
+                {LastJoined.length > 0
+                    ? <WorldCarousel worlds={LastJoined} overlayColor="rgba(255, 140, 0, 0.4)" />
+                    : <p className='Section-Vide'>No worlds joined yet.</p>
+                }
+            </div>
+        </section>
+        <section className='Main-Page-Connected-Section3'>
+            <h1>Your recent work</h1>
+            <div>
+                {RecentWork.length > 0
+                    ? <WorldCarousel worlds={RecentWork} overlayColor="rgba(128, 0, 200, 0.4)" />
+                    : <p className='Section-Vide'>No recent work.</p>
+                }
+            </div>
+        </section>
+    </main>
+}
 
 export default Body;

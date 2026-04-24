@@ -21,6 +21,7 @@ const Footer = function () {
                     <h2>Legal</h2>
                     <a href='/PrivacyPolicy'>Privacy policy</a>
                     <a href='/Termes_of_Services'>Terms of service</a>
+                    <a href='/CommunityRules'>Community Rules</a>
                     <a href='/Copywrite'>Copywrite</a>
                     <a href='/Cookies'>Cookies</a>
                     <a href='/Accessibility'>Accessibility</a>

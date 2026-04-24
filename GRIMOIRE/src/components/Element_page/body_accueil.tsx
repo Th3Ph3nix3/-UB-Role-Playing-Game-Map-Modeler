@@ -6,14 +6,16 @@ import Map_futurist from '@images/Illu_Map_futurist.png';
 
 import { Link } from 'react-router-dom';
 
-const Body = function () {
+const Body = function ({ Connected }: { Connected: Boolean }) {
     return <main className='Contenue-Main-Page'>
         <div className='Titre-Main-Page' >
             <h1>Keep your worlds within reach.</h1>
             <h1>Plan, reveal, and develop strategies as you play.</h1>
             <h1>For your party, in real time.</h1>
             <div className='Containeur-Call-To-Action'>
-                <a href="/WorkInProgress" className='Call-To-Action'>Create your account</a>
+                <a href={Connected ? "/lobby" : "/WorkInProgress"} className='Call-To-Action'>
+                    {Connected ? "Enter your worlds" : "Create your account"}
+                </a>
             </div>
         </div>
         <section className='Main-Page-Section1'>
@@ -135,9 +137,13 @@ const Body = function () {
         </section>
         <div className='Bas-De-Page'>
             <div className='Containeur-Call-To-Action'>
-                <a href="/WorkInProgress" className='Call-To-Action'>Create your account</a>
+                <a href={Connected ? "/lobby" : "/WorkInProgress"} className='Call-To-Action'>
+                    {Connected ? "Enter your worlds" : "Create your account"}
+                </a>
             </div>
-            <p>or <Link className='Lien-Redirection' to="/WorkInProgress">Log in</Link></p>
+            {!Connected && (
+                <p>or <Link className='Lien-Redirection' to="/WorkInProgress">Log in</Link></p>
+            )}
         </div>
     </main >
 }

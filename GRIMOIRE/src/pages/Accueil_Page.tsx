@@ -16,7 +16,7 @@ const Accueil = function () {
     return <>
         <StarBackground />
         <Header type={type_header} />
-        <Body/>
+        <Body Connected={isConnected}/>
         <Footer />
     </>
 }

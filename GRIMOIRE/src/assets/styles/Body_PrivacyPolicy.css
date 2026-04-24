@@ -2,14 +2,14 @@
     margin: 5rem;
 }
 
-h1{
+.h1_Privacy{
     color: var(--text1-color);
     font-family: var(--title-font);
     font-weight: 700;
     font-size: 40px;
 }
 
-h2{
+.h2_Privacy{
     margin-top: 2rem;
     margin-bottom: 1rem;
 
@@ -19,14 +19,14 @@ h2{
     font-size: 30px;
 }
 
-h3{
+.h3_Privacy{
     color: var(--text1-color);
     font-family: var(--title-font);
     font-weight: 500;
     font-size: 20px;
 }
 
-p{
+.p_Privacy{
     margin-top: 1rem;
 
     color: var(--text1-color);
@@ -34,11 +34,11 @@ p{
     font-size: 15px;
 }
 
-ul{
+.ul_Privacy{
     margin-top: 1rem;
 }
 
-li{
+.li_Privacy{
     margin-left: 2rem;
     margin-top: 0.4rem;
 

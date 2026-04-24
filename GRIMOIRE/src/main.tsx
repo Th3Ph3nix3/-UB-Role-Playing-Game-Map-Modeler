@@ -17,6 +17,7 @@ import { Maps } from '@pages/Maps.tsx';
 import PrivacyPolicy from '@pages/PrivacyPolicy_Page';
 import TermsService from '@pages/Terms_of_Service_Page';
 import Copywrite from '@pages/Copywrite_Page';
+import Cookies from '@pages/Cookies_Page';
 
 import { UserProvider } from '@components/context/UserInfoContext';
 import { GameProvider } from "@components/context/GameInfoContext";
@@ -76,6 +77,10 @@ const router = createBrowserRouter([
   {
     path: "/Copywrite",
     element: <Copywrite/>
+  },
+  {
+    path: "/Cookies",
+    element: <Cookies/>
   }
 ]);
 

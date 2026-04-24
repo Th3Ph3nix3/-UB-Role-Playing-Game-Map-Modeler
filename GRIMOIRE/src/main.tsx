@@ -15,6 +15,7 @@ import WorkInProgress from '@pages/Work_In_Progress_Page';
 import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
+import PrivacyPolicy from '@pages/PrivacyPolicy_Page';
 
 import { UserProvider } from '@components/context/UserInfoContext';
 import { GameProvider } from "@components/context/GameInfoContext";
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
   {
     path: "/WorkInProgress",
     element: <WorkInProgress/>,
+  },
+  {
+    path: "/PrivacyPolicy",
+    element: <PrivacyPolicy />
   }
 ]);
 

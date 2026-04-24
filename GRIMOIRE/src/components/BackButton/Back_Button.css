@@ -1,0 +1,10 @@
+.BackButton{
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 16px;
+
+    padding-top: 1rem;
+    padding-left: 7rem;
+}

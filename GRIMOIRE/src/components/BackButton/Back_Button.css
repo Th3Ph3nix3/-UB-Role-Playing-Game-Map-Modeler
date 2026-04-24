@@ -9,6 +9,11 @@
     padding-left: 7rem;
 }
 
+.BackButton:hover {
+    color: var(--text3-color); /* Légère teinte au survol */
+    transform: translateX(-5px); /* Glisse vers la gauche */
+}
+
 @media (max-width: 480px) {
     .BackButton{
         padding-top: 0.5rem;

@@ -20,7 +20,8 @@ import Copywrite from '@pages/Copywrite_Page';
 import Cookies from '@pages/Cookies_Page';
 import Accessibility from '@pages/Accessibility_Page';
 import CommunityRules from '@pages/CommunityRules_Page';
-import Help from '@pages/help_Pages';
+import Help from '@pages/Help_Page';
+import FAQ from '@pages/FAQ_Page';
 
 import { UserProvider } from '@components/context/UserInfoContext';
 import { GameProvider } from "@components/context/GameInfoContext";
@@ -96,6 +97,10 @@ const router = createBrowserRouter([
   {
     path: "/Help",
     element: <Help/>
+  },
+  {
+    path: "/FAQ",
+    element: <FAQ/>
   }
 ]);
 

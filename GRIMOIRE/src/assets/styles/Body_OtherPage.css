@@ -34,6 +34,15 @@
     font-size: 15px;
 }
 
+.p_AnswerFAQ{
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    margin-left: 2rem;
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-size: 15px;
+}
+
 .ul_OtherPage{
     margin-top: 1rem;
 }

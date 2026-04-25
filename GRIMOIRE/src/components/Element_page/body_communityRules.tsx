@@ -22,7 +22,7 @@ const Body = function(){
             <h2 className="h2_OtherPage">2. Be Respectful</h2>
 
             <p className="p_OtherPage"><strong>Treat Everyone with Respect</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Every member of the Atlas community deserves to be treated with dignity and kindness.
                 Disagreements are natural, but they must always remain civil and constructive.
             </p>
@@ -39,7 +39,7 @@ const Body = function(){
             </ul>
 
             <p className="p_OtherPage"><strong>No Hate Speech or Discrimination</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Content that promotes hatred, discrimination, or violence against individuals or groups
                 based on race, ethnicity, nationality, gender, sexual orientation, religion, disability,
                 or any other characteristic is strictly prohibited.
@@ -48,20 +48,20 @@ const Body = function(){
             <h2 className="h2_OtherPage">3. Keep Content Appropriate</h2>
 
             <p className="p_OtherPage"><strong>No Explicit or Adult Content</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Atlas is a platform open to users of various ages. Posting sexually explicit, graphic,
                 or adult content is strictly forbidden unless explicitly permitted in a designated area
                 of the platform.
             </p>
 
             <p className="p_OtherPage"><strong>No Graphic Violence</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Content depicting gratuitous violence, gore, or cruelty — whether real or fictional —
                 is not allowed on Atlas.
             </p>
 
             <p className="p_OtherPage"><strong>No Disturbing or Shocking Content</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Content designed to shock, disturb, or distress other users with no constructive
                 purpose is prohibited.
             </p>
@@ -69,14 +69,14 @@ const Body = function(){
             <h2 className="h2_OtherPage">4. Respect Privacy</h2>
 
             <p className="p_OtherPage">Do Not Share Personal Information<strong></strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Do not share the private information of other users without their explicit consent.
                 This includes real names, addresses, phone numbers, emails, photos, or any other
                 identifying information (a practice known as "doxxing").
             </p>
 
             <p className="p_OtherPage"><strong>Protect Your Own Privacy</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 We strongly recommend that you do not share sensitive personal information about
                 yourself in public areas of the platform.
             </p>
@@ -84,20 +84,20 @@ const Body = function(){
             <h2 className="h2_OtherPage">5. No Spam or Misleading Content</h2>
 
             <p className="p_OtherPage"><strong>No Spam</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Do not flood channels, conversations, or profiles with repetitive, irrelevant, or
                 unsolicited messages. This includes excessive self-promotion and advertising without
                 prior authorization.
             </p>
 
             <p className="p_OtherPage"><strong>No Misinformation</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Do not deliberately spread false, misleading, or deceptive information that could
                 harm other users or the community.
             </p>
 
             <p className="p_OtherPage"><strong>No Phishing or Scams</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Attempting to deceive users into sharing personal information, login credentials,
                 or financial details is strictly forbidden and may be reported to the relevant authorities.
             </p>
@@ -121,13 +121,13 @@ const Body = function(){
             <h2 className="h2_OtherPage">8. Interact Fairly</h2>
 
             <p className="p_OtherPage"><strong>No Cheating or Exploiting</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 If Atlas includes game-like or competitive features, exploiting bugs, using unauthorized
                 tools, or cheating in any way is prohibited and may result in immediate account suspension.
             </p>
 
             <p className="p_OtherPage"><strong>No Manipulation</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Do not attempt to manipulate votes, ratings, rankings, or any other community metrics
                 through artificial or dishonest means.
             </p>

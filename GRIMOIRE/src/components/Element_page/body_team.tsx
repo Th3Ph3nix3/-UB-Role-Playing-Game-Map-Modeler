@@ -20,27 +20,27 @@ const Body = function(){
             <h2 className="h2_OtherPage">Meet the Team</h2>
 
             <p className="p_OtherPage"><strong>Hugo / Th3_Ph3nix</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Wishing to work in cybersecurity in the future, he took charge of developing many elements of the site, some ancillary pages, the API, and the site's database.
             </p>
 
             <p className="p_OtherPage"><strong>Noa / Noarbre</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Wishing to be a business owner in the future, he took charge of creating many pages of the website as well as connecting it to the website's database.
             </p>
 
             <p className="p_OtherPage"><strong>Rémi / Un3xpct3d5</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Wishing to work in the video game industry in the future, he took charge of creating many pages of the website as well as connecting it to the website's database.
             </p>
 
             <p className="p_OtherPage"><strong>Téo / Cozhmisus</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Wishing to work in computer science research or bioinformatics in the future, he took charge of creating all the components of the map
             </p>
 
             <p className="p_OtherPage"><strong>May-Liane / bloodyredberry — External advisor</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Talented and highly experienced in website design, she enabled the entire team to rework and create a new, more professional and higher-quality version of the website's visuals. Thank you for her help and great generosity.
             </p>
 

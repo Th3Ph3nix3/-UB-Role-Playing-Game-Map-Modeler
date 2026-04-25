@@ -20,21 +20,21 @@ const Body = function(){
             <h2 className="h2_OtherPage">2. Getting Started</h2>
 
             <p className="p_OtherPage"><strong>Creating an Account</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 To create an account on Atlas, click the <strong>Create your account</strong> button on the homepage
                 and fill in the registration form with your name, email address, and a secure password.
                 You will receive a confirmation email to verify your account.
             </p>
 
             <p className="p_OtherPage"><strong>Logging In</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Click the <strong>Log in</strong> button on the homepage and enter your email address and
                 password. If you have forgotten your password, click <strong>Forgot password?</strong> to
                 receive a reset link by email.
             </p>
 
             <p className="p_OtherPage"><strong>Navigating the Platform</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 Once logged in, you can explore the platform using the navigation menu at the top of the
                 page. From there, you can access your worlds, explore other worlds, and manage your
                 account settings.
@@ -43,17 +43,17 @@ const Body = function(){
             <h2 className="h2_OtherPage">3. Managing Your Account</h2>
 
             <p className="p_OtherPage"><strong>Updating Your Profile</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 You can update your username at any time through your account settings.
             </p>
 
             <p className="p_OtherPage"><strong>Changing Your Password</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 To change your password you will be asked to enter your current password before setting a new one.
             </p>
 
             <p className="p_OtherPage"><strong>Deleting Your Account</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 If you wish to permanently delete your account, go to your account settings and select <strong>Delete my account</strong>. Please note that this action is irreversible and all
                 your data will be permanently removed within 30 days, in accordance with our Privacy Policy.
             </p>
@@ -61,18 +61,18 @@ const Body = function(){
             <h2 className="h2_OtherPage">4. Worlds</h2>
 
             <p className="p_OtherPage"><strong>What is a World ?</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 A world is a shared space on Atlas where users can interact and see the same map for your role-playing games. Each world has its own settings, members, and content. You can create or join multiple worlds depending on your needs.
             </p>
 
             <p className="p_OtherPage"><strong>How to Join a World</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 To join a world, click the <strong>Join a world</strong> button in the navigation menu
                 and enter the world's password defined by the administrator.
             </p>
 
             <p className="p_OtherPage"><strong>How to Create a World</strong></p>
-            <p className="p_OtherPage">
+            <p className="p_Paragraph">
                 You can create a new world from your dashboard by clicking <strong>Create a world</strong> and following the setup steps.
             </p>
 
@@ -116,27 +116,7 @@ const Body = function(){
                 <li className="li_OtherPage">Contact us at <strong>contact@atlas.com</strong> to request a new confirmation email</li>
             </ul>
 
-            <h2 className="h2_OtherPage">6. Billing and Subscriptions</h2>
-
-            <p className="p_OtherPage"><strong>Available Plans</strong></p>
-            <p className="p_OtherPage">
-                Atlas offers different subscription plans depending on your needs. You can view the
-                details of each plan on the pricing page.
-            </p>
-
-            <p className="p_OtherPage"><strong>Upgrading or Downgrading Your Plan</strong></p>
-            <p className="p_OtherPage">
-                You can change your subscription plan at any time from your account settings under <strong>Subscription</strong>. Changes will take effect at the start of your next
-                billing cycle.
-            </p>
-
-            <p className="p_OtherPage"><strong>Requesting a Refund</strong></p>
-            <p className="p_OtherPage">
-                If you believe you are entitled to a refund, please contact our billing team at <strong>billing@atlas.com</strong> within 14 days of your payment. We will review
-                your request and respond as quickly as possible.
-            </p>
-
-            <h2 className="h2_OtherPage">7. Contact Our Team</h2>
+            <h2 className="h2_OtherPage">6. Contact Our Team</h2>
             <p className="p_OtherPage">
                 If you could not find the answer to your question in this Help Center, our team is
                 available to assist you. Please use the appropriate contact address depending on your request:
@@ -165,7 +145,7 @@ const Body = function(){
                 We aim to respond to all requests within <strong>3 to 5 business days</strong>.
             </p>
 
-            <h2 className="h2_OtherPage">8. Changes to This Page</h2>
+            <h2 className="h2_OtherPage">7. Changes to This Page</h2>
             <p className="p_OtherPage">
                 We may update this Help Center from time to time to reflect changes in our platform
                 or services. When we do, we will update the date at the top of this page.

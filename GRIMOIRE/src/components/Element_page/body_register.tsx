@@ -25,7 +25,7 @@ const Body = function () {
         </ul>
         <p>
           And that doesn't stop you from saving, importing and exporting your
-          worlds from your computer
+          worlds from your computer.
         </p>
       </div>
       <RegisterForm />
@@ -54,7 +54,8 @@ const Body = function () {
       </div>
 
       <p>
-        <a href="#">I already have an account</a> • <a href="#">Need help ?</a>
+        <a href="/Connect">I already have an account</a> •{" "}
+        <a href="#">Need help ?</a>
       </p>
     </main>
   );

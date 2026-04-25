@@ -32,7 +32,6 @@ const Footer = function () {
                     <h2>A question ?</h2>
                     <a href='/Help'>Need help ?</a>
                     <a href='/FAQ'>FAQ</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Changelog</a>
                 </div>
 
                 {/* Colonne 3 : Réseaux sociaux, divisés en deux sous-sections */}
@@ -63,8 +62,7 @@ const Footer = function () {
                 {/* Colonne 4 : À propos de l'équipe — TODO : compléter les liens */}
                 <div className="AboutUs">
                     <h2>About us</h2>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Our Team</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>New Hires and Partenerships</a>
+                    <a href='/Team'>Our Team</a>
                     ...
                 </div>
 

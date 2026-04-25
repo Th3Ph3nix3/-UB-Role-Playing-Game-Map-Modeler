@@ -22,6 +22,8 @@ import Accessibility from '@pages/Accessibility_Page';
 import CommunityRules from '@pages/CommunityRules_Page';
 import Help from '@pages/Help_Page';
 import FAQ from '@pages/FAQ_Page';
+import Team from '@pages/Team_Page';
+import Partenership from '@pages/Patenership_Page';
 
 import { UserProvider } from '@components/context/UserInfoContext';
 import { GameProvider } from "@components/context/GameInfoContext";
@@ -101,6 +103,14 @@ const router = createBrowserRouter([
   {
     path: "/FAQ",
     element: <FAQ/>
+  },
+  {
+    path: "/Team",
+    element: <Team/>
+  },
+  {
+    path: "/Partenership",
+    element: <Partenership/>
   }
 ]);
 

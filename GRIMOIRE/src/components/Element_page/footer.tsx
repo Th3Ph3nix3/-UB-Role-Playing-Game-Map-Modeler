@@ -30,7 +30,7 @@ const Footer = function () {
                 {/* Colonne 2 : Aide et support */}
                 <div className="Question">
                     <h2>A question ?</h2>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Need help ?</a>
+                    <a href='/Help'>Need help ?</a>
                     <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>FAQ</a>
                     <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Changelog</a>
                 </div>

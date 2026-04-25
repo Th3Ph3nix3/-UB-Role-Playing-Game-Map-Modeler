@@ -8,7 +8,7 @@ import Body  from "@components/Element_page/body_accueil"
 import Footer from "@components/Element_page/footer";
 
 const Accueil = function () {
-    const isConnected = true;
+    const isConnected = false;
     let type_header = 1;
 
     if (isConnected) { type_header = 3 }

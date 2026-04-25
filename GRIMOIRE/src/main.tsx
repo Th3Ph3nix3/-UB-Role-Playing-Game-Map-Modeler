@@ -19,7 +19,8 @@ import TermsService from '@pages/Terms_of_Service_Page';
 import Copywrite from '@pages/Copywrite_Page';
 import Cookies from '@pages/Cookies_Page';
 import Accessibility from '@pages/Accessibility_Page';
-import CommunityRules from '@pages/CommunityRules_Page'
+import CommunityRules from '@pages/CommunityRules_Page';
+import Help from '@pages/help_Pages';
 
 import { UserProvider } from '@components/context/UserInfoContext';
 import { GameProvider } from "@components/context/GameInfoContext";
@@ -91,6 +92,10 @@ const router = createBrowserRouter([
   {
     path: "/CommunityRules",
     element: <CommunityRules/>
+  },
+  {
+    path: "/Help",
+    element: <Help/>
   }
 ]);
 

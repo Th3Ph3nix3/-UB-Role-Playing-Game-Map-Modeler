@@ -2,7 +2,7 @@ import RegisterForm from "@components/Element_page/Form-Register";
 
 const Body = function () {
   return (
-    <main>
+    <main className="main-register">
       <h2>Welcome to Atlas !</h2>
       <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod

@@ -1,50 +1,60 @@
-/* =========================== Main GLOBAL =========================== */
-main {
+.main-connect {
   color: #eef4f6;
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: var(--title-font);
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  overflow: hidden;
 
-  /* Titre de la page "Welcome back!*/
   h2 {
     margin-top: 0rem;
     margin-bottom: 2rem;
     font-family: var(--header-font);
     font-size: 40px;
-
+    text-align: center;
     filter: drop-shadow(0px 0px 2px #eef4f6);
   }
 
   p:last-child {
     margin-top: 2rem;
     text-align: center;
-  }
 
-  p:last-child a {
-    color: inherit;
-  }
+    a {
+      color: inherit;
 
-  p:last-child a:first-child {
-    font-style: italic;
-  }
+      &:first-child {
+        font-style: italic;
+      }
 
-  p:last-child a:not(:first-child) {
-    text-decoration: none;
+      &:not(:first-child) {
+        text-decoration: none;
+      }
+    }
   }
 
   .form-connect {
     margin-top: 3rem;
     margin-bottom: 1rem;
+    width: min(90%, 60rem);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
 
-    /* Label du champ de saisie */
+    > div {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
     div div label {
       color: #a5beca;
       font-weight: 600;
       font-size: 20px;
-
       margin-left: 20px;
-
       font-variant: small-caps;
     }
 
@@ -52,35 +62,39 @@ main {
       margin-bottom: 0.5rem;
     }
 
-    /* Champ de saisie*/
-    div input {
+    input {
       background-color: #eef4f6;
       border: none;
       border-radius: 12px;
-
       height: 50px;
-      width: 60rem;
-
+      width: 100%;
+      display: block;
       filter: drop-shadow(0px 2px 5px #eef4f6);
-
       padding-left: 20px;
-
+      padding-right: 20px;
       font-size: 16px;
       font-family: var(--title-font);
-    }
+      box-sizing: border-box;
 
-    div input::placeholder {
-      font-weight: 400px;
-      font-style: italic;
-      font-size: 16px;
-      vertical-align: middle;
-
-      font-family: var(--title-font);
+      &::placeholder {
+        font-weight: 400;
+        font-style: italic;
+        font-size: 16px;
+        vertical-align: middle;
+        font-family: var(--title-font);
+      }
     }
 
     .Password {
       position: relative;
-      display: inline-flex;
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+
+      input {
+        width: 100%;
+        padding-right: 3rem;
+      }
     }
 
     .toggle-visibility-button {
@@ -94,31 +108,10 @@ main {
       padding: 0;
       display: flex;
       align-items: center;
+      justify-content: center;
       color: #1e2c34;
       height: 50px;
-    }
-  }
-
-  .checkboxes {
-    width: 60rem;
-    padding-left: 20px;
-
-    div:first-child {
-      margin-bottom: 1rem;
-    }
-
-    label {
-      padding-left: 10px;
-
-      font-weight: 600;
-    }
-
-    label a {
-      color: inherit;
-    }
-
-    label span {
-      color: #f5ab9e;
+      width: 40px;
     }
   }
 
@@ -133,14 +126,62 @@ main {
     border-radius: 10px;
     margin-top: 2rem;
     transition: all 0.3s;
-    width: max-content;
-    margin: 2rem auto;
     display: block;
+
+    &:hover {
+      background-color: #e3ecf0;
+      filter: drop-shadow(0px 0px 5px #e3ecf0);
+      transform: translateY(-2px);
+    }
   }
 
-  .Validation:hover {
-    background-color: #e3ecf0;
-    filter: drop-shadow(0px 0px 5px #e3ecf0);
-    transform: translateY(-2px);
+  .checkboxes {
+    width: 100%;
+    padding-top: 20px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+
+    div:first-child {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-left: 5px;
+      font-weight: 600;
+      width: max-content;
+    }
+  }
+
+  @media (max-width: 720px) {
+    h2 {
+      font-size: 32px;
+    }
+
+    .form-connect {
+      width: 100%;
+      max-width: 30rem;
+      align-items: stretch;
+
+      .checkboxes {
+        width: 100%;
+        padding-left: 0;
+
+        label {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          width: max-content;
+        }
+      }
+      .Validation {
+        width: 100%;
+        max-width: 30rem;
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@ import LoginForm from "./Form-Connect";
 
 const Body = function () {
   return (
-    <main>
+    <main className="main-connect">
       <h2>Welcome back!</h2>
       <LoginForm />
 

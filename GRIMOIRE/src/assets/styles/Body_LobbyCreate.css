@@ -1,0 +1,106 @@
+.Soleil {
+    width: 10rem;
+    height: 10rem;
+    border-radius: 50%;
+    position: relative;
+    margin-bottom: 2rem;
+
+    background: radial-gradient(circle at 50% 50%,
+            rgba(230, 220, 170, 1) 0%,
+            rgba(210, 195, 130, 1) 45%,
+            rgba(185, 165, 100, 1) 100%);
+
+    transition: transform 0.4s ease;
+}
+
+.Conteneur-Soleil:hover .Soleil {
+    box-shadow:
+        0 0 1rem 0.3rem rgba(200, 185, 120, 0.55),
+        0 0 3rem 2rem rgba(180, 160, 100, 0.30),
+        0 0 7rem 4rem rgba(150, 130, 80, 0.15),
+        0 0 14rem 8rem rgba(120, 105, 65, 0.08),
+        0 0 24rem 14rem rgba(100, 85, 55, 0.04),
+        0 0 36rem 20rem rgba(80, 65, 45, 0.02);
+    transform: scale(1.03);
+}
+
+/* Reflet interne subtil */
+.Soleil::after {
+    content: '';
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 38%,
+            rgba(255, 252, 220, 0.5) 0%,
+            transparent 70%);
+}
+
+.Conteneur-Soleil:hover {
+    cursor: pointer;
+    transform: scale(1.002);
+}
+
+.Conteneur-Soleil {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2rem;
+    width: fit-content;
+}
+
+.Etendu-Solaire::before {
+    content: '';
+    position: absolute;
+    top: 115%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 50%;
+    background: radial-gradient(ellipse at center,
+            rgba(83, 123, 141, 0.6) 0%,
+            rgba(53, 75, 90, 0.35) 40%,
+            rgba(20, 34, 43, 0.1) 65%,
+            transparent 80%);
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(60px);
+}
+
+.Etendu-Solaire {
+    display: flex;
+    gap: 3rem;
+}
+
+.Conteneur-Soleil a {
+    width: fit-content;
+    text-decoration: none;
+    color: var(--text1-color);
+}
+
+.Bouton-CreateWorld {
+    font-family: var(--title-font);
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: -1.3rem;
+    transition: color 0.4s ease;
+    white-space: nowrap;
+}
+
+.Conteneur-Soleil:hover .Bouton-CreateWorld {
+    color: var(--text5-color);
+}
+
+.Planete-Couleur {
+    width: 60rem;
+    margin-left: 2rem;
+    margin-top: -2rem;
+}
+
+.Planete-Couleur .Image-Cercle-Round {
+    width: 8rem;
+    height: 8rem;
+}
+
+.Planete-Couleur .Image-Cercle .World-Date {
+    display: none;
+}

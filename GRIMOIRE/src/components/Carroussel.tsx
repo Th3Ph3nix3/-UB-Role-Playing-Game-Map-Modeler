@@ -6,53 +6,59 @@ export interface World {
     image: string;
     title: string;
     updatedAt: string;
+    color?: string;
 }
 
 interface CarouselProps {
     worlds: World[];
     overlayColor?: string;
+    WidthGap?: number;
+    NbVisible?: number;
 }
 
-// Hook pour détecter la taille de l'écran
-const useVisible = () => {
-    const [visible, setVisible] = useState(3);
-
-    useEffect(() => {
-        const update = () => {
-            if (window.innerWidth <= 600) setVisible(1);
-            else if (window.innerWidth <= 900) setVisible(2);
-            else setVisible(3);
-        };
-        update();
-        window.addEventListener('resize', update);
-        return () => window.removeEventListener('resize', update);
-    }, []);
-
-    return visible;
-};
-
-const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
+const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: CarouselProps) {
     const [startIndex, setStartIndex] = useState(0);
-    const VISIBLE = useVisible();
+    const [visible, setVisible] = useState(NbVisible ?? 3);
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    // ─── Calcul du nombre visible basé sur le conteneur ────────
+    useEffect(() => {
+        if (NbVisible !== undefined) {
+            setVisible(NbVisible);
+            return;
+        }
+
+        const observer = new ResizeObserver(([entry]) => {
+            const width = entry.contentRect.width;
+            if (width <= 400) setVisible(1);
+            else if (width <= 700) setVisible(2);
+            else setVisible(3);
+        });
+
+        if (containerRef.current) observer.observe(containerRef.current);
+        return () => observer.disconnect();
+    }, [NbVisible]);
+    // ────────────────────────────────────────────────────────────
 
     // Recentre si le startIndex dépasse la limite après resize
     useEffect(() => {
-        const maxIndex = Math.max(0, worlds.length - VISIBLE);
+        const maxIndex = Math.max(0, worlds.length - visible);
         if (startIndex > maxIndex) setStartIndex(maxIndex);
-    }, [VISIBLE, worlds.length]);
+    }, [visible, worlds.length]);
 
     const canPrev = startIndex > 0;
-    const canNext = startIndex + VISIBLE < worlds.length;
+    const canNext = startIndex + visible < worlds.length;
 
     const prev = () => setStartIndex(i => Math.max(0, i - 1));
-    const next = () => setStartIndex(i => Math.min(worlds.length - VISIBLE, i + 1));
+    const next = () => setStartIndex(i => Math.min(worlds.length - visible, i + 1));
 
-    const itemWidthPercent = 100 / VISIBLE;
+    const gap = WidthGap ?? 0;
+    const itemWidthPercent = (100 / visible) - gap;
 
     // ─── Gestion du swipe tactile ───────────────────────────────
     const touchStartX = useRef<number | null>(null);
     const touchEndX = useRef<number | null>(null);
-    const SWIPE_THRESHOLD = 10; // px minimum pour déclencher
+    const SWIPE_THRESHOLD = 10;
 
     const onTouchStart = (e: React.TouchEvent) => {
         touchStartX.current = e.touches[0].clientX;
@@ -67,8 +73,8 @@ const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
         if (touchStartX.current === null || touchEndX.current === null) return;
         const delta = touchStartX.current - touchEndX.current;
 
-        if (delta > SWIPE_THRESHOLD) next();       // swipe gauche → suivant
-        else if (delta < -SWIPE_THRESHOLD) prev();  // swipe droite → précédent
+        if (delta > SWIPE_THRESHOLD) next();
+        else if (delta < -SWIPE_THRESHOLD) prev();
 
         touchStartX.current = null;
         touchEndX.current = null;
@@ -76,7 +82,7 @@ const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
     // ────────────────────────────────────────────────────────────
 
     return (
-        <div className='Carousel-Container'>
+        <div className='Carousel-Container' ref={containerRef}>
             <button
                 className={`Carousel-Arrow Carousel-Arrow-Left ${!canPrev ? 'Carousel-Arrow-Hidden' : ''}`}
                 onClick={prev}
@@ -105,7 +111,7 @@ const WorldCarousel = function ({ worlds, overlayColor }: CarouselProps) {
                                         <div style={{
                                             position: 'absolute',
                                             inset: 0,
-                                            backgroundColor: overlayColor,
+                                            backgroundColor: world.color ?? overlayColor,
                                             borderRadius: 'inherit',
                                             pointerEvents: 'none',
                                         }} />

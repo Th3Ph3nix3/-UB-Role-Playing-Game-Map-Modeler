@@ -12,6 +12,7 @@ import Contact from '@pages/Contact_Page'
 import Accueil from "@pages/Accueil_Page";
 import Lobby from "@pages/Lobby_Page";
 import WorkInProgress from '@pages/Work_In_Progress_Page';
+import LobbyCreate from '@pages/Lobby_Create_Page'
 import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
@@ -71,6 +72,10 @@ const router = createBrowserRouter([
   {
     path: "/WorkInProgress",
     element: <WorkInProgress/>,
+  },
+  {
+    path: "/Lobby/CreateGame",
+    element: <LobbyCreate/> ,
   }
 ]);
 

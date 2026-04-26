@@ -30,29 +30,6 @@ const Body = function () {
       </div>
       <RegisterForm />
 
-      <div className="checkboxes">
-        <div>
-          <input type="checkbox" id="remember-me" />
-          <label htmlFor="remember-me">Remember me</label>
-        </div>
-
-        <div>
-          <input type="checkbox" id="privacy-police-agreement" />
-          <label htmlFor="privacy-police-agreement">
-            I have read and agree with the <a href="#">Privacy policy</a>.{" "}
-            <span>*</span>
-          </label>
-        </div>
-
-        <div>
-          <input type="checkbox" id="terms-rules-agreement" />
-          <label htmlFor="terms-rules-agreement">
-            I have read and agree with the <a href="#">Terms of service</a> &{" "}
-            <a href="#">Community Rules</a>. <span>*</span>
-          </label>
-        </div>
-      </div>
-
       <p>
         <a href="/Connect">I already have an account</a> •{" "}
         <a href="#">Need help ?</a>

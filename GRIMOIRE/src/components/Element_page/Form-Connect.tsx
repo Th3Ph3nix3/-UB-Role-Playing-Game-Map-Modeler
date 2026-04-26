@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import TextField from "@components/text-field";
 import PasswordInput from "@components/passwordInput";
+import Checkbox from "@components/checkbox";
 
 import { useUser } from "@components/context/UserInfoContext";
 
@@ -117,6 +118,11 @@ const LoginForm = function () {
             message: errors.Password?.message,
             visible: !!errors.Password,
           }}
+        />
+        <Checkbox 
+          label="Remember me"
+          isChecked={false}
+          className="remember-me"
         />
         <button className="Validation" type="submit">
           Log in

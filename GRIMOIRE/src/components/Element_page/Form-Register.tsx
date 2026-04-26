@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 import TextField from "@components/text-field.tsx";
 import PasswordInput from "@components/passwordInput";
+import Checkbox from "@components/checkbox";
 
 import { z } from "zod";
 
@@ -118,6 +119,22 @@ export default function RegisterForm() {
                         erreur={{message: errors.password2?.message, visible: !!errors.password2}}
                     />
                 </div>
+
+                <div className="checkboxes">
+                    <Checkbox
+                        label="Remember me"
+                        isChecked={false}
+                    />
+                    <Checkbox
+                        label={<>I have read and agree with the <a href='#'>Privacy policy</a>. <span>*</span></>}
+                        isChecked={false}
+                    />
+                    <Checkbox
+                        label={<>I have read and agree with the <a href='#'>Terms of service</a> & <a href='#'>Community Rules</a>. <span>*</span></>}
+                        isChecked={false}
+                    />
+                </div>
+
                 <button className="Validation" type="submit">Sign up</button>
             </form>
 

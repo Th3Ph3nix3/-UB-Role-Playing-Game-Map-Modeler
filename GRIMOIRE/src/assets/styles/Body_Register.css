@@ -27,7 +27,6 @@
   }
 
   p:last-child {
-    margin-top: 2rem;
     text-align: center;
   }
 
@@ -80,7 +79,7 @@
     margin-bottom: 1rem;
 
     /* Label du champ de saisie */
-    div div label {
+    div div:not(.checkbox) label {
       color: #a5beca;
       font-weight: 600;
       font-size: 20px;
@@ -108,7 +107,7 @@
     }
 
     /* Champ de saisie*/
-    div input {
+    div input:not([type="checkbox"]) {
       background-color: #eef4f6;
       border: none;
       border-radius: 12px;
@@ -122,6 +121,8 @@
 
       font-size: 16px;
       font-family: var(--title-font);
+
+      margin-bottom: 2rem;
     }
 
     div input::placeholder {
@@ -136,7 +137,7 @@
     .Password {
       position: relative;
       display: inline-flex;
-      margin-bottom: 1rem;
+      margin-bottom: 0rem;
     }
 
     .toggle-visibility-button {
@@ -152,29 +153,36 @@
       align-items: center;
       color: #1e2c34;
       height: 50px;
+      margin-top: -1rem;
+    }
+
+    .checkbox {
+      width: 60rem;
+      padding-left: 20px;
+
+      :first-child{
+        margin-top: 1rem;
+      }
+
+      label {
+        padding-left: 10px;
+        font-weight: 600;
+        font-family: var(--title-font);
+      }
+
+      label a {
+        color: #a5beca;
+      }
+
+      label span {
+        color: #f5ab9e;
+      }
     }
   }
 
   .checkboxes {
-    width: 60rem;
-    padding-left: 20px;
-
     div:first-child {
       margin-bottom: 1rem;
-    }
-
-    label {
-      padding-left: 10px;
-
-      font-weight: 600;
-    }
-
-    label a {
-      color: inherit;
-    }
-
-    label span {
-      color: #f5ab9e;
     }
   }
 

@@ -23,6 +23,9 @@
     margin-top: 2rem;
     text-align: center;
 
+    font-size: 14px;
+    font-weight: 600;
+
     a {
       color: inherit;
 
@@ -62,7 +65,7 @@
       margin-bottom: 0.5rem;
     }
 
-    input {
+    input:not([type="checkbox"]) {
       background-color: #eef4f6;
       border: none;
       border-radius: 12px;
@@ -141,17 +144,13 @@
     }
   }
 
-  .checkboxes {
+  .checkbox {
     width: 60rem;
     padding: 20px 0 0 20px;
     margin: 0 auto;
     box-sizing: border-box;
     display: flex;
     justify-content: left;
-
-    div:first-child {
-      margin-bottom: 1rem;
-    }
 
     label {
       display: flex;
@@ -177,18 +176,18 @@
         width: 100%;
         max-width: 30rem;
       }
-    }
 
-    .checkboxes {
-      width: 100%;
-      padding-left: 0;
-      justify-content: center;
+      .checkbox {
+        width: 100%;
+        padding-left: 0;
+        justify-content: center;
 
-      label {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        width: max-content;
+        label {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          width: max-content;
+        }
       }
     }
   }

@@ -116,15 +116,21 @@
   }
 
   .Validation {
+    width: auto;
+    align-self: center;
+
     background-color: #bfd0d9;
     color: #1e2c34;
     filter: drop-shadow(0px 0px 5px #bfd0d9);
+
     font-family: var(--header-font);
     font-size: 20px;
     font-weight: 400;
-    padding: 10px;
+
+    padding: 10px 20px;
     border-radius: 10px;
     margin-top: 2rem;
+
     transition: all 0.3s;
     display: block;
 
@@ -136,12 +142,12 @@
   }
 
   .checkboxes {
-    width: 100%;
-    padding-top: 20px;
+    width: 60rem;
+    padding: 20px 0 0 20px;
     margin: 0 auto;
     box-sizing: border-box;
     display: flex;
-    justify-content: center;
+    justify-content: left;
 
     div:first-child {
       margin-bottom: 1rem;
@@ -167,20 +173,22 @@
       max-width: 30rem;
       align-items: stretch;
 
-      .checkboxes {
-        width: 100%;
-        padding-left: 0;
-
-        label {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          width: max-content;
-        }
-      }
       .Validation {
         width: 100%;
         max-width: 30rem;
+      }
+    }
+
+    .checkboxes {
+      width: 100%;
+      padding-left: 0;
+      justify-content: center;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: max-content;
       }
     }
   }

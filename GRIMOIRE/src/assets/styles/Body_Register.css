@@ -185,7 +185,7 @@
     font-family: var(--header-font);
     font-size: 20px;
     font-weight: 400;
-    padding: 10px;
+    padding: 10px 20px;
     border-radius: 10px;
     margin-top: 2rem;
     transition: all 0.3s;

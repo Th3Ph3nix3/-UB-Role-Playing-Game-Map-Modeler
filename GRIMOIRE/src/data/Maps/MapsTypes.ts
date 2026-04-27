@@ -17,7 +17,7 @@ export type MarkerDraftData = Omit<MarkerData, 'id' | 'position'>;
 
 export type RightWindowStates = 'CURSOR' | 'MARKER';
 
-export type LeftWindowStates = 'CLOSED' | 'MAPS';
+export type LeftWindowStates = 'CLOSED' | 'INFO' | 'MAPS';
 
 ///////////////////// MAP TYPES /////////////////////
 

@@ -1,12 +1,14 @@
 import './leftOverlay.css';
 
 import type { LeftWindowStates } from '@data/Maps/MapsTypes';
+import type { AnimationProp } from '@components/Common/Animation/Animate';
 
 import React from 'react';
 
 import { Animate } from '@components/Common/Animation/Animate';
 
 import { LeftTopbar } from './Topbar/LeftTopbar';
+import { MapsInfo } from './Windows/MapsInfo/MapsInfo';
 import { MapsEditor } from './Windows/MapsEditor/MapsEditor';
 
 type LeftOverlayProps = React.ComponentProps<'div'>;
@@ -14,6 +16,10 @@ type LeftOverlayProps = React.ComponentProps<'div'>;
 export function LeftOverlay({ ...remain }: LeftOverlayProps) {
 
     const [leftWindowState, setLeftWindowState] = React.useState<LeftWindowStates>('CLOSED');
+
+    const leftWindowAnimation: AnimationProp = React.useMemo(() => {
+        return { from: { transform: 'translateX(-120%)', opacity: 0 }, to: { transform: 'translateX(0)', opacity: 1 }, in: '500ms' }
+    }, [])
 
     return (
         <div
@@ -23,17 +29,31 @@ export function LeftOverlay({ ...remain }: LeftOverlayProps) {
             {/* ////////////// TOPBAR ////////////// */}
 
             <LeftTopbar
-                leftWindowProps={{ leftWindowState, setLeftWindowState }}
+                leftWindowState={ leftWindowState }
+                setLeftWindowState={ setLeftWindowState }
             />
 
             {/* ////////////// WINDOWS ////////////// */}
 
+            {/* Window to display to important information of the session */}
+            <Animate
+                show={ leftWindowState === 'INFO' }
+                animation={ leftWindowAnimation }
+            >
+                <MapsInfo
+                    id='maps-info'
+                    setLeftWindowState={ setLeftWindowState }
+                />
+            </Animate>
+
             {/* Window to manage the displayed maps */}
             <Animate 
                 show={ leftWindowState === 'MAPS' } 
-                animation={{ from: { transform: 'translateX(-120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
+                animation={ leftWindowAnimation }
             >
-                <MapsEditor />
+                <MapsEditor 
+                    id='maps-editor'
+                />
             </Animate>
         </div>
     );

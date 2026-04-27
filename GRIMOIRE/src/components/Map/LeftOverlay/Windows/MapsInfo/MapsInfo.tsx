@@ -1,17 +1,21 @@
-import './helpWindow.css';
+import './mapsInfo.css';
 
 import type { ComponentProps } from 'react';
 
-import { LeftWindowStates } from '@data/Maps/MapsStates';
+import type { LeftWindowStates } from '@data/Maps/MapsTypes';
+
+import { useViewContext } from '@components/Map/Overlay';
 import { Container } from "@components/Common/Containers/Containers";
-import { useOverlayContext } from '@components/Maps/MapsProvider';
 import { useGame } from "@components/context/GameInfoContext";
 
-type HelpWindowProps = ComponentProps<'div'>;
+type MapsInfoProps = ComponentProps<'div'> & {
+    setLeftWindowState: (newState: LeftWindowStates) => void,
+};
 
-export function HelpWindow({ ...remain }: HelpWindowProps) {
+export function MapsInfo({ setLeftWindowState, ...remain }: MapsInfoProps) {
 
-    const { isView, setLeftWindowState } = useOverlayContext();
+    const { isView } = useViewContext();
+
     const { game } = useGame();
 
     return (
@@ -20,7 +24,7 @@ export function HelpWindow({ ...remain }: HelpWindowProps) {
                 <h2>Informations de la partie</h2>
                 <button
                     className="help-close"
-                    onClick={() => setLeftWindowState(LeftWindowStates.None)}
+                    onClick={() => setLeftWindowState('INFO')}
                 >
                     ×
                 </button>

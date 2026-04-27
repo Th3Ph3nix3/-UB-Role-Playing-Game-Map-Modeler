@@ -13,23 +13,19 @@ import * as Icons from '@components/Common/SVG/index.ts';
 
 
 type TopbarProps = React.ComponentProps<'div'> & {
-    leftWindowProps: {
-        leftWindowState: LeftWindowStates
-        setLeftWindowState: (newState: LeftWindowStates) => void,
-    },
+    leftWindowState: LeftWindowStates
+    setLeftWindowState: (newState: LeftWindowStates) => void,
 }
 
-export function LeftTopbar({ leftWindowProps, ...remain }: TopbarProps) {
+export function LeftTopbar({ leftWindowState, setLeftWindowState, ...remain }: TopbarProps) {
 
     const { isView } = useViewContext()
 
     const navigate = useNavigate();
 
-    const { leftWindowState, setLeftWindowState } = leftWindowProps;
-
     function switchLeftWindowState (newState: LeftWindowStates) {
         if (newState === leftWindowState) setLeftWindowState('CLOSED');
-        else setLeftWindowState('MAPS');
+        else setLeftWindowState(newState);
     };
 
     return (
@@ -41,7 +37,10 @@ export function LeftTopbar({ leftWindowProps, ...remain }: TopbarProps) {
                         <Icons.Home /></IconButton>
                     <IconButton isSwitch>
                         <Icons.Setting /></IconButton>
-                    <IconButton isSwitch>
+                    <IconButton isSwitch
+                        switched={ leftWindowState === 'INFO' }
+                        onClick={ () => switchLeftWindowState('INFO') }
+                    >
                         <Icons.Help /></IconButton>
                 </ContainerPart>
             </Container>

@@ -69,8 +69,8 @@ const Header = function ({ type }: { type: number }) {
                         <a href="/WorkInProgress" className='headLink'>Explore</a>
                         <a href="/WorkInProgress" className='headLink'>Contact</a>
                         <hr />
-                        <a href="/WorkInProgress" className='headLink'>Log in</a>
-                        <a href="/WorkInProgress" className='headLinkButton'>Sign in</a>
+                        <a href="/Login" className='headLink'>Log in</a>
+                        <a href="/Register" className='headLinkButton'>Sign in</a>
                     </div>
 
                     <Hamburger onClick={toggleMenu} isOpen={isOpen} />
@@ -113,7 +113,7 @@ const Header = function ({ type }: { type: number }) {
                         {/* Liens liés aux mondes */}
                         <div className='optionWorld'>
                             <a href="/WorkInProgress" className='headLinkButton_3'>Join a world</a>
-                            <a href="/WorkInProgress" className='headLink_3'>Your worlds</a>
+                            <a href="/Your-Collection" className='headLink_3'>Your worlds</a>
                             <a href="/WorkInProgress" className='headLink_3'>Explore other worlds</a>
                         </div>
 

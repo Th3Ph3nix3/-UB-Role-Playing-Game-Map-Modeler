@@ -45,7 +45,7 @@ export const Body = function () {
                 </div>
                 <div className='Image-Cercle'>
                     <div className='Image-Cercle-Round'>
-                        <a href="/WorkInProgress"><img src={Map_medieval} alt="Illustation d'une carte" /></a>
+                        <a href="/Your-Collection"><img src={Map_medieval} alt="Illustation d'une carte" /></a>
                     </div>
                     <p>Create your own world</p>
                 </div>

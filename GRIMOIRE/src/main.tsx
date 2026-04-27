@@ -54,7 +54,7 @@ const router = createBrowserRouter([
     element: <RegisterPage />
   },
   {
-    path: "/Connect",
+    path: "/Login",
     element: <ConnectPage />
   },
   {
@@ -64,6 +64,10 @@ const router = createBrowserRouter([
   {
     path: "/Maps",
     element: <Maps />
+  },
+  {
+    path: "/Your-Collection",
+    element: <LobbyCreate />
   },
   {
     path: "/RejoindrePartie",
@@ -79,7 +83,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/WorkInProgress",
-    element: <WorkInProgress/>,
+    element: <WorkInProgress />,
   },
   {
     path: "/Termes_of_Services",
@@ -87,36 +91,32 @@ const router = createBrowserRouter([
   },
   {
     path: "/Copywrite",
-    element: <Copywrite/>
+    element: <Copywrite />
   },
   {
     path: "/Cookies",
-    element: <Cookies/>
+    element: <Cookies />
   },
   {
     path: "/Accessibility",
-    element: <Accessibility/>
+    element: <Accessibility />
   },
   {
     path: "/CommunityRules",
-    element: <CommunityRules/>
+    element: <CommunityRules />
   },
   {
     path: "/Help",
-    element: <Help/>
+    element: <Help />
   },
   {
     path: "/FAQ",
-    element: <FAQ/>
+    element: <FAQ />
   },
   {
     path: "/Team",
-    element: <Team/>
+    element: <Team />
   },
-  {
-    path: "/Lobby/CreateGame",
-    element: <LobbyCreate/>
-  }
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

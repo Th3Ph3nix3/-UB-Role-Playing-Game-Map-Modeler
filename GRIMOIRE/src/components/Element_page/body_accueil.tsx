@@ -4,8 +4,6 @@ import Illu_map2 from '@images/Illu_map2.png';
 import Map_medieval from '@images/Illu_Map_medieval.png';
 import Map_futurist from '@images/Illu_Map_futurist.png';
 
-import { Link } from 'react-router-dom';
-
 const Body = function ({ Connected }: { Connected: Boolean }) {
     return <main className='Contenue-Main-Page'>
         <div className='Titre-Main-Page' >
@@ -13,7 +11,7 @@ const Body = function ({ Connected }: { Connected: Boolean }) {
             <h1>Plan, reveal, and develop strategies as you play.</h1>
             <h1>For your party, in real time.</h1>
             <div className='Containeur-Call-To-Action'>
-                <a href={Connected ? "/lobby" : "/WorkInProgress"} className='Call-To-Action'>
+                <a href={Connected ? "/lobby" : "/Register"} className='Call-To-Action'>
                     {Connected ? "Enter your worlds" : "Create your account"}
                 </a>
             </div>
@@ -137,12 +135,12 @@ const Body = function ({ Connected }: { Connected: Boolean }) {
         </section>
         <div className='Bas-De-Page'>
             <div className='Containeur-Call-To-Action'>
-                <a href={Connected ? "/lobby" : "/WorkInProgress"} className='Call-To-Action'>
+                <a href={Connected ? "/lobby" : "/Register"} className='Call-To-Action'>
                     {Connected ? "Enter your worlds" : "Create your account"}
                 </a>
             </div>
             {!Connected && (
-                <p>or <Link className='Lien-Redirection' to="/WorkInProgress">Log in</Link></p>
+                <p>or <a className='Lien-Redirection' href="/Login">Log in</a></p>
             )}
         </div>
     </main >

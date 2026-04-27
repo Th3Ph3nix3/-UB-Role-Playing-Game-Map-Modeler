@@ -5,8 +5,8 @@
     font-style: italic;
     font-size: 16px;
 
-    padding-top: 1rem;
-    padding-left: 7rem;
+    margin-top: 1rem;
+    margin-left: 7rem;
 }
 
 .BackButton:hover {
@@ -16,7 +16,7 @@
 
 @media (max-width: 480px) {
     .BackButton{
-        padding-top: 0.5rem;
-        padding-left: 3.5rem;
+        margin-top: 0.5rem;
+        margin-left: 3.5rem;
     }
 }

@@ -10,7 +10,7 @@
 
   /* Titre de la page "Welcome to Atlas!*/
   h2 {
-    margin-top: 0rem;
+    margin-top: 1rem;
     margin-bottom: 2rem;
     font-family: var(--header-font);
     font-size: 40px;

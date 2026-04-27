@@ -6,6 +6,7 @@ import Header from '@components/Element_page/header';
 import StarBackground from '@components/Element_page/StarBackground';
 import Body from '@components/Element_page/body_register';
 import Footer from '@components/Element_page/footer';
+import BackButton from '@components/BackButton/Back_Button';
 
 function RegisterPage() {
 
@@ -13,6 +14,7 @@ function RegisterPage() {
     <>
       <StarBackground />
       <Header type={2}/>
+      <BackButton />
       <Body/>
       <Footer/>
     </>

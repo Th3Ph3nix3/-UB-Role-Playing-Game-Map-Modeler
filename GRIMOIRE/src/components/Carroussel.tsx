@@ -24,14 +24,21 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
     // ─── Calcul du nombre visible basé sur le conteneur ────────
     useEffect(() => {
         if (NbVisible !== undefined) {
-            setVisible(NbVisible);
-            return;
+            const observer = new ResizeObserver(([entry]) => {
+                const width = entry.contentRect.width;
+                if (width <= 400) setVisible(Math.max(1, NbVisible - 2));
+                else if (width <= 800) setVisible(Math.max(1, NbVisible - 1));
+                else setVisible(NbVisible);
+            });
+
+            if (containerRef.current) observer.observe(containerRef.current);
+            return () => observer.disconnect();
         }
 
         const observer = new ResizeObserver(([entry]) => {
             const width = entry.contentRect.width;
             if (width <= 400) setVisible(1);
-            else if (width <= 700) setVisible(2);
+            else if (width <= 800) setVisible(2);
             else setVisible(3);
         });
 

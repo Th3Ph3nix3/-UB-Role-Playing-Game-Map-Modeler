@@ -1,3 +1,6 @@
+
+///////////////////// MARKERS TYPES /////////////////////
+
 export type MarkerData = {
     id: string,
     position: L.LatLngExpression;
@@ -9,6 +12,14 @@ export type MarkerData = {
 }
 
 export type MarkerDraftData = Omit<MarkerData, 'id' | 'position'>;
+
+///////////////////// UI TYPES /////////////////////
+
+export type RightWindowStates = 'CURSOR' | 'MARKER';
+
+export type LeftWindowStates = 'CLOSED' | 'MAPS';
+
+///////////////////// MAP TYPES /////////////////////
 
 export type MapImageData = {
     id: string,

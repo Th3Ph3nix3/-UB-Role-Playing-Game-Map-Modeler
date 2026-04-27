@@ -1,8 +1,8 @@
 import './leftOverlay.css';
 
-import React from 'react';
+import type { LeftWindowStates } from '@data/Maps/MapsTypes';
 
-import { LeftWindowStates } from '@data/Maps/MapsStates';
+import React from 'react';
 
 import { Animate } from '@components/Common/Animation/Animate';
 
@@ -13,7 +13,7 @@ type LeftOverlayProps = React.ComponentProps<'div'>;
 
 export function LeftOverlay({ ...remain }: LeftOverlayProps) {
 
-    const [leftWindowState, setLeftWindowState] = React.useState<LeftWindowStates>(LeftWindowStates.CLOSED);
+    const [leftWindowState, setLeftWindowState] = React.useState<LeftWindowStates>('CLOSED');
 
     return (
         <div
@@ -30,7 +30,7 @@ export function LeftOverlay({ ...remain }: LeftOverlayProps) {
 
             {/* Window to manage the displayed maps */}
             <Animate 
-                show={ leftWindowState === LeftWindowStates.MAPS } 
+                show={ leftWindowState === 'MAPS' } 
                 animation={{ from: { transform: 'translateX(-120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
             >
                 <MapsEditor />

@@ -16,6 +16,14 @@ import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
 import PrivacyPolicy from '@pages/PrivacyPolicy_Page';
+import TermsService from '@pages/Terms_of_Service_Page';
+import Copywrite from '@pages/Copywrite_Page';
+import Cookies from '@pages/Cookies_Page';
+import Accessibility from '@pages/Accessibility_Page';
+import CommunityRules from '@pages/CommunityRules_Page';
+import Help from '@pages/Help_Page';
+import FAQ from '@pages/FAQ_Page';
+import Team from '@pages/Team_Page';
 
 import { UserProvider } from '@components/context/UserInfoContext';
 import { GameProvider } from "@components/context/GameInfoContext";
@@ -71,6 +79,38 @@ const router = createBrowserRouter([
   {
     path: "/WorkInProgress",
     element: <WorkInProgress/>,
+  },
+  {
+    path: "/Termes_of_Services",
+    element: <TermsService />
+  },
+  {
+    path: "/Copywrite",
+    element: <Copywrite/>
+  },
+  {
+    path: "/Cookies",
+    element: <Cookies/>
+  },
+  {
+    path: "/Accessibility",
+    element: <Accessibility/>
+  },
+  {
+    path: "/CommunityRules",
+    element: <CommunityRules/>
+  },
+  {
+    path: "/Help",
+    element: <Help/>
+  },
+  {
+    path: "/FAQ",
+    element: <FAQ/>
+  },
+  {
+    path: "/Team",
+    element: <Team/>
   }
 ]);
 

@@ -19,19 +19,19 @@ const Footer = function () {
                 {/* Colonne 1 : Liens légaux */}
                 <div className="Legal">
                     <h2>Legal</h2>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Privacy policy</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Terms of service</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Copywrite</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Cookies</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Accessibility</a>
+                    <a href='/PrivacyPolicy'>Privacy policy</a>
+                    <a href='/Termes_of_Services'>Terms of service</a>
+                    <a href='/CommunityRules'>Community Rules</a>
+                    <a href='/Copywrite'>Copywrite</a>
+                    <a href='/Cookies'>Cookies</a>
+                    <a href='/Accessibility'>Accessibility</a>
                 </div>
 
                 {/* Colonne 2 : Aide et support */}
                 <div className="Question">
                     <h2>A question ?</h2>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Need help ?</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>FAQ</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Changelog</a>
+                    <a href='/Help'>Need help ?</a>
+                    <a href='/FAQ'>FAQ</a>
                 </div>
 
                 {/* Colonne 3 : Réseaux sociaux, divisés en deux sous-sections */}
@@ -62,8 +62,7 @@ const Footer = function () {
                 {/* Colonne 4 : À propos de l'équipe — TODO : compléter les liens */}
                 <div className="AboutUs">
                     <h2>About us</h2>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>Our Team</a>
-                    <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUIcmlja3JvbGygBwE%3D'>New Hires and Partenerships</a>
+                    <a href='/Team'>Our Team</a>
                     ...
                 </div>
 

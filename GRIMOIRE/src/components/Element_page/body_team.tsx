@@ -9,7 +9,7 @@ const Body = function(){
 
             <h2 className="h2_OtherPage">Who We Are</h2>
             <p className="p_OtherPage">
-                We are a team of 4 students in a Bachelor of Technology in Computer Science, each with different professional goals.
+                We are a team of 4 students in a Bachelor of Technology in Computer Science, each with different professional goals and an outsider who came to help us.
             </p>
 
             <h2 className="h2_OtherPage">Our Mission</h2>

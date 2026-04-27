@@ -12,6 +12,7 @@ import Contact from '@pages/Contact_Page'
 import Accueil from "@pages/Accueil_Page";
 import Lobby from "@pages/Lobby_Page";
 import WorkInProgress from '@pages/Work_In_Progress_Page';
+import LobbyCreate from '@pages/Lobby_Create_Page'
 import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
@@ -34,15 +35,15 @@ import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Accueil />,
+    element: <Accueil />
   },
   {
     path: "/lobby",
-    element: <Lobby />,
+    element: <Lobby />
   },
   {
     path: "/Parametres",
-    element: <Parametres />,
+    element: <Parametres />
   },
   {
     path: "/ReinitialiserMdp",
@@ -111,6 +112,10 @@ const router = createBrowserRouter([
   {
     path: "/Team",
     element: <Team/>
+  },
+  {
+    path: "/Lobby/CreateGame",
+    element: <LobbyCreate/>
   }
 ]);
 

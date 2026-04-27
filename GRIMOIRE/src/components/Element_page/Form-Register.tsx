@@ -126,11 +126,11 @@ export default function RegisterForm() {
                         isChecked={false}
                     />
                     <Checkbox
-                        label={<>I have read and agree with the <a href='#'>Privacy policy</a>. <span>*</span></>}
+                        label={<>I have read and agree with the <a href='/PrivacyPolicy'>Privacy policy</a>. <span>*</span></>}
                         isChecked={false}
                     />
                     <Checkbox
-                        label={<>I have read and agree with the <a href='#'>Terms of service</a> & <a href='#'>Community Rules</a>. <span>*</span></>}
+                        label={<>I have read and agree with the <a href='/Terms_of_Service'>Terms of service</a> & <a href='/COmmunityRules'>Community Rules</a>. <span>*</span></>}
                         isChecked={false}
                     />
                 </div>

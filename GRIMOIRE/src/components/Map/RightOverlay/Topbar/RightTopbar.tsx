@@ -1,6 +1,6 @@
 import './rightTopbar.css';
 
-import { RightWindowStates } from '@data/Maps/States';
+import { RightWindowStates } from '@data/Maps/MapsStates';
 
 import React from 'react';
 

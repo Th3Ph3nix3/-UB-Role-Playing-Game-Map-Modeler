@@ -1,0 +1,1 @@
+export type HeaderType = "LANDING" | "LOBBY" | "WORLD";

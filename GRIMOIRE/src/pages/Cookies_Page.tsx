@@ -10,7 +10,7 @@ import "@styles/Body_OtherPage.css"
 export default function Cookies() {
   return <>
     <StarBackground />
-    <Header type={2}/>
+    <Header type={ "LOBBY" }/>
     <Body />
     <Footer />
   </>

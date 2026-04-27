@@ -2,7 +2,7 @@ import './helpWindow.css';
 
 import type { ComponentProps } from 'react';
 
-import { LeftWindowStates } from '@data/Maps/States';
+import { LeftWindowStates } from '@data/Maps/MapsStates';
 import { Container } from "@components/Common/Containers/Containers";
 import { useOverlayContext } from '@components/Maps/MapsProvider';
 import { useGame } from "@components/context/GameInfoContext";

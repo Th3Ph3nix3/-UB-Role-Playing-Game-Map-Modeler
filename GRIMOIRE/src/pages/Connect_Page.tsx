@@ -12,7 +12,7 @@ function ConnectPage() {
   return (
     <>
       <StarBackground />
-      <Header type={2} />
+      <Header type={ "LOBBY" } />
       <BackButton />
       <Body />
       <Footer />

@@ -6,7 +6,7 @@ import Footer from '@components/Element_page/footer';
 const WorkInProgress = function () {
     return <>
         <StarBackground />
-        <Header type={2} />
+        <Header type={ "LOBBY" } />
         <Body />
         <Footer />
     </>

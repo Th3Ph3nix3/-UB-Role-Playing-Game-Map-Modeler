@@ -1,13 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
 import '@styles/Header.css';
 
-/**
- * Header — Composant unique gérant tous les types de header de l'application.
- * La prop "type" détermine quelle version afficher :
- *   - type 1 : Page d'accueil (logo + liens de navigation + bouton Sign in)
- *   - type 2 : Page de lobby (logo seul)
- *   - type 3 : Page monde (logo + navigation complète avec mondes et compte)
- */
+import type { HeaderType } from '@data/Header/HeaderType';
+
+import { useState, useEffect, useRef } from 'react';
 
 /**
  * Hamburger — Bouton menu mobile (3 barres animées en croix à l'ouverture)
@@ -22,7 +17,7 @@ const Hamburger = ({ onClick, isOpen }: { onClick: () => void, isOpen: boolean }
     );
 };
 
-const Header = function ({ type }: { type: number }) {
+const Header = function ({ type }: { type: HeaderType }) {
 
     // Contrôle l'ouverture/fermeture du menu mobile
     const [isOpen, setIsOpen] = useState(false);
@@ -56,7 +51,7 @@ const Header = function ({ type }: { type: number }) {
     }, []);
 
     // — Type 1 : Header page d'accueil —
-    if (type === 1) {
+    if (type === "LANDING") {
         return (
             <header>
                 <div className='headband'>
@@ -86,7 +81,7 @@ const Header = function ({ type }: { type: number }) {
     }
 
     // — Type 2 : Header page de lobby (logo seul, sans navigation) —
-    else if (type === 2) {
+    else if (type === "LOBBY") {
         return (
             <header>
                 <div className='headband'>
@@ -99,7 +94,7 @@ const Header = function ({ type }: { type: number }) {
     }
 
     // — Type 3 : Header page monde (navigation complète avec mondes et compte) —
-    else if (type === 3) {
+    else if (type === "WORLD") {
         return (
             <header>
                 <div className='headband_3'>

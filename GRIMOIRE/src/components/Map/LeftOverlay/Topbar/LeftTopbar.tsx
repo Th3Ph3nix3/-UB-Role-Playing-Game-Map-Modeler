@@ -1,6 +1,6 @@
 import './leftTopbar.css';
 
-import { LeftWindowStates } from '@data/Maps/States';
+import { LeftWindowStates } from '@data/Maps/MapsStates';
 
 import React from 'react';
 

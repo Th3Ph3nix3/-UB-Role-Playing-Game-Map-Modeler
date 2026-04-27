@@ -1,12 +1,12 @@
 import './rightOverlay.css';
 
-import type { MarkerData } from '@data/Maps/Types.ts';
+import type { MarkerData } from '@data/Maps/MapsTypes.ts';
 
 import React from 'react';
 
 import { useMap } from 'react-leaflet';
 
-import { RightWindowStates } from '@data/Maps/States';
+import { RightWindowStates } from '@data/Maps/MapsStates.ts';
 
 import { Animate } from '@components/Common/Animation/Animate';
 import { useViewContext } from '@components/Map/Overlay.tsx';

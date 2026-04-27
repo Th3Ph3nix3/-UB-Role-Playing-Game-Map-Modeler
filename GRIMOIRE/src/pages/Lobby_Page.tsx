@@ -26,7 +26,7 @@ export function Lobby() {
 
     return <>
         <StarBackground />
-        <Header type={3} />
+        <Header type={ "WORLD" } />
         <Body />
         <Footer />
     </>;

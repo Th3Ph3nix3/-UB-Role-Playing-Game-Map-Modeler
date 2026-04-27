@@ -2,7 +2,7 @@ import './leftOverlay.css';
 
 import React from 'react';
 
-import { LeftWindowStates } from '@data/Maps/States';
+import { LeftWindowStates } from '@data/Maps/MapsStates';
 
 import { Animate } from '@components/Common/Animation/Animate';
 

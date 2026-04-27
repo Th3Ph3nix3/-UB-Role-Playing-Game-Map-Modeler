@@ -13,7 +13,7 @@ function RegisterPage() {
   return (
     <>
       <StarBackground />
-      <Header type={2}/>
+      <Header type={ "LOBBY" }/>
       <BackButton />
       <Body/>
       <Footer/>

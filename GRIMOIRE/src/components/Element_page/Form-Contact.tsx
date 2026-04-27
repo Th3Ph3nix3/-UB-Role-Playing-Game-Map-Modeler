@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -9,6 +9,7 @@ import * as Icons from '@components/Common/SVG/index.ts'
 import { z } from "zod";
 
 import { FieldError } from '@components/field-error';
+import FieldLabel from "@components/field-label";
 
 const formSchema = z.object({
     mail: z
@@ -31,11 +32,24 @@ export function ContactForm() {
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [paddingTop, setPaddingTop] = useState<number | null>(null);
+    const ref = useRef<HTMLTextAreaElement>(null);
 
     const onSubmit: SubmitHandler<FormData> = (data) => {
         setSubmittedData(data);
         setError(null);
     };
+
+    // modifications sur la textarea (placeholder)
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const observer = new ResizeObserver(() => {
+            setPaddingTop(null);
+        });
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
 
     const [randNum, setRandNum] = useState<number>(20);
 
@@ -94,46 +108,43 @@ export function ContactForm() {
         <>
             <form className="contact-form" onSubmit={handleSubmit(onSubmit)}>
                 <TextField
-                    label="Adresse mail :"
+                    label="Mail address "
                     Labelregister="mail"
                     required
                     register={register}
+                    placeholder="Enter your text"
                     erreur={{ message: errors.mail?.message, visible: !!errors.mail }}
                 />
 
-                <hr />
-
                 <TextField
-                    label="Sujet :"
+                    label="Subject "
                     Labelregister="subject"
                     required
                     register={register}
+                    placeholder="Enter your text"
                     erreur={{ message: errors.subject?.message, visible: !!errors.subject }}
                 />
-
-                <label>Exprimez-vous ! <span style={{ color: 'red' }}> *</span></label>
-
-                <div className="message_button">
-                    <textarea
-                        id="message"
-                        rows={5}
-                        {...register("message")}
+                
+                <div className="message-box">
+                    <FieldLabel
+                        label="Express yourself "
+                        required
                     />
-
-                    <div className="button-group">
-                        <button type="submit">
-                            <Icons.Envoyer className="send-logo-svg" />
-                        </button>
-
-                        <button type="button" className="Dice" onClick={resetFields}>
-                            <Icons.D20 className="dice-logo-svg" />
-                            <p className="randNum">{randNum}</p>
-
-                        </button>
-                    </div>
+                    <textarea
+                        ref={ref}
+                        placeholder="Enter your text"
+                        style={paddingTop === null ? { } : {}}
+                        onInput={() => setPaddingTop(0)} 
+                    />
+                    <FieldError message={errors.message?.message} visible={!!errors.message} />
                 </div>
 
-                <FieldError message={errors.message?.message} visible={!!errors.message} />
+                <div className="message_button">
+                    <button type="submit" onClick={resetFields}>
+                        <Icons.Envoyer className="send-logo-svg" />
+                    </button>
+                </div>
+
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}

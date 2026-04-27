@@ -1,5 +1,5 @@
 export type FieldLabelProps={
-    label : string
+    label : React.ReactNode
     required? : boolean
     htmlFor? : string
 }

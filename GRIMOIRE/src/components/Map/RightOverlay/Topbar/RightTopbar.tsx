@@ -12,17 +12,13 @@ import { useViewContext } from '@components/Map/Overlay';
 import * as Icons from '@components/Common/SVG/index.ts'; 
 
 type TopbarProps = React.ComponentProps<'div'> & {
-    rightWindowProps: {
-        rightWindowState: RightWindowStates,
-        setRightWindowState: (newState: RightWindowStates) => void,
-    }
+    rightWindowState: RightWindowStates,
+    setRightWindowState: (newState: RightWindowStates) => void,
 }
 
-export function RightTopbar({ rightWindowProps, ...remain }: TopbarProps) {
+export function RightTopbar({ rightWindowState, setRightWindowState, ...remain }: TopbarProps) {
 
     const { isView, switchIsView } = useViewContext();
-
-    const { rightWindowState, setRightWindowState } = rightWindowProps;
 
     return (
         <div id='right-topbar' { ...remain }>

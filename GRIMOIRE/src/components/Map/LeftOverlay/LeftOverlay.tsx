@@ -30,7 +30,7 @@ export function LeftOverlay({ ...remain }: LeftOverlayProps) {
 
             {/* Window to manage the displayed maps */}
             <Animate 
-                show={ leftWindowState === 'CLOSED' } 
+                show={ leftWindowState === 'MAPS' } 
                 animation={{ from: { transform: 'translateX(-120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
             >
                 <MapsEditor />

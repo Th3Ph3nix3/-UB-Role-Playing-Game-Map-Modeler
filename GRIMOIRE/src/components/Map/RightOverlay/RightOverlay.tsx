@@ -30,7 +30,7 @@ export function RightOverlay({ selectedMarker, setMarkers, resetSelectedId, deac
 
     // Set the cursor style when mounted
     React.useEffect(() => {
-        if (rightWindowState === 'CURSOR') {
+        if (rightWindowState === 'MARKER') {
             map.getContainer().style.cursor = "crosshair";
             deactivateSelectedId();
         }
@@ -40,6 +40,14 @@ export function RightOverlay({ selectedMarker, setMarkers, resetSelectedId, deac
         }
     }, [rightWindowState]);
 
+    React.useEffect(() => {
+        if (isView) {
+            setRightWindowState('CURSOR');
+
+            if (rightWindowState === 'MARKER') resetSelectedId();
+        }
+    }, [isView])
+
     return (
         <div
             id='right-overlay'
@@ -48,7 +56,8 @@ export function RightOverlay({ selectedMarker, setMarkers, resetSelectedId, deac
             {/* ////////////// TOPBAR ////////////// */}
 
             <RightTopbar
-                rightWindowProps={{ rightWindowState, setRightWindowState }}
+                rightWindowState={ rightWindowState }
+                setRightWindowState={ setRightWindowState }
             />
 
             {/* ////////////// READ WINDOWS ////////////// */}
@@ -76,7 +85,7 @@ export function RightOverlay({ selectedMarker, setMarkers, resetSelectedId, deac
                     isEditing
                 />
             </Animate>
-            
+
             {/* Window to create new markers */}
             <Animate
                 show={rightWindowState === 'MARKER' && !isView ? true : false}

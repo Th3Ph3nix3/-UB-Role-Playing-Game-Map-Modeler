@@ -1,45 +1,34 @@
-import styles from './markerLayer.module.css';
-
 import type { MarkerData } from '@data/Maps/Types';
 
 import React from 'react';
 
-import { Marker } from "react-leaflet";
-
-import { MarkerStates } from '@data/Maps/States';
-
-import { createSvgIcon } from "./createSvgIcon.ts";
+import { MarkerItem } from './MarkerItem';
 
 type MarkerLayerProps = {
     markers: MarkerData[],
+    selectedId: string,
+    setSelectedId: (selectedId: string | ((prev: string) => string)) => void,
 }
 
-export function MarkerLayer({ markers }: MarkerLayerProps) {
+export function MarkerLayer({ markers, selectedId, setSelectedId }: MarkerLayerProps) {
+
+    // Click handler to easily manage the selectedId state
+    // If the Id is the same already selected, reset it
+    // If not set the new Id
+    const handleClick = React.useCallback((clickedId: string) => {
+        setSelectedId(prev => (prev === clickedId ? "" : clickedId));
+    },[setSelectedId]);
 
     return (
         <>
         {markers.map(marker => (
-            <Marker
-                key={marker.id}
-                position={marker.position}
-                icon={createSvgIcon(
-                    marker.iconId,
-                    marker.title ?? '',
-                    marker.color,
-                    [
-                        styles.icon,
-                        (marker.state === MarkerStates.SELECTED) ? styles.selected : null,
-                        (marker.state === MarkerStates.DEACTIVATED) ? styles.deactivated : null
-                    ].join(' ').trim()
-                )}
-                eventHandlers={{ 
-                    // click: () => onMarkerClick(marker),
-                    dragend: e => marker.position = e.target.getLatLng(),
-                 }}
-                draggable={marker.isDraggable}
-                riseOnHover
-            >
-            </Marker>
+            <MarkerItem
+                key={ marker.id }
+                marker={ marker }
+                selected={ marker.id === selectedId }
+                deactivated={ selectedId === "deactivated" }
+                onSelect={ handleClick }
+            />
         ))}
         </>
     );

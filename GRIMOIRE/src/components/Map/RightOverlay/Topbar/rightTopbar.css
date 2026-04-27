@@ -1,0 +1,25 @@
+#right-topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 2vmin;
+
+    justify-items: end;
+
+    #toolbar {
+        grid-column: 1;
+
+        border-radius: calc(var(--scale, 20px) * 0.9);
+        overflow: hidden;
+    }
+    
+    #switchbar {
+        grid-column: 2;
+
+        transition: all 200ms;
+
+        .toggle {
+            height: var(--scale);
+            width: calc(var(--scale, 20px) * 2);
+        }
+    }
+}

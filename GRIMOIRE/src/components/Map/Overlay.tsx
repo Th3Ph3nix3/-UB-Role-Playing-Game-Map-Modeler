@@ -1,56 +1,40 @@
 import './overlay.css';
-
-import type { MarkerData, MarkerDraftData, MapImageData } from '@data/Maps/Types.ts';
+import './maps.css';
 
 import React from 'react';
 import L from 'leaflet';
 
-import { useMap } from 'react-leaflet';
-import { v4 as uuid } from 'uuid';
+interface ViewContextType {
+    isView: boolean,
+    switchIsView: () => void,
+}
 
-import { MarkerStates, LeftWindowStates, RightWindowStates } from '@data/Maps/States.ts';
+const ViewContext = React.createContext<ViewContextType | undefined>(undefined);
 
-import { Animate } from '@components/Common/Animation/Animate.tsx';
-
-import { MapsEditor } from './windows/MapsEditor/MapsEditor.tsx';
-import { MarkerEditor } from './windows/MarkerEditor/MarkerEditor.tsx';
-import { Topbar } from './topbar/Topbar.tsx';
+export function useViewContext() {
+    const context = React.useContext(ViewContext);
+    if (!context) {
+        throw new Error('useInputContext must be used within MapsProvider');
+    }
+    return context;
+}
 
 type OverlayProps = React.ComponentProps<'div'> & {
-    setMarkers: (newMarkers: MarkerData[] | ((prev: any) => any[])) => void,
+    children: React.ReactNode,
 };
 
-export function Overlay({setMarkers, ...remain}: OverlayProps) {
+export const Overlay = React.memo(function Overlay({ children, ...remain }: OverlayProps) {
 
-    ////////////////////// MAP HOOK //////////////////////
+    ////////////////////// HANDLE EVENT BUBBLING //////////////////////
 
-    // Leaflet Hook to interact with the map instance.
-    const map = useMap();
+    const overlayRef = React.useRef<HTMLDivElement>(null);
 
-    ////////////////////// MAPS EDITOR //////////////////////
-
-    const [mapImage, setMapImage] = React.useState<MapImageData | null>(null);
-
-    // Map image update logic
     React.useEffect(() => {
-        if (mapImage) {
+        if (!overlayRef.current) return;
 
-            // Cleaning up all layers to ensure stability
-            map.eachLayer((layer) => {
-                if (layer instanceof L.ImageOverlay) {
-                    map.removeLayer(layer);
-                }
-            });
-
-            const bounds = new L.LatLngBounds([[0, 0], [mapImage.height, mapImage.width]]);
-
-            L.imageOverlay(mapImage.url, bounds).addTo(map);
-            map.setMaxBounds(bounds);
-
-            map.invalidateSize();
-            map.setView([mapImage.height / 2, mapImage.width / 2], 1);
-        }
-    }, [mapImage, map]);
+        L.DomEvent.disableClickPropagation(overlayRef.current);
+        L.DomEvent.disableScrollPropagation(overlayRef.current);
+    }, []);
 
     ////////////////////// OVERLAY STATES //////////////////////
 
@@ -59,99 +43,25 @@ export function Overlay({setMarkers, ...remain}: OverlayProps) {
     const [isView, setIsView] = React.useState<boolean>(true);
 
     const switchIsView = React.useCallback(() => {
-        setIsView(prev => {
-            if (!prev) setRightWindowState(RightWindowStates.CURSOR)
-            return !prev;
-        })
+        setIsView(prev => !prev);
     }, []);
-
-    // Tells which floating window is open if any is.
-    const [leftWindowState, setLeftWindowState] = React.useState<LeftWindowStates>(LeftWindowStates.CLOSED);
-    const [rightWindowState, setRightWindowState] = React.useState<RightWindowStates>(RightWindowStates.CURSOR);
-
-    ////////////////////// MARKERS //////////////////////
-    
-    const [markerDraft, setMarkerDraft] = React.useState<MarkerDraftData>({
-        title: undefined,
-        subtitle: undefined,
-        description: undefined,
-        color: '#403636',
-        iconId: 'marker',
-    });
-    
-    const addMarker = React.useCallback((latLng: L.LatLng) => {
-        setMarkers(prev => [...prev,
-            {
-                id: uuid().toString(),
-                position: [latLng.lat, latLng.lng],
-
-                title: markerDraft.title ?? '',
-                subtitle: markerDraft.subtitle ?? '',
-                description: markerDraft.description ?? '',
-                color: markerDraft.color,
-                iconId: markerDraft.iconId,
-
-                isDraggable: false,
-                state: MarkerStates.IDLE,
-            },
-        ]);
-    }, [markerDraft]);
-
-    const handleMapClickAddMarker = React.useCallback((e: L.LeafletMouseEvent) => {
-        addMarker(e.latlng);
-    }, []);
-
-    React.useEffect(() => {
-        if (rightWindowState === RightWindowStates.MARKER) {
-            map.getContainer().style.cursor = 'crosshair';
-            map.on('click', handleMapClickAddMarker);
-        } else {
-            map.getContainer().style.cursor = 'default';
-            map.off('click', handleMapClickAddMarker);
-        }
-
-        return () => {
-            map.getContainer().style.cursor = 'default';
-            map.off('click', handleMapClickAddMarker);
-        };
-    }, [rightWindowState, map]);
     
     ////////////////////// RETURN //////////////////////
 
     return (
-        <div id='map-overlay' {...remain}>
-            <Topbar 
-                viewProps={{ isView, switchIsView }} 
-                leftWindowProps={{ leftWindowState, setLeftWindowState }}
-                rightWindowProps={{ rightWindowState, setRightWindowState }}
-            />
-
-            {/* LEFT WINDOWS */}
-
-            {/* Window to manage the displayed maps */}
-            <Animate 
-                show={ leftWindowState === LeftWindowStates.MAPS } 
-                animation={{ from: { transform: 'translateX(-120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
+        <div 
+            id='map-overlay' 
+            ref={ overlayRef } 
+            { ...remain }
+        >
+            <ViewContext.Provider
+                value={{
+                    isView,
+                    switchIsView,
+                }}
             >
-                <MapsEditor 
-                    id='maps-editor' 
-                    isView={isView} 
-                    setMapImage={setMapImage}
-                />
-            </Animate>
-
-            {/* RIGHT WINDOWS */}
-
-            {/* Window to create new markers */}
-            <Animate
-                show={rightWindowState === RightWindowStates.MARKER && !isView ? true : false}
-                animation={{ from: { transform: 'translateX(120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
-            >
-                <MarkerEditor
-                    id='marker-creator'
-                    markerDraftProps={{ markerDraft, setMarkerDraft }}
-                />
-            </Animate>
+                { children }
+            </ViewContext.Provider>
         </div>
     )
-}
+});

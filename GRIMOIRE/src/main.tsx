@@ -6,8 +6,8 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import ConnectPage from '@pages/Connect_Page'
 import RegisterPage from '@pages/Register_Page'
+import ConnectPage from '@pages/Connect_Page'
 import Contact from '@pages/Contact_Page'
 import Accueil from "@pages/Accueil_Page";
 import Lobby from "@pages/Lobby_Page";
@@ -49,12 +49,12 @@ const router = createBrowserRouter([
     element: <ReinitialiserMdp />
   },
   {
-    path: "/Connect",
-    element: <ConnectPage />
-  },
-  {
     path: "/Register",
     element: <RegisterPage />
+  },
+  {
+    path: "/Connect",
+    element: <ConnectPage />
   },
   {
     path: "/Contact",

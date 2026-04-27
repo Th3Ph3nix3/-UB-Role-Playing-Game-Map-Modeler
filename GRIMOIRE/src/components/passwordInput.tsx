@@ -1,5 +1,5 @@
 import { useState, useId } from 'react';
-import { EyeIcon, EyeClosedIcon } from '@phosphor-icons/react/dist/ssr';
+import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react/dist/ssr';
 
 import FieldLabel from "./field-label";
 import type { TextFieldProps } from "./text-field";
@@ -31,7 +31,7 @@ const PasswordInput = function ({ label, register, required, initialValue, place
                 {...register(Labelregister)}
                 autoComplete="off"
             />
-            <button type="button" onClick={() => setVisible(!Visible)}>{Visible ? <EyeIcon /> : <EyeClosedIcon />}</button>
+            <button type="button" className="toggle-visibility-button" onClick={() => setVisible(!Visible)}>{Visible ? <EyeIcon size={32} weight={"fill"}/> : <EyeSlashIcon size={32} weight={"fill"}/>}</button>
         </div>
         <FieldError message={erreur?.message} visible={erreur?.visible} />
     </div>

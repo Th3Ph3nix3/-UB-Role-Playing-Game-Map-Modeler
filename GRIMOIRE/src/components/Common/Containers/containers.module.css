@@ -1,5 +1,7 @@
 .container {
     display: flex;
+    pointer-events: initial;
+    cursor: default;
 
     padding: calc(var(--scale, 20px) * 0.9) calc(var(--scale, 20px) * 1.25);
 

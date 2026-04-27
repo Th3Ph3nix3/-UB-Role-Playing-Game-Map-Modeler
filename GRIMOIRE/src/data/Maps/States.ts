@@ -1,20 +1,15 @@
 export enum RightWindowStates {
-    Cursor = 'Cursor',
-    Marker = 'Marker',
+    CURSOR = 'CURSOR',
+    MARKER = 'MARKER',
 }
 
 export enum LeftWindowStates {
-    None = 'None',
-    Settings = 'Settings',
-    Help = 'Help',
-    Markers = 'Markers',
-    Layers = 'Layers',
-    Maps = 'Maps',
+    CLOSED = 'CLOSED',
+    MAPS = 'MAPS',
 }
 
 export enum MarkerStates {
-    Created = 'Created',
-    Idle = 'Idle',
-    Selected = 'Selected',
-    Deactivated = 'Deactivated',
+    IDLE = 'IDLE',
+    SELECTED = 'SELECTED',
+    DEACTIVATED = 'DEACTIVATED',
 }

@@ -1,28 +1,19 @@
-#topbar {
+#right-topbar {
     display: grid;
-    grid-template-columns: auto auto 1fr auto;
+    grid-template-columns: 1fr auto;
     column-gap: 2vmin;
 
-    #homebar {
-        grid-column: 1;
-    }
-    
-    #layerbar {
-        grid-column: 2;
-    }
-    
+    justify-items: end;
+
     #toolbar {
-        justify-self: end;
-        grid-column: 3;
+        grid-column: 1;
 
         border-radius: calc(var(--scale, 20px) * 0.9);
-
-        display: grid;
         overflow: hidden;
     }
-
+    
     #switchbar {
-        grid-column: 4;
+        grid-column: 2;
 
         transition: all 200ms;
 
@@ -32,4 +23,3 @@
         }
     }
 }
-

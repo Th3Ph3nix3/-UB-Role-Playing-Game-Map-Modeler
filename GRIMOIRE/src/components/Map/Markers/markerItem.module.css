@@ -21,21 +21,31 @@
         text-align: center;
     }
 
+    > svg {
+        transform: scale(1) translateY(0);
+    }
+
     &:hover > label {
         opacity: 1;
     }
 
-    &.selected > label {
-        opacity: 1;
-    }
-
-    &.selected > svg {
-        transform: scale(1.5) translateY(-20%);
-    }
 
     &:hover > svg {
         transform: scale(1.5) translateY(-20%);
     }
+
+    &.selected {
+        z-index: 999 !important;
+
+        > label {
+            opacity: 1;
+        }
+
+        > svg {
+            transform: scale(1.5) translateY(-20%);
+        }
+    }
+
 
     &.deactivated {
         pointer-events: none;

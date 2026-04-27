@@ -1,0 +1,11 @@
+#left-overlay {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    column-gap: 2vmin;
+
+    row-gap: 1vmin;
+
+    #left-topbar {
+        grid-row: 1;
+    }
+}

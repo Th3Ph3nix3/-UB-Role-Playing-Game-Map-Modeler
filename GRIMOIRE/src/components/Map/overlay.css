@@ -1,5 +1,5 @@
 #map-overlay {
-    z-index: 400;
+    z-index: 1000;
 
     position: absolute;
     top: 0;
@@ -13,7 +13,7 @@
     padding: 3vmin 2vmin;
 
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 1vmin;
 
     svg {
@@ -25,16 +25,11 @@
 
     pointer-events: none;
 
-    &>* {
-        pointer-events: initial;
+    #left-overlay {
+        grid-column: 1;
     }
 
-    #marker-creator,
-    #marker-editor,
-    #marker-view,
-    #maps-editor,
-    #help-overlay {
-      grid-row: 2;
-      grid-column: 1;
+    #right-overlay {
+        grid-column: 2;
     }
 }

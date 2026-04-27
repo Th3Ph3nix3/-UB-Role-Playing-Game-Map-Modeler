@@ -1,0 +1,18 @@
+#right-overlay {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    column-gap: 2vmin;
+
+    row-gap: 1vmin;
+
+    #right-topbar {
+        grid-row: 1;
+    }
+
+    #marker-creator,
+    #marker-editor,
+    #marker-view {
+        grid-row: 2;
+        grid-column: 1;
+    }
+}

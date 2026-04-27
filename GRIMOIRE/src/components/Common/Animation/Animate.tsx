@@ -1,12 +1,14 @@
 import React from "react";
 
+export type AnimationProp = {
+    from: React.CSSProperties,
+    to: React.CSSProperties,
+    in: string,
+}
+
 type AnimateProps = {
     show: boolean,
-    animation: {
-        from: React.CSSProperties,
-        to: React.CSSProperties,
-        in: string,
-    },
+    animation: AnimationProp,
     children: React.ReactNode,
 }
 

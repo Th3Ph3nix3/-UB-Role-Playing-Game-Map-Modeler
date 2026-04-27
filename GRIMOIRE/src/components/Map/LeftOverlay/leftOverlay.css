@@ -8,4 +8,10 @@
     #left-topbar {
         grid-row: 1;
     }
+
+    #maps-info,
+    #maps-editor {
+        grid-row: 2;
+        grid-column: 1;
+    }
 }

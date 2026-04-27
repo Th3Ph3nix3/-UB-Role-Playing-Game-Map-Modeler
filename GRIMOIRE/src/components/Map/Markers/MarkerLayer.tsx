@@ -1,4 +1,4 @@
-import type { MarkerData } from '@data/Maps/Types';
+import type { MarkerData } from '@data/Maps/MapsTypes';
 
 import React from 'react';
 

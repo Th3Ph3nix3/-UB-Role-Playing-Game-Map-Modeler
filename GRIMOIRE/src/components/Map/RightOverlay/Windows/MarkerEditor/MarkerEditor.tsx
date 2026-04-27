@@ -1,7 +1,7 @@
 import styles from '@components/Map/Modules/windows.module.css';
 import './markerEditor.css';
 
-import type { MarkerData, MarkerDraftData } from '@data/Maps/Types.ts';
+import type { MarkerData, MarkerDraftData } from '@data/Maps/MapsTypes.ts';
 
 import React from 'react';
 import L from 'leaflet';

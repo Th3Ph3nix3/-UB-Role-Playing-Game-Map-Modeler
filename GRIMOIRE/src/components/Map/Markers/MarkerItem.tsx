@@ -1,6 +1,6 @@
 import styles from './markerItem.module.css';
 
-import type { MarkerData } from '@data/Maps/Types.ts';
+import type { MarkerData } from '@data/Maps/MapsTypes.ts';
 
 import React from 'react';
 

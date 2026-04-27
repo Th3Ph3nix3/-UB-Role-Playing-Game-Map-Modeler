@@ -40,7 +40,6 @@ export function LabelFrame({ label, required, isCollapsable = false, titleClass,
                     to: { gridTemplateRows: '1fr' },
                     in: '500ms'
                 }}
-                unmountOnExit={false}
             >
                 <div style={{ display: 'grid' }}>
                 <div style={{ overflow: 'hidden' }} className={frameClass ?? ''}>

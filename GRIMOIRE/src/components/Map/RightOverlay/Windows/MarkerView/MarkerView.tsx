@@ -1,7 +1,7 @@
 import styles from '@components/Map/Modules/windows.module.css';
 import './markerView.css';
 
-import type { MarkerData } from '@data/Maps/Types';
+import type { MarkerData } from '@data/Maps/MapsTypes';
 
 import React from 'react';
 

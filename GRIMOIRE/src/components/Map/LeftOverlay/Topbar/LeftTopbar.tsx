@@ -1,6 +1,6 @@
 import './leftTopbar.css';
 
-import { LeftWindowStates } from '@data/Maps/States';
+import type { LeftWindowStates } from '@data/Maps/MapsTypes.tsx';
 
 import React from 'react';
 
@@ -28,8 +28,8 @@ export function LeftTopbar({ leftWindowProps, ...remain }: TopbarProps) {
     const { leftWindowState, setLeftWindowState } = leftWindowProps;
 
     function switchLeftWindowState (newState: LeftWindowStates) {
-        if (newState === leftWindowState) setLeftWindowState(LeftWindowStates.CLOSED);
-        else setLeftWindowState(LeftWindowStates.MAPS);
+        if (newState === leftWindowState) setLeftWindowState('CLOSED');
+        else setLeftWindowState('MAPS');
     };
 
     return (
@@ -53,8 +53,8 @@ export function LeftTopbar({ leftWindowProps, ...remain }: TopbarProps) {
                     <IconButton isSwitch>
                         <Icons.Workplace /></IconButton>
                     <IconButton 
-                        switched={ leftWindowState === LeftWindowStates.MAPS } 
-                        onClick={ () => switchLeftWindowState(LeftWindowStates.MAPS) }
+                        switched={ leftWindowState === 'MAPS' } 
+                        onClick={ () => switchLeftWindowState('MAPS') }
                     >
                         <Icons.Map /></IconButton>
                 </ContainerPart>

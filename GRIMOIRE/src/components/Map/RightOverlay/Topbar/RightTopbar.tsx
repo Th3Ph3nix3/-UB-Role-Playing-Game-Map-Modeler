@@ -1,6 +1,6 @@
 import './rightTopbar.css';
 
-import { RightWindowStates } from '@data/Maps/States';
+import type { RightWindowStates } from '@data/Maps/MapsTypes';
 
 import React from 'react';
 
@@ -41,14 +41,14 @@ export function RightTopbar({ rightWindowProps, ...remain }: TopbarProps) {
                     </ContainerPart>
                     <ContainerPart direction='row'>
                         <IconButton 
-                            switched={ rightWindowState === RightWindowStates.CURSOR }
-                            onClick={ () => setRightWindowState(RightWindowStates.CURSOR) }
+                            switched={ rightWindowState === 'CURSOR' }
+                            onClick={ () => setRightWindowState('CURSOR') }
                         >
                             <Icons.Cursor />
                         </IconButton>
                         <IconButton
-                            switched={ rightWindowState === RightWindowStates.MARKER }
-                            onClick={ () => setRightWindowState(RightWindowStates.MARKER) }
+                            switched={ rightWindowState === 'MARKER' }
+                            onClick={ () => setRightWindowState('MARKER') }
                         >
                             <Icons.Add />
                         </IconButton>

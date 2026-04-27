@@ -1,12 +1,10 @@
 import './rightOverlay.css';
 
-import type { MarkerData } from '@data/Maps/Types.ts';
+import type { MarkerData, RightWindowStates } from '@data/Maps/MapsTypes.ts';
 
 import React from 'react';
 
 import { useMap } from 'react-leaflet';
-
-import { RightWindowStates } from '@data/Maps/States';
 
 import { Animate } from '@components/Common/Animation/Animate';
 import { useViewContext } from '@components/Map/Overlay.tsx';
@@ -28,11 +26,11 @@ export function RightOverlay({ selectedMarker, setMarkers, resetSelectedId, deac
 
     const { isView } = useViewContext();
 
-    const [rightWindowState, setRightWindowState] = React.useState<RightWindowStates>(RightWindowStates.CURSOR);
+    const [rightWindowState, setRightWindowState] = React.useState<RightWindowStates>('CURSOR');
 
     // Set the cursor style when mounted
     React.useEffect(() => {
-        if (rightWindowState === RightWindowStates.MARKER) {
+        if (rightWindowState === 'CURSOR') {
             map.getContainer().style.cursor = "crosshair";
             deactivateSelectedId();
         }
@@ -67,19 +65,9 @@ export function RightOverlay({ selectedMarker, setMarkers, resetSelectedId, deac
 
             {/* ////////////// WRITE WINDOWS ////////////// */}
 
-            {/* Window to create new markers */}
-            <Animate
-                show={rightWindowState === RightWindowStates.MARKER && !isView ? true : false}
-                animation={{ from: { transform: 'translateX(120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
-            >
-                <MarkerEditor
-                    setMarkers={ setMarkers }
-                />
-            </Animate>
-
             {/* Window used to modify markers */}
             <Animate
-                show={rightWindowState === RightWindowStates.CURSOR && selectedMarker && !isView ? true : false}
+                show={rightWindowState === 'CURSOR' && selectedMarker && !isView ? true : false}
                 animation={{ from: { transform: 'translateX(120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
             >
                 <MarkerEditor
@@ -88,6 +76,17 @@ export function RightOverlay({ selectedMarker, setMarkers, resetSelectedId, deac
                     isEditing
                 />
             </Animate>
+            
+            {/* Window to create new markers */}
+            <Animate
+                show={rightWindowState === 'MARKER' && !isView ? true : false}
+                animation={{ from: { transform: 'translateX(120%)' }, to: { transform: 'translateX(0)'}, in: '500ms' }}
+            >
+                <MarkerEditor
+                    setMarkers={ setMarkers }
+                />
+            </Animate>
+
         </div>
     );
 }

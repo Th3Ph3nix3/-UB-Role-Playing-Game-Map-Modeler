@@ -6,7 +6,7 @@ import Footer from "@components/Element_page/footer";
 const LobbyCreate = function() {
     return <>
         <StarBackground/>
-        <Header type={3}/>
+        <Header type={"WORLD"}/>
         <Body/>
         <Footer/>
     

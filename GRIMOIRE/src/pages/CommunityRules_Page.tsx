@@ -10,7 +10,7 @@ import "@styles/Body_OtherPage.css"
 export default function CommunityRules() {
   return <>
     <StarBackground />
-    <Header type={2}/>
+    <Header type={"LOBBY"}/>
     <Body />
     <Footer />
   </>

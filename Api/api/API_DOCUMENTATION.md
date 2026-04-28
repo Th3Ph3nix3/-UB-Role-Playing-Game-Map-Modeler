@@ -274,6 +274,81 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
   "message": "Erreur interne du serveur"
 }
 ```
+
+---
+
+## 🔐 Mot de passe des parties (chiffrement AES-256)
+
+Le champ `password` des parties (`/api/games`) est **chiffré en AES-256-CBC** avant d'être stocké en base de données. Contrairement aux mots de passe utilisateurs qui sont hachés de façon irréversible, ce chiffrement est **réversible** : l'API restitue automatiquement le mot de passe en clair dans toutes ses réponses.
+
+### Ce qui est stocké en base
+
+En base de données, la valeur brute ressemble à ceci — elle ne doit jamais être affichée directement :
+
+    iv_en_base64:ciphertext_en_base64
+
+### Ce que l'API renvoie
+
+Lors d'un `GET`, `POST` ou `PUT`, le `password` renvoyé dans `data` est **toujours déchiffré et lisible** :
+
+```json
+{
+  "status": "success",
+  "message": "Partie récupérée avec succès",
+  "data": {
+    "id_game": 3,
+    "game_name": "Campagne des Ombres",
+    "password": "motdepasse123"
+  }
+}
+```
+
+Vous pouvez donc afficher ce champ directement dans votre interface sans aucun traitement supplémentaire.
+
+### Créer une partie avec un mot de passe
+
+Envoyez le mot de passe **en clair** dans le corps de la requête — l'API se charge du chiffrement :
+
+    POST /api/games
+    Content-Type: application/json
+```json
+{
+  "game_name": "Campagne des Ombres",
+  "password": "motdepasse123"
+}
+```
+
+**Réponse (201 Created) :**
+```json
+{
+  "status": "success",
+  "message": "Partie créée avec succès",
+  "data": {
+    "id_game": 3,
+    "game_name": "Campagne des Ombres",
+    "password": "motdepasse123"
+  }
+}
+```
+
+### Modifier le mot de passe d'une partie
+
+De même, envoyez le nouveau mot de passe **en clair** :
+
+    PUT /api/games/3
+    Content-Type: application/json
+```json
+{
+  "password": "nouveau_mdp"
+}
+```
+
+L'ancien mot de passe est remplacé par le nouveau, rechiffré automatiquement.
+
+### ⚠️ Règle à respecter
+
+> **Ne jamais stocker ni afficher la valeur brute** issue de la base de données. Passez toujours par l'API pour récupérer le mot de passe : elle garantit qu'il est déchiffré avant de vous le transmettre.
+
 ---
 
 ## ⚠️ Codes d'erreur
@@ -301,25 +376,27 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
 
 ### Ajouter une nouvelle table
 
-1. Ouvrir `api.php`
-2. Ajouter une entrée dans `$TABLES_CONFIG`:
-'nom_route' => ['table' => 'NomTable', 'pk' => 'cle_primaire']
+1. Ouvrir `index.php`
+2. Ajouter une entrée dans la constante `GENERIC_RESOURCES` :
+```php
+'nom_route' => ['table' => 'NomTable', 'pk' => 'cle_primaire', 'label' => 'Libellé']
+```
 
 ### Ajouter une route personnalisée
 
-Créer un fichier `routes/custom_routes.php` et ajouter des logiques spécifiques (ex: recherche complexe, jointures, etc.)
+Créer un nouveau contrôleur dans `controllers/MonController.php` et déclarer les routes correspondantes dans `index.php`.
 
-### Exemple de route personnalisée (à ajouter après le switch dans api.php):
+### Exemple de route personnalisée :
 ```php
 // Route spéciale: récupérer tous les personnages d'une carte avec leurs stats
 if ($resource === 'maps' && $id && isset($_GET['with_characters'])) {
-    $query = "SELECT c., s. FROM Characters c
+    $query = "SELECT c.*, s.* FROM Characters c
     LEFT JOIN Statistics s ON c.id_character = s.id_character
     WHERE c.id_map = :id";
     $stmt = $db->prepare($query);
     $stmt->bindValue(':id', $id);
     $stmt->execute();
-    sendResponse(200, $stmt->fetchAll());
+    Response::ok($stmt->fetchAll());
 }
 ```
 
@@ -327,7 +404,8 @@ if ($resource === 'maps' && $id && isset($_GET['with_characters'])) {
 
 ## 📝 Notes importantes
 
-- Les mots de passe sont automatiquement hashés avec `password_hash()` pour les utilisateurs
+- Les mots de passe **utilisateurs** sont hachés avec `password_hash()` (irréversible)
+- Les mots de passe **parties** sont chiffrés en AES-256-CBC (réversible, renvoyés en clair par l'API)
 - La pagination par défaut est de 100 éléments
 - Tous les filtres sont appliqués avec des conditions AND
 - Les clés étrangères doivent exister avant insertion

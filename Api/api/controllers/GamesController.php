@@ -1,18 +1,19 @@
 <?php
 
 require_once __DIR__ . '/../helpers/Response.php';
+require_once __DIR__ . '/../helpers/Cipher.php';
 require_once __DIR__ . '/../models/BaseModel.php';
 
 /**
  * Contrôleur des parties (games)
  * Gère toutes les routes /api/games
  *
- * GET  /api/games                          → liste
- * GET  /api/games/{id}                     → détail
- * GET  /api/games?recent&player_id=X&limit=N → parties récentes d'un joueur
- * POST /api/games                          → création
- * PUT  /api/games/{id}                     → mise à jour
- * DELETE /api/games/{id}                   → suppression
+ * GET    /api/games                             → liste (password déchiffré)
+ * GET    /api/games/{id}                        → détail (password déchiffré)
+ * GET    /api/games?recent&player_id=X&limit=N  → parties récentes d'un joueur
+ * POST   /api/games                             → création (password chiffré AES-256-CBC)
+ * PUT    /api/games/{id}                        → mise à jour (rechiffrement si password fourni)
+ * DELETE /api/games/{id}                        → suppression
  */
 class GamesController
 {
@@ -37,10 +38,7 @@ class GamesController
         $limit = isset($params['limit']) ? max(1, (int) $params['limit']) : 3;
 
         $sql = "
-            SELECT
-                g.id_game,
-                g.game_name,
-                pl.last_connection
+            SELECT g.id_game, g.game_name, pl.last_connection
             FROM Player_Lists pl
             JOIN Games g ON g.id_game = pl.id_game
             WHERE pl.id_player = :player_id
@@ -53,7 +51,6 @@ class GamesController
             $stmt->bindValue(':player_id', $playerId, PDO::PARAM_INT);
             $stmt->bindValue(':limit',     $limit,    PDO::PARAM_INT);
             $stmt->execute();
-
             Response::ok($stmt->fetchAll(), 'Parties récentes récupérées avec succès');
         } catch (PDOException $e) {
             error_log('Erreur games/recent: ' . $e->getMessage());
@@ -69,8 +66,10 @@ class GamesController
         $offset  = isset($filters['offset']) ? (int) $filters['offset'] : 0;
         unset($filters['limit'], $filters['offset']);
 
+        $items = array_map([$this, 'decryptPassword'], $this->model->getAll($filters, $limit, $offset));
+
         Response::ok([
-            'items'  => $this->model->getAll($filters, $limit, $offset),
+            'items'  => $items,
             'total'  => $this->model->count($filters),
             'limit'  => $limit,
             'offset' => $offset,
@@ -86,7 +85,7 @@ class GamesController
             Response::notFound('Partie non trouvée');
         }
 
-        Response::ok($item, 'Partie récupérée avec succès');
+        Response::ok($this->decryptPassword($item), 'Partie récupérée avec succès');
     }
 
     // -- POST /api/games -------------------------------------------------------
@@ -96,13 +95,21 @@ class GamesController
             Response::badRequest('Données manquantes');
         }
 
+        // Chiffrement AES-256-CBC avant insertion en base
+        if (!empty($data['password'])) {
+            $data['password'] = Cipher::encrypt($data['password']);
+        }
+
         $newId = $this->model->create($data);
 
         if (!$newId) {
             Response::serverError('Erreur lors de la création');
         }
 
-        Response::created($this->model->getById($newId), 'Partie créée avec succès');
+        Response::created(
+            $this->decryptPassword($this->model->getById($newId)),
+            'Partie créée avec succès'
+        );
     }
 
     // -- PUT /api/games/{id} ---------------------------------------------------
@@ -116,11 +123,19 @@ class GamesController
             Response::notFound('Partie non trouvée');
         }
 
+        // Rechiffrement si le mot de passe est modifié
+        if (!empty($data['password'])) {
+            $data['password'] = Cipher::encrypt($data['password']);
+        }
+
         if (!$this->model->update($id, $data)) {
             Response::serverError('Erreur lors de la mise à jour');
         }
 
-        Response::ok($this->model->getById($id), 'Partie mise à jour avec succès');
+        Response::ok(
+            $this->decryptPassword($this->model->getById($id)),
+            'Partie mise à jour avec succès'
+        );
     }
 
     // -- DELETE /api/games/{id} ------------------------------------------------
@@ -135,5 +150,19 @@ class GamesController
         }
 
         Response::ok(null, 'Partie supprimée avec succès');
+    }
+
+    // -- Utilitaire : déchiffrer le mot de passe dans une réponse -------------
+    private function decryptPassword(array $game): array
+    {
+        if (!empty($game['password']) && Cipher::isEncrypted($game['password'])) {
+            try {
+                $game['password'] = Cipher::decrypt($game['password']);
+            } catch (RuntimeException) {
+                $game['password'] = null; // masquer plutôt que planter
+            }
+        }
+
+        return $game;
     }
 }

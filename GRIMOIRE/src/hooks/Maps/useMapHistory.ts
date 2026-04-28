@@ -58,7 +58,7 @@ export function useMapHistory(setMarkers: React.Dispatch<React.SetStateAction<Ma
         };
 
         setMarkers(nextMarkers);
-
+        
     },[setMarkers]);
 
     /**
@@ -125,5 +125,5 @@ export function useMapHistory(setMarkers: React.Dispatch<React.SetStateAction<Ma
 
     }, [setMarkers]);
 
-    return React.useMemo(() => ({ commit, debouncedCommit, undo, redo, }),[commit, debouncedCommit, undo, redo]);
+    return React.useMemo(() => ({ commit, debouncedCommit, undo, redo, }), [commit, debouncedCommit, undo, redo]);
 }

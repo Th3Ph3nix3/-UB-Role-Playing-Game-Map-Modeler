@@ -19,11 +19,10 @@ import { MarkerCreator } from './Windows/MarkerCreator/MarkerCreator.tsx';
 type LeftOverlayProps = React.ComponentProps<'div'> & {
     selectedMarker: MarkerData | undefined,
     historyMethods: HistoryMethods,
-    resetSelectedId: () => void,
-    deactivateSelectedId: () => void,
+    setDeactivateAll: (newState: React.SetStateAction<boolean>) => void,
 };
 
-export function RightOverlay({ selectedMarker, historyMethods, resetSelectedId, deactivateSelectedId, ...remain }: LeftOverlayProps) {
+export const RightOverlay = React.memo(({ selectedMarker, historyMethods, setDeactivateAll, ...remain }: LeftOverlayProps) => {
 
     /////////////////// MAP HOOK ///////////////////
 
@@ -47,11 +46,11 @@ export function RightOverlay({ selectedMarker, historyMethods, resetSelectedId, 
     React.useEffect(() => {
         if (rightWindowState === 'MARKER') {
             map.getContainer().style.cursor = "crosshair";
-            deactivateSelectedId();
+            setDeactivateAll(true);
         }
         else {
             map.getContainer().style.cursor = "";
-            resetSelectedId();
+            setDeactivateAll(false)
         }
     }, [rightWindowState]);
 
@@ -59,11 +58,9 @@ export function RightOverlay({ selectedMarker, historyMethods, resetSelectedId, 
     React.useEffect(() => {
         if (isView) {
             setRightWindowState('CURSOR');
-
-            if (rightWindowState === 'MARKER') resetSelectedId();
         }
     }, [isView])
-
+    
     return (
         <div
             id='right-overlay'
@@ -116,4 +113,4 @@ export function RightOverlay({ selectedMarker, historyMethods, resetSelectedId, 
 
         </div>
     );
-}
+});

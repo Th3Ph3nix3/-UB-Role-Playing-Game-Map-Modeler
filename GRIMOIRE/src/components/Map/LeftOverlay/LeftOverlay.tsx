@@ -13,14 +13,14 @@ import { MapsEditor } from './Windows/MapsEditor/MapsEditor';
 
 type LeftOverlayProps = React.ComponentProps<'div'>;
 
-export function LeftOverlay({ ...remain }: LeftOverlayProps) {
+export const LeftOverlay = React.memo(({ ...remain }: LeftOverlayProps) => {
 
     const [leftWindowState, setLeftWindowState] = React.useState<LeftWindowStates>('CLOSED');
 
     const leftWindowAnimation: AnimationProp = React.useMemo(() => {
         return { from: { transform: 'translateX(-120%)', opacity: 0 }, to: { transform: 'translateX(0)', opacity: 1 }, in: '500ms' }
     }, [])
-
+    
     return (
         <div
             id='left-overlay'
@@ -57,4 +57,4 @@ export function LeftOverlay({ ...remain }: LeftOverlayProps) {
             </Animate>
         </div>
     );
-}
+});

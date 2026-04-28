@@ -29,8 +29,6 @@ enum ModsStates {
 }
 
 export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remain }: MarkerEditorProps) {
-    
-    if (!selectedMarker) return;
 
     ////////////// MARKER LOGIC //////////////
 
@@ -42,7 +40,7 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
         if (!debounced) commit(prev => prev.map(marker => marker.id === selectedMarker.id ? { ...marker, ...partial } : marker));
         else debouncedCommit(prev => prev.map(marker => marker.id === selectedMarker.id ? { ...marker, ...partial } : marker));
 
-    }, [selectedMarker.id])
+    }, [selectedMarker?.id])
 
     ////////////// UI SETTINGS //////////////
     
@@ -51,12 +49,12 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
     
     // Manage the previw to dynamically change the icon preview 
     // and select the correct icon when the window is opened
-    const SelectedIcon = React.useMemo(() => ICONS.find(icon => icon.id === selectedMarker.iconId) ?? ICONS[0], [selectedMarker.iconId]);
+    const SelectedIcon = React.useMemo(() => ICONS.find(icon => icon.id === selectedMarker?.iconId) ?? ICONS[0], [selectedMarker?.iconId]);
 
     return (
         <Container id='marker-editor' direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
 
-            <label className={styles.Title}>{selectedMarker.title ? selectedMarker.title : 'Marker'}</label>
+            <label className={styles.Title}>{selectedMarker?.title ? selectedMarker.title : 'Marker'}</label>
 
             <ContainerPart direction='row' className='actions'>
                 <IconButton><Icons.Hide /></IconButton>
@@ -68,7 +66,7 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
             </ContainerPart>
 
             <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display'>
-                <IconPreview Icon={SelectedIcon.SVG} color={selectedMarker.color} className='preview' />
+                <IconPreview Icon={SelectedIcon.SVG} color={selectedMarker?.color ?? '#403636'} className='preview' />
                 <div className='mods'>
                     {(activeMod === ModsStates.Icons) ?
                     <IconPicker 
@@ -80,7 +78,7 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
                     :
                     <ColorPicker
                         colors={SWATCHES} 
-                        defaultActiveValue={selectedMarker.color}
+                        defaultActiveValue={selectedMarker?.color ?? '#403636'}
                         PickColor={color => { updateMarker({ color: color }); }}
                         className='picker'
                     />
@@ -102,21 +100,21 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
                 <LabelFrame label='Titre'>
                     <TextInputField 
                         placeholder="Entrez un titre"
-                        value={selectedMarker.title ?? ''}
+                        value={selectedMarker?.title ?? ''}
                         onTextChange={newTitle => { updateMarker({ title: newTitle }, true) }}
                     />
                 </LabelFrame>
                 <LabelFrame label='Sous-Titre' isCollapsable>
                     <TextInputField 
                         placeholder="Entrez un sous-titre"
-                        value={selectedMarker.subtitle ?? ''}
+                        value={selectedMarker?.subtitle ?? ''}
                         onTextChange={newSubTitle => { updateMarker({ subtitle: newSubTitle }, true) }}    
                     />
                 </LabelFrame>
                 <LabelFrame label='Description' isCollapsable>
                     <TextAreaField
                         placeholder="Entrez une description"
-                        value={selectedMarker.description ?? ''}
+                        value={selectedMarker?.description ?? ''}
                         onTextChange={newDesc => { updateMarker({ description: newDesc }, true) }}
                     />
                 </LabelFrame>

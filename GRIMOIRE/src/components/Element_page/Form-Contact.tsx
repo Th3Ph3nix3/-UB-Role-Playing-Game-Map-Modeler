@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import TextField from "@components/text-field.tsx";
 import { Code } from "@components/code.tsx";
-import * as Icons from '@components/Common/SVG/index.ts'
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 
 import { z } from "zod";
 
@@ -137,14 +137,14 @@ export function ContactForm() {
                         onInput={() => setPaddingTop(0)} 
                     />
                     <FieldError message={errors.message?.message} visible={!!errors.message} />
-                </div>
 
-                <div className="message_button">
-                    <button type="submit" onClick={resetFields}>
-                        <Icons.Envoyer className="send-logo-svg" />
-                    </button>
+                    <div className="message_button">
+                        <button type="submit" onClick={resetFields}>
+                            <PaperPlaneTiltIcon size={32} />
+                            Envoyer
+                        </button>
+                    </div>
                 </div>
-
             </form>
 
             {error && <div className="error">Erreur: {error}</div>}

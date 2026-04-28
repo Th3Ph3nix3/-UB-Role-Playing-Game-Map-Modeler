@@ -2,12 +2,9 @@ import styles from '@components/Map/Modules/windows.module.css';
 import './markerEditor.css';
 
 import type { MarkerData, MarkerDraftData } from '@data/Maps/MapsTypes.ts';
+import type { HistoryMethods } from '@hooks/Maps/useMapHistory.ts';
 
 import React from 'react';
-import L from 'leaflet';
-
-import { useMapEvent } from 'react-leaflet';
-import { v4 as uuid } from 'uuid';
 
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
@@ -17,13 +14,13 @@ import { LabelFrame } from '@components/Common/LabelFrame/LabelFrame.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton';
 import * as Icons from '@components/Common/SVG';
 
-import { IconPreview } from './IconPreview.tsx'
-import { IconPicker, ColorPicker } from './Pickers.tsx';
+import { IconPreview } from '../IconPreview.tsx'
+import { IconPicker, ColorPicker } from '../Pickers.tsx';
 
 export type MarkerEditorProps = React.ComponentProps<'div'> & {
-    setMarkers: (newMarkers: MarkerData[] | ((prev: MarkerData[]) => MarkerData[])) => void,
-    selectedMarker?: MarkerData | undefined,
-    isEditing?: boolean,
+    selectedMarker: MarkerData | undefined,
+    commit: HistoryMethods['commit'],
+    debouncedCommit: HistoryMethods['debouncedCommit'],
 };
 
 enum ModsStates {
@@ -31,88 +28,21 @@ enum ModsStates {
     Colors = 'Colors',
 }
 
-export function MarkerEditor({ setMarkers, selectedMarker, isEditing = false, ...remain }: MarkerEditorProps) {
-
-    ////////////// MAP HOOKS //////////////
-
-    if (!isEditing) useMapEvent('click', (e) => addMarker(markerDraft, e.latlng));
-
-    ////////////// DRAFT LOGIC //////////////
-
-    // Default state of markerDraft (for a new marker)
-    const emptyDraft: MarkerDraftData = {
-        title: undefined,
-        subtitle: undefined,
-        description: undefined,
-        color: "#403636",
-        iconId: "marker",
-    };
-
-    // Function to manage the markerDraft state when the clicked marker change
-    const toDraft = React.useCallback((marker?: MarkerData): MarkerDraftData => {
-        if (!marker) return emptyDraft;
-
-        return {
-            title: marker.title,
-            subtitle: marker.subtitle,
-            description: marker.description,
-            color: marker.color,
-            iconId: marker.iconId,
-        };
-    }, []);
-
-    const [markerDraft, setMarkerDraft] = React.useState<MarkerDraftData>(toDraft(selectedMarker));
+export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remain }: MarkerEditorProps) {
     
-    // Stable method to partially update the markerDraft
-    const updateMarkerDraft = React.useCallback((partial: Partial<MarkerDraftData>) => {
-        setMarkerDraft(prev =>
-            ({...prev, ...partial})
-        );
-    }, []);
+    if (!selectedMarker) return;
 
     ////////////// MARKER LOGIC //////////////
 
-    // Stable method to add a new marker based on the current markerDraft
-    const addMarker = React.useCallback((draft: MarkerDraftData, latLng: L.LatLng) => {
-
-        setMarkers(prev => [...prev,
-            {
-                id: uuid().toString(),
-                position: [latLng.lat, latLng.lng],
-
-                title: draft.title ?? '',
-                subtitle: draft.subtitle ?? '',
-                description: draft.description ?? '',
-                color: draft.color,
-                iconId: draft.iconId,
-            },
-        ]);
-    }, []);
-
     // Unstable method to update a marker on the map
-    const updateMarker = React.useCallback((partial: Partial<Omit<MarkerData, 'id'>>) => {
+    const updateMarker = React.useCallback((partial: Partial<MarkerDraftData>, debounced: boolean = false) => {
 
         if (!selectedMarker) return;
 
-        setMarkers(prev => 
-            prev.map(marker => 
-                marker.id === selectedMarker.id ? 
-                { ...marker, ...partial } : marker
-        ));
-    }, [selectedMarker?.id])
-    
-    // Unstable method (see updateMarker) to manage to data update operated with the window
-    const updating = React.useCallback((partial: Partial<Omit<MarkerData, 'id'>>) => {
-        if (isEditing) updateMarker(partial);
-        updateMarkerDraft(partial);
-    }, [selectedMarker?.id]);
+        if (!debounced) commit(prev => prev.map(marker => marker.id === selectedMarker.id ? { ...marker, ...partial } : marker));
+        else debouncedCommit(prev => prev.map(marker => marker.id === selectedMarker.id ? { ...marker, ...partial } : marker));
 
-    ////////////// EFFECTS LOGIC //////////////
-
-    // Reset the markerDraft state when the selected marker change
-    React.useEffect(() => {
-        setMarkerDraft(isEditing && selectedMarker ? toDraft(selectedMarker) : emptyDraft);
-    }, [selectedMarker?.id])
+    }, [selectedMarker.id])
 
     ////////////// UI SETTINGS //////////////
     
@@ -121,14 +51,13 @@ export function MarkerEditor({ setMarkers, selectedMarker, isEditing = false, ..
     
     // Manage the previw to dynamically change the icon preview 
     // and select the correct icon when the window is opened
-    const SelectedIcon = React.useMemo(() => ICONS.find(icon => icon.id === markerDraft.iconId) ?? ICONS[0], [markerDraft.iconId]);
+    const SelectedIcon = React.useMemo(() => ICONS.find(icon => icon.id === selectedMarker.iconId) ?? ICONS[0], [selectedMarker.iconId]);
 
     return (
-        <Container id={!isEditing ? 'marker-creator' : 'marker-editor'} direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
+        <Container id='marker-editor' direction='column' theme='dark-2' divise className={styles.Window} {...remain}>
 
-            <label className={styles.Title}>{isEditing ? 'Editing : ' + (selectedMarker?.title ? selectedMarker?.title : 'Marker') : 'Creating'}</label>
+            <label className={styles.Title}>{selectedMarker.title ? selectedMarker.title : 'Marker'}</label>
 
-            {isEditing ? 
             <ContainerPart direction='row' className='actions'>
                 <IconButton><Icons.Hide /></IconButton>
                 <IconButton><Icons.Player /></IconButton>
@@ -137,24 +66,22 @@ export function MarkerEditor({ setMarkers, selectedMarker, isEditing = false, ..
                 <IconButton><Icons.Save /></IconButton>
                 <IconButton><Icons.Delete /></IconButton>
             </ContainerPart>
-            : null
-            }
 
             <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display'>
-                <IconPreview Icon={SelectedIcon.SVG} color={markerDraft.color} className='preview' />
+                <IconPreview Icon={SelectedIcon.SVG} color={selectedMarker.color} className='preview' />
                 <div className='mods'>
                     {(activeMod === ModsStates.Icons) ?
                     <IconPicker 
                         icons={ICONS} 
                         defaultActiveValue={SelectedIcon.id}
-                        PickIcon={id => updating({ iconId: id })}
+                        PickIcon={id => updateMarker({ iconId: id })}
                         className='picker'
                     />
                     :
                     <ColorPicker
                         colors={SWATCHES} 
-                        defaultActiveValue={markerDraft.color}
-                        PickColor={color => { updating({ color: color }); }}
+                        defaultActiveValue={selectedMarker.color}
+                        PickColor={color => { updateMarker({ color: color }); }}
                         className='picker'
                     />
                     }
@@ -175,22 +102,22 @@ export function MarkerEditor({ setMarkers, selectedMarker, isEditing = false, ..
                 <LabelFrame label='Titre'>
                     <TextInputField 
                         placeholder="Entrez un titre"
-                        value={markerDraft.title ?? ''}
-                        onTextChange={newTitle => { updating({ title: newTitle }) }}
+                        value={selectedMarker.title ?? ''}
+                        onTextChange={newTitle => { updateMarker({ title: newTitle }, true) }}
                     />
                 </LabelFrame>
                 <LabelFrame label='Sous-Titre' isCollapsable>
                     <TextInputField 
                         placeholder="Entrez un sous-titre"
-                        value={markerDraft.subtitle ?? ''}
-                        onTextChange={newSubTitle => { updating({ subtitle: newSubTitle }) }}    
+                        value={selectedMarker.subtitle ?? ''}
+                        onTextChange={newSubTitle => { updateMarker({ subtitle: newSubTitle }, true) }}    
                     />
                 </LabelFrame>
                 <LabelFrame label='Description' isCollapsable>
                     <TextAreaField
                         placeholder="Entrez une description"
-                        value={markerDraft.description ?? ''}
-                        onTextChange={newDesc => { updating({ description: newDesc }) }}
+                        value={selectedMarker.description ?? ''}
+                        onTextChange={newDesc => { updateMarker({ description: newDesc }, true) }}
                     />
                 </LabelFrame>
             </LabelFrame>

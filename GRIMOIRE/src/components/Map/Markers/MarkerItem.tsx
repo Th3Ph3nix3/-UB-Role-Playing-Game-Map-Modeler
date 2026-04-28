@@ -3,6 +3,7 @@ import styles from './markerItem.module.css';
 import type { MarkerData } from '@data/Maps/MapsTypes.ts';
 
 import React from 'react';
+import L from 'leaflet';
 
 import { Marker } from "react-leaflet";
 
@@ -36,12 +37,19 @@ export const MarkerItem = React.memo(function MarkerItem({ marker, selected, dea
     const handleClick = React.useCallback(() => {
         onSelect(marker.id);
     }, [onSelect, marker.id]);
+
+    const handleDragend = React.useCallback((e: L.DragEndEvent) => {
+        marker.position = e.target.getLatLng();
+    }, []);
  
     return (
         <Marker
             position={ marker.position }
             icon={ icon }
-            eventHandlers={{ click: handleClick }}
+            eventHandlers={{ 
+                click: handleClick, 
+                dragend: handleDragend,
+            }}
             draggable={ selected }
             riseOnHover
         />

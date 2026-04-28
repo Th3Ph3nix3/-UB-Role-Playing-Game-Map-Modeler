@@ -1,12 +1,13 @@
 import 'leaflet/dist/leaflet.css';
 
-import type { MarkerData } from '@data/Maps/MapsTypes';
+import type { MarkerData } from "@data/Maps/MapsTypes";
 
 import React from 'react';
 import L from 'leaflet';
 
 import { MapContainer } from 'react-leaflet';
 
+import { useMapHistory } from '@hooks/Maps/useMapHistory';
 import { Overlay } from '@components/Map/Overlay.tsx';
 import { MarkerLayer } from '@components/Map/Markers/MarkerLayer';
 import { LeftOverlay } from '@components/Map/LeftOverlay/LeftOverlay';
@@ -14,9 +15,17 @@ import { RightOverlay } from '@components/Map/RightOverlay/RightOverlay';
 
 export function Maps() {
 
-    // List of all markers, storing only necessary data to recreate them
+    /////////////////// MARKERS ///////////////////
+
     const [markers, setMarkers] = React.useState<MarkerData[]>([]);
 
+    /////////////////// HISTORY ///////////////////
+
+    const history = useMapHistory(setMarkers);
+
+    /////////////////// SELECTION ///////////////////
+
+    // TO CHANGE !!!
     // Currently selected Id, can be put to "deactivated" to deactivate all markers
     const [selectedId, setSelectedId] = React.useState<string>('');
 
@@ -30,7 +39,6 @@ export function Maps() {
         [markers, selectedId]
     );
 
-
     return (
         <MapContainer 
             zoom={ 1 } 
@@ -42,7 +50,7 @@ export function Maps() {
                 <LeftOverlay />
                 <RightOverlay
                     selectedMarker={ selectedMarker }
-                    setMarkers={ setMarkers }
+                    historyMethods={ history }
                     resetSelectedId={ resetSelectedId }
                     deactivateSelectedId={ deactivateSelectedId }
                 />

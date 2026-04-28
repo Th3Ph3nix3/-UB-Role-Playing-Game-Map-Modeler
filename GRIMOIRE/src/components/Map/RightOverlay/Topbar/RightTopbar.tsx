@@ -1,6 +1,7 @@
 import './rightTopbar.css';
 
 import type { RightWindowStates } from '@data/Maps/MapsTypes';
+import type { HistoryMethods } from '@hooks/Maps/useMapHistory';
 
 import React from 'react';
 
@@ -14,9 +15,11 @@ import * as Icons from '@components/Common/SVG/index.ts';
 type TopbarProps = React.ComponentProps<'div'> & {
     rightWindowState: RightWindowStates,
     setRightWindowState: (newState: RightWindowStates) => void,
+    undo: HistoryMethods['undo'],
+    redo: HistoryMethods['redo'],
 }
 
-export function RightTopbar({ rightWindowState, setRightWindowState, ...remain }: TopbarProps) {
+export function RightTopbar({ rightWindowState, setRightWindowState, undo, redo, ...remain }: TopbarProps) {
 
     const { isView, switchIsView } = useViewContext();
 
@@ -30,9 +33,13 @@ export function RightTopbar({ rightWindowState, setRightWindowState, ...remain }
             >
                 <Container direction='row' theme='dark-1' divise>
                     <ContainerPart direction='row'>
-                        <IconButton>
+                        <IconButton
+                            onClick={ undo }
+                        >
                             <Icons.BackArrow /></IconButton>
-                        <IconButton>
+                        <IconButton
+                            onClick={ redo }
+                        >
                             <Icons.ForthArrow /></IconButton>
                     </ContainerPart>
                     <ContainerPart direction='row'>

@@ -10,7 +10,7 @@ type MarkerLayerProps = {
     setSelectedId: (selectedId: string | ((prev: string) => string)) => void,
 }
 
-export function MarkerLayer({ markers, selectedId, setSelectedId }: MarkerLayerProps) {
+export const MarkerLayer = React.memo(({ markers, selectedId, setSelectedId }: MarkerLayerProps) => {
 
     // Click handler to easily manage the selectedId state
     // If the Id is the same already selected, reset it
@@ -32,4 +32,4 @@ export function MarkerLayer({ markers, selectedId, setSelectedId }: MarkerLayerP
         ))}
         </>
     );
-}
+});

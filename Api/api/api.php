@@ -23,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 // -- Autoload des classes ------------------------------------------------------
 require_once __DIR__ . '/helpers/Response.php';
+require_once __DIR__ . '/helpers/Validator.php';
 require_once __DIR__ . '/config/Database.php';
 require_once __DIR__ . '/models/BaseModel.php';
 require_once __DIR__ . '/controllers/AuthController.php';
@@ -32,13 +33,84 @@ require_once __DIR__ . '/controllers/MapsController.php';
 require_once __DIR__ . '/controllers/PlayerListsController.php';
 require_once __DIR__ . '/controllers/GenericController.php';
 
-// -- Ressources génériques (table SQL, clé primaire, libellé) -----------------
+/**
+ * Ressources génériques : table SQL, clé primaire, libellé, schéma POST, schéma PUT.
+ * Les champs 'required' => false dans le schéma PUT permettent les mises à jour partielles.
+ */
 const GENERIC_RESOURCES = [
-    'contacts'   => ['table' => 'Contacts',    'pk' => 'id_contact',   'label' => 'Contact'],
-    'characters' => ['table' => 'Characters',  'pk' => 'id_character', 'label' => 'Personnage'],
-    'statistics' => ['table' => 'Statistics',  'pk' => 'id_stat',      'label' => 'Statistique'],
-    'markers'    => ['table' => 'Markers',      'pk' => 'id',           'label' => 'Marqueur'],
-    'categories' => ['table' => 'Category',    'pk' => 'id_category',  'label' => 'Catégorie'],
+    'contacts' => [
+        'table' => 'Contacts', 'pk' => 'id_contact', 'label' => 'Contact',
+        'schema_create' => [
+            'nom'     => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
+            'mail'    => ['type' => 'email',  'required' => true],
+            'message' => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 2000],
+        ],
+        'schema_update' => [
+            'nom'     => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+            'mail'    => ['type' => 'email',  'required' => false],
+            'message' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 2000],
+        ],
+    ],
+    'characters' => [
+        'table' => 'Characters', 'pk' => 'id_character', 'label' => 'Personnage',
+        'schema_create' => [
+            'id_map'      => ['type' => 'int',    'required' => true,  'min' => 1],
+            'id_user'     => ['type' => 'int',    'required' => true,  'min' => 1],
+            'name'        => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
+            'coord_x'     => ['type' => 'float',  'required' => false],
+            'coord_y'     => ['type' => 'float',  'required' => false],
+            'descritpion' => ['type' => 'string', 'required' => false, 'max' => 2000],
+        ],
+        'schema_update' => [
+            'id_map'      => ['type' => 'int',    'required' => false, 'min' => 1],
+            'id_user'     => ['type' => 'int',    'required' => false, 'min' => 1],
+            'name'        => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+            'coord_x'     => ['type' => 'float',  'required' => false],
+            'coord_y'     => ['type' => 'float',  'required' => false],
+            'descritpion' => ['type' => 'string', 'required' => false, 'max' => 2000],
+        ],
+    ],
+    'statistics' => [
+        'table' => 'Statistics', 'pk' => 'id_stat', 'label' => 'Statistique',
+        'schema_create' => [
+            'id_character' => ['type' => 'int',    'required' => true,  'min' => 1],
+            'nom_stat'     => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
+            'val_max'      => ['type' => 'int',    'required' => false, 'min' => 0],
+            'val_actuel'   => ['type' => 'int',    'required' => false, 'min' => 0],
+        ],
+        'schema_update' => [
+            'id_character' => ['type' => 'int',    'required' => false, 'min' => 1],
+            'nom_stat'     => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+            'val_max'      => ['type' => 'int',    'required' => false, 'min' => 0],
+            'val_actuel'   => ['type' => 'int',    'required' => false, 'min' => 0],
+        ],
+    ],
+    'markers' => [
+        'table' => 'Markers', 'pk' => 'id', 'label' => 'Marqueur',
+        'schema_create' => [
+            'id_map'      => ['type' => 'int',    'required' => true,  'min' => 1],
+            'id_category' => ['type' => 'int',    'required' => true,  'min' => 1],
+            'maker_name'  => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
+            'coord_x'     => ['type' => 'float',  'required' => false],
+            'coord_y'     => ['type' => 'float',  'required' => false],
+        ],
+        'schema_update' => [
+            'id_map'      => ['type' => 'int',    'required' => false, 'min' => 1],
+            'id_category' => ['type' => 'int',    'required' => false, 'min' => 1],
+            'maker_name'  => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+            'coord_x'     => ['type' => 'float',  'required' => false],
+            'coord_y'     => ['type' => 'float',  'required' => false],
+        ],
+    ],
+    'categories' => [
+        'table' => 'Category', 'pk' => 'id_category', 'label' => 'Catégorie',
+        'schema_create' => [
+            'category_name' => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
+        ],
+        'schema_update' => [
+            'category_name' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+        ],
+    ],
 ];
 
 // -- Helpers -------------------------------------------------------------------
@@ -49,8 +121,8 @@ const GENERIC_RESOURCES = [
  */
 function parseURI(): array
 {
-    $uri = strtok($_SERVER['REQUEST_URI'], '?');        // supprime la query string
-    $uri = preg_replace('#^/api/?#', '', $uri);        // supprime le préfixe /api/
+    $uri = strtok($_SERVER['REQUEST_URI'], '?');
+    $uri = preg_replace('#^/api/?#', '', $uri);
     $segments = array_values(array_filter(explode('/', $uri)));
 
     return [
@@ -92,7 +164,6 @@ function getRequestData(): array
 
 // -- Dispatch ------------------------------------------------------------------
 try {
-    // Connexion BDD
     $db = (new Database())->getConnection();
 
     if (!$db) {
@@ -105,16 +176,13 @@ try {
 
     // -- /api/login ------------------------------------------------------------
     if ($resource === 'login') {
-        if ($method !== 'POST') {
-            Response::methodNotAllowed();
-        }
+        if ($method !== 'POST') { Response::methodNotAllowed(); }
         (new AuthController($db))->login($data);
     }
 
     // -- /api/users ------------------------------------------------------------
     if ($resource === 'users') {
         $ctrl = new UsersController($db);
-
         match (true) {
             $method === 'GET'    && !$id  => $ctrl->index($data),
             $method === 'GET'    && !!$id => $ctrl->show((int) $id),
@@ -128,9 +196,7 @@ try {
     // -- /api/games ------------------------------------------------------------
     if ($resource === 'games') {
         $ctrl = new GamesController($db);
-
         match (true) {
-            // GET /api/games?recent&player_id=X
             $method === 'GET' && isset($_GET['recent']) => $ctrl->recent($data),
             $method === 'GET'    && !$id  => $ctrl->index($data),
             $method === 'GET'    && !!$id => $ctrl->show((int) $id),
@@ -144,28 +210,22 @@ try {
     // -- /api/maps -------------------------------------------------------------
     if ($resource === 'maps') {
         $ctrl = new MapsController($db);
-
         match (true) {
-            // POST /api/maps/upload
-            $method === 'POST'   && $id === 'upload'  => $ctrl->upload(),
-            // GET  /api/maps/image?id=X  (ou /api/maps/image/{id} via query param)
-            $method === 'GET'    && $id === 'image'   => $ctrl->serveImage((int) ($_GET['id'] ?? 0)),
-            // GET  /api/maps?id_game=X
-            $method === 'GET'    && !$id              => $ctrl->index($data),
-            $method === 'GET'    && !!$id             => $ctrl->show((int) $id),
-            $method === 'POST'                        => $ctrl->store($data),
-            $method === 'PUT'    && !!$id             => $ctrl->update((int) $id, $data),
-            $method === 'DELETE' && !!$id             => $ctrl->destroy((int) $id),
-            default                                   => Response::methodNotAllowed(),
+            $method === 'POST'   && $id === 'upload' => $ctrl->upload(),
+            $method === 'GET'    && $id === 'image'  => $ctrl->serveImage((int) ($_GET['id'] ?? 0)),
+            $method === 'GET'    && !$id             => $ctrl->index($data),
+            $method === 'GET'    && !!$id            => $ctrl->show((int) $id),
+            $method === 'POST'                       => $ctrl->store($data),
+            $method === 'PUT'    && !!$id            => $ctrl->update((int) $id, $data),
+            $method === 'DELETE' && !!$id            => $ctrl->destroy((int) $id),
+            default                                  => Response::methodNotAllowed(),
         };
     }
 
     // -- /api/player_lists -----------------------------------------------------
     if ($resource === 'player_lists') {
         $ctrl = new PlayerListsController($db);
-
         match (true) {
-            // POST /api/player_lists/join
             $method === 'POST'   && $id === 'join' => $ctrl->join($data),
             $method === 'GET'    && !$id           => $ctrl->index($data),
             $method === 'GET'    && !!$id          => $ctrl->show((int) $id),
@@ -179,8 +239,14 @@ try {
     // -- Ressources génériques -------------------------------------------------
     if (isset(GENERIC_RESOURCES[$resource])) {
         $cfg  = GENERIC_RESOURCES[$resource];
-        $ctrl = new GenericController($db, $cfg['table'], $cfg['pk'], $cfg['label']);
-
+        $ctrl = new GenericController(
+            $db,
+            $cfg['table'],
+            $cfg['pk'],
+            $cfg['label'],
+            $cfg['schema_create'] ?? [],
+            $cfg['schema_update'] ?? []
+        );
         match (true) {
             $method === 'GET'    && !$id  => $ctrl->index($data),
             $method === 'GET'    && !!$id => $ctrl->show((int) $id),

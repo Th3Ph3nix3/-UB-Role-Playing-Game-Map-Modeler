@@ -6,21 +6,120 @@ http://127.0.0.1/api/
 
 ## 📋 Ressources disponibles
 
-- `/users` - Utilisateurs
-- `/contacts` - Messages de contact
-- `/games` - Parties de jeu
-- `/maps` - Cartes de jeu
-- `/characters` - Personnages
-- `/statistics` - Statistiques de personnages
-- `/markers` - Marqueurs sur les cartes
-- `/categories` - Catégories de marqueurs
-- `/player_lists` - Listes de joueurs par partie
+| Route | Table | Description |
+|---|---|---|
+| `/users` | Users | Utilisateurs |
+| `/contacts` | Contacts | Messages de contact |
+| `/games` | Games | Parties de jeu |
+| `/maps` | Maps | Cartes de jeu |
+| `/characters` | Characters | Personnages |
+| `/statistics` | Statistics | Statistiques de personnages |
+| `/markers` | Markers | Marqueurs sur les cartes |
+| `/categories` | Category | Catégories de marqueurs |
+| `/player_lists` | Player_Lists | Listes de joueurs par partie |
 
 ---
 
 ## 🔧 Opérations d'installation
 
-Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appeler votre API
+Mettez le dossier `api/` dans votre `www/` WampServer et lancez-le pour pouvoir appeler votre API.
+
+---
+
+## ✅ Validation des données
+
+Toutes les requêtes `POST` et `PUT` sont **validées avant insertion en base de données**. Si les données envoyées sont incorrectes ou incomplètes, l'API renvoie une réponse `422 Unprocessable Entity` avec le détail de chaque erreur.
+
+### Structure de la réponse d'erreur de validation (422)
+```json
+{
+  "status": "error",
+  "message": "Les données envoyées sont invalides.",
+  "errors": {
+    "mail": "Le champ « mail » doit être une adresse email valide.",
+    "username": "Le champ « username » est obligatoire.",
+    "age": "Le champ « age » n'est pas autorisé."
+  }
+}
+```
+
+### Règles appliquées
+
+| Règle | Description | Exemple de message d'erreur |
+|---|---|---|
+| Champ obligatoire absent | Un champ `required` est manquant ou vide | `Le champ « username » est obligatoire.` |
+| Mauvais type | Entier attendu mais string reçue, email malformé… | `Le champ « id_map » doit être un nombre entier.` |
+| Valeur trop courte | Longueur inférieure au minimum autorisé | `Le champ « password » doit contenir au moins 6 caractère(s).` |
+| Valeur trop longue | Longueur supérieure au maximum autorisé | `Le champ « username » ne doit pas dépasser 50 caractère(s).` |
+| Valeur hors limites | Nombre en dehors de la plage min/max | `Le champ « val_actuel » doit être supérieur ou égal à 0.` |
+| Champ non autorisé | Tentative d'injecter une colonne inconnue ou la clé primaire | `Le champ « id_user » n'est pas autorisé.` |
+
+### Champs acceptés par ressource
+
+#### `/users`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `mail` | email | ✅ obligatoire | ⬜ facultatif | max 180 car. |
+| `username` | string | ✅ obligatoire | ⬜ facultatif | min 2, max 50 car. |
+| `password` | string | ✅ obligatoire | ⬜ facultatif | min 6, max 255 car. |
+
+#### `/games`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `game_name` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
+| `password` | string | ⬜ facultatif | ⬜ facultatif | min 1, max 255 car. |
+
+#### `/maps`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `map_name` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
+| `id_game` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+
+#### `/characters`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `id_map` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+| `id_user` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+| `name` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
+| `coord_x` | float | ⬜ facultatif | ⬜ facultatif | — |
+| `coord_y` | float | ⬜ facultatif | ⬜ facultatif | — |
+| `descritpion` | string | ⬜ facultatif | ⬜ facultatif | max 2000 car. |
+
+#### `/statistics`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `id_character` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+| `nom_stat` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
+| `val_max` | int | ⬜ facultatif | ⬜ facultatif | min 0 |
+| `val_actuel` | int | ⬜ facultatif | ⬜ facultatif | min 0 |
+
+#### `/markers`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `id_map` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+| `id_category` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+| `maker_name` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
+| `coord_x` | float | ⬜ facultatif | ⬜ facultatif | — |
+| `coord_y` | float | ⬜ facultatif | ⬜ facultatif | — |
+
+#### `/categories`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `category_name` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
+
+#### `/contacts`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `nom` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
+| `mail` | email | ✅ obligatoire | ⬜ facultatif | — |
+| `message` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 2000 car. |
+
+#### `/player_lists` et `/player_lists/join`
+| Champ | Type | POST | PUT | Contraintes |
+|---|---|---|---|---|
+| `id_game` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+| `id_player` | int | ✅ obligatoire | ⬜ facultatif | min 1 |
+| `last_connection` | string | ⬜ facultatif | ⬜ facultatif | max 19 car. (format `Y-m-d H:i:s`) |
 
 ---
 
@@ -32,22 +131,21 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
     GET /api/{resource}
 
 **Exemples:**
-
 - GET /api/users
 - GET /api/characters
 - GET /api/games
 
 **Réponse (200 OK):**
-```Json
+```json
 {
-"status": "success",
-"message": "Éléments récupérés avec succès",
-"data": {
+  "status": "success",
+  "message": "Éléments récupérés avec succès",
+  "data": {
     "items": [...],
     "total": 25,
     "limit": 100,
     "offset": 0
-    }
+  }
 }
 ```
 
@@ -60,15 +158,15 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
 - GET /api/maps/3
 
 **Réponse (200 OK):**
-```Json
+```json
 {
-"status": "success",
-"message": "Élément récupéré avec succès",
-"data": {
+  "status": "success",
+  "message": "Élément récupéré avec succès",
+  "data": {
     "id_user": 5,
     "mail": "explorer@email.com",
     "username": "ExplorerX"
-    }
+  }
 }
 ```
 
@@ -94,63 +192,66 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
     POST /api/{resource}
     Content-Type: application/json
 
-    {données JSON}
-
-### **⚠️ Attention : ⚠️** <br> Ne pas mettre d'ID dans votre JSON lors d'un post la base de donnée le gère automatiquement, si vous le faites vous aurez une erreur "400 Bad Request" avec comme JSON retour :
-```JSON
-{
-  "status": "error",
-  "message": "Données manquantes"
-}
-```
-
-**Exemples:**
+**⚠️ Ne pas inclure l'ID** dans le corps de la requête : la base de données le génère automatiquement. Tout champ non déclaré dans le schéma de la ressource sera **rejeté** avec une erreur `422`.
 
 #### Créer un utilisateur
     POST /api/users
     Content-Type: application/json
-```Json
+```json
 {
-"mail": "nouveau@email.com",
-"username": "NouveauJoueur",
-"password": "motdepasse123"
+  "mail": "nouveau@email.com",
+  "username": "NouveauJoueur",
+  "password": "motdepasse123"
 }
 ```
 
 #### Créer un personnage
     POST /api/characters
     Content-Type: application/json
-```Json
+```json
 {
-"id_map": 1,
-"id_user": 5,
-"name": "Aragorn",
-"coord_x": 15.5,
-"coord_y": 20.3,
-"descritpion": "Rôdeur du Nord"
+  "id_map": 1,
+  "id_user": 5,
+  "name": "Aragorn",
+  "coord_x": 15.5,
+  "coord_y": 20.3,
+  "descritpion": "Rôdeur du Nord"
 }
 ```
 
 #### Créer un marqueur
     POST /api/markers
     Content-Type: application/json
-```Json
+```json
 {
-"id_map": 2,
-"id_category": "1",
-"maker_name": "Trésor caché",
-"coord_x": 12.4,
-"coord_y": 18.7
+  "id_map": 2,
+  "id_category": 1,
+  "maker_name": "Trésor caché",
+  "coord_x": 12.4,
+  "coord_y": 18.7
 }
 ```
 
 **Réponse (201 Created):**
+```json
+{
+  "status": "success",
+  "message": "Élément créé avec succès",
+  "data": { ... }
+}
+```
 
-    {
-    "status": "success",
-    "message": "Élément créé avec succès",
-    "data": {...}
-    }
+**Réponse (422 Unprocessable Entity) — données invalides :**
+```json
+{
+  "status": "error",
+  "message": "Les données envoyées sont invalides.",
+  "errors": {
+    "mail": "Le champ « mail » doit être une adresse email valide.",
+    "password": "Le champ « password » doit contenir au moins 6 caractère(s)."
+  }
+}
+```
 
 ---
 
@@ -159,45 +260,43 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
     PUT /api/{resource}/{id}
     Content-Type: application/json
 
-    {données à modifier}
-
-**Exemples:**
+Les mises à jour sont **partielles** : vous n'envoyez que les champs à modifier. Tout champ non déclaré dans le schéma sera rejeté.
 
 #### Modifier un utilisateur
     PUT /api/users/5
     Content-Type: application/json
-```Json
+```json
 {
-"mail": "nouvel_email@example.com",
-"username": "ExplorerX_Updated"
+  "mail": "nouvel_email@example.com",
+  "username": "ExplorerX_Updated"
 }
 ```
 
 #### Modifier les coordonnées d'un personnage
     PUT /api/characters/1
     Content-Type: application/json
-```Json
+```json
 {
-"coord_x": 11.2,
-"coord_y": 24.5
+  "coord_x": 11.2,
+  "coord_y": 24.5
 }
 ```
 
 #### Modifier une statistique
     PUT /api/statistics/1
     Content-Type: application/json
-```Json
+```json
 {
-"val_actuel": 15
+  "val_actuel": 15
 }
 ```
 
 **Réponse (200 OK):**
-```Json
+```json
 {
-"status": "success",
-"message": "Élément mis à jour avec succès",
-"data": {...}
+  "status": "success",
+  "message": "Élément mis à jour avec succès",
+  "data": { ... }
 }
 ```
 
@@ -208,23 +307,25 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
     DELETE /api/{resource}/{id}
 
 **Exemples:**
-
 - DELETE /api/users/9
 - DELETE /api/markers/5
 - DELETE /api/contacts/8
 
 **Réponse (200 OK):**
-```Json
+```json
 {
-"status": "success",
-"message": "Élément supprimé avec succès"
+  "status": "success",
+  "message": "Élément supprimé avec succès"
 }
 ```
+
 ---
-### 5. **LOGIN** Se connecter et vérifier que le MdP soit le bon
+
+### 5. **LOGIN** - Se connecter
+
     POST /api/login
     Content-Type: application/json
-```Json
+```json
 {
   "mail": "user@example.com",
   "password": "motdepasse_en_clair"
@@ -232,7 +333,7 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
 ```
 
 **Réponse (200 OK):**
-```Json
+```json
 {
   "status": "success",
   "message": "Connexion réussie",
@@ -243,36 +344,25 @@ Mettez le dossiez api/ dans votre www/ wampserver et lancer le pour pouvoir appe
 }
 ```
 
-**400 Bad Request – Données manquantes**
-```Json
+**400 Bad Request – Email ou mot de passe manquant**
+```json
 {
   "status": "error",
-  "message": "Email ou mot de passe manquant"
+  "message": "Les données envoyées sont invalides.",
+  "errors": {
+    "mail": "Le champ « mail » est obligatoire."
+  }
 }
 ```
 
 **404 Not Found – Utilisateur introuvable**
-```Json
-{
-  "status": "error",
-  "message": "Utilisateur non trouvé"
-}
+```json
+{ "status": "error", "message": "Utilisateur non trouvé" }
 ```
 
 **401 Unauthorized – Mot de passe incorrect**
-```Json
-{
-  "status": "error",
-  "message": "Mot de passe incorrect"
-}
-```
-
-**500 Internal Server Error – Erreur serveur (par exemple problème de connexion à la base de données)**
-```Json
-{
-  "status": "error",
-  "message": "Erreur interne du serveur"
-}
+```json
+{ "status": "error", "message": "Mot de passe incorrect" }
 ```
 
 ---
@@ -303,11 +393,9 @@ Lors d'un `GET`, `POST` ou `PUT`, le `password` renvoyé dans `data` est **toujo
 }
 ```
 
-Vous pouvez donc afficher ce champ directement dans votre interface sans aucun traitement supplémentaire.
-
 ### Créer une partie avec un mot de passe
 
-Envoyez le mot de passe **en clair** dans le corps de la requête — l'API se charge du chiffrement :
+Envoyez le mot de passe **en clair** — l'API se charge du chiffrement :
 
     POST /api/games
     Content-Type: application/json
@@ -318,22 +406,7 @@ Envoyez le mot de passe **en clair** dans le corps de la requête — l'API se c
 }
 ```
 
-**Réponse (201 Created) :**
-```json
-{
-  "status": "success",
-  "message": "Partie créée avec succès",
-  "data": {
-    "id_game": 3,
-    "game_name": "Campagne des Ombres",
-    "password": "motdepasse123"
-  }
-}
-```
-
 ### Modifier le mot de passe d'une partie
-
-De même, envoyez le nouveau mot de passe **en clair** :
 
     PUT /api/games/3
     Content-Type: application/json
@@ -343,8 +416,6 @@ De même, envoyez le nouveau mot de passe **en clair** :
 }
 ```
 
-L'ancien mot de passe est remplacé par le nouveau, rechiffré automatiquement.
-
 ### ⚠️ Règle à respecter
 
 > **Ne jamais stocker ni afficher la valeur brute** issue de la base de données. Passez toujours par l'API pour récupérer le mot de passe : elle garantit qu'il est déchiffré avant de vous le transmettre.
@@ -353,20 +424,22 @@ L'ancien mot de passe est remplacé par le nouveau, rechiffré automatiquement.
 
 ## ⚠️ Codes d'erreur
 
-| Code | Signification | Exemple |
-|------|---------------|---------|
-| 200 | Succès | Données récupérées/modifiées |
-| 201 | Créé | Nouvel élément créé |
-| 400 | Requête invalide | Données manquantes ou incorrectes |
+| Code | Signification | Exemple de situation |
+|---|---|---|
+| 200 | Succès | Données récupérées / modifiées / supprimées |
+| 201 | Créé | Nouvel élément inséré en base |
+| 400 | Requête invalide | ID manquant, aucun champ fourni pour un PUT |
+| 401 | Non autorisé | Mot de passe de connexion incorrect |
 | 404 | Non trouvé | Ressource ou ID inexistant |
-| 405 | Méthode non autorisée | Mauvaise méthode HTTP |
+| 405 | Méthode non autorisée | GET sur une route POST uniquement |
+| 422 | Données invalides | Champ manquant, mauvais type, valeur hors limites, champ non autorisé |
 | 500 | Erreur serveur | Problème de base de données |
 
-**Exemple de réponse d'erreur:**
-```Json
+**Exemple de réponse d'erreur générique :**
+```json
 {
-"status": "error",
-"message": "Élément non trouvé"
+  "status": "error",
+  "message": "Élément non trouvé"
 }
 ```
 
@@ -374,38 +447,47 @@ L'ancien mot de passe est remplacé par le nouveau, rechiffré automatiquement.
 
 ## 🚀 Extension de l'API
 
-### Ajouter une nouvelle table
+### Ajouter une nouvelle table générique
 
-1. Ouvrir `index.php`
-2. Ajouter une entrée dans la constante `GENERIC_RESOURCES` :
+Dans `index.php`, ajouter une entrée dans la constante `GENERIC_RESOURCES` avec ses schémas :
+
 ```php
-'nom_route' => ['table' => 'NomTable', 'pk' => 'cle_primaire', 'label' => 'Libellé']
+'nom_route' => [
+    'table' => 'NomTable',
+    'pk'    => 'cle_primaire',
+    'label' => 'Libellé',
+    'schema_create' => [
+        'champ1' => ['type' => 'string', 'required' => true,  'max' => 100],
+        'champ2' => ['type' => 'int',    'required' => false, 'min' => 1],
+    ],
+    'schema_update' => [
+        'champ1' => ['type' => 'string', 'required' => false, 'max' => 100],
+        'champ2' => ['type' => 'int',    'required' => false, 'min' => 1],
+    ],
+],
 ```
 
-### Ajouter une route personnalisée
+### Types disponibles dans les schémas
 
-Créer un nouveau contrôleur dans `controllers/MonController.php` et déclarer les routes correspondantes dans `index.php`.
+| Type | Description |
+|---|---|
+| `string` | Chaîne de caractères |
+| `int` | Nombre entier |
+| `float` | Nombre décimal |
+| `email` | Adresse email (format validé) |
+| `bool` | Booléen (true/false) |
 
-### Exemple de route personnalisée :
-```php
-// Route spéciale: récupérer tous les personnages d'une carte avec leurs stats
-if ($resource === 'maps' && $id && isset($_GET['with_characters'])) {
-    $query = "SELECT c.*, s.* FROM Characters c
-    LEFT JOIN Statistics s ON c.id_character = s.id_character
-    WHERE c.id_map = :id";
-    $stmt = $db->prepare($query);
-    $stmt->bindValue(':id', $id);
-    $stmt->execute();
-    Response::ok($stmt->fetchAll());
-}
-```
+### Ajouter une route avec logique métier
+
+Créer un fichier `controllers/MonController.php` et déclarer la route dans `index.php`.
 
 ---
 
 ## 📝 Notes importantes
 
-- Les mots de passe **utilisateurs** sont hachés avec `password_hash()` (irréversible)
+- Les mots de passe **utilisateurs** sont hachés avec `password_hash()` (irréversible) et ne sont jamais renvoyés dans les réponses
 - Les mots de passe **parties** sont chiffrés en AES-256-CBC (réversible, renvoyés en clair par l'API)
-- La pagination par défaut est de 100 éléments
-- Tous les filtres sont appliqués avec des conditions AND
+- Tout champ non déclaré dans le schéma d'une ressource est **automatiquement rejeté** (protection contre l'injection de colonnes)
+- La pagination par défaut est de **100 éléments**
+- Tous les filtres GET sont appliqués avec des conditions **AND**
 - Les clés étrangères doivent exister avant insertion

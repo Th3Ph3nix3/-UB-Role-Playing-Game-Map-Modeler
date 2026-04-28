@@ -130,3 +130,23 @@ INSERT INTO Category (label, default_icon, default_color) VALUES
 ('Ressource', 'gem.png', '#00FF00'),
 ('Zone neutre', 'circle.png', '#808080');
 
+-- CONTACTS
+INSERT INTO Contacts (mail, subjects, message) VALUES
+('alice@example.com', 'Problème de connexion', 'Je n’arrive pas à me connecter à mon compte.'),
+('bob@example.com', 'Suggestion', 'J’aimerais pouvoir filtrer les marqueurs par couleur.'),
+('charlie@example.com', 'Bug carte', 'La carte ne s’affiche pas correctement sur mobile.'),
+('diane@example.com', 'Demande d’aide', 'Comment ajouter un nouveau joueur à une partie ?'),
+('eric@example.com', 'Retour utilisateur', 'Le projet est très pratique pour gérer les cartes de RP.');
+
+-- MARKERS
+INSERT INTO Markers
+(id_marker, id_map, title, subtitle, description, color, icon_id, coord_x, coord_y)
+VALUES
+('mk-001', 1, 'Camp des voyageurs', 'Zone de repos', 'Un petit campement sécurisé au bord de la forêt.', '#FFD700', 'star.png', 12.5, 24.8),
+('mk-002', 1, 'Grotte obscure', 'Entrée dangereuse', 'Une grotte sombre où rôdent des créatures.', '#FF0000', 'skull.png', 48.2, 67.1),
+('mk-003', 2, 'Oasis cachée', 'Ressource rare', 'Un point d’eau précieux au milieu du désert.', '#00FF00', 'gem.png', 33.4, 18.9),
+('mk-004', 2, 'Ruines maudites', 'Ancien site', 'Des ruines abandonnées remplies de pièges.', '#FF0000', 'skull.png', 71.0, 42.6),
+('mk-005', 3, 'Place centrale', 'Zone neutre', 'Le cœur de la cité, fréquenté par tous les voyageurs.', '#808080', 'circle.png', 56.7, 51.3),
+('mk-006', 3, 'Bibliothèque perdue', 'Savoir ancien', 'Un lieu rempli d’archives et de secrets oubliés.', '#FFD700', 'star.png', 22.1, 73.4),
+('mk-007', 4, 'Muraille de glace', 'Fortification', 'Une défense naturelle faite de glace épaisse.', '#808080', 'circle.png', 80.5, 29.7),
+('mk-008', 4, 'Salle du trône', 'Point stratégique', 'Le centre du pouvoir dans la forteresse.', '#FFD700', 'star.png', 39.9, 62.2);

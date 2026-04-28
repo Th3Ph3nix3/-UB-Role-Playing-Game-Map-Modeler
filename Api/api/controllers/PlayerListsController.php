@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../helpers/Response.php';
+require_once __DIR__ . '/../helpers/Validator.php';
 require_once __DIR__ . '/../models/BaseModel.php';
 
 /**
@@ -19,6 +20,27 @@ class PlayerListsController
     private PDO       $db;
     private BaseModel $model;
 
+    // -- Schéma POST /join -----------------------------------------------------
+    private const SCHEMA_JOIN = [
+        'id_game'         => ['type' => 'int',    'required' => true,  'min' => 1],
+        'id_player'       => ['type' => 'int',    'required' => true,  'min' => 1],
+        'last_connection' => ['type' => 'string', 'required' => false, 'max' => 19],
+    ];
+
+    // -- Schéma POST création directe ------------------------------------------
+    private const SCHEMA_CREATE = [
+        'id_game'         => ['type' => 'int',    'required' => true,  'min' => 1],
+        'id_player'       => ['type' => 'int',    'required' => true,  'min' => 1],
+        'last_connection' => ['type' => 'string', 'required' => false, 'max' => 19],
+    ];
+
+    // -- Schéma PUT ------------------------------------------------------------
+    private const SCHEMA_UPDATE = [
+        'id_game'         => ['type' => 'int',    'required' => false, 'min' => 1],
+        'id_player'       => ['type' => 'int',    'required' => false, 'min' => 1],
+        'last_connection' => ['type' => 'string', 'required' => false, 'max' => 19],
+    ];
+
     public function __construct(PDO $db)
     {
         $this->db    = $db;
@@ -28,12 +50,7 @@ class PlayerListsController
     // -- POST /api/player_lists/join -------------------------------------------
     public function join(array $data): void
     {
-        $idGame   = isset($data['id_game'])   ? (int) $data['id_game']   : 0;
-        $idPlayer = isset($data['id_player']) ? (int) $data['id_player'] : 0;
-
-        if ($idGame <= 0 || $idPlayer <= 0) {
-            Response::badRequest('id_game ou id_player manquant ou invalide');
-        }
+        $data = Validator::validate($data, self::SCHEMA_JOIN);
 
         $lastConnection = $data['last_connection'] ?? date('Y-m-d H:i:s');
 
@@ -45,9 +62,9 @@ class PlayerListsController
 
         try {
             $stmt = $this->db->prepare($sql);
-            $stmt->bindValue(':id_game',               $idGame,         PDO::PARAM_INT);
-            $stmt->bindValue(':id_player',             $idPlayer,       PDO::PARAM_INT);
-            $stmt->bindValue(':last_connection',       $lastConnection);
+            $stmt->bindValue(':id_game',                $data['id_game'],   PDO::PARAM_INT);
+            $stmt->bindValue(':id_player',              $data['id_player'], PDO::PARAM_INT);
+            $stmt->bindValue(':last_connection',        $lastConnection);
             $stmt->bindValue(':last_connection_update', $lastConnection);
             $stmt->execute();
 
@@ -89,9 +106,7 @@ class PlayerListsController
     // -- POST /api/player_lists ------------------------------------------------
     public function store(array $data): void
     {
-        if (empty($data)) {
-            Response::badRequest('Données manquantes');
-        }
+        $data = Validator::validate($data, self::SCHEMA_CREATE);
 
         $newId = $this->model->create($data);
 
@@ -105,8 +120,10 @@ class PlayerListsController
     // -- PUT /api/player_lists/{id} --------------------------------------------
     public function update(int $id, array $data): void
     {
+        $data = Validator::validate($data, self::SCHEMA_UPDATE);
+
         if (empty($data)) {
-            Response::badRequest('Données manquantes');
+            Response::badRequest('Aucun champ valide fourni pour la mise à jour');
         }
 
         if (!$this->model->getById($id)) {

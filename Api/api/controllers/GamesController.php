@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../helpers/Response.php';
 require_once __DIR__ . '/../helpers/Cipher.php';
+require_once __DIR__ . '/../helpers/Validator.php';
 require_once __DIR__ . '/../models/BaseModel.php';
 
 /**
@@ -19,6 +20,18 @@ class GamesController
 {
     private PDO       $db;
     private BaseModel $model;
+
+    // -- Schéma POST -----------------------------------------------------------
+    private const SCHEMA_CREATE = [
+        'game_name' => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
+        'password'  => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 255],
+    ];
+
+    // -- Schéma PUT ------------------------------------------------------------
+    private const SCHEMA_UPDATE = [
+        'game_name' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+        'password'  => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 255],
+    ];
 
     public function __construct(PDO $db)
     {
@@ -91,11 +104,8 @@ class GamesController
     // -- POST /api/games -------------------------------------------------------
     public function store(array $data): void
     {
-        if (empty($data)) {
-            Response::badRequest('Données manquantes');
-        }
+        $data = Validator::validate($data, self::SCHEMA_CREATE);
 
-        // Chiffrement AES-256-CBC avant insertion en base
         if (!empty($data['password'])) {
             $data['password'] = Cipher::encrypt($data['password']);
         }
@@ -115,15 +125,16 @@ class GamesController
     // -- PUT /api/games/{id} ---------------------------------------------------
     public function update(int $id, array $data): void
     {
+        $data = Validator::validate($data, self::SCHEMA_UPDATE);
+
         if (empty($data)) {
-            Response::badRequest('Données manquantes');
+            Response::badRequest('Aucun champ valide fourni pour la mise à jour');
         }
 
         if (!$this->model->getById($id)) {
             Response::notFound('Partie non trouvée');
         }
 
-        // Rechiffrement si le mot de passe est modifié
         if (!empty($data['password'])) {
             $data['password'] = Cipher::encrypt($data['password']);
         }
@@ -159,7 +170,7 @@ class GamesController
             try {
                 $game['password'] = Cipher::decrypt($game['password']);
             } catch (RuntimeException) {
-                $game['password'] = null; // masquer plutôt que planter
+                $game['password'] = null;
             }
         }
 

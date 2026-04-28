@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../helpers/Response.php';
+require_once __DIR__ . '/../helpers/Validator.php';
 require_once __DIR__ . '/../models/BaseModel.php';
 
 /**
@@ -17,6 +18,20 @@ class UsersController
 {
     private BaseModel $model;
 
+    // -- Schéma POST (tous les champs obligatoires) ----------------------------
+    private const SCHEMA_CREATE = [
+        'mail'     => ['type' => 'email',  'required' => true,  'max' => 180],
+        'username' => ['type' => 'string', 'required' => true,  'min' => 2, 'max' => 50],
+        'password' => ['type' => 'string', 'required' => true,  'min' => 6, 'max' => 255],
+    ];
+
+    // -- Schéma PUT (tous les champs facultatifs, au moins un attendu) ---------
+    private const SCHEMA_UPDATE = [
+        'mail'     => ['type' => 'email',  'required' => false, 'max' => 180],
+        'username' => ['type' => 'string', 'required' => false, 'min' => 2, 'max' => 50],
+        'password' => ['type' => 'string', 'required' => false, 'min' => 6, 'max' => 255],
+    ];
+
     public function __construct(PDO $db)
     {
         $this->model = new BaseModel($db, 'Users', 'id_user');
@@ -30,15 +45,11 @@ class UsersController
         $offset  = isset($filters['offset']) ? (int) $filters['offset'] : 0;
         unset($filters['limit'], $filters['offset']);
 
-        $items = $this->model->getAll($filters, $limit, $offset);
-        $total = $this->model->count($filters);
-
-        // Ne jamais renvoyer les mots de passe
-        $items = array_map([$this, 'sanitize'], $items);
+        $items = array_map([$this, 'sanitize'], $this->model->getAll($filters, $limit, $offset));
 
         Response::ok([
             'items'  => $items,
-            'total'  => $total,
+            'total'  => $this->model->count($filters),
             'limit'  => $limit,
             'offset' => $offset,
         ], 'Éléments récupérés avec succès');
@@ -59,13 +70,9 @@ class UsersController
     // -- POST /api/users -------------------------------------------------------
     public function store(array $data): void
     {
-        if (empty($data)) {
-            Response::badRequest('Données manquantes');
-        }
+        $data = Validator::validate($data, self::SCHEMA_CREATE);
 
-        if (isset($data['password'])) {
-            $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
-        }
+        $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
 
         $newId = $this->model->create($data);
 
@@ -73,15 +80,16 @@ class UsersController
             Response::serverError('Erreur lors de la création');
         }
 
-        $item = $this->sanitize($this->model->getById($newId));
-        Response::created($item, 'Utilisateur créé avec succès');
+        Response::created($this->sanitize($this->model->getById($newId)), 'Utilisateur créé avec succès');
     }
 
     // -- PUT /api/users/{id} ---------------------------------------------------
     public function update(int $id, array $data): void
     {
+        $data = Validator::validate($data, self::SCHEMA_UPDATE);
+
         if (empty($data)) {
-            Response::badRequest('Données manquantes');
+            Response::badRequest('Aucun champ valide fourni pour la mise à jour');
         }
 
         if (!$this->model->getById($id)) {
@@ -96,8 +104,7 @@ class UsersController
             Response::serverError('Erreur lors de la mise à jour');
         }
 
-        $item = $this->sanitize($this->model->getById($id));
-        Response::ok($item, 'Utilisateur mis à jour avec succès');
+        Response::ok($this->sanitize($this->model->getById($id)), 'Utilisateur mis à jour avec succès');
     }
 
     // -- DELETE /api/users/{id} ------------------------------------------------

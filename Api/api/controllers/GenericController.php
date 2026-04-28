@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../helpers/Response.php';
+require_once __DIR__ . '/../helpers/Validator.php';
 require_once __DIR__ . '/../models/BaseModel.php';
 
 /**
@@ -18,17 +19,29 @@ class GenericController
 {
     private BaseModel $model;
     private string    $resourceLabel;
+    private array     $schemaCreate;
+    private array     $schemaUpdate;
 
     /**
      * @param PDO    $db            Connexion PDO
      * @param string $table         Nom de la table SQL
      * @param string $primaryKey    Nom de la clé primaire
      * @param string $resourceLabel Libellé lisible (pour les messages)
+     * @param array  $schemaCreate  Schéma de validation pour POST
+     * @param array  $schemaUpdate  Schéma de validation pour PUT
      */
-    public function __construct(PDO $db, string $table, string $primaryKey, string $resourceLabel = 'Élément')
-    {
+    public function __construct(
+        PDO    $db,
+        string $table,
+        string $primaryKey,
+        string $resourceLabel = 'Élément',
+        array  $schemaCreate  = [],
+        array  $schemaUpdate  = []
+    ) {
         $this->model         = new BaseModel($db, $table, $primaryKey);
         $this->resourceLabel = $resourceLabel;
+        $this->schemaCreate  = $schemaCreate;
+        $this->schemaUpdate  = $schemaUpdate;
     }
 
     // -- GET /api/{resource} ---------------------------------------------------
@@ -62,7 +75,9 @@ class GenericController
     // -- POST /api/{resource} --------------------------------------------------
     public function store(array $data): void
     {
-        if (empty($data)) {
+        if (!empty($this->schemaCreate)) {
+            $data = Validator::validate($data, $this->schemaCreate);
+        } elseif (empty($data)) {
             Response::badRequest('Données manquantes');
         }
 
@@ -78,8 +93,12 @@ class GenericController
     // -- PUT /api/{resource}/{id} ----------------------------------------------
     public function update(int $id, array $data): void
     {
+        if (!empty($this->schemaUpdate)) {
+            $data = Validator::validate($data, $this->schemaUpdate);
+        }
+
         if (empty($data)) {
-            Response::badRequest('Données manquantes');
+            Response::badRequest('Aucun champ valide fourni pour la mise à jour');
         }
 
         if (!$this->model->getById($id)) {

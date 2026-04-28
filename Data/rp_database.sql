@@ -60,44 +60,14 @@ CREATE TABLE Player_Lists (
 );
 
 -- =========================
--- TABLE CHARACTERS
--- =========================
-CREATE TABLE Characters (
-    id_character INT AUTO_INCREMENT PRIMARY KEY,
-    id_map INT NOT NULL,
-    id_user INT NOT NULL,
-    name VARCHAR(50) NOT NULL,
-    illustration VARCHAR(100),
-    coord_x FLOAT NOT NULL,
-    coord_y FLOAT NOT NULL,
-    description VARCHAR(250),
-    FOREIGN KEY (id_map) REFERENCES Maps(id_map),
-    FOREIGN KEY (id_user) REFERENCES Users(id_user)
-);
-
--- =========================
--- TABLE STATISTICS
--- =========================
-CREATE TABLE Statistics (
-    id_stat INT AUTO_INCREMENT PRIMARY KEY,
-    id_character INT NOT NULL,
-    nom_stat VARCHAR(50) NOT NULL,
-    val_min INT NOT NULL,
-    val_max INT NOT NULL,
-    val_actuel INT NOT NULL,
-    FOREIGN KEY (id_character) REFERENCES Characters(id_character)
-);
-
--- =========================
 -- TABLE CONTACTS
 -- =========================
 CREATE TABLE Contacts (
     id_contact INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
+    mail VARCHAR(50) NOT NULL,
     subjects VARCHAR(100) NOT NULL,
     message VARCHAR(500) NOT NULL,
-    submitted_at DATETIME,
-    FOREIGN KEY (username) REFERENCES Users(username)
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- =========================
@@ -153,25 +123,6 @@ INSERT INTO Player_Lists (id_game, id_player, last_connection) VALUES
 (4, 3, '2025-10-25 22:00:00'),
 (4, 4, '2025-10-22 08:55:00');
 
--- CHARACTERS
-INSERT INTO Characters (id_map, id_user, name, illustration, coord_x, coord_y, description) VALUES
-(1, 2, 'Elandor', 'elf.png', 10.5, 23.1, 'Archer agile maîtrisant la forêt'),
-(1, 3, 'Ragnar', 'warrior.png', 12.0, 20.7, 'Guerrier robuste venu du nord'),
-(2, 1, 'Sahir', 'explorer.png', 5.8, 15.2, 'Voyageur du désert'),
-(3, 2, 'Lunara', 'healer.png', 8.4, 9.9, 'Guérisseuse mystique'),
-(4, 3, 'Kael', 'knight.png', 14.2, 19.5, 'Chevalier de glace'),
-(4, 4, 'Miraq', 'mage.png', 13.7, 17.6, 'Mage stratège');
-
--- STATISTICS
-INSERT INTO Statistics (id_character, nom_stat, val_min, val_max, val_actuel) VALUES
-(1, 'Force', 1, 20, 13),
-(1, 'Agilité', 1, 20, 17),
-(2, 'Force', 1, 20, 18),
-(3, 'Intelligence', 1, 20, 15),
-(4, 'Sagesse', 1, 20, 19),
-(5, 'Endurance', 1, 20, 16),
-(6, 'Charisme', 1, 20, 14);
-
 -- CATEGORY
 INSERT INTO Category (label, default_icon, default_color) VALUES
 ('Point d’intérêt', 'star.png', '#FFD700'),
@@ -179,3 +130,23 @@ INSERT INTO Category (label, default_icon, default_color) VALUES
 ('Ressource', 'gem.png', '#00FF00'),
 ('Zone neutre', 'circle.png', '#808080');
 
+-- CONTACTS
+INSERT INTO Contacts (mail, subjects, message) VALUES
+('alice@example.com', 'Problème de connexion', 'Je n’arrive pas à me connecter à mon compte.'),
+('bob@example.com', 'Suggestion', 'J’aimerais pouvoir filtrer les marqueurs par couleur.'),
+('charlie@example.com', 'Bug carte', 'La carte ne s’affiche pas correctement sur mobile.'),
+('diane@example.com', 'Demande d’aide', 'Comment ajouter un nouveau joueur à une partie ?'),
+('eric@example.com', 'Retour utilisateur', 'Le projet est très pratique pour gérer les cartes de RP.');
+
+-- MARKERS
+INSERT INTO Markers
+(id_marker, id_map, title, subtitle, description, color, icon_id, coord_x, coord_y)
+VALUES
+('mk-001', 1, 'Camp des voyageurs', 'Zone de repos', 'Un petit campement sécurisé au bord de la forêt.', '#FFD700', 'star.png', 12.5, 24.8),
+('mk-002', 1, 'Grotte obscure', 'Entrée dangereuse', 'Une grotte sombre où rôdent des créatures.', '#FF0000', 'skull.png', 48.2, 67.1),
+('mk-003', 2, 'Oasis cachée', 'Ressource rare', 'Un point d’eau précieux au milieu du désert.', '#00FF00', 'gem.png', 33.4, 18.9),
+('mk-004', 2, 'Ruines maudites', 'Ancien site', 'Des ruines abandonnées remplies de pièges.', '#FF0000', 'skull.png', 71.0, 42.6),
+('mk-005', 3, 'Place centrale', 'Zone neutre', 'Le cœur de la cité, fréquenté par tous les voyageurs.', '#808080', 'circle.png', 56.7, 51.3),
+('mk-006', 3, 'Bibliothèque perdue', 'Savoir ancien', 'Un lieu rempli d’archives et de secrets oubliés.', '#FFD700', 'star.png', 22.1, 73.4),
+('mk-007', 4, 'Muraille de glace', 'Fortification', 'Une défense naturelle faite de glace épaisse.', '#808080', 'circle.png', 80.5, 29.7),
+('mk-008', 4, 'Salle du trône', 'Point stratégique', 'Le centre du pouvoir dans la forteresse.', '#FFD700', 'star.png', 39.9, 62.2);

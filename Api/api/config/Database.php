@@ -3,6 +3,10 @@
  * Classe de gestion de la connexion à la base de données
  * Utilise PDO pour une meilleure sécurité et gestion des erreurs
  */
+
+
+define('ENCRYPTION_KEY', 'AtlasMeilleurProjetDeSAEdeLIUTEver');
+
 class Database {
     // Paramètres de connexion
     private $host = "localhost";

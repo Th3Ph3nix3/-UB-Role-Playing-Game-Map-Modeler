@@ -13,6 +13,7 @@ import Accueil from "@pages/Accueil_Page";
 import Lobby from "@pages/Lobby_Page";
 import WorkInProgress from '@pages/Work_In_Progress_Page';
 import LobbyCreate from '@pages/Lobby_Create_Page'
+import LobbyJoin from '@pages/Lobby_Join_Page';
 import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
@@ -68,6 +69,10 @@ const router = createBrowserRouter([
   {
     path: "/Your-Collection",
     element: <LobbyCreate />
+  },
+  {
+    path: "/Join",
+    element: <LobbyJoin />
   },
   {
     path: "/RejoindrePartie",

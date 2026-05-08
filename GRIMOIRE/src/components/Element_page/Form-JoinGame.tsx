@@ -12,6 +12,8 @@ import { z } from "zod";
 import { useUser } from "@components/context/UserInfoContext";
 import { useGame } from "@components/context/GameInfoContext";
 
+import '@styles/Form_Atlas.css'
+
 const formSchema = z.object({
     idpartie: z
         .string()
@@ -24,11 +26,11 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 
-type PartieRecente = {
-    id_game: number;
-    game_name: string | null;
-    last_connection: string | null;
-};
+// type PartieRecente = {
+//     id_game: number;
+//     game_name: string | null;
+//     last_connection: string | null;
+// };
 
 const FormJoinGame = function () {
 
@@ -37,7 +39,7 @@ const FormJoinGame = function () {
     const { user } = useUser();
     const { setGame } = useGame();
 
-    const { register, handleSubmit, formState: { errors }, setValue } = useForm<FormData>({
+    const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
     });
 
@@ -48,9 +50,6 @@ const FormJoinGame = function () {
         setSubmittedData(data);
         setError(null);
     };
-
-    const [isOpen, setIsOpen] = useState<boolean>(false);
-    const [partiesRecentes, setPartiesRecentes] = useState<PartieRecente[]>([]);
 
     // Fonction utilitaire pour formater la date et l'heure
     const getNowDateTime = () => {
@@ -114,7 +113,7 @@ const FormJoinGame = function () {
                 setGame({
                     id_game: dataGame.data.id_game,
                     password: dataGame.data.password,
-                    game_name : dataGame.data.game_name,
+                    game_name: dataGame.data.game_name,
                 });
 
                 navigate("/maps");
@@ -146,7 +145,6 @@ const FormJoinGame = function () {
             })
             .then((data) => {
                 console.log("Réponse games recent:", data);
-                setPartiesRecentes(data.data ?? []);
             })
             .catch((error) => {
                 console.error("Erreur:", error);
@@ -154,42 +152,9 @@ const FormJoinGame = function () {
     }, [user?.id_user]);
 
     return <>
-        <div className="BodyRejoindrePartie">
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <div className="TextFieldIdPartie">
-                    {/* Menu déroulant des parties récentes */}
-                    <div className={`PartiesRecentesMenu ${isOpen ? "visible" : ""}`}>
-                        {partiesRecentes.length === 0 && (
-                            <div className="PartieRecenteItem">
-                                Aucune partie récente trouvée
-                            </div>
-                        )}
-
-                        {partiesRecentes.map((game) => (
-                            <button
-                                key={game.id_game}
-                                type="button"
-                                className="PartieRecenteItem"
-                                onClick={() => {
-                                    setValue("idpartie", String(game.id_game), {
-                                        shouldValidate: true,
-                                        shouldDirty: true,
-                                    });
-                                    setIsOpen(false);
-                                }}
-                            >
-                                {game.game_name ?? "Partie sans nom"} (#{game.id_game})
-                                {game.last_connection && (
-                                    <span className="PartieDate">
-                                        {" "}
-                                        - Dernière connexion : {game.last_connection}
-                                    </span>
-                                )}
-                            </button>
-                        ))}
-                    </div>
-
-                    <div className="InputWithHistory">
+        <div className="Container_Form-Atlas">
+            <form onSubmit={handleSubmit(onSubmit)} className="Form-Atlas">
+                <div className="infoRegister">
                         <TextField
                             label="Identifiant de partie"
                             Labelregister="idpartie"
@@ -201,27 +166,18 @@ const FormJoinGame = function () {
                                 visible: !!errors.idpartie,
                             }}
                         />
-
-                        <button
-                            className={`PartiesRecentesButton ${isOpen ? "open" : ""}`}
-                            onClick={() => setIsOpen(!isOpen)}
-                            type="button"
-                        >
-                            Historique
-                        </button>
-                    </div>
                 </div>
 
-
-
-                <PasswordInput
-                    label="Mot de passe de la partie"
-                    Labelregister="password"
-                    placeholder="Rentrez le mot de passe de la partie"
-                    required
-                    register={register}
-                    erreur={{ message: errors.password?.message, visible: !!errors.password }}
-                />
+                <div className="Container_Password">
+                    <PasswordInput
+                        label="Mot de passe de la partie"
+                        Labelregister="password"
+                        placeholder="Rentrez le mot de passe"
+                        required
+                        register={register}
+                        erreur={{ message: errors.password?.message, visible: !!errors.password }}
+                    />
+                </div>
 
                 <button className="Validation" type="submit">Rejoindre la partie</button>
             </form>

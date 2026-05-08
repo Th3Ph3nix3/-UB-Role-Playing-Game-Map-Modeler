@@ -31,8 +31,8 @@ const Body = function () {
       <RegisterForm />
 
       <p>
-        <a href="/Connect">I already have an account</a> •{" "}
-        <a href="#">Need help ?</a>
+        <a href="/login">I already have an account</a> •{" "}
+        <a href="/Help">Need help ?</a>
       </p>
     </main>
   );

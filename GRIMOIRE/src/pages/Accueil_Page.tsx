@@ -10,7 +10,7 @@ import Body  from "@components/Element_page/body_accueil"
 import Footer from "@components/Element_page/footer";
 
 const Accueil = function () {
-    const isConnected = false;
+    const isConnected = true;
     let type_header: HeaderType = "LANDING";
 
     if (isConnected) { type_header = "WORLD" }

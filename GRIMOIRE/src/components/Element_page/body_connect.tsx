@@ -8,7 +8,7 @@ const Body = function () {
 
       <p>
         <a href="/Register">Create an account</a> •{" "}
-        <a href="#">Forgot password ?</a> • <a href="#">Need help ?</a>
+        <a href="#">Forgot password ?</a> • <a href="/Help">Need help ?</a>
       </p>
     </main>
   );

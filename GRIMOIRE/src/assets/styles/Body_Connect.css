@@ -48,7 +48,7 @@
     align-items: stretch;
     box-sizing: border-box;
 
-    > div {
+    >div {
       width: 100%;
       box-sizing: border-box;
     }
@@ -61,7 +61,7 @@
       font-variant: small-caps;
     }
 
-    div > div:nth-child(1) {
+    div>div:nth-child(1) {
       margin-bottom: 0.5rem;
     }
 
@@ -149,6 +149,10 @@
     }
   }
 
+  div input[type="checkbox"] {
+    cursor: pointer;
+  }
+
   .checkbox {
     width: 60rem;
     padding: 20px 0 0 20px;
@@ -164,6 +168,7 @@
       padding-left: 5px;
       font-weight: 600;
       width: max-content;
+      cursor: pointer;
     }
   }
 

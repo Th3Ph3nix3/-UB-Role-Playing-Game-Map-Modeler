@@ -89,7 +89,7 @@
       font-variant: small-caps;
     }
 
-    div > div:nth-child(1) {
+    div>div:nth-child(1) {
       margin-bottom: 0.5rem;
     }
 
@@ -157,6 +157,10 @@
       margin-top: -1rem;
     }
 
+    div input[type="checkbox"] {
+      cursor: pointer;
+    }
+
     .checkbox {
       width: 60rem;
       padding-left: 20px;
@@ -169,6 +173,7 @@
         padding-left: 10px;
         font-weight: 600;
         font-family: var(--title-font);
+        cursor: pointer;
       }
 
       label a {

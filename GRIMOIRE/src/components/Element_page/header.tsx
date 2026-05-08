@@ -107,7 +107,7 @@ const Header = function ({ type }: { type: HeaderType }) {
 
                         {/* Liens liés aux mondes */}
                         <div className='optionWorld'>
-                            <a href="/WorkInProgress" className='headLinkButton_3'>Join a world</a>
+                            <a href="/Join" className='headLinkButton_3'>Join a world</a>
                             <a href="/Your-Collection" className='headLink_3'>Your worlds</a>
                             <a href="/WorkInProgress" className='headLink_3'>Explore other worlds</a>
                         </div>

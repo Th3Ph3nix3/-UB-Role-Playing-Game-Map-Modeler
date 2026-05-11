@@ -6,7 +6,10 @@ import Map_futurist from '@images/Illu_Map_futurist.png';
 
 import WorldCarousel, { type World } from '@components/Carroussel';
 
-import { useMemo } from 'react';
+import { useAuth } from '@components/context/AuthContext';
+
+import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo } from 'react';
 
 const randomPlanetColor = () => {
     const hue = Math.floor(Math.random() * 360);
@@ -14,6 +17,15 @@ const randomPlanetColor = () => {
 };
 
 const Body = function () {
+
+    const { user } = useAuth();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        if (!user) {
+            navigate("/");
+        }
+    }, []);
 
     const RecentWork: World[] = [
         { image: Map_medieval, title: 'WORLD A', updatedAt: 'Updated 1 day ago' },

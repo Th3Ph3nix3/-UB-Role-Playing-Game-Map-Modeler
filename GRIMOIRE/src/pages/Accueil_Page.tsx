@@ -9,16 +9,18 @@ import Header from "@components/Element_page/header";
 import Body  from "@components/Element_page/body_accueil"
 import Footer from "@components/Element_page/footer";
 
+import { useAuth } from '@components/context/AuthContext';
+
 const Accueil = function () {
-    const isConnected = true;
+    const {user} = useAuth();
     let type_header: HeaderType = "LANDING";
 
-    if (isConnected) { type_header = "WORLD" }
+    if (user) { type_header = "WORLD" }
 
     return <>
         <StarBackground />
         <Header type={type_header} />
-        <Body Connected={isConnected}/>
+        <Body Connected={!!user}/>
         <Footer />
     </>
 }

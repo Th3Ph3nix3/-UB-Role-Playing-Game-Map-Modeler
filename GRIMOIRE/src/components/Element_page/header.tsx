@@ -4,6 +4,9 @@ import type { HeaderType } from '@data/Header/HeaderType';
 
 import { useState, useEffect, useRef } from 'react';
 
+import { useAuth } from '@components/context/AuthContext';
+import { useNavigate } from "react-router-dom";
+
 /**
  * Hamburger — Bouton menu mobile (3 barres animées en croix à l'ouverture)
  */
@@ -18,6 +21,13 @@ const Hamburger = ({ onClick, isOpen }: { onClick: () => void, isOpen: boolean }
 };
 
 const Header = function ({ type }: { type: HeaderType }) {
+    const {logout} = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
 
     // Contrôle l'ouverture/fermeture du menu mobile
     const [isOpen, setIsOpen] = useState(false);
@@ -116,6 +126,8 @@ const Header = function ({ type }: { type: HeaderType }) {
                         <div className='other'>
                             <a href="/Contact" className='headLink_3'>Contact</a>
                             <a href="/WorkInProgress" className='headLink_3'>Log out</a>
+                            <a href="/WorkInProgress" className='headLink_3'>Contact</a>
+                            <button onClick={handleLogout} className='headLink_3'>Log out</button>
                         </div>
                     </div>
 

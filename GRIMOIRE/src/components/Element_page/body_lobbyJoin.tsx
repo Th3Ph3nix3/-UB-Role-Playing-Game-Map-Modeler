@@ -6,7 +6,21 @@ import WorldCarousel, { type World } from '@components/Carroussel';
 
 import FormJoinGame from '@components/Element_page/Form-JoinGame';
 
+import { useAuth } from '@components/context/AuthContext';
+
+import { useNavigate } from "react-router-dom";
+import { useEffect } from 'react';
+
 const Body = function () {
+
+    const { user } = useAuth();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        if (!user) {
+            navigate("/");
+        }
+    }, []);
 
     const LastJoined: World[] = [
         { image: Illu_map1, title: 'WORLD 1', updatedAt: 'Updated 2 hours ago' },
@@ -21,7 +35,7 @@ const Body = function () {
         </div>
         <section className='Main-Page-Connected-Section2'>
             <h1>Enter a new world</h1>
-            <FormJoinGame/>
+            <FormJoinGame />
         </section>
         <section className='Main-Page-Connected-Section2'>
             <h1>Last Joined world</h1>

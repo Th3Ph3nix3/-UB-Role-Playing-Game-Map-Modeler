@@ -10,12 +10,12 @@ import TextField from "@components/text-field";
 import PasswordInput from "@components/passwordInput";
 import Checkbox from "@components/checkbox";
 
-import { useUser } from "@components/context/UserInfoContext";
+import { useAuth } from "@components/context/AuthContext";
 
 const formSchema = z.object({
-  AdresseMail: z
-    .email("Veuillez rentrer un mail valide")
-    .min(1, "Veuillez rentrer un mail valide"),
+  Username: z
+    .string()
+    .min(1, "Veuillez rentrer un nom d'utilisateur valide"),
   Password: z
     .string()
     .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
@@ -24,7 +24,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const LoginForm = function () {
-  const { setUser } = useUser();
+  const { login } = useAuth();
 
   const navigate = useNavigate();
 
@@ -41,51 +41,53 @@ const LoginForm = function () {
 
   const onSubmit: SubmitHandler<FormData> = (data) => {
     setSubmittedData(data);
+    login({nom : data.Username})
+    navigate("/lobby")
     setError(null);
   };
 
   useEffect(() => {
     if (submittedData) {
-      const requestOptions = {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          mail: submittedData.AdresseMail,
-          password: submittedData.Password,
-        }),
-      };
+      // const requestOptions = {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify({
+      //     mail: submittedData.AdresseMail,
+      //     password: submittedData.Password,
+      //   }),
+      // };
 
-      fetch("http://localhost/api/login", requestOptions)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`Erreur HTTP: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((data) => {
-          console.log("Succès:", data);
+      // fetch("http://localhost/api/login", requestOptions)
+      //   .then((response) => {
+      //     if (!response.ok) {
+      //       throw new Error(`Erreur HTTP: ${response.status}`);
+      //     }
+      //     return response.json();
+      //   })
+      //   .then((data) => {
+      //     console.log("Succès:", data);
 
-          const { id_user, username } = data.data as {
-            id_user: number;
-            username: string;
-          };
+      //     const { id_user, username } = data.data as {
+      //       id_user: number;
+      //       username: string;
+      //     };
 
-          setUser({
-            id_user: id_user,
-            pseudo: username,
-            mail: submittedData.AdresseMail,
-          });
+      //     setUser({
+      //       id_user: id_user,
+      //       pseudo: username,
+      //       mail: submittedData.AdresseMail,
+      //     });
 
-          setSubmittedData(null);
-          setError(null);
-          navigate("/lobby");
-        })
-        .catch((error) => {
-          console.error("Erreur:", error);
-          setError(error.message);
-        });
+      //     setSubmittedData(null);
+      //     setError(null);
+      //     navigate("/lobby");
+      //   })
+      //   .catch((error) => {
+      //     console.error("Erreur:", error);
+      //     setError(error.message);
+      //   });
     }
   }, [submittedData]);
 
@@ -100,14 +102,6 @@ const LoginForm = function () {
           register={register}
         />
 
-        {/*<TextField
-                label="Mail adress"
-                placeholder="Enter your text"
-                required
-                Labelregister="AdresseMail"
-                register={register}
-                erreur={{ message: errors.AdresseMail?.message, visible: !!errors.AdresseMail }}
-            />*/}
         <PasswordInput
           label="Password"
           placeholder="Enter your text"

@@ -17,10 +17,14 @@ export function Maps() {
 
     /////////////////// MARKERS ///////////////////
 
+    // List of all placed markers data
     const [markers, setMarkers] = React.useState<MarkerData[]>([]);
 
     /////////////////// HISTORY ///////////////////
 
+    /**
+     * Contains methods to interact with the history
+     */
     const history = useMapHistory(setMarkers);
 
     /////////////////// SELECTION ///////////////////
@@ -31,6 +35,10 @@ export function Maps() {
     //Tell if all markers should be deactivated or not (only true in marker creation mode)
     const [deactivateAll, setDeactivateAll] = React.useState<boolean>(false);
 
+    /**
+     * Handle deactivateAll state and reset the selectedId
+     * @param newState New boolean state
+     */
     const handleSetDeactivateAll = React.useCallback((newState: React.SetStateAction<boolean>) => {
         setDeactivateAll(newState);
         setSelectedId('');

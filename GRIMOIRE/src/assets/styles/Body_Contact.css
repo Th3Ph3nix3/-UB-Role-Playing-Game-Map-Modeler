@@ -1,230 +1,240 @@
-/* .Contact {
-    background-color: #C4BABA;
+.Contact {
+  color: #eef4f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--title-font);
 
-    form>div {
-        width: 100%;
+  overflow: hidden;
+
+  h2 {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    font-family: var(--header-font);
+    font-size: 40px;
+    text-align: center;
+    filter: drop-shadow(0px 0px 2px #eef4f6);
+  }
+
+  .error-field {
+    margin-bottom: 1rem;
+    margin-top: -0.5rem;
+
+    padding-left: 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+    width: 40rem;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .contact-form {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+
+    /* Label du champ de saisie */
+    div div:not(.checkbox) label {
+      color: #a5beca;
+      font-weight: 600;
+      font-size: 20px;
+
+      margin-left: 20px;
+
+      font-variant: small-caps;
     }
 
-    input,
-    textarea,
-    select,
-    button {
-        font-family: var(--texturina-font);
+    div > div:nth-child(1) {
+      margin-bottom: 0.5rem;
     }
 
+    /* Champ de saisie*/
+    div input {
+      background-color: #eef4f6;
+      border: none;
+      border-radius: 12px;
 
-    .container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 45%;
-        margin-left: auto;
-        margin-right: auto;
+      height: 50px;
+      width: 60rem;
+
+      filter: drop-shadow(0px 2px 5px #eef4f6);
+
+      padding-left: 20px;
+
+      font-size: 16px;
+      font-family: var(--title-font);
+
+      margin-bottom: 2rem;
     }
 
-    h1 {
-        color: #403636;
-        margin-top: 2%;
-        font-family: var(--texturina-font);
-        font-size: 32px;
+    div input::placeholder {
+      font-weight: 400;
+      font-style: italic;
+      font-size: 16px;
+      vertical-align: middle;
+
+      font-family: var(--title-font);
     }
 
-    form {
-        width: 100%;
-        max-width: auto;
-        margin: auto;
-        margin-bottom: 2%;
-        padding: 5% 0% 10% 0%;
-        text-align: left;
-    }
+    .message-box {
+      display: flex;
+      align-items: left;
+      flex-direction: column;
 
-    form label {
-        width: 100%;
-        color: #403636;
-        font-weight: 500;
-        font-family: var(--texturina-font);
-        font-size: 24px;
-    }
+      label {
+        color: #a5beca;
+        font-weight: 600;
+        font-size: 20px;
 
+        margin-left: 20px;
 
-    form input[type="email"],
-    form input[type="text"],
-    form textarea {
-        width: 100% !important;
-        border: 1px solid #403636;
-        border-radius: 7px 7px 0 0;
-        border-bottom: 4px solid #403636;
-        padding: 10px;
-        margin-bottom: 5%;
-        margin-top: 2%;
-        font-size: 16px;
-        background-color: #9B8F8F;
-        transition: border-color 0.2s;
-        min-height: 43px;
-        resize: vertical;
-    }
+        font-variant: small-caps;
 
-    form input[type="email"]:focus,
-    form input[type="text"]:focus,
-    form textarea:focus {
-        border-color: #403636;
-        outline: none;
-        background-color: #9B8F8F;
-    }
+        margin-bottom: 0.5rem;
 
-    form button[type="submit"] {
-        background-color: #9B8F8F;
+        span {
+          color: red;
+        }
+      }
+
+      textarea {
+        background-color: #eef4f6;
         border: none;
-        padding: 10%;
-        font-size: 17px;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: background 0.2s;
-        width: auto;
-        min-width: 75px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        margin-bottom: 7%;
-    }
+        border-radius: 12px;
 
-    .send-logo-svg,
-    .dice-logo-svg {
-        height: 50px;
-        width: 50px;
+        height: 200px;
+        min-height: 50px;
+        width: 60rem;
 
-        color: #403636;
-        transition: fill 0.3s;
-    }
-
-    .dice-logo-svg {
-        height: 60px;
-        width: 60px;
-    }
-
-    .Dice {
-        background-color: #9B8F8F;
-        border: none;
-        padding: 5%;
-        font-size: 17px;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: background 0.2s;
-        width: auto;
-        min-width: 75px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-    }
-
-    .randNum {
-        position: absolute;
-        top: 45%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-size: 16px;
-        font-weight: bold;
-        color: #C4BABA;
-        margin: 0;
-    }
-
-
-    form button[type="submit"]:hover,
-    .Dice:hover {
-        background-color: #726666;
-    }
-
-    #message::-webkit-scrollbar {
-        width: 12px;
-    }
-
-    #message::-webkit-scrollbar-track {
-        background: #C4BABA;
-        border-radius: 0 7px 0 0;
-    }
-
-    #message::-webkit-scrollbar-thumb {
-        background: #726666;
-        border-radius: 6px;
-        border: 2px solid #C4BABA;
-    }
-
-    #message::-webkit-scrollbar-thumb:hover {
-        background: #403636;
-    }
-
-    #message {
-        flex: 1;
-        min-width: 0;
-        height: 147px;
         resize: vertical;
-        margin-bottom: 0;
-        scrollbar-width: thin;
-        scrollbar-color: #726666 #C4BABA;
-    }
 
-    .Dice {
-        margin-top: 12px;
-    }
+        filter: drop-shadow(0px 2px 5px #eef4f6);
 
+        padding-left: 20px;
+        padding-top: 15px;
+
+        font-size: 18px;
+        font-family: var(--title-font);
+
+        margin-bottom: 2rem;
+
+        box-sizing: border-box;
+      }
+
+      textarea::placeholder {
+        font-weight: 400;
+        font-style: italic;
+        font-size: 16px;
+        vertical-align: baseline;
+
+        font-family: var(--title-font);
+      }
+    }
     .message_button {
+      > button {
+        background-color: #bfd0d9;
+        color: #1e2c34;
+        filter: drop-shadow(0px 0px 5px #bfd0d9);
+        font-family: var(--header-font);
+        font-size: 20px;
+        font-weight: 400;
+        padding: 10px 20px;
+        border-radius: 10px;
+        margin: 2rem auto;
+        gap: 0.5rem;
+        transition: all 0.3s;
+        width: max-content;
         display: flex;
-        gap: 20px;
-        align-items: stretch;
-    }
+        align-items: center;
+        justify-content: center;
 
-    .button-group {
-        flex-shrink: 0;
-        display: flex;
-        flex-direction: column;
-        margin-top: 2%;
-        justify-content: flex-end;
-    }
+        > svg {
+          height: 24px;
+          width: auto;
+        }
+      }
+      > button:hover {
+        background-color: #e3ecf0;
+        filter: drop-shadow(0px 0px 5px #e3ecf0);
+        transform: translateY(-2px);
+      }
 
-    hr {
-        color: #403636;
-        background-color: #403636;
-        margin-bottom: 5%;
-        height: 4px;
+      > button:active {
+        background-color: #f3f5f6;
+        filter: drop-shadow(0px 0px 5px #f3f5f6);
+      }
+    }
+  }
+
+  @media (max-width: 720px) {
+    .contact-form {
+      width: 100%;
+      max-width: 25rem;
+      align-items: stretch;
+
+      div input,
+      .message-box textarea {
         width: 100%;
-        padding-right: 20px;
-    }*/
+      }
 
-    /* ============================ Dices ============================ */
+      .message-box textarea {
+        resize: none;
+      }
 
-    /*.leftDiceContact {
-        opacity: 1;
-        stroke: #403636;
-        position: absolute;
-        width: 80%;
-        height: auto;
-        left: 0;
-        top: 50%;
-        transform: translateX(-31%) translateY(-53%);
-        transition: all 0.5s ease;
+      .message_button {
+        width: 100%;
+        max-width: 25rem;
+
+        > button {
+          padding: 10px 20px;
+          border-radius: 10px;
+          margin: 2rem auto;
+          gap: 0.5rem;
+          width: 100%;
+
+          > svg {
+            height: 24px;
+            width: auto;
+          }
+        }
+      }
     }
+  }
 
-    .rightDiceContact {
-        opacity: 1;
-        stroke: #403636;
-        position: absolute;
-        width: 75%;
-        height: auto;
-        right: 0;
-        top: 50%;
-        transform: translateX(69%) translateY(-45%);
-        transition: all 0.5s ease;
-    }
+  @media (min-width: 720px) and (max-width: 960px) {
+    .contact-form {
+      width: 100%;
+      max-width: 40rem;
+      align-items: stretch;
 
-    .leftDiceContact,
-    .rightDiceContact {
-        pointer-events: none;
-    }
+      div input,
+      .message-box textarea {
+        width: 100%;
+      }
 
-    .leftDiceContact svg,
-    .rightDiceContact svg {
-        width: 60%;
-        height: auto;
+      .message-box textarea {
+        resize: none;
+      }
+
+      .message_button {
+        width: 100%;
+        max-width: 40rem;
+
+        > button {
+          padding: 10px 20px;
+          border-radius: 10px;
+          margin: 2rem auto;
+          gap: 0.5rem;
+          width: 100%;
+
+          > svg {
+            height: 24px;
+            width: auto;
+          }
+        }
+      }
     }
-} */
+  }
+}

@@ -40,6 +40,14 @@ const router = createBrowserRouter([
     element: <Lobby />
   },
   {
+    path: "/Your-Collection",
+    element: <LobbyCreate />
+  },
+  {
+    path: "/Join",
+    element: <LobbyJoin />
+  },
+  {
     path: "/Parametres",
     element: <Parametres />
   },
@@ -62,14 +70,6 @@ const router = createBrowserRouter([
   {
     path: "/Maps",
     element: <Maps />
-  },
-  {
-    path: "/Your-Collection",
-    element: <LobbyCreate />
-  },
-  {
-    path: "/Join",
-    element: <LobbyJoin />
   },
   {
     path: "/PrivacyPolicy",

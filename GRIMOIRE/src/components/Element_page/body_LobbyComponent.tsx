@@ -4,8 +4,20 @@ import Map_futurist from '@images/Illu_Map_futurist.png';
 
 import WorldCarousel, { type World } from '@components/Carroussel';
 
+import { useAuth } from '@components/context/AuthContext';
+
+import { useNavigate } from "react-router-dom";
+import { useEffect } from 'react';
+
 export const Body = function () {
-    const User = 'Noa'
+    const {user} = useAuth();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        if (!user) {
+            navigate("/");
+        }
+    }, []);
 
     const LastJoined: World[] = [
         { image: Illu_map1, title: 'WORLD 1', updatedAt: 'Updated 2 hours ago' },
@@ -25,7 +37,7 @@ export const Body = function () {
 
     return <main className='Contenue-Main-Page'>
         <div className='Titre-Main-Page-Connected' >
-            <h1>Hello <span>{User}</span>,</h1>
+            <h1>Hello <span>{user?.nom}</span>,</h1>
             <h1>Nice to see you again.</h1>
         </div>
         <section className='Main-Page-Connected-Section1'>

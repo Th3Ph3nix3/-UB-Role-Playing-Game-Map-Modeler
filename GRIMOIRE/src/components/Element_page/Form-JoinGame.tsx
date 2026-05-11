@@ -9,8 +9,8 @@ import PasswordInput from "@components/passwordInput";
 
 import { z } from "zod";
 
-import { useUser } from "@components/context/UserInfoContext";
-import { useGame } from "@components/context/GameInfoContext";
+// import { useUser } from "@components/context/UserInfoContext";
+// import { useGame } from "@components/context/GameInfoContext";
 
 import '@styles/Form_Atlas.css'
 
@@ -36,8 +36,8 @@ const FormJoinGame = function () {
 
     const navigate = useNavigate();
 
-    const { user } = useUser();
-    const { setGame } = useGame();
+    // const { user } = useUser();
+    // const { setGame } = useGame();
 
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -63,93 +63,93 @@ const FormJoinGame = function () {
         return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
     };
 
-    useEffect(() => {
-        if (!submittedData || !user?.id_user) return;
+    // useEffect(() => {
+    //     if (!submittedData || !user?.id_user) return;
 
-        const checkAndJoin = async () => {
-            try {
-                // 1) Vérifier le mot de passe de la partie
-                const resGame = await fetch(
-                    "http://localhost/api/games/" + submittedData.idpartie,
-                    {
-                        method: "GET",
-                        headers: { "Content-Type": "application/json" },
-                    }
-                );
+    //     const checkAndJoin = async () => {
+    //         try {
+    //             // 1) Vérifier le mot de passe de la partie
+    //             const resGame = await fetch(
+    //                 "http://localhost/api/games/" + submittedData.idpartie,
+    //                 {
+    //                     method: "GET",
+    //                     headers: { "Content-Type": "application/json" },
+    //                 }
+    //             );
 
-                if (!resGame.ok) {
-                    throw new Error(`Erreur HTTP: ${resGame.status}`);
-                }
+    //             if (!resGame.ok) {
+    //                 throw new Error(`Erreur HTTP: ${resGame.status}`);
+    //             }
 
-                const dataGame = await resGame.json();
+    //             const dataGame = await resGame.json();
 
-                if (submittedData.password !== dataGame.data.password) {
-                    throw new Error("Le mot de passe n'est pas correct");
-                }
+    //             if (submittedData.password !== dataGame.data.password) {
+    //                 throw new Error("Le mot de passe n'est pas correct");
+    //             }
 
-                const nowDateTime = getNowDateTime();
+    //             const nowDateTime = getNowDateTime();
 
-                const resJoin = await fetch(
-                    "http://localhost/api/player_lists/join",
-                    {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            id_game: Number(submittedData.idpartie),
-                            id_player: user.id_user,
-                            last_connection: nowDateTime,
-                        }),
-                    }
-                );
+    //             const resJoin = await fetch(
+    //                 "http://localhost/api/player_lists/join",
+    //                 {
+    //                     method: "POST",
+    //                     headers: { "Content-Type": "application/json" },
+    //                     body: JSON.stringify({
+    //                         id_game: Number(submittedData.idpartie),
+    //                         id_player: user.id_user,
+    //                         last_connection: nowDateTime,
+    //                     }),
+    //                 }
+    //             );
 
-                if (!resJoin.ok) {
-                    throw new Error(`Erreur HTTP join: ${resJoin.status}`);
-                }
+    //             if (!resJoin.ok) {
+    //                 throw new Error(`Erreur HTTP join: ${resJoin.status}`);
+    //             }
 
-                // 3) Tout est OK → reset + navigation
-                setSubmittedData(null);
-                setError(null);
+    //             // 3) Tout est OK → reset + navigation
+    //             setSubmittedData(null);
+    //             setError(null);
 
-                setGame({
-                    id_game: dataGame.data.id_game,
-                    password: dataGame.data.password,
-                    game_name: dataGame.data.game_name,
-                });
+    //             setGame({
+    //                 id_game: dataGame.data.id_game,
+    //                 password: dataGame.data.password,
+    //                 game_name: dataGame.data.game_name,
+    //             });
 
-                navigate("/maps");
-            } catch (error: any) {
-                console.error("Erreur:", error);
-                setError(error.message ?? "Erreur lors de la connexion à la partie");
-            }
-        };
+    //             navigate("/maps");
+    //         } catch (error: any) {
+    //             console.error("Erreur:", error);
+    //             setError(error.message ?? "Erreur lors de la connexion à la partie");
+    //         }
+    //     };
 
-        checkAndJoin();
-    }, [submittedData, user?.id_user, navigate]);
+    //     checkAndJoin();
+    // }, [submittedData, user?.id_user, navigate]);
 
 
-    useEffect(() => {
-        if (!user?.id_user) return;
+    // useEffect(() => {
+    //     if (!user?.id_user) return;
 
-        const requestOptions = {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        };
-        fetch("http://localhost/api/games?recent=1&player_id=" + user.id_user + "&limit=3", requestOptions)
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error(`Erreur HTTP: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then((data) => {
-                console.log("Réponse games recent:", data);
-            })
-            .catch((error) => {
-                console.error("Erreur:", error);
-            });
-    }, [user?.id_user]);
+    //     const requestOptions = {
+    //         method: 'GET',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         }
+    //     };
+    //     fetch("http://localhost/api/games?recent=1&player_id=" + user.id_user + "&limit=3", requestOptions)
+    //         .then((response) => {
+    //             if (!response.ok) {
+    //                 throw new Error(`Erreur HTTP: ${response.status}`);
+    //             }
+    //             return response.json();
+    //         })
+    //         .then((data) => {
+    //             console.log("Réponse games recent:", data);
+    //         })
+    //         .catch((error) => {
+    //             console.error("Erreur:", error);
+    //         });
+    // }, [user?.id_user]);
 
     return <>
         <div className="Container_Form-Atlas">

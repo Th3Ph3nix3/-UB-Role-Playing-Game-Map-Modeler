@@ -26,8 +26,13 @@
     width: 60rem;
   }
 
+  /* Balise de message disant qu'on a déjà un compte */
+  p:last-child:not(.error-field) {
+    text-align: center;
+  }
+
   /* Message d'erreur */
-  p:last-child {
+  .error-field {
     text-align: left;
   }
 

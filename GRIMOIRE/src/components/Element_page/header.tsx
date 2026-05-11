@@ -62,7 +62,7 @@ const Header = function ({ type }: { type: HeaderType }) {
                     {/* Menu de navigation principal */}
                     <div ref={menuRef} className={`option ${isOpen ? 'option--open' : ''}`}>
                         <a href="/WorkInProgress" className='headLink'>Explore</a>
-                        <a href="/WorkInProgress" className='headLink'>Contact</a>
+                        <a href="/Contact" className='headLink'>Contact</a>
                         <hr />
                         <a href="/Login" className='headLink'>Log in</a>
                         <a href="/Register" className='headLinkButton'>Sign in</a>
@@ -114,7 +114,7 @@ const Header = function ({ type }: { type: HeaderType }) {
 
                         {/* Liens secondaires (contact et déconnexion) */}
                         <div className='other'>
-                            <a href="/WorkInProgress" className='headLink_3'>Contact</a>
+                            <a href="/Contact" className='headLink_3'>Contact</a>
                             <a href="/WorkInProgress" className='headLink_3'>Log out</a>
                         </div>
                     </div>

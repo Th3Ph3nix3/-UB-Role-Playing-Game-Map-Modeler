@@ -9,7 +9,7 @@ import BackButton from '@components/BackButton/Back_Button';
 export default function Contact() {
   return <>
     <StarBackground />
-    <Header type={1}/>
+    <Header type={"LANDING"}/>
     <BackButton />
     <Body />
     <Footer />

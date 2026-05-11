@@ -90,13 +90,17 @@
       font-variant: small-caps;
     }
 
-    div > div:nth-child(1)  {
+    div > div:nth-child(1) {
       margin-bottom: 0.5rem;
     }
 
     .error-field {
       margin-bottom: 0.5rem;
       margin-top: -0.5rem;
+
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     div.infoRegister div:first-child div label::after {
@@ -221,7 +225,6 @@
   }
 
   @media (max-width: 720px) {
-
     padding: 0 20px;
 
     h2 {

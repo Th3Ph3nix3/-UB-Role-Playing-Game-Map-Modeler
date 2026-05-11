@@ -40,6 +40,12 @@
     }
   }
 
+  .error-field {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
   .form-connect {
     margin-top: 3rem;
     margin-bottom: 1rem;

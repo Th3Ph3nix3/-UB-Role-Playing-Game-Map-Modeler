@@ -7,6 +7,8 @@ import L from 'leaflet';
 interface ViewContextType {
     isView: boolean,
     switchIsView: () => void,
+    isTooltip: boolean,
+    switchIsTooltip: () => void,
 }
 
 const ViewContext = React.createContext<ViewContextType | undefined>(undefined);
@@ -38,12 +40,24 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
 
     ////////////////////// OVERLAY STATES //////////////////////
 
-    // isView = True -> Reading Mode
-    // isView = False -> Editing Mode
+    /**
+     * isView = True -> Reading Mode
+     * isView = False -> Editing Mode
+     */
     const [isView, setIsView] = React.useState<boolean>(true);
 
     const switchIsView = React.useCallback(() => {
         setIsView(prev => !prev);
+    }, []);
+
+    /**
+     * isTooltip = True -> Tooltip for buttons activated
+     * isTooltip = False -> Tooltip for buttons deactivated
+     */
+    const [isTooltip, setIsTooltip] = React.useState<boolean>(false);
+
+    const switchIsTooltip = React.useCallback(() => {
+        setIsTooltip(prev => !prev);
     }, []);
     
     ////////////////////// RETURN //////////////////////
@@ -56,8 +70,8 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
         >
             <ViewContext.Provider
                 value={{
-                    isView,
-                    switchIsView,
+                    isView, switchIsView,
+                    isTooltip, switchIsTooltip,
                 }}
             >
                 { children }

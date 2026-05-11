@@ -9,10 +9,12 @@
         grid-column: 1;
 
         border-radius: calc(var(--scale, 20px) * 0.9);
-        overflow: hidden;
+        clip-path: inset(-100vw -3.5vmin -100vw -100vw);
     }
     
     #switchbar {
+        z-index: 500;
+
         grid-column: 2;
 
         transition: all 200ms;

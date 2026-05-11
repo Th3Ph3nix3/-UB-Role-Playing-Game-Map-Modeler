@@ -27,11 +27,8 @@ import Help from '@pages/Help_Page';
 import FAQ from '@pages/FAQ_Page';
 import Team from '@pages/Team_Page';
 
-import { UserProvider } from '@components/context/UserInfoContext';
+import { AuthProvider } from "@components/context/AuthContext";
 import { GameProvider } from "@components/context/GameInfoContext";
-
-import FormJoinGame from '@components/Element_page/Form-JoinGame';
-import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
 
 const router = createBrowserRouter([
   {
@@ -73,14 +70,6 @@ const router = createBrowserRouter([
   {
     path: "/Join",
     element: <LobbyJoin />
-  },
-  {
-    path: "/RejoindrePartie",
-    element: <FormJoinGame />
-  },
-  {
-    path: "/CreerPartie",
-    element: <FormCreerPartie />
   },
   {
     path: "/PrivacyPolicy",
@@ -126,10 +115,10 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <UserProvider>
+    <AuthProvider>
       <GameProvider>
         <RouterProvider router={router} />
       </GameProvider>
-    </UserProvider>
+    </AuthProvider>
   </StrictMode>
 );

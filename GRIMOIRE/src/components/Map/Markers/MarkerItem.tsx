@@ -1,8 +1,10 @@
 import styles from './markerItem.module.css';
 
 import type { MarkerData } from '@data/Maps/MapsTypes.ts';
+import type { HistoryMethods } from '@hooks/Maps/useMapHistory.ts';
 
 import React from 'react';
+import L from 'leaflet';
 
 import { Marker } from "react-leaflet";
 
@@ -12,10 +14,11 @@ type MarkerItemProps = {
     marker: MarkerData,
     selected: boolean,
     deactivated: boolean,
-    onSelect: (id: string) => void,
+    onSelect: (id: React.SetStateAction<string>) => void,
+    commit: HistoryMethods['commit'],
 }
 
-export const MarkerItem = React.memo(function MarkerItem({ marker, selected, deactivated, onSelect }: MarkerItemProps) {
+export const MarkerItem = React.memo(function MarkerItem({ marker, selected, deactivated, onSelect, commit }: MarkerItemProps) {
 
     // Computing all styling aspect of the marker
     const icon = React.useMemo(() => {
@@ -34,14 +37,21 @@ export const MarkerItem = React.memo(function MarkerItem({ marker, selected, dea
     // Click handler to avoid inline function, 
     // to make the component as stable as possible
     const handleClick = React.useCallback(() => {
-        onSelect(marker.id);
+        onSelect(prev => marker.id === prev ? '' : marker.id);
     }, [onSelect, marker.id]);
- 
+
+    const handleDragend = React.useCallback((e: L.DragEndEvent) => {
+        commit(prev => prev.map(m => m.id === marker.id ? { ...m, position: e.target.getLatLng() } : m));
+    }, [marker.id, commit]);
+    
     return (
         <Marker
             position={ marker.position }
             icon={ icon }
-            eventHandlers={{ click: handleClick }}
+            eventHandlers={{ 
+                click: handleClick, 
+                dragend: handleDragend,
+            }}
             draggable={ selected }
             riseOnHover
         />

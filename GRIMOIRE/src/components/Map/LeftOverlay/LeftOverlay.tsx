@@ -8,7 +8,7 @@ import React from 'react';
 import { Animate } from '@components/Common/Animation/Animate';
 
 import { LeftTopbar } from './Topbar/LeftTopbar';
-import { MapsInfo } from './Windows/MapsInfo/MapsInfo';
+import { MapsParameter } from './Windows/MapsParameter/MapsParameter';
 import { MapsEditor } from './Windows/MapsEditor/MapsEditor';
 
 type LeftOverlayProps = React.ComponentProps<'div'>;
@@ -37,11 +37,11 @@ export const LeftOverlay = React.memo(({ ...remain }: LeftOverlayProps) => {
 
             {/* Window to display to important information of the session */}
             <Animate
-                show={ leftWindowState === 'INFO' }
+                show={ leftWindowState === 'PARAM' }
                 animation={ leftWindowAnimation }
             >
-                <MapsInfo
-                    id='maps-info'
+                <MapsParameter
+                    id='maps-param'
                     setLeftWindowState={ setLeftWindowState }
                 />
             </Animate>

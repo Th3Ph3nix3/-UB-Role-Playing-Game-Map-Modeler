@@ -19,7 +19,7 @@ type TopbarProps = React.ComponentProps<'div'> & {
 
 export function LeftTopbar({ leftWindowState, setLeftWindowState, ...remain }: TopbarProps) {
 
-    const { isView } = useViewContext()
+    const { isView, isTooltip, switchIsTooltip } = useViewContext()
 
     const navigate = useNavigate();
 
@@ -33,13 +33,24 @@ export function LeftTopbar({ leftWindowState, setLeftWindowState, ...remain }: T
 
             <Container id='homebar' direction='row' theme={ isView ? 'bright-1' : 'dark-2' }>
                 <ContainerPart direction='row'>
-                    <IconButton onClick={ () => navigate('/lobby') }>
+                    <IconButton
+                        tooltip={ isTooltip ? 'Lobby' : undefined }
+                        tooltipTheme={ isView ? 'dark-2' : 'bright-1' } 
+                        onClick={ () => navigate('/lobby') }
+                    >
                         <Icons.Home /></IconButton>
-                    <IconButton isSwitch>
+                    <IconButton
+                        switched={ leftWindowState === 'PARAM' }
+                        tooltip={ isTooltip ? 'Parameter' : undefined }
+                        tooltipTheme={ isView ? 'dark-2' : 'bright-1' }
+                        onClick={ () => switchLeftWindowState('PARAM') }
+                    >
                         <Icons.Setting /></IconButton>
-                    <IconButton isSwitch
-                        switched={ leftWindowState === 'INFO' }
-                        onClick={ () => switchLeftWindowState('INFO') }
+                    <IconButton
+                        switched={ leftWindowState === 'HELP' }
+                        tooltip={ isTooltip ? 'Help' : undefined }
+                        tooltipTheme={ isView ? 'dark-2' : 'bright-1' }
+                        onClick={ () => { switchLeftWindowState('HELP'); switchIsTooltip(); } }
                     >
                         <Icons.Help /></IconButton>
                 </ContainerPart>
@@ -47,11 +58,21 @@ export function LeftTopbar({ leftWindowState, setLeftWindowState, ...remain }: T
 
             <Container id='layerbar' direction='row' theme={ isView ? 'bright-2' : 'dark-1' }>
                 <ContainerPart direction='row'>
-                    <IconButton isSwitch>
-                        <Icons.Marker /></IconButton>
-                    <IconButton isSwitch>
-                        <Icons.Workplace /></IconButton>
                     <IconButton 
+                        isSwitch
+                        tooltip={ isTooltip ? 'Markers' : undefined }
+                        tooltipTheme={ isView ? 'dark-2' : 'bright-1' }
+                    >
+                        <Icons.Marker /></IconButton>
+                    <IconButton 
+                        isSwitch
+                        tooltip={ isTooltip ? 'Workspace' : undefined }
+                        tooltipTheme={ isView ? 'dark-2' : 'bright-1' }
+                    >
+                        <Icons.Workplace /></IconButton>
+                    <IconButton
+                        tooltip={ isTooltip ? 'Maps' : undefined }
+                        tooltipTheme={ isView ? 'dark-2' : 'bright-1' }
                         switched={ leftWindowState === 'MAPS' } 
                         onClick={ () => switchLeftWindowState('MAPS') }
                     >

@@ -1,4 +1,4 @@
-import './mapsInfo.css';
+import './mapsParameter.css';
 
 import type { ComponentProps } from 'react';
 
@@ -12,7 +12,7 @@ type MapsInfoProps = ComponentProps<'div'> & {
     setLeftWindowState: (newState: LeftWindowStates) => void,
 };
 
-export function MapsInfo({ setLeftWindowState, ...remain }: MapsInfoProps) {
+export function MapsParameter({ setLeftWindowState, ...remain }: MapsInfoProps) {
 
     const { isView } = useViewContext();
 
@@ -24,7 +24,7 @@ export function MapsInfo({ setLeftWindowState, ...remain }: MapsInfoProps) {
                 <h2>Informations de la partie</h2>
                 <button
                     className="help-close"
-                    onClick={() => setLeftWindowState('INFO')}
+                    onClick={() => setLeftWindowState('HELP')}
                 >
                     ×
                 </button>

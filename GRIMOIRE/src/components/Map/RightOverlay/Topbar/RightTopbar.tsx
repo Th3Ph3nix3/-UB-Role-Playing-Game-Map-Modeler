@@ -21,7 +21,7 @@ type TopbarProps = React.ComponentProps<'div'> & {
 
 export function RightTopbar({ rightWindowState, setRightWindowState, undo, redo, ...remain }: TopbarProps) {
 
-    const { isView, switchIsView } = useViewContext();
+    const { isView, switchIsView, isTooltip } = useViewContext();
 
     return (
         <div id='right-topbar' { ...remain }>
@@ -34,22 +34,30 @@ export function RightTopbar({ rightWindowState, setRightWindowState, undo, redo,
                 <Container direction='row' theme='dark-1' divise>
                     <ContainerPart direction='row'>
                         <IconButton
+                            tooltip={ isTooltip ? 'Historic : Backward' : undefined }
+                            tooltipTheme={ 'bright-1' }
                             onClick={ undo }
                         >
                             <Icons.BackArrow /></IconButton>
                         <IconButton
+                            tooltip={ isTooltip ? 'Historic : Foward' : undefined }
+                            tooltipTheme={ 'bright-1' }
                             onClick={ redo }
                         >
                             <Icons.ForthArrow /></IconButton>
                     </ContainerPart>
                     <ContainerPart direction='row'>
                         <IconButton 
+                            tooltip={ isTooltip ? 'Cursor' : undefined }
+                            tooltipTheme={ 'bright-1' }
                             switched={ rightWindowState === 'CURSOR' }
                             onClick={ () => setRightWindowState('CURSOR') }
                         >
                             <Icons.Cursor />
                         </IconButton>
                         <IconButton
+                            tooltip={ isTooltip ? 'Marker Creator' : undefined }
+                            tooltipTheme={ 'bright-1' }
                             switched={ rightWindowState === 'MARKER' }
                             onClick={ () => setRightWindowState('MARKER') }
                         >

@@ -30,7 +30,7 @@ const Body = function () {
       </div>
       <RegisterForm />
 
-      <p>
+      <p className="login">
         <a href="/login">I already have an account</a> •{" "}
         <a href="/Help">Need help ?</a>
       </p>

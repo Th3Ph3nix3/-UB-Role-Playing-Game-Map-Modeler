@@ -3,7 +3,9 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import Cookies from 'js-cookie';
 
 interface User {
+    id_user: number;
     nom: string;
+    address_mail: string;
 }
 
 interface AuthContextType {

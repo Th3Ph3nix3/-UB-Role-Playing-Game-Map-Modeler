@@ -29,6 +29,7 @@ import Team from '@pages/Team_Page';
 
 import { AuthProvider } from "@components/context/AuthContext";
 import { GameProvider } from "@components/context/GameInfoContext";
+import { UserProvider } from "@components/context/UserInfoContext";
 
 const router = createBrowserRouter([
   {
@@ -117,7 +118,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AuthProvider>
       <GameProvider>
-        <RouterProvider router={router} />
+        <UserProvider>
+          <RouterProvider router={router} />
+        </UserProvider>
       </GameProvider>
     </AuthProvider>
   </StrictMode>

@@ -4,7 +4,7 @@ import Dice from '@components/Dice';
 import { ChoixOptions } from '@components/Parametres/ChoixOptions';
 
 import { ChangerNomUtilisateur } from '@components/Parametres/ChangerNomUtilisateur';
-import { ChangerMdp } from '@components/Parametres/ChangerMdp';
+import ModifyPasswordForm from '@components/Element_page/Form-ModifyPassword';
 import { SupprimerCompte } from '@components/Parametres/SupprimerCompte';
 
 function afficherPage(nomPage: string) {
@@ -12,7 +12,7 @@ function afficherPage(nomPage: string) {
         case "boutonChangerNomUtilisateur":
             return <ChangerNomUtilisateur />;
         case "boutonChangerMdp":
-            return <ChangerMdp />;
+            return <ModifyPasswordForm />;
         case "boutonSupprimerCompte":
             return <SupprimerCompte />;
         default:

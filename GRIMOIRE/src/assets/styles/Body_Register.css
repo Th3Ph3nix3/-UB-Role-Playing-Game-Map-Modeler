@@ -21,6 +21,16 @@
   p.login {
     text-align: center;
   }
+  
+  .error {
+    color: red;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .checkboxes > div > .error {
+    padding-left: 10px;
+  }
 
   p {
     font-size: 14px;
@@ -88,7 +98,7 @@
     }
 
     /* Label du champ de saisie */
-    div div:not(.checkbox) label {
+    div div:not(.checkbox) > label {
       color: #a5beca;
       font-weight: 600;
       font-size: 20px;

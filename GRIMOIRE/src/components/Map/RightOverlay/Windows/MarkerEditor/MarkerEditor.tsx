@@ -47,6 +47,14 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
 
     }, [selectedMarker?.id])
 
+    const deleteMarker = React.useCallback(() => {
+
+        if (!selectedMarker) return;
+
+        commit(prev => prev.filter(marker => marker.id !== selectedMarker.id));
+
+    }, [selectedMarker?.id])
+
     ////////////// UI SETTINGS //////////////
     
     // Manage which menu is open (icons or colors)
@@ -79,6 +87,7 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
                 </IconButton>
                 <IconButton
                     {...getTooltipHandlers("Delete the marker")}
+                    onClick={ () => deleteMarker() }
                 >
                     <Icons.Delete />
                 </IconButton>

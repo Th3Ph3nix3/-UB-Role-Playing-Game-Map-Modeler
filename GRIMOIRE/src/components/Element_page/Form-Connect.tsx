@@ -14,11 +14,11 @@ import { useAuth } from "@components/context/AuthContext";
 
 const formSchema = z.object({
   AdresseMail: z
-    .email("Veuillez rentrer un mail valide")
-    .min(1, "Veuillez rentrer un mail valide"),
+    .email("Please enter a valid email")
+    .min(1, "Please enter a valid email"),
   Password: z
     .string()
-    .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+    .min(12, "The password must contain at least 12 characters"),
 });
 
 type FormData = z.infer<typeof formSchema>;

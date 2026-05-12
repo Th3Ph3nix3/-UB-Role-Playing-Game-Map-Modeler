@@ -15,14 +15,14 @@ import { useAuth } from '@components/context/AuthContext';
 
 const formSchema = z.object({
     mail: z
-        .email("Veuillez rentrer un mail valide")
-        .min(1, "Veuillez rentrer un mail valide"),
+        .email("Please enter a valid email")
+        .min(1, "Please enter a valid email"),
     subject: z
         .string()
-        .min(1, "Veuillez rentrer un sujet valide"),
+        .min(1, "Please enter a valid subject"),
     message: z
         .string()
-        .min(1, "Le message ne peut pas être vide")
+        .min(1, "The message cannot be empty")
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -30,7 +30,7 @@ type FormData = z.infer<typeof formSchema>;
 export function ContactForm() {
     const { user } = useAuth();
 
-    const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
+    const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema), defaultValues: { mail: user? user.address_mail : '', subject: '', message: '' }
     });
 
@@ -54,24 +54,6 @@ export function ContactForm() {
         observer.observe(el);
         return () => observer.disconnect();
     }, []);
-
-    const [randNum, setRandNum] = useState<number>(20);
-
-    const sleep = (ms: number) =>
-        new Promise(resolve => setTimeout(resolve, ms));
-
-    const resetFields = async () => {
-        let finalValue = randNum;
-
-        for (let i = 0; i < 20; i++) {
-            finalValue = Math.floor(Math.random() * 20) + 1;
-            setRandNum(finalValue);
-            await sleep(50);
-        }
-
-        finalValue <= 5 && reset(); // reset tous les champs du formulaire si le nombre est inférieur ou égal à 5
-    };
-
 
     // Utilisation de useEffect pour envoyer la requête après la soumission
     useEffect(() => {
@@ -143,7 +125,7 @@ export function ContactForm() {
                     <FieldError message={errors.message?.message} visible={!!errors.message} />
 
                     <div className="message_button">
-                        <button type="submit" onClick={resetFields}>
+                        <button type="submit">
                             <PaperPlaneTiltIcon size={32} />
                             Envoyer
                         </button>

@@ -11,14 +11,14 @@ import { z } from "zod";
 
 const formSchema = z.object({
     mail: z
-        .email("Veuillez rentrer un mail valide")
-        .min(1, "Veuillez rentrer un mail valide"),
+        .email("Please enter a valid email")
+        .min(1, "Please enter a valid email"),
     pseudo: z
         .string()
-        .min(1, "Veuillez rentrer un pseudo valide"),
+        .min(1, "Please enter a valid username"),
     password: z
         .string()
-        .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+        .min(12, "The password must contain at least 12 characters"),
     password2: z
         .string()
 }).refine((data) => data.password === data.password2, {

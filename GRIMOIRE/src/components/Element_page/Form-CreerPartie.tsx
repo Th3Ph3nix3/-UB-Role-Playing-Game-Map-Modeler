@@ -14,10 +14,10 @@ import { useGame } from "@components/context/GameInfoContext";
 const formSchema = z.object({
     GameName: z
         .string()
-        .min(1, "Veuillez rentrer un nom de partie valide"),
+        .min(1, "Please enter a valid party name"),
     password: z
         .string()
-        .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+        .min(12, "The password must contain at least 12 characters"),
 })
 
 type FormData = z.infer<typeof formSchema>;

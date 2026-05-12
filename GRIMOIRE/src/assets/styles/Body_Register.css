@@ -1,6 +1,6 @@
 /* =========================== Main GLOBAL =========================== */
 .main-register {
-  color: #eef4f6;
+  color: var(--text1-color);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,7 +15,7 @@
     font-family: var(--header-font);
     font-size: 40px;
 
-    filter: drop-shadow(0px 0px 2px #eef4f6);
+    filter: drop-shadow(0px 0px 2px var(--text1-color));
   }
 
   p.login {
@@ -68,7 +68,7 @@
 
     h3 {
       padding-left: 20px;
-      color: #a5beca;
+      color: var(--text3-color);
       margin-bottom: 1rem;
     }
 
@@ -101,7 +101,7 @@
 
     /* Label du champ de saisie */
     div div:not(.checkbox) > label {
-      color: #a5beca;
+      color: var(--text3-color);
       font-weight: 600;
       font-size: 20px;
 
@@ -131,7 +131,7 @@
       font-weight: 600;
       font-style: italic;
       font-size: 12px;
-      color: #f5ab9e;
+      color: var(--text5-color);
       font-variant: normal;
 
       /* Padding pour aligner avec le label juste au dessus */
@@ -140,14 +140,14 @@
 
     /* Champ de saisie*/
     div input:not([type="checkbox"]) {
-      background-color: #eef4f6;
+      background-color: var(--text1-color);
       border: none;
       border-radius: 12px;
 
       height: 50px;
       width: 60rem;
 
-      filter: drop-shadow(0px 2px 5px #eef4f6);
+      filter: drop-shadow(0px 2px 5px var(--text1-color));
 
       padding-left: 20px;
 
@@ -182,7 +182,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #1e2c34;
+      color: var(--text2-color);
       height: 50px;
     }
 
@@ -206,11 +206,11 @@
       }
 
       label a {
-        color: #a5beca;
+        color: var(--text3-color);
       }
 
       label span {
-        color: #f5ab9e;
+        color: var(--text5-color);
       }
     }
   }
@@ -222,9 +222,9 @@
   }
 
   .Validation {
-    background-color: #bfd0d9;
-    color: #1e2c34;
-    filter: drop-shadow(0px 0px 5px #bfd0d9);
+    background-color: var(--text4-color);
+    color: var(--text2-color);
+    filter: drop-shadow(0px 0px 5px var(--text14-color));
     font-family: var(--header-font);
     font-size: 20px;
     font-weight: 400;
@@ -305,7 +305,7 @@
 
       h3 {
         padding: 0;
-        color: #a5beca;
+        color: var(--text3-color);
         margin-bottom: 1rem;
       }
 
@@ -388,7 +388,7 @@
 
       h3 {
         padding: 0;
-        color: #a5beca;
+        color: var(--text3-color);
         margin-bottom: 1rem;
       }
 

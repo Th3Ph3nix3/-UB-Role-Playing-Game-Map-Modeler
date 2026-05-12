@@ -127,13 +127,13 @@ export function ContactForm() {
                     <div className="message_button">
                         <button type="submit">
                             <PaperPlaneTiltIcon size={32} />
-                            Envoyer
+                            Send
                         </button>
                     </div>
                 </div>
             </form>
 
-            {error && <div className="error">Erreur: {error}</div>}
+            {error && <div className="error">Error: {error}</div>}
             {submittedData && (
                 <div style={{ marginTop: '40px' }}>
                     <Code label="Données du formulaire">

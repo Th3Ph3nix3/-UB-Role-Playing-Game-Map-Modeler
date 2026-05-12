@@ -40,14 +40,6 @@
     }
   }
 
-  .error-field {
-    padding-left: 20px;
-
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-
   .form-connect {
     margin-top: 3rem;
     margin-bottom: 1rem;
@@ -57,7 +49,7 @@
     align-items: stretch;
     box-sizing: border-box;
 
-    >div {
+    > div {
       width: 100%;
       box-sizing: border-box;
     }
@@ -70,8 +62,19 @@
       font-variant: small-caps;
     }
 
-    div>div:nth-child(1) {
+    div > div:nth-child(1) {
       margin-bottom: 0.5rem;
+    }
+
+    div > .error-field {
+      padding-left: 20px;
+
+      margin-bottom: 1rem;
+      margin-top: 0.5rem;
+
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     input:not([type="checkbox"]) {

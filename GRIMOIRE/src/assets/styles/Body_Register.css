@@ -21,15 +21,17 @@
   p.login {
     text-align: center;
   }
-  
+
   .error {
     color: red;
     font-weight: 600;
     font-size: 14px;
+
+    font-family: var(--title-font);
   }
 
   .checkboxes > div > .error {
-    padding-left: 10px;
+    padding-left: 20px;
   }
 
   p {
@@ -92,7 +94,7 @@
     margin-top: 3rem;
     margin-bottom: 1rem;
 
-    p {
+    p:not(.error-field) {
       margin-top: -1rem;
       margin-bottom: 2rem;
     }
@@ -108,13 +110,15 @@
       font-variant: small-caps;
     }
 
-    div>div:nth-child(1) {
+    div > div:nth-child(1):not(.checkbox) {
       margin-bottom: 0.5rem;
     }
 
     .error-field {
-      margin-bottom: 0.5rem;
-      margin-top: -0.5rem;
+      padding-left: 20px;
+
+      margin-bottom: 1rem;
+      margin-top: 0.5rem;
 
       white-space: normal;
       overflow-wrap: break-word;
@@ -149,8 +153,6 @@
 
       font-size: 16px;
       font-family: var(--title-font);
-
-      margin-bottom: 2rem;
     }
 
     div input::placeholder {
@@ -182,7 +184,6 @@
       justify-content: center;
       color: #1e2c34;
       height: 50px;
-      margin-top: -1rem;
     }
 
     div input[type="checkbox"] {
@@ -212,11 +213,10 @@
         color: #f5ab9e;
       }
     }
-
   }
 
   .checkboxes {
-    div:first-child {
+    > div:first-child {
       margin-bottom: 1rem;
     }
   }

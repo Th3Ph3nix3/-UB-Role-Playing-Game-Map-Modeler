@@ -8,6 +8,7 @@ import React from 'react';
 
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
+import { useOverlayContext } from '@components/Map/Overlay.tsx';
 import { Container, ContainerPart } from "@components/Common/Containers/Containers";
 import { TextInputField, TextAreaField } from '@components/Common/Fields/Fields.tsx';
 import { LabelFrame } from '@components/Common/LabelFrame/LabelFrame.tsx';
@@ -29,6 +30,10 @@ enum ModsStates {
 }
 
 export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remain }: MarkerEditorProps) {
+
+    ////////////// CONTEXT //////////////
+    
+    const { getTooltipHandlers } = useOverlayContext();
 
     ////////////// MARKER LOGIC //////////////
 
@@ -57,12 +62,26 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
             <label className={styles.Title}>{selectedMarker?.title ? selectedMarker.title : 'Marker'}</label>
 
             <ContainerPart direction='row' className='actions'>
-                <IconButton><Icons.Hide /></IconButton>
-                <IconButton><Icons.Player /></IconButton>
-                <IconButton><Icons.Lock /></IconButton>
-                <IconButton><Icons.Duplicate /></IconButton>
-                <IconButton><Icons.Save /></IconButton>
-                <IconButton><Icons.Delete /></IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Hide from players")}
+                >
+                    <Icons.Hide />
+                </IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Duplicate the marker")}
+                >
+                    <Icons.Duplicate />
+                </IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Save apperance as a template")}
+                >
+                    <Icons.Save />
+                </IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Delete the marker")}
+                >
+                    <Icons.Delete />
+                </IconButton>
             </ContainerPart>
 
             <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display'>

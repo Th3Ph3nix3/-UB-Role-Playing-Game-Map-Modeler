@@ -9,7 +9,7 @@
         grid-row: 1;
     }
 
-    #maps-info,
+    #maps-param,
     #maps-editor {
         grid-row: 2;
         grid-column: 1;

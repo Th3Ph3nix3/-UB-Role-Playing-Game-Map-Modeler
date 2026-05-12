@@ -8,7 +8,7 @@ import { useMap } from 'react-leaflet';
 
 import { Container } from "@components/Common/Containers/Containers";
 import { InputFileField } from '@components/Common/InputFileFrame/InputFileField';
-import { useViewContext } from '@components/Map/Overlay';
+import { useOverlayContext } from '@components/Map/Overlay';
 
 type MapsEditorProps = React.ComponentProps<'div'>;
 
@@ -18,7 +18,7 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
     const map = useMap();
 
     // To change color with the mode
-    const { isView } = useViewContext();
+    const { isView } = useOverlayContext();
 
     // To set up the new image when a file is selected
     const handleMapImgChange = React.useCallback((file: File | null) => {

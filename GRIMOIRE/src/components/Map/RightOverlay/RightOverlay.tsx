@@ -9,7 +9,7 @@ import React from 'react';
 import { useMap } from 'react-leaflet';
 
 import { Animate } from '@components/Common/Animation/Animate';
-import { useViewContext } from '@components/Map/Overlay.tsx';
+import { useOverlayContext } from '@components/Map/Overlay.tsx';
 
 import { RightTopbar } from './Topbar/RightTopbar.tsx';
 import { MarkerView } from './Windows/MarkerView/MarkerView.tsx';
@@ -30,7 +30,7 @@ export const RightOverlay = React.memo(({ selectedMarker, historyMethods, setDea
 
     /////////////////// CONTEXT ///////////////////
 
-    const { isView } = useViewContext();
+    const { isView } = useOverlayContext();
 
     /////////////////// STATE ///////////////////
 

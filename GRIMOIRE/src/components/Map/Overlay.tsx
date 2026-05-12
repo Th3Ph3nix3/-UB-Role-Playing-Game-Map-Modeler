@@ -1,20 +1,34 @@
 import './overlay.css';
 import './maps.css';
+import styles from './cursorTooltip.module.css';
 
 import React from 'react';
 import L from 'leaflet';
 
-interface ViewContextType {
+import type { TooltipHandles } from '@hooks/Maps/useCursorTooltip';
+
+import { useCursorTooltip } from '@hooks/Maps/useCursorTooltip';
+import { Animate } from '@components/Common/Animation/Animate';
+
+/**
+ * Overlay context type exposing the view state and 
+ * tooltip displaying state custom setter
+ */
+interface OverlayContextType {
     isView: boolean,
     switchIsView: () => void,
-    isTooltip: boolean,
     switchIsTooltip: () => void,
+    getTooltipHandlers: (tooltipText: string) => TooltipHandles,
 }
 
-const ViewContext = React.createContext<ViewContextType | undefined>(undefined);
+const OverlayContext = React.createContext<OverlayContextType | undefined>(undefined);
 
-export function useViewContext() {
-    const context = React.useContext(ViewContext);
+/**
+ * Manage the context call to interrupe any misuse 
+ * @returns Returns the overlay context
+ */
+export function useOverlayContext() {
+    const context = React.useContext(OverlayContext);
     if (!context) {
         throw new Error('useInputContext must be used within MapsProvider');
     }
@@ -38,7 +52,7 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
         L.DomEvent.disableScrollPropagation(overlayRef.current);
     }, []);
 
-    ////////////////////// OVERLAY STATES //////////////////////
+    ////////////////////// OVERLAY CONTEXT //////////////////////
 
     /**
      * isView = True -> Reading Mode
@@ -60,6 +74,15 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
         setIsTooltip(prev => !prev);
     }, []);
     
+    ////////////////////// TOOLTIP HOOK //////////////////////
+
+    const { tooltip, getTooltipHandlers } = useCursorTooltip();
+
+    const tooltipClassName = [
+            styles.tooltip,
+            (isView) ? 'dark-2' : 'bright-2'
+        ].join(' ').trim();
+
     ////////////////////// RETURN //////////////////////
 
     return (
@@ -68,14 +91,27 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
             ref={ overlayRef } 
             { ...remain }
         >
-            <ViewContext.Provider
+            <OverlayContext.Provider
                 value={{
                     isView, switchIsView,
-                    isTooltip, switchIsTooltip,
+                    switchIsTooltip,
+                    getTooltipHandlers,
                 }}
             >
                 { children }
-            </ViewContext.Provider>
+            </OverlayContext.Provider>
+
+            <Animate
+                show={ isTooltip && tooltip.visible }
+                animation={ { from: { opacity: 0 }, to: { opacity: 1 }, in: '150ms' } }
+            >
+                <div
+                    className={ tooltipClassName }
+                    style={{ left: tooltip.x, top: tooltip.y }}
+                >
+                    {tooltip.text}
+                </div>
+            </Animate>
         </div>
     )
 });

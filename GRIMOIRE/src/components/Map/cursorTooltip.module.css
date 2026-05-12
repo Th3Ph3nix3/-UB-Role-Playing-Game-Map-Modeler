@@ -1,0 +1,38 @@
+.tooltip {
+    position: fixed;
+    z-index: 600;
+
+    pointer-events: none;
+
+    text-align: center;
+    font-size: calc(var(--scale, 20px) * 0.65);
+    font-weight: bold;
+
+    white-space: nowrap;
+    border-radius: calc(var(--scale, 20px) * 0.33);
+    padding: calc(var(--scale, 20px) * 0.25) calc(var(--scale, 20px) * 0.5);
+
+    &[class*='dark'] {
+        color: var(--bright2-color);
+
+        &[class*='-1'] {
+            background-color: var(--dark1-color);
+        }
+
+        &[class*='-2'] {
+            background-color: var(--dark2-color);
+        }
+    }
+
+    &[class*='bright'] {
+        color: var(--dark2-color);
+
+        &[class*='-1'] {
+            background-color: var(--bright1-color);
+        }
+
+        &[class*='-2'] {
+            background-color: var(--bright2-color);
+        }
+    }
+}

@@ -2,12 +2,27 @@ import '@styles/World_Carrousel.css'
 
 import { useState, useEffect, useRef } from 'react';
 
-export interface World {
-    image: string;
-    title: string;
-    updatedAt: string;
+import type { GameData } from '@data/Lobby/PresentationGameTypes';
+
+export interface World extends GameData {
     color?: string;
 }
+
+export interface Player {
+    pseudo : string,
+    lastconnection : string,
+}
+
+const players: Player[] = [
+    { pseudo: "ShadowBlade",   lastconnection: "Aujourd'hui, 14:32" },
+    { pseudo: "NovaStar_X",    lastconnection: "Aujourd'hui, 11:05" },
+    { pseudo: "DarkKnight42",  lastconnection: "Hier, 22:14" },
+    { pseudo: "LunaRider",     lastconnection: "Hier, 18:47" },
+    { pseudo: "ZephyrPulse",   lastconnection: "09/05/2026, 09:21" },
+    { pseudo: "IronRaven",     lastconnection: "08/05/2026, 20:03" },
+    { pseudo: "VoidFalcon",    lastconnection: "06/05/2026, 15:59" },
+    { pseudo: "CrimsonStrike", lastconnection: "02/05/2026, 08:30" },
+];
 
 interface CarouselProps {
     worlds: World[];
@@ -16,12 +31,22 @@ interface CarouselProps {
     NbVisible?: number;
 }
 
+import Map_medieval from '@images/Illu_Map_medieval.png';
+import Map_futurist from '@images/Illu_Map_futurist.png';
+
+const fallbackImages = [Map_medieval, Map_futurist];
+
+const getRandomFallback = () => fallbackImages[Math.floor(Math.random() * fallbackImages.length)];
+
+import PopUpJoinGame from './Pop Up/PopUpJoinGame';
+
+
 const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: CarouselProps) {
     const [startIndex, setStartIndex] = useState(0);
     const [visible, setVisible] = useState(NbVisible ?? 3);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // ─── Calcul du nombre visible basé sur le conteneur ────────
+    // ─── Calcul du nombre visible basé sur le conteneur ──────────────────────────────────────────────────────
     useEffect(() => {
         if (NbVisible !== undefined) {
             const observer = new ResizeObserver(([entry]) => {
@@ -45,7 +70,7 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
         if (containerRef.current) observer.observe(containerRef.current);
         return () => observer.disconnect();
     }, [NbVisible]);
-    // ────────────────────────────────────────────────────────────
+    // ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
     // Recentre si le startIndex dépasse la limite après resize
     useEffect(() => {
@@ -62,7 +87,7 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
     const gap = WidthGap ?? 0;
     const itemWidthPercent = (100 / visible) - gap;
 
-    // ─── Gestion du swipe tactile ───────────────────────────────
+    // ─── Gestion du swipe tactile ─────────────────────────────────────────────────────────────────────────────
     const touchStartX = useRef<number | null>(null);
     const touchEndX = useRef<number | null>(null);
     const SWIPE_THRESHOLD = 10;
@@ -86,9 +111,22 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
         touchStartX.current = null;
         touchEndX.current = null;
     };
-    // ────────────────────────────────────────────────────────────
+    // ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-    return (
+    // ─── Gestion de l'affichage de la pop up pour rejoindre / creer une partie ───────────────────────────────
+
+    const [isOpen, setIsOpen] = useState(false);
+
+    const [selectedWorld, setSelectedWorld] = useState<World | null>(null);
+
+    const HandleJoinGame = (world: World) => {
+            setSelectedWorld(world);
+            setIsOpen(true);
+        };
+
+    // ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+    return (<>
         <div className='Carousel-Container' ref={containerRef}>
             <button
                 className={`Carousel-Arrow Carousel-Arrow-Left ${!canPrev ? 'Carousel-Arrow-Hidden' : ''}`}
@@ -111,9 +149,12 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
                         <div className='Carousel-Item' key={i} style={{ width: `${itemWidthPercent}%` }}>
                             <div className='Image-Cercle'>
                                 <div className='Image-Cercle-Round Image-Cercle-Round-Carrousel'>
-                                    <a href="/WorkInProgress">
-                                        <img src={world.image} alt={world.title} />
-                                    </a>
+                                    <button className='button_planet' onClick={() => HandleJoinGame(world)}>
+                                        <img src={world.carte} alt={world.name}
+                                            onError={(e) => {
+                                                e.currentTarget.src = getRandomFallback();
+                                            }} />
+                                    </button>
                                     {overlayColor && (
                                         <div style={{
                                             position: 'absolute',
@@ -124,8 +165,8 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
                                         }} />
                                     )}
                                 </div>
-                                <p className='World-Title'>{world.title}</p>
-                                <p className='World-Date'>{world.updatedAt}</p>
+                                <p className='World-Title'>{world.name}</p>
+                                <p className='World-Date'>last connection : <br />{world.last_connection}</p>
                             </div>
                         </div>
                     ))}
@@ -139,6 +180,10 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
                 ›
             </button>
         </div>
+
+        <PopUpJoinGame selectedWorld={selectedWorld} listPlayers={players} overlayColor={overlayColor} open={isOpen} onClose={() => setIsOpen(false)}/>
+
+    </>
     );
 };
 

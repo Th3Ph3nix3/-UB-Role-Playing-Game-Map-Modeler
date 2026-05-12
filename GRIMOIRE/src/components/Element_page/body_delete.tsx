@@ -12,13 +12,14 @@ const CONFIRMATION_SENTENCE = "I confirm that I want to delete my account";
 
 const formSchema = z.object({
   AdresseMail: z
-    .email("Veuillez rentrer un mail valide")
-    .min(1, "Veuillez rentrer un mail valide"),
+    .string()
+    .email("Please enter a valid email address")
+    .min(1, "Please enter a valid email address"),
   Password: z
     .string()
-    .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+    .min(12, "Password must be at least 12 characters long"),
   Confirmation: z.string().refine((val) => val === CONFIRMATION_SENTENCE, {
-    message: `Vous devez recopier exactement : "${CONFIRMATION_SENTENCE}"`,
+    message: `You must copy exactly: "${CONFIRMATION_SENTENCE}"`,
   }),
 });
 
@@ -36,34 +37,60 @@ const Body = function () {
     resolver: zodResolver(formSchema),
   });
 
-  const onSubmit: SubmitHandler<FormData> = (data) => {
+  const onSubmit: SubmitHandler<FormData> = async (data) => {
     setIsDeleting(true);
     setError(null);
 
-    const requestOptions = {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        mail: data.AdresseMail,
-        password: data.Password,
-      }),
-    };
-
-    fetch("", requestOptions)
-      .then((response) => {
-        if (!response.ok) throw new Error(`Erreur HTTP: ${response.status}`);
-        return response.json();
-      })
-      .then(() => {
-        console.log("Compte supprimé avec succès");
-      })
-      .catch((err) => {
-        console.error("Erreur:", err);
-        setError(err.message);
-      })
-      .finally(() => {
-        setIsDeleting(false);
+    try {
+      // Step 1: Login to verify email + password and retrieve the user id
+      const loginResponse = await fetch("http://127.0.0.1/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mail: data.AdresseMail,
+          password: data.Password,
+        }),
       });
+
+      const loginData = await loginResponse.json();
+
+      if (loginResponse.status === 404) {
+        throw new Error("No account found with this email address.");
+      }
+      if (loginResponse.status === 401) {
+        throw new Error("Incorrect password.");
+      }
+      if (!loginResponse.ok) {
+        throw new Error("An error occurred while verifying your account.");
+      }
+
+      const id_user = loginData.data.id_user;
+
+      // Step 2: Delete the account using the retrieved id
+      const deleteResponse = await fetch(
+        `http://127.0.0.1/api/users/${id_user}`,
+        {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      if (!deleteResponse.ok) {
+        throw new Error("An error occurred while deleting your account.");
+      }
+
+      console.log("Account successfully deleted");
+      // Redirect or clear context here if needed
+
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("An unexpected error occurred.");
+      }
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -87,7 +114,7 @@ const Body = function () {
           >
             <div className="delete-field-group">
               <TextField
-                label="Enter your email address"
+                label="Email address"
                 placeholder="your@email.com"
                 required
                 Labelregister="AdresseMail"
@@ -101,7 +128,7 @@ const Body = function () {
 
             <div className="delete-field-group">
               <PasswordInput
-                label="Enter your password"
+                label="Password"
                 placeholder="Your password"
                 required
                 Labelregister="Password"
@@ -136,7 +163,7 @@ const Body = function () {
 
             {error && (
               <div className="delete-global-error" role="alert">
-                <span>⚠</span> {error}
+                {error}
               </div>
             )}
 

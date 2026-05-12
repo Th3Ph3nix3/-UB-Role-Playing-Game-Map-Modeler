@@ -11,6 +11,8 @@ import { z } from "zod";
 import { FieldError } from '@components/field-error';
 import FieldLabel from "@components/field-label";
 
+import { useAuth } from '@components/context/AuthContext';
+
 const formSchema = z.object({
     mail: z
         .email("Veuillez rentrer un mail valide")
@@ -26,8 +28,10 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export function ContactForm() {
+    const { user } = useAuth();
+
     const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
-        resolver: zodResolver(formSchema), defaultValues: { mail: '', subject: '', message: '' }
+        resolver: zodResolver(formSchema), defaultValues: { mail: user? user.address_mail : '', subject: '', message: '' }
     });
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);

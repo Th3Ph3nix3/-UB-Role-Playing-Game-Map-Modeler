@@ -124,7 +124,7 @@ const Header = function ({ type }: { type: HeaderType }) {
 
                         {/* Liens secondaires (contact et déconnexion) */}
                         <div className='other'>
-                            <a href="/WorkInProgress" className='headLink_3'>Contact</a>
+                            <a href="/Contact" className='headLink_3'>Contact</a>
                             <button onClick={handleLogout} className='headLink_3'>Log out</button>
                         </div>
                     </div>

@@ -40,20 +40,21 @@ export default function RegisterForm() {
 
     const onSubmit: SubmitHandler<FormData> = (data) => {
         setSubmittedData(data);
+        console.log(data);
         setError(null);
     };
 
-    // Utilisation de useEffect pour envoyer la requête après la soumission
+    //Utilisation de useEffect pour envoyer la requête après la soumission
     useEffect(() => {
         if (submittedData) {
             const requestOptions = {
-                method: 'POST', // Utilise POST au lieu de PUT
+                method: 'POST',
                 headers: {
                     'Content-Type': 'application/json', // Ajoute le header
                 },
                 body: JSON.stringify({
                     mail: submittedData.mail,
-                    username: submittedData.pseudo, // Attention: "subjects" selon ta DB
+                    username: submittedData.pseudo,
                     password: submittedData.password
                 })
             };
@@ -61,7 +62,7 @@ export default function RegisterForm() {
             fetch('http://localhost/api/users', requestOptions)
                 .then(response => {
                     if (!response.ok) {
-                        throw new Error(`Erreur HTTP: ${response.status}`);
+                        throw new Error(`A problem has occurred`);
                     }
                     return response.json();
                 })
@@ -70,7 +71,7 @@ export default function RegisterForm() {
                     // Réinitialise le formulaire après succès
                     setSubmittedData(null);
                     setError(null);
-                    navigate('/Connect');
+                    navigate('/login');
                 })
                 .catch(error => {
                     console.error("Erreur:", error);

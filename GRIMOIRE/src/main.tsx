@@ -14,7 +14,6 @@ import Lobby from "@pages/Lobby_Page";
 import WorkInProgress from '@pages/Work_In_Progress_Page';
 import LobbyCreate from '@pages/Lobby_Create_Page'
 import LobbyJoin from '@pages/Lobby_Join_Page';
-import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
 import { Maps } from '@pages/Maps.tsx';
 import PrivacyPolicy from '@pages/PrivacyPolicy_Page';
@@ -26,6 +25,7 @@ import CommunityRules from '@pages/CommunityRules_Page';
 import Help from '@pages/Help_Page';
 import FAQ from '@pages/FAQ_Page';
 import Team from '@pages/Team_Page';
+import Parameters from '@pages/Parameter_Page';
 
 import { UserProvider } from '@components/context/UserInfoContext';
 import { GameProvider } from "@components/context/GameInfoContext";
@@ -41,10 +41,6 @@ const router = createBrowserRouter([
   {
     path: "/lobby",
     element: <Lobby />
-  },
-  {
-    path: "/Parametres",
-    element: <Parametres />
   },
   {
     path: "/ReinitialiserMdp",
@@ -122,6 +118,10 @@ const router = createBrowserRouter([
     path: "/Team",
     element: <Team />
   },
+  {
+    path: "/Parametres",
+    element: <Parameters />
+  }
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

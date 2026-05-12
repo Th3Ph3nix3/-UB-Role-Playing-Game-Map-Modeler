@@ -20,6 +20,9 @@
     --SVG1-color: #6e99ae ;
     --SVG2-color: #BFD0D9 ;
 
+    --error-color: #ef4444;
+    --highlight-color: #fbbf24;
+
     --background-button-calltoaction-color: #BFD0D9;
 
     --shaddark-color: color-mix(in srgb, var(--dark1-color), transparent 50%);

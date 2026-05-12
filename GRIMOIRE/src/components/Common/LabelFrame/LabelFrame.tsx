@@ -26,7 +26,7 @@ export function LabelFrame({ label, required, isCollapsable = false, titleClass,
             <div className={styles.title}>
                 <label className={titleClass ?? ''} {...remain}>{label}{(required) && ' *'}</label>
                 {(isCollapsable) && 
-                <IconButton 
+                <IconButton
                     className={(!isCollapsed) ? styles.active : ''}
                     onClick={() => setIsCollapsed(prev => !prev)}
                 ><Icons.Collapse /></IconButton>

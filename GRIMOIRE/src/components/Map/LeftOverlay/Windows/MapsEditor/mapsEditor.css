@@ -3,5 +3,41 @@
 
     max-height: 100%;
     height: fit-content;
-    width: calc(var(--scale, 20px) * 16);
+    width: calc(var(--scale, 20px) * 20);
+
+    .addMapPart {
+        justify-content: start;
+    }
+
+    .mapListPart {
+        overflow-y: auto;
+        scrollbar-width: none;
+        max-height: 100%;
+
+        gap: calc(var(--scale, 20px) * 0.2);
+
+        .mapDisplayItem {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+
+            align-items: center;
+            gap: calc(var(--scale, 20px) * 0.3);
+
+            height: 7.5dvmin;
+            width: 100%;
+
+            padding: calc(var(--scale, 20px) * 0.2);
+
+            cursor: pointer;
+
+            > img {
+                height: 100%;
+            }
+
+            > button {
+                margin-left: auto;
+            }
+        }
+    }
 }

@@ -37,7 +37,9 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
 
     ////////////// MARKER LOGIC //////////////
 
-    // Unstable method to update a marker on the map
+    /**
+     * Unstable method to update the selected marker
+     */
     const updateMarker = React.useCallback((partial: Partial<MarkerDraftData>, debounced: boolean = false) => {
 
         if (!selectedMarker) return;
@@ -47,6 +49,9 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
 
     }, [selectedMarker?.id])
 
+    /**
+     * Unstable method to delete the selected marker
+     */
     const deleteMarker = React.useCallback(() => {
 
         if (!selectedMarker) return;
@@ -60,8 +65,10 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
     // Manage which menu is open (icons or colors)
     const [activeMod, setActiveMod] = React.useState<ModsStates>(ModsStates.Icons);
     
-    // Manage the previw to dynamically change the icon preview 
-    // and select the correct icon when the window is opened
+    /**
+     * Manage the previw to dynamically change the icon preview 
+     * and select the correct icon when the window is opened
+     */
     const SelectedIcon = React.useMemo(() => ICONS.find(icon => icon.id === selectedMarker?.iconId) ?? ICONS[0], [selectedMarker?.iconId]);
 
     return (

@@ -8,7 +8,6 @@ import React from 'react';
 import L from 'leaflet';
 
 import { useMapEvent } from 'react-leaflet';
-import { v4 as uuid } from 'uuid';
 
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
@@ -61,7 +60,7 @@ export function MarkerCreator({ commit, ...remain }: MarkerEditorProps) {
     const addMarker = React.useCallback((draft: MarkerDraftData, latLng: L.LatLng) => {
 
         const newMarker: MarkerData = {
-            id: uuid().toString(),
+            id: crypto.randomUUID(),
             position: [latLng.lat, latLng.lng],
 
             title: draft.title ?? '',

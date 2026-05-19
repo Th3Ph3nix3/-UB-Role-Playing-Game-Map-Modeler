@@ -156,9 +156,9 @@ const FormJoinGame = function () {
             <form onSubmit={handleSubmit(onSubmit)} className="Form-Atlas">
                 <div className="infoRegister">
                         <TextField
-                            label="Identifiant de partie"
+                            label="Game ID"
                             Labelregister="idpartie"
-                            placeholder="Rentrer l'identifiant de Partie"
+                            placeholder="Enter game ID"
                             required
                             register={register}
                             erreur={{
@@ -170,19 +170,19 @@ const FormJoinGame = function () {
 
                 <div className="Container_Password">
                     <PasswordInput
-                        label="Mot de passe de la partie"
+                        label="Game password"
                         Labelregister="password"
-                        placeholder="Rentrez le mot de passe"
+                        placeholder="Enter game password"
                         required
                         register={register}
                         erreur={{ message: errors.password?.message, visible: !!errors.password }}
                     />
                 </div>
 
-                <button className="Validation" type="submit">Rejoindre la partie</button>
+                <button className="Validation" type="submit">Join game</button>
             </form>
 
-            {error && <div className="error">Erreur: {error}</div>}
+            {error && <div className="error">Error: {error}</div>}
         </div >
     </>
 }

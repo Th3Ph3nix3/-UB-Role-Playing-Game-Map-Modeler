@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -74,7 +73,7 @@ const FormCreerPartie = function () {
                 });
 
                 if (!resGame.ok) {
-                    throw new Error(`Erreur HTTP games: ${resGame.status}`);
+                    throw new Error(`HTTP error games: ${resGame.status}`);
                 }
 
                 const dataGame = await resGame.json();
@@ -83,7 +82,7 @@ const FormCreerPartie = function () {
                 const idGame = newGame?.id_game;
 
                 if (!idGame) {
-                    throw new Error("Impossible de récupérer l'id de la partie créée");
+                    throw new Error("Unable to retrieve the ID of the created game");
                 }
 
                 // 2) Ajout du MJ dans Player_Lists (il participe aussi)
@@ -106,12 +105,12 @@ const FormCreerPartie = function () {
 
                 if (!resPlayerList.ok) {
                     throw new Error(
-                        `Erreur HTTP player_lists: ${resPlayerList.status}`
+                        `HTTP error player_lists: ${resPlayerList.status}`
                     );
                 }
 
                 const dataPlayerList = await resPlayerList.json();
-                console.log("Player_Lists insert:", dataPlayerList);
+                // console.log("Player_Lists insert:", dataPlayerList);
 
                 // Tout s'est bien passé
                 setSubmittedData(null);
@@ -124,8 +123,8 @@ const FormCreerPartie = function () {
                     game_name : newGame.game_name,
                 });
             } catch (e: any) {
-                console.error("Erreur:", e);
-                setError(e.message ?? "Erreur lors de la création de la partie");
+                console.error("Error:", e);
+                setError(e.message ?? "Error creating the game");
             }
         };
 
@@ -137,9 +136,9 @@ const FormCreerPartie = function () {
             <form onSubmit={handleSubmit(onSubmit)} >
                 <div className="InputGameName">
                     <TextField
-                        label="Nom de la partie"
+                        label="Game name"
                         Labelregister="GameName"
-                        placeholder="Rentrez le nom de votre partie"
+                        placeholder="Enter your game name"
                         required
                         register={register}
                         erreur={{ message: errors.GameName?.message, visible: !!errors.GameName }}
@@ -147,18 +146,18 @@ const FormCreerPartie = function () {
                 </div>
 
                 <PasswordInput
-                    label="Mot de passe de la partie"
+                    label="Your game password"
                     Labelregister="password"
-                    placeholder="Rentrez le mot de passe pour votre partie"
+                    placeholder="Enter your game password"
                     required
                     register={register}
                     erreur={{ message: errors.password?.message, visible: !!errors.password }}
                 />
 
-                <button className="Validation" type="submit">Creer la partie</button>
+                <button className="Validation" type="submit">Create game</button>
             </form>
 
-            {error && <div className="error">Erreur: {error}</div>}
+            {error && <div className="error">Error: {error}</div>}
         </div>
     </>
 }

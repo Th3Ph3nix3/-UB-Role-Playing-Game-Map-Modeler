@@ -122,7 +122,7 @@ const LoginForm = function () {
         </button>
       </form>
 
-      {error && <div className="error">{error}</div>}
+      {error && <div className="error">Error: {error}</div>}
     </>
   );
 };

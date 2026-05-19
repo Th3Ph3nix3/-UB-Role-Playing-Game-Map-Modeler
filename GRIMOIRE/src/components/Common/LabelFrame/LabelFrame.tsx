@@ -8,7 +8,7 @@ import { Animate } from '../Animation/Animate.tsx';
 import { IconButton } from '@components/Common/IconButton/IconButton.tsx';
 import * as Icons from '@components/Common/SVG/index.ts';
 
-type FieldLabelProps = Omit<ComponentProps<'label'>, 'className'> & {
+type FieldLabelProps = Omit<ComponentProps<'div'>, 'className'> & {
     label: string,
     required?: boolean,
     isCollapsable?: boolean,
@@ -17,24 +17,40 @@ type FieldLabelProps = Omit<ComponentProps<'label'>, 'className'> & {
     children?: ReactNode,
 }
 
+/**
+ * Create a frame constitued of a label and frame containing the children
+ * @param label string to use as the label
+ * @param required add a star at the end of the label to indicate it's required
+ * @param isCollapsable boolean indicating if the frame is collapsable
+ * @param titleClass className given to the div framing the label (and button if collapsable)
+ * @param frameClass className given to the div framing the children 
+ */
 export function LabelFrame({ label, required, isCollapsable = false, titleClass, frameClass, children, ...remain }: FieldLabelProps) {
 
+    // State to manage the collapsed state
     const [isCollapsed, setIsCollapsed] = useState<boolean>(true);
 
+    const titleFrameClass = [
+        styles.title,
+        titleClass,
+    ].join(" ").trim();
+
     return (
-        <div className={[styles.LabelFrame].join(' ').trim()}>
-            <div className={styles.title}>
-                <label className={titleClass ?? ''} {...remain}>{label}{(required) && ' *'}</label>
+        <div className={ styles.LabelFrame }>
+            <div className={ titleFrameClass } { ...remain }>
+                <label>{ label }{ (required) && ' *' }</label>
                 {(isCollapsable) && 
                 <IconButton 
-                    className={(!isCollapsed) ? styles.active : ''}
-                    onClick={() => setIsCollapsed(prev => !prev)}
-                ><Icons.Collapse /></IconButton>
+                    className={ (!isCollapsed) ? styles.active : '' }
+                    onClick={ () => setIsCollapsed(prev => !prev) }
+                >
+                    <Icons.Collapse />
+                </IconButton>
                 }
             </div>
             {(isCollapsable) ?
             <Animate 
-                show={!isCollapsed}
+                show={ !isCollapsed }
                 animation={{
                     from: { gridTemplateRows: '0fr' },
                     to: { gridTemplateRows: '1fr' },
@@ -42,13 +58,13 @@ export function LabelFrame({ label, required, isCollapsable = false, titleClass,
                 }}
             >
                 <div style={{ display: 'grid' }}>
-                <div style={{ overflow: 'hidden' }} className={frameClass ?? ''}>
+                <div style={{ overflow: 'hidden' }} className={ frameClass ?? '' }>
                 {children}
                 </div>
                 </div>
             </Animate>
             : 
-            <div style={{ overflow: 'hidden' }} className={frameClass ?? ''}>
+            <div style={{ overflow: 'hidden' }} className={ frameClass ?? '' }>
                 {children}
             </div> 
             }

@@ -158,7 +158,7 @@
                 height: 80%;
 
                 top: 10%;
-                right: calc(var(--container-gap) / 6 * -1);
+                right: calc((var(--container-gap) / 4 * -1) + var(--container-outline) / 2);
             }
         }
 
@@ -169,7 +169,7 @@
                 width: 80%;
                 height: var(--container-outline);
 
-                bottom: calc(var(--container-gap) / 6 * -1);
+                bottom: calc((var(--container-gap) / 4 * -1) + var(--container-outline) / 2);
                 left: 10%;
             }
         }

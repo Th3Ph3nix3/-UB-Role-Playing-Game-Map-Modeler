@@ -29,7 +29,7 @@ enum ModsStates {
 }
 
 export function MarkerCreator({ commit, ...remain }: MarkerEditorProps) {
-
+    console.log('sam')
     ////////////// MAP HOOKS //////////////
 
     useMapEvent('click', (e) => addMarker(markerDraft, e.latlng));

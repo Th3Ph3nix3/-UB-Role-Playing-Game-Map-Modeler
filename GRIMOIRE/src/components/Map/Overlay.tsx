@@ -1,6 +1,5 @@
 import './overlay.css';
 import './maps.css';
-import styles from './cursorTooltip.module.css';
 
 import React from 'react';
 import L from 'leaflet';
@@ -8,7 +7,7 @@ import L from 'leaflet';
 import type { TooltipHandles } from '@hooks/Maps/useCursorTooltip';
 
 import { useCursorTooltip } from '@hooks/Maps/useCursorTooltip';
-import { Animate } from '@components/Common/Animation/Animate';
+import { CursorTooltip } from './Modules/curorTooltip';
 
 /**
  * Overlay context type exposing the view state and 
@@ -57,6 +56,8 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
     /**
      * isView = True -> Reading Mode
      * isView = False -> Editing Mode
+     * 
+     * !!!!! TO CHANGE FOR CSS USE ONLY (CHANGING VARIABLE)
      */
     const [isView, setIsView] = React.useState<boolean>(true);
 
@@ -78,10 +79,14 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
 
     const { tooltip, getTooltipHandlers } = useCursorTooltip();
 
-    const tooltipClassName = [
-            styles.tooltip,
-            (isView) ? 'dark-2' : 'bright-2'
-        ].join(' ').trim();
+    ////////////////////// CONTEXT PROPS //////////////////////
+
+    const contextValue = React.useMemo(() => ({
+        isView,
+        switchIsView,
+        switchIsTooltip,
+        getTooltipHandlers,
+    }), [isView, switchIsView, switchIsTooltip, getTooltipHandlers]);
 
     ////////////////////// RETURN //////////////////////
 
@@ -91,27 +96,15 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
             ref={ overlayRef } 
             { ...remain }
         >
-            <OverlayContext.Provider
-                value={{
-                    isView, switchIsView,
-                    switchIsTooltip,
-                    getTooltipHandlers,
-                }}
-            >
+            <OverlayContext.Provider value={ contextValue }>
                 { children }
             </OverlayContext.Provider>
-
-            <Animate
-                show={ isTooltip && tooltip.visible }
-                animation={ { from: { opacity: 0 }, to: { opacity: 1 }, in: '150ms' } }
-            >
-                <div
-                    className={ tooltipClassName }
-                    style={{ left: tooltip.x, top: tooltip.y }}
-                >
-                    {tooltip.text}
-                </div>
-            </Animate>
+            
+            <CursorTooltip
+                tooltip={ tooltip }
+                show={ isTooltip }
+                addedClass={ isView ? 'bright-2' : 'dark-2' }
+            />
         </div>
     )
 });

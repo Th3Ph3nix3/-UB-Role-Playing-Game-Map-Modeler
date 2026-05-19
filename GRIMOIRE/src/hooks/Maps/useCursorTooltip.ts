@@ -1,6 +1,6 @@
 import React from 'react';
 
-type TooltipState = {
+export type TooltipState = {
     visible: boolean;
     x: number;
     y: number;

@@ -13,12 +13,13 @@ import { IconButton } from '@components/Common/IconButton/IconButton';
 import * as Icons from '@components/Common/SVG/index.ts';
 
 type MapItem = {
-    id: string;
-    name: string;
-    url: string;
-    width: number;
-    height: number;
-    bounds: L.LatLngBounds;
+    id: string,
+    name: string,
+    url: string,
+    width: number,
+    height: number,
+    bounds: L.LatLngBounds,
+    selected: boolean,
 };
 
 type MapsEditorProps = React.ComponentProps<'div'>;
@@ -36,7 +37,6 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
     ////////////// MAP LIST //////////////
 
     const [maps, setMaps] = React.useState<MapItem[]>([]);
-    const [activeMapId, setActiveMapId] = React.useState<string | null>(null);
 
     /**
      * Method that add the maps inputed from the InputFileField
@@ -61,33 +61,39 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
                     width: img.width,
                     height: img.height,
                     bounds,
+                    selected: true,
                 };
 
-                setMaps(prev => [...prev, item]);
-                setActiveMapId(prev => prev ?? id);
+                setMaps(prev => [...prev.map(map => ({ ...map, selected: false })), item]);
             };
         });
     }, []);
 
-    const activeMap = maps.find(m => m.id === activeMapId);
-
+    const selectMap = React.useCallback((id: string) => {
+        setMaps(prev => prev.map(map => map.id === id ? { ...map, selected: true } : { ...map, selected: false }))
+    }, []);
+    
     /**
      * Method that delete the map by the id passed in param
      */
     const deleteMap = React.useCallback((id: string) => {
         setMaps(prev => {
             const removed = prev.find(m => m.id === id);
+            const index = prev.findIndex(map => map.id === id);
+
             if (removed) URL.revokeObjectURL(removed.url);
-
+            
             const next = prev.filter(m => m.id !== id);
-
-            setActiveMapId(current => current === id ? (next[0]?.id ?? null) : current);
-
+            
+            selectMap(next[index - 1]?.id);
+            
             return next;
         });
     }, []);
-
+    
     ////////////// useEffect //////////////
+    
+    const activeMap = maps.find(map => map.selected);
 
     // Update the ImageOverlay Image and so
     // update the image displayed as a map
@@ -107,7 +113,7 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
         map.setMaxBounds(activeMap.bounds);
         map.invalidateSize();
         map.fitBounds(activeMap.bounds);
-    }, [activeMap, map]);
+    }, [map, maps]);
 
     return (
         <Container id="maps-editor" direction='column' theme={ isView ? 'bright-2' : 'dark-2' } divise className={ styles.Window } { ...remain }>
@@ -118,16 +124,16 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
                 <span>Add a new map</span>
             </ContainerPart>
 
-            <ContainerPart direction='column' className='mapListPart' divise>
+            <ContainerPart direction='column' className='mapListPart'>
                 {maps.map(map => (
                     <div 
                         key={map.id}
                         className='mapDisplayItem'
-                        onClick={ () => setActiveMapId(map.id) }
+                        onClick={ () => selectMap(map.id) }
                     >
                         <img
                             src={ map.url }
-                            alt={ [map.name, 'previw'].join(" ").trim() }
+                            alt={ [map.name, 'preview'].join(" ").trim() }
                         />
                         <span>{map.name}</span>
                         <IconButton

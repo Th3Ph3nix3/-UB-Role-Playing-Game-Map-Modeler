@@ -9,18 +9,18 @@ export interface World extends GameData {
 }
 
 export interface Player {
-    pseudo : string,
-    lastconnection : string,
+    pseudo: string,
+    lastconnection: string,
 }
 
 const players: Player[] = [
-    { pseudo: "ShadowBlade",   lastconnection: "Aujourd'hui, 14:32" },
-    { pseudo: "NovaStar_X",    lastconnection: "Aujourd'hui, 11:05" },
-    { pseudo: "DarkKnight42",  lastconnection: "Hier, 22:14" },
-    { pseudo: "LunaRider",     lastconnection: "Hier, 18:47" },
-    { pseudo: "ZephyrPulse",   lastconnection: "09/05/2026, 09:21" },
-    { pseudo: "IronRaven",     lastconnection: "08/05/2026, 20:03" },
-    { pseudo: "VoidFalcon",    lastconnection: "06/05/2026, 15:59" },
+    { pseudo: "ShadowBlade", lastconnection: "Aujourd'hui, 14:32" },
+    { pseudo: "NovaStar_X", lastconnection: "Aujourd'hui, 11:05" },
+    { pseudo: "DarkKnight42", lastconnection: "Hier, 22:14" },
+    { pseudo: "LunaRider", lastconnection: "Hier, 18:47" },
+    { pseudo: "ZephyrPulse", lastconnection: "09/05/2026, 09:21" },
+    { pseudo: "IronRaven", lastconnection: "08/05/2026, 20:03" },
+    { pseudo: "VoidFalcon", lastconnection: "06/05/2026, 15:59" },
     { pseudo: "CrimsonStrike", lastconnection: "02/05/2026, 08:30" },
 ];
 
@@ -119,10 +119,44 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
 
     const [selectedWorld, setSelectedWorld] = useState<World | null>(null);
 
+    const [playerGames, setPlayerGames] = useState<Player[] | null>([])
+
     const HandleJoinGame = (world: World) => {
-            setSelectedWorld(world);
-            setIsOpen(true);
+
+        const requestOptions = {
+            method: "GET",
+            headers: { "Content-Type": "application/json" },
         };
+
+        fetch(`http://localhost.api/player_lists?id_game=${world.id}`, requestOptions)
+            .then((response) => {
+                if (!response.ok) throw new Error("Erreur player_lists");
+                return response.json();
+            })
+            .then((data) => {
+                const allPlayers = data.data.items as {
+                    id_list: number;
+                    id_game: number;
+                    id_player: string;
+                    last_connection: string;
+                }[];
+
+                return Promise.all(
+                    allPlayers.map(player =>
+                        fetch(`http://localhost/api/users/${player.id_player}`, requestOptions)
+                        .then(res => res.ok ? res.json() : null)
+                        .then(allPlayersInGame => {
+                            
+                        })
+
+                    )
+                )
+
+            })
+
+        setSelectedWorld(world);
+        setIsOpen(true);
+    };
 
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -181,7 +215,7 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
             </button>
         </div>
 
-        <PopUpJoinGame selectedWorld={selectedWorld} listPlayers={players} overlayColor={overlayColor} open={isOpen} onClose={() => setIsOpen(false)}/>
+        <PopUpJoinGame selectedWorld={selectedWorld} listPlayers={players} overlayColor={overlayColor} open={isOpen} onClose={() => setIsOpen(false)} />
 
     </>
     );

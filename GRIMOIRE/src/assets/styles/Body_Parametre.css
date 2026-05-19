@@ -1,7 +1,162 @@
 .Parametres {
-    color: white;
-}
+	font-family: var(--title-font);
+	color: white;
 
+	> div > h1 {
+		font-family: var(--header-font);
+	}
+
+	.OptionContainer {
+		margin-left: 100px;
+	}
+
+	.form-selection-button-parameters {
+		width: 20rem;
+		align-self: center;
+
+		background-color: var(--text4-color);
+		color: #1e2c34;
+		filter: drop-shadow(0px 0px 5px var(--text4-color));
+
+		font-family: var(--header-font);
+		font-size: 20px;
+		font-weight: 400;
+
+		padding: 10px 20px;
+		border-radius: 10px;
+		border: 2px solid var(--text1-color);
+
+		transition: all 0.3s;
+		display: block;
+
+		&:hover {
+			background-color: #e3ecf0;
+			filter: drop-shadow(0px 0px 5px #e3ecf0);
+			transform: scale(1.05);
+		}
+
+		&:active {
+			background-color: #f3f5f6;
+			filter: drop-shadow(0px 0px 5px #f3f5f6);
+		}
+	}
+
+	.wrapper-parametre-container {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.ParametreContainer {
+		margin-top: 3rem;
+		margin-bottom: 1rem;
+		width: min(90%, 60rem);
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		box-sizing: border-box;
+
+		> div {
+			width: 100%;
+			box-sizing: border-box;
+		}
+
+		div div label {
+			color: #a5beca;
+			font-weight: 600;
+			font-size: 20px;
+			margin-left: 20px;
+			font-variant: small-caps;
+		}
+
+		div > div:nth-child(1) {
+			margin-bottom: 0.5rem;
+		}
+
+		input {
+			background-color: #eef4f6;
+			border: none;
+			border-radius: 12px;
+			height: 50px;
+			width: 100%;
+			display: block;
+			filter: drop-shadow(0px 2px 5px #eef4f6);
+			padding-left: 20px;
+			padding-right: 20px;
+			font-size: 16px;
+			font-family: var(--title-font);
+			box-sizing: border-box;
+
+			&::placeholder {
+				font-weight: 400;
+				font-style: italic;
+				font-size: 16px;
+				vertical-align: middle;
+				font-family: var(--title-font);
+			}
+		}
+
+		.Password {
+			position: relative;
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
+
+			input {
+				width: 100%;
+				padding-right: 3rem;
+			}
+		}
+
+		.toggle-visibility-button {
+			top: 50%;
+			position: absolute;
+			right: 8px;
+			transform: translateY(-50%);
+			background: none;
+			border: none;
+			cursor: pointer;
+			padding: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: #1e2c34;
+			height: 50px;
+			width: 40px;
+		}
+	}
+
+	.Validation {
+		width: auto;
+		align-self: center;
+
+		background-color: #bfd0d9;
+		color: #1e2c34;
+		filter: drop-shadow(0px 0px 5px #bfd0d9);
+
+		font-family: var(--header-font);
+		font-size: 20px;
+		font-weight: 400;
+
+		padding: 10px 20px;
+		border-radius: 10px;
+		margin-top: 2rem;
+
+		transition: all 0.3s;
+		display: block;
+
+		&:hover {
+			background-color: #e3ecf0;
+			filter: drop-shadow(0px 0px 5px #e3ecf0);
+			transform: translateY(-2px);
+		}
+
+		&:active {
+			background-color: #f3f5f6;
+			filter: drop-shadow(0px 0px 5px #f3f5f6);
+		}
+	}
+}
 
 /* .Parametres {
     margin: 0;
@@ -96,33 +251,6 @@
 .Parametres .WarningIconBoutonConfirmation {
     display: flex;
     align-items: center;
-} */
-
-/* ============================ Dices ============================ */
-
-/* .Parametres .leftDiceParametres {
-    opacity: 1;
-    stroke: #403636;
-    position: absolute;
-    width: 75%;
-    height: auto;
-    left: 0;
-    top: 50%;
-    transform: translateX(-41%) translateY(-40%);
-    transition: all 0.5s ease;
-    filter: blur(10px);
-}
-
-.Parametres .rightDiceParametres {
-    opacity: 1;
-    stroke: #403636;
-    position: absolute;
-    width: 75%;
-    height: auto;
-    right: 0;
-    top: 50%;
-    transform: translateX(69%) translateY(-35%);
-    transition: all 0.5s ease;
 } */
 
 /* ============================ Form ============================ */

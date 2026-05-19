@@ -1,47 +1,52 @@
-import { useState } from 'react';
-import Dice from '@components/Dice';
+import { useState } from "react";
 
-import { ChoixOptions } from '@components/Parametres/ChoixOptions';
+import { ChoixOptions } from "@components/Parametres/ChoixOptions";
 
-import { ChangerNomUtilisateur } from '@components/Parametres/ChangerNomUtilisateur';
-import ModifyPasswordForm from '@components/Element_page/Form-ModifyPassword';
-import { SupprimerCompte } from '@components/Parametres/SupprimerCompte';
+import ModifyUsernameForm from "@components/Element_page/Form-ModifyUsername";
+import ModifyPasswordForm from "@components/Element_page/Form-ModifyPassword";
+import DeleteAccountForm from "@components/Element_page/Form-DeleteAccount";
+import ModifyEmailForm from "@components/Element_page/Form-ModifyEmail";
 
 function afficherPage(nomPage: string) {
-    switch (nomPage) {
-        case "boutonChangerNomUtilisateur":
-            return <ChangerNomUtilisateur />;
-        case "boutonChangerMdp":
-            return <ModifyPasswordForm />;
-        case "boutonSupprimerCompte":
-            return <SupprimerCompte />;
-        default:
-            return <ChangerNomUtilisateur />; // page par défaut au moment de l'affichage
-    }
+	switch (nomPage) {
+		case "buttonModifyUsername":
+			return <ModifyUsernameForm />;
+		case "buttonModifyPassword":
+			return <ModifyPasswordForm />;
+		case "buttonDeleteAccount":
+			return <DeleteAccountForm />;
+		case "buttonModifyEmail":
+			return <ModifyEmailForm />;
+		default:
+			return <ModifyUsernameForm />; // page par défaut au moment de l'affichage
+	}
 }
 
 const Body = function () {
+	const [pageActive, setPageActive] = useState<string>("");
 
-    const [pageActive, setPageActive] = useState<string>("");
+	function changerPage(e: React.MouseEvent<HTMLButtonElement>) {
+		const id = e.currentTarget.id;
+		setPageActive(id);
+	}
 
-    function changerPage(e: React.MouseEvent<HTMLButtonElement>) {
-        const id = e.currentTarget.id;
-        setPageActive(id);
-    }
+	return (
+		<>
+			<div className="Parametres">
+				<ChoixOptions
+					onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
+						changerPage(e)
+					}
+				/>
 
-    return <>
-        <div className="Parametres">
-            <ChoixOptions onClick={(e: React.MouseEvent<HTMLButtonElement>) => changerPage(e)} />
+				<div className="wrapper-parametre-container">
+					<div className="ParametreContainer">
+						{afficherPage(pageActive)}
+					</div>
+				</div>
+			</div>
+		</>
+	);
+};
 
-            <div className="ParametreContainer">
-                {afficherPage(pageActive)}
-            </div>
-
-            <div className="rightDiceParametres">
-                <Dice />
-            </div>
-        </div>
-    </>
-}
-
-export default Body
+export default Body;

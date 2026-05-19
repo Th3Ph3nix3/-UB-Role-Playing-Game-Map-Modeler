@@ -31,7 +31,7 @@ const Body = function () {
         };
 
         // 1. Récupère les parties du joueur
-        fetch(`http://localhost/api/player_lists?id_player=${1}`, requestOptions)
+        fetch(`http://localhost/api/player_lists?id_player=${user?.id_user}`, requestOptions)
             .then((response) => {
                 if (!response.ok) throw new Error("Erreur player_lists");
                 return response.json();
@@ -65,7 +65,7 @@ const Body = function () {
                         ).then(allGamesWithCarte => {
 
                             const asMj: GameData[] = allGamesWithCarte
-                                .filter(g => g.id_mj === 1)
+                                .filter(g => g.id_mj === user?.id_user)
                                 .map(g => ({
                                     id: String(g.id_game),
                                     id_mj: String(g.id_mj),

@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 
 import type { LeftWindowStates } from '@data/Maps/MapsTypes';
 
-import { useViewContext } from '@components/Map/Overlay';
+import { useOverlayContext } from '@components/Map/Overlay';
 import { Container } from "@components/Common/Containers/Containers";
 import { useGame } from "@components/context/GameInfoContext";
 
@@ -14,7 +14,7 @@ type MapsInfoProps = ComponentProps<'div'> & {
 
 export function MapsParameter({ setLeftWindowState, ...remain }: MapsInfoProps) {
 
-    const { isView } = useViewContext();
+    const { isView } = useOverlayContext();
 
     const { game } = useGame();
 

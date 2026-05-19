@@ -4,17 +4,30 @@ import './maps.css';
 import React from 'react';
 import L from 'leaflet';
 
-interface ViewContextType {
+import type { TooltipHandles } from '@hooks/Maps/useCursorTooltip';
+
+import { useCursorTooltip } from '@hooks/Maps/useCursorTooltip';
+import { CursorTooltip } from './Modules/curorTooltip';
+
+/**
+ * Overlay context type exposing the view state and 
+ * tooltip displaying state custom setter
+ */
+interface OverlayContextType {
     isView: boolean,
     switchIsView: () => void,
-    isTooltip: boolean,
     switchIsTooltip: () => void,
+    getTooltipHandlers: (tooltipText: string) => TooltipHandles,
 }
 
-const ViewContext = React.createContext<ViewContextType | undefined>(undefined);
+const OverlayContext = React.createContext<OverlayContextType | undefined>(undefined);
 
-export function useViewContext() {
-    const context = React.useContext(ViewContext);
+/**
+ * Manage the context call to interrupe any misuse 
+ * @returns Returns the overlay context
+ */
+export function useOverlayContext() {
+    const context = React.useContext(OverlayContext);
     if (!context) {
         throw new Error('useInputContext must be used within MapsProvider');
     }
@@ -38,11 +51,13 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
         L.DomEvent.disableScrollPropagation(overlayRef.current);
     }, []);
 
-    ////////////////////// OVERLAY STATES //////////////////////
+    ////////////////////// OVERLAY CONTEXT //////////////////////
 
     /**
      * isView = True -> Reading Mode
      * isView = False -> Editing Mode
+     * 
+     * !!!!! TO CHANGE FOR CSS USE ONLY (CHANGING VARIABLE)
      */
     const [isView, setIsView] = React.useState<boolean>(true);
 
@@ -60,6 +75,19 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
         setIsTooltip(prev => !prev);
     }, []);
     
+    ////////////////////// TOOLTIP HOOK //////////////////////
+
+    const { tooltip, getTooltipHandlers } = useCursorTooltip();
+
+    ////////////////////// CONTEXT PROPS //////////////////////
+
+    const contextValue = React.useMemo(() => ({
+        isView,
+        switchIsView,
+        switchIsTooltip,
+        getTooltipHandlers,
+    }), [isView, switchIsView, switchIsTooltip, getTooltipHandlers]);
+
     ////////////////////// RETURN //////////////////////
 
     return (
@@ -68,14 +96,15 @@ export const Overlay = React.memo(function Overlay({ children, ...remain }: Over
             ref={ overlayRef } 
             { ...remain }
         >
-            <ViewContext.Provider
-                value={{
-                    isView, switchIsView,
-                    isTooltip, switchIsTooltip,
-                }}
-            >
+            <OverlayContext.Provider value={ contextValue }>
                 { children }
-            </ViewContext.Provider>
+            </OverlayContext.Provider>
+            
+            <CursorTooltip
+                tooltip={ tooltip }
+                show={ isTooltip }
+                addedClass={ isView ? 'bright-2' : 'dark-2' }
+            />
         </div>
     )
 });

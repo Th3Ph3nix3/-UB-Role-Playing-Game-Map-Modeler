@@ -8,6 +8,7 @@ import React from 'react';
 
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
+import { useOverlayContext } from '@components/Map/Overlay.tsx';
 import { Container, ContainerPart } from "@components/Common/Containers/Containers";
 import { TextInputField, TextAreaField } from '@components/Common/Fields/Fields.tsx';
 import { LabelFrame } from '@components/Common/LabelFrame/LabelFrame.tsx';
@@ -30,9 +31,15 @@ enum ModsStates {
 
 export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remain }: MarkerEditorProps) {
 
+    ////////////// CONTEXT //////////////
+    
+    const { getTooltipHandlers } = useOverlayContext();
+
     ////////////// MARKER LOGIC //////////////
 
-    // Unstable method to update a marker on the map
+    /**
+     * Unstable method to update the selected marker
+     */
     const updateMarker = React.useCallback((partial: Partial<MarkerDraftData>, debounced: boolean = false) => {
 
         if (!selectedMarker) return;
@@ -42,13 +49,26 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
 
     }, [selectedMarker?.id])
 
+    /**
+     * Unstable method to delete the selected marker
+     */
+    const deleteMarker = React.useCallback(() => {
+
+        if (!selectedMarker) return;
+
+        commit(prev => prev.filter(marker => marker.id !== selectedMarker.id));
+
+    }, [selectedMarker?.id])
+
     ////////////// UI SETTINGS //////////////
     
     // Manage which menu is open (icons or colors)
     const [activeMod, setActiveMod] = React.useState<ModsStates>(ModsStates.Icons);
     
-    // Manage the previw to dynamically change the icon preview 
-    // and select the correct icon when the window is opened
+    /**
+     * Manage the previw to dynamically change the icon preview 
+     * and select the correct icon when the window is opened
+     */
     const SelectedIcon = React.useMemo(() => ICONS.find(icon => icon.id === selectedMarker?.iconId) ?? ICONS[0], [selectedMarker?.iconId]);
 
     return (
@@ -57,12 +77,27 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
             <label className={styles.Title}>{selectedMarker?.title ? selectedMarker.title : 'Marker'}</label>
 
             <ContainerPart direction='row' className='actions'>
-                <IconButton><Icons.Hide /></IconButton>
-                <IconButton><Icons.Player /></IconButton>
-                <IconButton><Icons.Lock /></IconButton>
-                <IconButton><Icons.Duplicate /></IconButton>
-                <IconButton><Icons.Save /></IconButton>
-                <IconButton><Icons.Delete /></IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Hide from players")}
+                >
+                    <Icons.Hide />
+                </IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Duplicate the marker")}
+                >
+                    <Icons.Duplicate />
+                </IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Save apperance as a template")}
+                >
+                    <Icons.Save />
+                </IconButton>
+                <IconButton
+                    {...getTooltipHandlers("Delete the marker")}
+                    onClick={ () => deleteMarker() }
+                >
+                    <Icons.Delete />
+                </IconButton>
             </ContainerPart>
 
             <LabelFrame label='Apparence' titleClass={styles.SubTitle} frameClass='part display'>

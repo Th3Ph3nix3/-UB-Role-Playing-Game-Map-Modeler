@@ -37,57 +37,10 @@
             color: var(--dark2-color);
         }
     }
-
-    &:hover .tooltip {
-        visibility: visible;
-        opacity: 1;
-    }
 }
 
 .active svg {
     fill: none;
     stroke: currentColor;
     stroke-width: 5%;
-}
-
-.tooltip {
-    position: absolute;
-    visibility: hidden;
-    z-index: 600;
-
-    top: -4vmin;
-
-    text-align: center;
-    font-size: calc(var(--scale, 20px) * 0.75);
-
-    white-space: nowrap;
-    border-radius: 6px;
-    padding: calc(var(--scale, 20px) * 0.25) calc(var(--scale, 20px) * 0.5);
-
-    opacity: 0;
-    transition: opacity 0.2s;
-
-    &[class*='dark'] {
-        color: var(--bright2-color);
-
-        &[class*='-1'] {
-            background-color: var(--dark1-color);
-        }
-
-        &[class*='-2'] {
-            background-color: var(--dark2-color);
-        }
-    }
-
-    &[class*='bright'] {
-        color: var(--dark2-color);
-
-        &[class*='-1'] {
-            background-color: var(--bright1-color);
-        }
-
-        &[class*='-2'] {
-            background-color: var(--bright2-color);
-        }
-    }
 }

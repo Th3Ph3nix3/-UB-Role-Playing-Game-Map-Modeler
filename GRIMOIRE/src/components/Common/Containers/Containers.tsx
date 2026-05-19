@@ -3,13 +3,13 @@ import styles from './containers.module.css'
 import type { ComponentProps } from 'react';
 
 type ContainerProps = ComponentProps<'div'> & {
-    direction: 'row' | 'column',
+    direction?: 'row' | 'column',
     theme?: 'dark-2' | 'dark-1' | 'bright-1' | 'bright-2',
     divise?: boolean,
     children?: React.ReactNode,
 }
 
-export function Container({ direction, divise, theme = 'dark-2', className, children, ...remain }: ContainerProps) {
+export function Container({ direction = 'row', divise, theme = 'dark-2', className, children, ...remain }: ContainerProps) {
 
     const classes = [
         styles.container, 
@@ -30,12 +30,12 @@ export function Container({ direction, divise, theme = 'dark-2', className, chil
 
 
 type ContainerPartProps = ComponentProps<'div'> & {
-    direction: 'row' | 'column',
+    direction?: 'row' | 'column',
     divise?: boolean,
     children?: React.ReactNode,
 }
 
-export function ContainerPart({ direction, divise, className = '', children, ...other}: ContainerPartProps) {
+export function ContainerPart({ direction = 'row', divise, className = '', children, ...other}: ContainerPartProps) {
 
     const classes = [
         styles.containerpart, 

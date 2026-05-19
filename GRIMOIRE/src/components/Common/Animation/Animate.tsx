@@ -9,35 +9,44 @@ export type AnimationProp = {
 type AnimateProps = {
     show: boolean,
     animation: AnimationProp,
-    children: React.ReactNode,
+    children: React.ReactElement<any>,
 }
 
 export function Animate({ show, animation, children }: AnimateProps) {
     
-    const child = React.Children.only(children);
-    const elRef = React.useRef<HTMLDivElement | null>(null);
-
     // Should the child be rendered
-    const [render, setRender] = React.useState<boolean>(false); 
+    const [render, setRender] = React.useState<boolean>(false);
+    // Should the child enter it's "to" state
+    const [enter, setEnter] = React.useState<boolean>(false); 
 
     // Create the transition to add in the child style
-    const trans = React.useMemo(() => {
+    const transition = React.useMemo(() => {
         return Object.keys(animation.to).map(key => [key.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), animation.in].join(' ').trim()).join(', ').trim();
     }, [animation.from, animation.to, animation.in]);
 
-    React.useEffect(() => {
-        if (show) setRender(true);
+    React.useLayoutEffect(() => {
+        if (show) {
+            setRender(true);
+            setEnter(false);
+            const id = requestAnimationFrame(() => setEnter(true));
+            return () => cancelAnimationFrame(id);
+        }
+
+        setEnter(false);
     }, [show]);
 
-    if (render || show) return React.cloneElement(child as any, { 
-        onTransitionEnd: () => { if (!show) setRender(false) },
-        ref: elRef,
+    const handleTransitionEnd = React.useCallback(() => {
+        if (!show) setRender(false);
+    }, [show]);
+
+    if (!render) return null;
+
+    return React.cloneElement(children, {
+        onTransitionEnd: handleTransitionEnd,
         style: {
-            ...(child as any).props?.style ?? {},
-            ...((show && render) ? animation.to : animation.from),
-            transition: trans 
+        ...(children.props.style ?? {}),
+        ...(enter ? animation.to : animation.from),
+        transition: transition,
         },
     });
-
-    return null;
 }

@@ -38,7 +38,7 @@ const fallbackImages = [Map_medieval, Map_futurist];
 
 const getRandomFallback = () => fallbackImages[Math.floor(Math.random() * fallbackImages.length)];
 
-import PopUpJoinGame from './Pop Up/PopUpJoinGame';
+import PopUpJoinGame from './Common/Pop Up/PopUpJoinGame';
 
 
 const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: CarouselProps) {

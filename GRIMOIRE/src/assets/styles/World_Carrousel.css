@@ -1,26 +1,42 @@
+/* ─── CAROUSEL — RESPONSIVE ─────────────────────────────────── */
+
 .Carousel-Container {
     display: flex;
     align-items: center;
     gap: 1rem;
     margin-top: 2rem;
+
+    /* FIX DÉBORDEMENT : contraint le carousel dans son parent */
+    width: 100%;
+    min-width: 0;          /* permet à flex de rétrécir en dessous de son contenu */
+    box-sizing: border-box;
 }
 
 .Carousel-Viewport {
     flex: 1;
+    min-width: 0;          /* critique : sans ça, flex ignore overflow:hidden */
     overflow: hidden;
     padding-top: 3rem;
+    box-sizing: border-box;
 }
 
 .Carousel-Track {
     display: flex;
     transition: transform 0.4s ease;
+    will-change: transform;
 }
 
 .Carousel-Item {
     flex-shrink: 0;
     display: flex;
     justify-content: center;
+    box-sizing: border-box;
+    /* La largeur est calculée dynamiquement en JS (100% / NbVisible).
+       On s'assure juste qu'elle ne déborde jamais. */
+    max-width: 100%;
 }
+
+/* ─── FLÈCHES ────────────────────────────────────────────────── */
 
 .Carousel-Arrow {
     background: none;
@@ -32,17 +48,17 @@
     padding: 0 0.5rem;
     opacity: 0.6;
     transition: opacity 0.2s ease;
-    flex-shrink: 0;
+    flex-shrink: 0;         /* les flèches ne rétrécissent pas */
 }
 
-.Carousel-Arrow:hover {
-    opacity: 1;
-}
+.Carousel-Arrow:hover  { opacity: 1; }
 
 .Carousel-Arrow-Hidden {
     visibility: hidden;
     pointer-events: none;
 }
+
+/* ─── TEXTES ─────────────────────────────────────────────────── */
 
 .World-Title {
     font-family: var(--title-font);
@@ -51,6 +67,12 @@
     letter-spacing: 0.05em;
     color: var(--text1-color);
     text-align: center;
+
+    /* Empêche le texte de forcer un dépassement */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
 }
 
 .Image-Cercle .World-Date {
@@ -61,6 +83,8 @@
     color: var(--text3-color);
     text-align: center;
 }
+
+/* ─── PLANÈTE / IMAGE ────────────────────────────────────────── */
 
 .Image-Cercle-Round-Carrousel {
     position: relative;
@@ -86,16 +110,16 @@
     border: 1px solid rgba(238, 244, 246, 0.15);
 }
 
-/* ─── RESPONSIVE CAROUSEL ────────────────────────────────────── */
+/* ─── BREAKPOINTS ────────────────────────────────────────────── */
 
-/* Tablette large (max 1200px) */
+/* Tablette large (≤ 1200px) */
 @media (max-width: 1200px) {
     .Carousel-Arrow {
         font-size: 2.5rem;
     }
 }
 
-/* Tablette (max 900px) */
+/* Tablette (≤ 900px) */
 @media (max-width: 900px) {
     .Carousel-Container {
         gap: 0.5rem;
@@ -115,10 +139,10 @@
     }
 }
 
-/* Mobile (max 600px) */
+/* Mobile (≤ 600px) */
 @media (max-width: 600px) {
     .Carousel-Container {
-        gap: 0.3rem;
+        gap: 0.25rem;
         margin-top: 1rem;
     }
 
@@ -126,14 +150,17 @@
         padding-top: 1.5rem;
     }
 
+    /* Sur mobile on cache les flèches si tu préfères le swipe */
+    /* .Carousel-Arrow { display: none; } */
+
     .Carousel-Arrow {
         font-size: 1.6rem;
-        padding: 0 0.2rem;
+        padding: 0 0.15rem;
     }
 
     .World-Title {
         font-size: 0.8rem;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.02em;
     }
 
     .Image-Cercle .World-Date {
@@ -141,14 +168,15 @@
     }
 }
 
-/* Très petit mobile (max 380px) */
+/* Très petit mobile (≤ 380px) */
 @media (max-width: 380px) {
     .Carousel-Arrow {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
+        padding: 0 0.1rem;
     }
 
     .World-Title {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
     }
 
     .Image-Cercle .World-Date {

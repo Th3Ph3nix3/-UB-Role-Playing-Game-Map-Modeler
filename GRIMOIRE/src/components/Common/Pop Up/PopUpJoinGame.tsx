@@ -1,6 +1,6 @@
 import type { World, Player } from "@components/Carroussel";
 
-import { Popup } from '@components/Pop Up/PopUp'
+import { Popup } from '@components/Common/Pop Up/PopUp'
 
 import PasswordInput from "@components/passwordInput";
 

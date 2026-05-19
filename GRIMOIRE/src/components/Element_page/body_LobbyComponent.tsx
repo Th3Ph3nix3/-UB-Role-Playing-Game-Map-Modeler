@@ -29,7 +29,7 @@ export const Body = function () {
         };
 
         // 1. Récupère les parties du joueur
-        fetch(`http://localhost/api/player_lists?id_player=${1}`, requestOptions)
+        fetch(`http://localhost/api/player_lists?id_player=${user.id_user}`, requestOptions)
             .then((response) => {
                 if (!response.ok) throw new Error("Erreur player_lists");
                 return response.json();

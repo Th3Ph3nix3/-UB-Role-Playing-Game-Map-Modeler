@@ -29,7 +29,7 @@ const getRandomFallback = () => fallbackImages[Math.floor(Math.random() * fallba
 
 interface PopUpJoinGameProps {
     selectedWorld: World | null,
-    listPlayers: Player[],
+    listPlayers: Player[] | null,
     overlayColor?: string,
     open: boolean,
     onClose: () => void,
@@ -80,9 +80,9 @@ const PopUpJoinGame = function ({ selectedWorld, listPlayers, overlayColor, open
                                 <div className="Container_PlayerList">
                                     <LabelFrame label="Players who participated" isCollapsable={true} titleClass="popup-sousTitre">
                                         <div className="PlayerList">
-                                            {listPlayers.map((player, index) => (
+                                            {listPlayers?.map((player, index) => (
                                                 <div key={index} className="PlayerItem">
-                                                    <span>{player.pseudo}</span>
+                                                    <span>{player.username}</span>
                                                     <span>{player.lastconnection}</span>
                                                 </div>
                                             ))}

@@ -9,20 +9,9 @@ export interface World extends GameData {
 }
 
 export interface Player {
-    pseudo: string,
+    username: string,
     lastconnection: string,
 }
-
-const players: Player[] = [
-    { pseudo: "ShadowBlade", lastconnection: "Aujourd'hui, 14:32" },
-    { pseudo: "NovaStar_X", lastconnection: "Aujourd'hui, 11:05" },
-    { pseudo: "DarkKnight42", lastconnection: "Hier, 22:14" },
-    { pseudo: "LunaRider", lastconnection: "Hier, 18:47" },
-    { pseudo: "ZephyrPulse", lastconnection: "09/05/2026, 09:21" },
-    { pseudo: "IronRaven", lastconnection: "08/05/2026, 20:03" },
-    { pseudo: "VoidFalcon", lastconnection: "06/05/2026, 15:59" },
-    { pseudo: "CrimsonStrike", lastconnection: "02/05/2026, 08:30" },
-];
 
 interface CarouselProps {
     worlds: World[];
@@ -113,7 +102,7 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
     };
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-    // ─── Gestion de l'affichage de la pop up pour rejoindre / creer une partie ───────────────────────────────
+    // ─── Gestion de l'affichage de la pop up pour rejoindre une partie ───────────────────────────────
 
     const [isOpen, setIsOpen] = useState(false);
 
@@ -128,7 +117,7 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
             headers: { "Content-Type": "application/json" },
         };
 
-        fetch(`http://localhost.api/player_lists?id_game=${world.id}`, requestOptions)
+        fetch(`http://localhost/api/player_lists?id_game=${world.id}`, requestOptions)
             .then((response) => {
                 if (!response.ok) throw new Error("Erreur player_lists");
                 return response.json();
@@ -144,16 +133,22 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
                 return Promise.all(
                     allPlayers.map(player =>
                         fetch(`http://localhost/api/users/${player.id_player}`, requestOptions)
-                        .then(res => res.ok ? res.json() : null)
-                        .then(allPlayersInGame => {
-                            
-                        })
+                            .then((response) => {
+                                if (!response.ok) throw new Error("Erreur recupération de joueur popup");
+                                return response.json();
+                            })
+                            .then((playerData) => ({
+                                ...playerData.data,
+                                lastconnection: player.last_connection,
+                            } as Player))
 
                     )
                 )
 
             })
+            .then((allplayers) => setPlayerGames(allplayers));
 
+        console.log(playerGames)
         setSelectedWorld(world);
         setIsOpen(true);
     };
@@ -215,7 +210,7 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
             </button>
         </div>
 
-        <PopUpJoinGame selectedWorld={selectedWorld} listPlayers={players} overlayColor={overlayColor} open={isOpen} onClose={() => setIsOpen(false)} />
+        <PopUpJoinGame selectedWorld={selectedWorld} listPlayers={playerGames} overlayColor={overlayColor} open={isOpen} onClose={() => setIsOpen(false)} />
 
     </>
     );

@@ -9,6 +9,8 @@ import { useEffect, useMemo, useState } from 'react';
 
 import type { GameData } from '@data/Lobby/PresentationGameTypes';
 
+import PopUpCreateGame from '@components/Common/Pop Up/PopUpCreateGame';
+
 const randomPlanetColor = () => {
     const hue = Math.floor(Math.random() * 360);
     return `hsla(${hue}, 60%, 75%, 1)`;
@@ -19,6 +21,12 @@ const Body = function () {
     const { user } = useAuth();
     const navigate = useNavigate();
     const [mjGames, setMjGames] = useState<GameData[]>([]);
+
+    const [isOpen, setIsOpen] = useState(false);
+
+    const HandleCreateGame = () => {
+        setIsOpen(true);
+    }
 
     useEffect(() => {
         if (!user) {
@@ -104,8 +112,8 @@ const Body = function () {
             <h1>Your worlds</h1>
             <div className='Etendu-Solaire'>
                 <div className='Conteneur-Soleil'>
-                    <a href="/WorkInProgress"><div className='Soleil' /></a>
-                    <a className='Bouton-CreateWorld' href="/WorkInProgress">+ Create a world</a>
+                    <button onClick={() => HandleCreateGame()}><div className='Soleil' /></button>
+                    <button onClick={() => HandleCreateGame()} className='Bouton-CreateWorld'>+ Create a world</button>
                 </div>
                 <div className='Planete-Couleur'>
                     {mjGames.length > 0
@@ -115,6 +123,8 @@ const Body = function () {
                 </div>
             </div>
         </section>
+
+        <PopUpCreateGame open={isOpen} onClose={() => setIsOpen(false)}/>
 
     </main>
 }

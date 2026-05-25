@@ -1,0 +1,397 @@
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    background: var(--background-color);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 900px;
+    width: 90%;
+}
+
+.popup-back {
+    height: fit-content;
+    width: fit-content;
+    margin-left: auto;
+    display: block;
+    margin-top: -1rem;
+}
+
+.popup-back svg {
+    height: 2rem;
+    color: var(--SVG2-color);
+    transition: all 0.3s;
+}
+
+.popup-back:hover svg {
+    filter: drop-shadow(0px 0px 5px #e3ecf0);
+    transform: translateY(-2px);
+}
+
+.popup-contend {
+    display: flex;
+    flex-direction: row;
+}
+
+.create-game {
+    justify-content: center;
+}
+
+.popup-planet {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-right: 2rem;
+}
+
+.popup-title {
+    font-family: var(--title-font);
+    color: var(--text1-color);
+    text-shadow:
+        0 0 8px rgba(238, 244, 246, 0.2),
+        0 0 20px rgba(238, 244, 246, 0.2),
+        0 0 40px rgba(238, 244, 246, 0.2);
+    margin-bottom: 2rem;
+}
+
+.popup-id {
+    font-family: var(--main-font);
+    font-size: 1rem;
+    color: var(--text3-color);
+    margin-bottom: 0.5rem;
+}
+
+.popup-date {
+    font-family: var(--main-font);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text3-color);
+    margin-bottom: 1.5rem;
+}
+
+.popup-sousTitre {
+    font-family: var(--main-font);
+    font-size: 1rem;
+    color: var(--text3-color);
+}
+
+.popup-sousTitre button {
+    margin-right: 18.5rem;
+}
+
+.popup-sousTitre {
+    display: grid;
+
+    >label {
+        grid-column: 1;
+        grid-row: 1;
+
+        margin-left: 3px;
+    }
+
+    >button {
+        grid-column: 1;
+        grid-row: 1;
+
+        display: flex;
+        justify-content: end;
+
+        >svg {
+            height: calc(var(--scale, 20px) * 0.5);
+            width: calc(var(--scale, 20px) * 0.5);
+
+            transition: transform 150ms;
+        }
+    }
+
+    >button.active svg {
+            transform: rotate(-90deg);
+        }
+}
+
+.popup-gameInfo .Container_Form-Atlas .Form-Atlas {
+    width: 100%;
+    max-width: 30rem;
+    margin: 1rem;
+
+
+    div input {
+        width: 100%;
+    }
+
+    .Password {
+        width: 100%;
+    }
+
+    .Password input {
+        width: 100%;
+    }
+}
+
+.popup-contend .popup-gameInfo .Validation {
+    margin-bottom: -1rem;
+}
+
+/* stylisation du contour de la popUp*/
+
+.popup-content {
+    position: relative;
+    isolation: isolate;
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@property --angle2 {
+    syntax: '<angle>';
+    initial-value: 180deg;
+    inherits: false;
+}
+
+@keyframes borderSpin {
+    to {
+        --angle: 360deg;
+    }
+}
+
+@keyframes borderSpin2 {
+    to {
+        --angle2: 540deg;
+    }
+}
+
+.popup-content::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background:
+        conic-gradient(from var(--angle),
+            transparent 25%, #3a7a96 40%, #ffffff 50%,
+            #BFD0D9 55%, #6e99ae 65%, transparent 80%),
+        conic-gradient(from var(--angle2),
+            transparent 25%, #2a5f6e 40%, #a8c8d8 50%,
+            #7eafc2 55%, #4d8a9e 65%, transparent 80%);
+    background-blend-mode: screen;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderSpin 6s linear infinite, borderSpin2 6s linear infinite;
+}
+
+.popup-content::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 3px;
+    background:
+        conic-gradient(from var(--angle),
+            transparent 25%, #6e99ae55 40%, #BFD0D9cc 50%,
+            #6e99ae88 65%, transparent 80%),
+        conic-gradient(from var(--angle2),
+            transparent 25%, #4d8a9e55 40%, #a8c8d8cc 50%,
+            #4d8a9e88 65%, transparent 80%);
+    background-blend-mode: screen;
+    filter: blur(6px);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderSpin 6s linear infinite, borderSpin2 6s linear infinite;
+    z-index: -1;
+}
+
+/* Liste déroulante */
+
+.PlayerList {
+    max-height: 150px;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--text3-color) rgba(255, 255, 255, 0.08);
+}
+
+/* Chrome / Edge / Safari */
+.PlayerList::-webkit-scrollbar {
+    width: 8px;
+}
+
+.PlayerList::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.PlayerList::-webkit-scrollbar-thumb {
+    background: var(--text3-color);
+    border-radius: 10px;
+
+    transition: background 0.2s ease;
+}
+
+.PlayerList::-webkit-scrollbar-thumb:hover {
+    background: var(--text2-color);
+}
+
+.PlayerItem {
+    font-family: var(--main-font);
+    font-size: 0.9rem;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 8px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+.Container_PlayerList {
+    color: var(--text3-color);
+}
+
+.Container_PlayerList svg {
+    color: var(--SVG1-color);
+}
+
+/* ==============================================
+   TABLETTE  (600px – 900px)
+   ============================================== */
+@media (max-width: 900px) {
+    
+    .popup-contend{
+        margin-left: 2rem;
+    }
+
+    .popup-gameInfo {
+        margin-left: 2rem;
+    }
+    
+    .popup-planet {
+        width: 180px;
+        height: 180px;
+    }
+
+    .popup-sousTitre button {
+        width: 70%;
+    }
+
+    .popup-gameInfo .Container_Form-Atlas .Form-Atlas {
+        max-width: 100%;
+        margin: 2rem;
+    }
+}
+
+
+/* ==============================================
+   MOBILE  (< 600px)
+   ============================================== */
+@media (max-width: 600px) {
+    .popup-overlay {
+        padding: 0;
+    }
+
+    .popup-gameInfo {
+        margin-left: 0;
+    }
+
+    .popup-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.25rem 1rem;
+        max-height: 92vh;
+        margin: 1rem;
+    }
+
+    .popup-contend {
+        margin-left: 0;
+        justify-content: center;
+    }
+
+    .popup-planet {
+        display: none;
+    }
+
+    /* Titre */
+    .popup-title {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .popup-id,
+    .popup-date {
+        font-size: 0.875rem;
+    }
+
+    .popup-sousTitre {
+        font-size: 0.875rem;
+    }
+
+    /* Bouton sous-titre : pleine largeur sur mobile */
+    .popup-sousTitre button {
+        width: 63%;
+    }
+
+    .popup-sousTitre>button>svg {
+        width: 32px;
+        height: auto;
+    }
+
+    /* Formulaire : pleine largeur */
+    .popup-gameInfo .Container_Form-Atlas .Form-Atlas {
+        max-width: 100%;
+        margin-top: 2rem;
+    }
+
+    .popup-contend .popup-gameInfo .Validation {
+        margin-bottom: 0;
+    }
+
+    /* Liste joueurs légèrement plus compacte */
+    .PlayerList {
+        max-height: 120px;
+    }
+
+    .PlayerItem {
+        font-size: 0.8rem;
+        padding: 6px;
+    }
+
+    /* Bouton Retour */
+    .popup-back {
+        margin-top: 0.1rem;
+    }
+}

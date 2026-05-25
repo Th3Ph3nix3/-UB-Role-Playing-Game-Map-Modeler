@@ -133,7 +133,7 @@ const FormCreerPartie = function () {
 
     return <>
         <div className="BodyCreerPartie">
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)} >
                 <div className="InputGameName">
                     <TextField
                         label="Game name"

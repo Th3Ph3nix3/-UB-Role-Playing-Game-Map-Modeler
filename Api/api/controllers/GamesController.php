@@ -23,6 +23,7 @@ class GamesController
 
     // -- Schéma POST -----------------------------------------------------------
     private const SCHEMA_CREATE = [
+        'id_mj'     => ['type' => 'in', 'required' => true,  'min' => 1],
         'game_name' => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
         'password'  => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 255],
     ];

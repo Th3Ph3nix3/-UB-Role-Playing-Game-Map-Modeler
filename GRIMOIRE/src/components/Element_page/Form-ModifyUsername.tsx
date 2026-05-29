@@ -31,7 +31,6 @@ type FormData = z.infer<typeof formSchema>;
 
 export default function ModifyUsernameForm() {
 	// const { user } = useUser();
-	// la ligne suivante est à supprimer
 	const user = null as User | null;
 
 	const {
@@ -77,11 +76,7 @@ export default function ModifyUsernameForm() {
 	return (
 		<>
 			<h1>Change your username</h1>
-			<form
-				className="ensemble"
-				style={{ display: "flex", flexDirection: "column" }}
-				onSubmit={handleSubmit(onSubmit)}
-			>
+			<form className="ensemble" onSubmit={handleSubmit(onSubmit)}>
 				<TextField
 					label="New username"
 					Labelregister="newUsername"
@@ -114,7 +109,7 @@ export default function ModifyUsernameForm() {
 				</span>
 				<b>Warning : this can't be undone.</b>
 			</div>
-			{error && <div className="error">Erreur: {error}</div>}
+			{error && <div className="error">Error : {error}</div>}
 		</>
 	);
 }

@@ -2,12 +2,28 @@
 	font-family: var(--title-font);
 	color: white;
 
+	display: flex;
+	justify-content: center;
+
+	width: 100%;
+	height: 100%;
+
 	> div > h1 {
 		font-family: var(--header-font);
 	}
 
+	.ChoixOptionsContainer {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+	}
+
 	.OptionContainer {
-		margin-left: 100px;
+		display: flex;
+		flex-direction: column;
+		padding: 0 5rem;
+		gap: 1rem;
 	}
 
 	.form-selection-button-parameters {
@@ -44,17 +60,33 @@
 	.wrapper-parametre-container {
 		display: flex;
 		align-items: center;
-		justify-content: center;
+		justify-content: left;
+		flex: 2;
 	}
 
 	.ParametreContainer {
 		margin-top: 3rem;
 		margin-bottom: 1rem;
-		width: min(90%, 60rem);
+		width: min(80%, 40rem);
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
 		box-sizing: border-box;
+
+		> form {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+
+			> div {
+				width: 100%;
+			}
+
+			> div > div {
+				margin-bottom: 0.5rem;
+			}
+		}
 
 		> div {
 			width: 100%;
@@ -69,8 +101,8 @@
 			font-variant: small-caps;
 		}
 
-		div > div:nth-child(1) {
-			margin-bottom: 0.5rem;
+		.ensemble > div {
+			margin-top: 1rem;
 		}
 
 		input {
@@ -104,7 +136,6 @@
 
 			input {
 				width: 100%;
-				padding-right: 3rem;
 			}
 		}
 
@@ -156,193 +187,19 @@
 			filter: drop-shadow(0px 0px 5px #f3f5f6);
 		}
 	}
+
+	.delete-btn {
+		background-color: #c0392b;
+		filter: drop-shadow(0px 0px 5px #c0392b);
+
+		&:hover {
+			background-color: #c93626;
+			filter: drop-shadow(0px 0px 5px #c93626);
+		}
+
+		&:active {
+			background-color: #de2a16;
+			filter: drop-shadow(0px 0px 5px #de2a16);
+		}
+	}
 }
-
-/* .Parametres {
-    margin: 0;
-    padding: 0;
-    background: #C4BABA;
-    color: #403636;
-    font-family: var(--texturina-font);
-    font-size: 24px;
-    height: 100vh;
-    display: flex;
-} */
-
-/* input direct dans .Parametres */
-/* .Parametres input {
-    font-family: var(--texturina-font);
-    color: #403636;
-} */
-
-/* ============================ Choix des options ============================ */
-
-/* .Parametres .ChoixOptionsContainer {
-    background-color: #9B8F8F;
-    width: 25vw;
-    height: 100vh;
-    margin-left: 2%;
-    border: solid 2px #403636;
-    border-radius: 24px;
-    display: flex;
-    justify-content: center;
-}
-
-.Parametres .OptionContainer {
-    display: grid;
-    justify-content: center;
-    height: 65%;
-    padding-top: 50px;
-}
-
-.Parametres .changerNomUtilisateurOption button,
-.Parametres .changerMotDePasseOption button,
-.Parametres .supprimerCompteOption button {
-    background-color: #726666;
-    border: none;
-    border-radius: 8px;
-    margin: 10px;
-    width: 80%;
-    height: 65%;
-    text-align: center;
-    padding: auto;
-    font-family: var(--texturina-font);
-    font-size: 20px;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-}
-
-.Parametres .changerNomUtilisateurOption button:hover,
-.Parametres .changerMotDePasseOption button:hover,
-.Parametres .supprimerCompteOption button:hover {
-    color: #C4BABA;
-    background-color: #403636;
-} */
-
-/* ============================ Paramètre container ============================ */
-
-/* .Parametres .ParametreContainer {
-    width: 50vw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    background: transparent;
-    margin-left: 5%;
-    margin-bottom: 10%;
-    margin-top: 10%;
-}
-
-.Parametres .LabelWarningBoutonConfirmation {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    width: 70%;
-    margin-left: 8px;
-    margin-top: 10px;
-}
-
-.Parametres .LabelWarningBoutonConfirmation b {
-    font-size: 24px;
-    color: #403636;
-}
-
-.Parametres .WarningIconBoutonConfirmation {
-    display: flex;
-    align-items: center;
-} */
-
-/* ============================ Form ============================ */
-
-/* .Parametres form {
-    display: flex;
-    flex-direction: column;
-    margin-top: 70px;
-    font-family: var(--texturina-font);
-    font-size: 24px;
-    color: #403636;
-}
-
-.Parametres form input {
-    background: #9B8F8F;
-    color: #403636;
-    resize: none;
-    border: none;
-    font-family: var(--texturina-font);
-    font-size: 24px;
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
-    border-bottom: 4px solid #403636;
-    height: 40px;
-    width: 500px;
-    max-width: 800px;
-    padding: 10px;
-    z-index: 100;
-    margin-bottom: 60px;
-}
-
-.Parametres form input:focus {
-    border-color: #403636;
-    outline: none;
-    background-color: #9B8F8F;
-    border: 2px solid;
-    border-bottom: 4px solid;
-}
-
-.Parametres form input::placeholder {
-    font-family: var(--texturina-font);
-    font-size: 12px;
-}
-
-.Parametres form button.Validation {
-    align-self: center;
-    width: 180px;
-    height: 40px;
-    font-family: var(--texturina-font);
-    font-size: 18px;
-    background-color: #403636;
-    color: #C4BABA;
-    border-radius: 16px;
-}
-
-.Parametres form button.Validation:hover {
-    background-color: #9B8F8F;
-    color: #403636;
-    border-color: #403636;
-    border: 2px solid;
-    transition: all 0.4s ease;
-}
-
-.Parametres .Password {
-    display: flex;
-    width: 500px;
-}
-
-.Parametres .Password input {
-    border-top-right-radius: 0px;
-}
-
-.Parametres .Password button {
-    height: 40px;
-    width: 70px;
-    border-top-right-radius: 16px;
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-bottom-right-radius: 0px;
-    background-color: #403636;
-    transition: all 0.4s ease;
-}
-
-.Parametres .Password button svg {
-    margin: auto;
-    fill: #C4BABA;
-    height: 25px;
-    width: auto;
-}
-
-.Parametres .Password button:hover {
-    background-color: #2b2424;
-    box-shadow: inset 0 4px 8px #1a151580;
-    transform: scale(0.98);
-} */

@@ -1,10 +1,9 @@
 .Parametres {
 	font-family: var(--title-font);
 	color: white;
-
 	display: flex;
 	justify-content: center;
-
+	align-items: center;
 	width: 100%;
 	height: 100%;
 
@@ -17,33 +16,33 @@
 		align-items: center;
 		justify-content: center;
 		height: 100%;
+		border-right: 1px solid rgba(165, 190, 202, 0.2);
+		flex-shrink: 0;
 	}
 
 	.OptionContainer {
 		display: flex;
 		flex-direction: column;
-		padding: 0 5rem;
+		padding: 0 3rem;
 		gap: 1rem;
 	}
 
 	.form-selection-button-parameters {
-		width: 20rem;
+		width: 16rem;
 		align-self: center;
-
 		background-color: var(--text4-color);
 		color: #1e2c34;
 		filter: drop-shadow(0px 0px 5px var(--text4-color));
-
 		font-family: var(--header-font);
-		font-size: 20px;
+		font-size: 18px;
 		font-weight: 400;
-
-		padding: 10px 20px;
+		padding: 10px 16px;
 		border-radius: 10px;
 		border: 2px solid var(--text1-color);
-
 		transition: all 0.3s;
-		display: block;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
 
 		&:hover {
 			background-color: #e3ecf0;
@@ -55,29 +54,49 @@
 			background-color: #f3f5f6;
 			filter: drop-shadow(0px 0px 5px #f3f5f6);
 		}
+
+		&.active {
+			background-color: #e3ecf0;
+			filter: drop-shadow(0px 0px 8px #a5beca);
+			border-color: #a5beca;
+		}
+
+		&.danger {
+			border-color: #c0392b;
+			color: #c0392b;
+
+			&:hover {
+				background-color: #c0392b;
+				color: #eef4f6;
+				filter: drop-shadow(0px 0px 5px #c0392b);
+			}
+		}
 	}
 
 	.wrapper-parametre-container {
 		display: flex;
 		align-items: center;
-		justify-content: left;
-		flex: 2;
+		justify-content: center;
+		flex: 1;
 	}
 
 	.ParametreContainer {
-		margin-top: 3rem;
-		margin-bottom: 1rem;
-		width: min(80%, 40rem);
+		width: min(85%, 38rem);
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
 		box-sizing: border-box;
 
+		> h1 {
+			text-align: center;
+			margin-bottom: 2rem;
+			font-family: var(--header-font);
+		}
+
 		> form {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			justify-content: center;
 
 			> div {
 				width: 100%;
@@ -93,11 +112,38 @@
 			box-sizing: border-box;
 		}
 
+		.LabelWarningBoutonConfirmation {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.75rem;
+			margin-top: 1.5rem;
+			padding: 0.75rem 1rem;
+			border-radius: 10px;
+			background-color: rgba(165, 190, 202, 0.08);
+			border: 1px solid rgba(165, 190, 202, 0.2);
+			width: 100%;
+			box-sizing: border-box;
+
+			span {
+				width: auto;
+				height: auto;
+				flex-shrink: 0;
+			}
+
+			b {
+				font-size: 15px;
+				font-weight: 600;
+				color: #a5beca;
+				font-family: var(--title-font);
+			}
+		}
+
 		div div label {
 			color: #a5beca;
 			font-weight: 600;
-			font-size: 20px;
-			margin-left: 20px;
+			font-size: 18px;
+			margin-left: 16px;
 			font-variant: small-caps;
 		}
 
@@ -123,7 +169,6 @@
 				font-weight: 400;
 				font-style: italic;
 				font-size: 16px;
-				vertical-align: middle;
 				font-family: var(--title-font);
 			}
 		}
@@ -160,19 +205,15 @@
 	.Validation {
 		width: auto;
 		align-self: center;
-
 		background-color: #bfd0d9;
 		color: #1e2c34;
 		filter: drop-shadow(0px 0px 5px #bfd0d9);
-
 		font-family: var(--header-font);
 		font-size: 20px;
 		font-weight: 400;
-
 		padding: 10px 20px;
 		border-radius: 10px;
 		margin-top: 2rem;
-
 		transition: all 0.3s;
 		display: block;
 
@@ -200,6 +241,114 @@
 		&:active {
 			background-color: #de2a16;
 			filter: drop-shadow(0px 0px 5px #de2a16);
+		}
+	}
+
+	@media (max-width: 1024px) {
+		.OptionContainer {
+			padding: 0 2rem;
+		}
+
+		.form-selection-button-parameters {
+			width: 14rem;
+			font-size: 16px;
+		}
+
+		.ParametreContainer {
+			width: min(90%, 34rem);
+		}
+	}
+
+	@media (max-width: 768px) {
+		flex-direction: column;
+		align-items: center;
+		height: auto;
+		min-height: 100%;
+
+		.ChoixOptionsContainer {
+			height: auto;
+			border-right: none;
+			border-bottom: 1px solid rgba(165, 190, 202, 0.2);
+			padding: 1.5rem 0;
+			width: 100%;
+		}
+
+		.OptionContainer {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
+			padding: 0 1rem;
+			gap: 0.75rem;
+		}
+
+		.form-selection-button-parameters {
+			width: auto;
+			font-size: 15px;
+			padding: 8px 14px;
+		}
+
+		.wrapper-parametre-container {
+			width: 100%;
+		}
+
+		.ParametreContainer {
+			width: min(90%, 36rem);
+			margin-top: 2rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.OptionContainer {
+			gap: 0.5rem;
+			padding: 0 0.75rem;
+		}
+
+		.form-selection-button-parameters {
+			font-size: 13px;
+			padding: 7px 10px;
+			border-radius: 8px;
+		}
+
+		.ParametreContainer {
+			width: 95%;
+			margin-top: 1.5rem;
+			margin-bottom: 1.5rem;
+
+			> h1 {
+				font-size: 1.3rem;
+				margin-bottom: 1rem;
+			}
+
+			div div label {
+				font-size: 15px;
+				margin-left: 12px;
+			}
+
+			input {
+				height: 44px;
+				font-size: 14px;
+				padding-left: 14px;
+				padding-right: 14px;
+
+				&::placeholder {
+					font-size: 14px;
+				}
+			}
+
+			.toggle-visibility-button {
+				height: 44px;
+			}
+
+			.LabelWarningBoutonConfirmation b {
+				font-size: 13px;
+			}
+		}
+
+		.Validation {
+			font-size: 17px;
+			padding: 9px 18px;
+			width: 100%;
+			text-align: center;
 		}
 	}
 }

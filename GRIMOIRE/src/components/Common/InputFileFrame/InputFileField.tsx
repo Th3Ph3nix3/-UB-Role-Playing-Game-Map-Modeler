@@ -25,7 +25,7 @@ export function InputFileField({ onFileChange, onChange, className, ...remain }:
             type="file" 
             accept="image/jpeg,image/png,image/gif,image/webp"
             onChange={ e => {
-                onFileChange?.(e.target.files ? e.target.files : null);
+                onFileChange?.(e.target.files ?? null);
                 onChange?.(e);
             }}
             className={styles.inputFile}

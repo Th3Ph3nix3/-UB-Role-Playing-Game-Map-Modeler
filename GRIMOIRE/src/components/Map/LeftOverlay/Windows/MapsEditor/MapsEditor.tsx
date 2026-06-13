@@ -22,9 +22,11 @@ type MapItem = {
     selected: boolean,
 };
 
-type MapsEditorProps = React.ComponentProps<'div'>;
+type MapsEditorProps = React.ComponentProps<'div'> & {
+    onMapChange: () => void,
+};
 
-export function MapsEditor({ ...remain }: MapsEditorProps) {
+export function MapsEditor({ onMapChange, ...remain }: MapsEditorProps) {
 
     ////////////// HOOK & CONTEXT //////////////
 
@@ -113,6 +115,8 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
         map.setMaxBounds(activeMap.bounds);
         map.invalidateSize();
         map.fitBounds(activeMap.bounds);
+
+        onMapChange();
     }, [map, maps]);
 
     return (

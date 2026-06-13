@@ -22,15 +22,20 @@ export function useCursorTooltip(offsetX = 12, offsetY = 12) {
         text: "",
     });
 
+    /**
+     * Methods to deconstruct in the element props
+     * @param text Text to display on the tooltip
+     * @returns An object containing the three methods to manage the tooltip : onMouseEnter, onMouseMove, onMouseLeave
+     */
     const getTooltipHandlers = React.useCallback((text: string): TooltipHandles => ({
 
         onMouseEnter: () => setTooltip(prev => ({ ...prev, visible: true, text })),
 
         onMouseMove: (e: React.MouseEvent) =>
             setTooltip(prev => ({
-            ...prev,
-            x: e.clientX + offsetX,
-            y: e.clientY + offsetY,
+                ...prev,
+                x: e.clientX + offsetX,
+                y: e.clientY + offsetY,
             })),
 
         onMouseLeave: () => setTooltip(prev => ({ ...prev, visible: false })),

@@ -1,25 +1,39 @@
+//#region ------------- MARKERS -------------
 
-///////////////////// MARKERS TYPES /////////////////////
+import type { LatLngExpression } from "leaflet";
+
+/**
+ * All inforamtion for the marker history system
+ */
+export type HistoryData = Readonly<{
+    past: ReadonlyArray<ReadonlyArray<MarkerData>>;
+    present: ReadonlyArray<MarkerData>;
+    future: ReadonlyArray<ReadonlyArray<MarkerData>>;
+}>;
 
 /**
  * All crutial information for any marker
  */
-export type MarkerData = {
+export type MarkerData = Readonly<{
     id: string,
-    position: L.LatLngExpression;
+    position: LatLngExpression;
     title?: string,
     subtitle?: string
     description?: string,
     color: string,
     iconId: string
-}
+}>;
 
 /**
- * Same info as marker, but used only to create a new marker
- */
-export type MarkerDraftData = Omit<MarkerData, 'id' | 'position'>;
+ * Used only to create a new marker
+*/
+export type MarkerDraftData = Readonly<Omit<MarkerData, 'id' | 'position'>>;
 
-///////////////////// UI TYPES /////////////////////
+//#endregion
+
+
+
+//#region ------------- UI -------------
 
 /**
  * State managing windows from the right side of the overlay
@@ -31,7 +45,11 @@ export type RightWindowStates = 'CURSOR' | 'MARKER';
  */
 export type LeftWindowStates = 'CLOSED' | 'PARAM' | 'HELP' | 'MAPS';
 
-///////////////////// MAP TYPES /////////////////////
+//#endregion
+
+
+
+//#region ------------- MAP -------------
 
 /**
  * Data used to store an image 
@@ -43,3 +61,23 @@ export type MapImageData = {
     width: number,
     height: number,
 }
+
+/**
+ * All information relative to a map
+ */
+export type MapData = Readonly<{
+    id: string,
+    name: string,
+    url: string,
+    width: number,
+    height: number,
+    bounds: L.LatLngBounds,
+    mapSnapshot: MapSnapshot,
+}>;
+
+export type MapSnapshot = Readonly<{
+    markersData: ReadonlyArray<MarkerData>,
+    history: HistoryData,
+}>;
+
+//#endregion

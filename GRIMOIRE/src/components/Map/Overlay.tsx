@@ -7,7 +7,7 @@ import L from 'leaflet';
 import type { TooltipHandles } from '@hooks/Maps/useCursorTooltip';
 
 import { useCursorTooltip } from '@hooks/Maps/useCursorTooltip';
-import { CursorTooltip } from './Modules/curorTooltip';
+import { CursorTooltip } from '@components/Map/Modules/CurorTooltip';
 
 /**
  * Overlay context type exposing the view state and 

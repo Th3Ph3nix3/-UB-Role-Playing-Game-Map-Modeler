@@ -15,11 +15,11 @@ import { create } from 'zustand';
  * @param id id of the map data to update
  * @param partialMapData partial information to be updated
  */
-const updateMap = (set: (partial: Partial<MapState>) => void, get: () => MapState, id: string, partialMapData: Partial<MapData>) => {
+const updateMap = (set: (partial: Partial<MapState>) => void, get: () => MapState, partialMapData: Partial<MapData>, id?: string) => {
 
     const state = get();
 
-    const updatedMapsData = state.mapsData.map(map => map.id === id ? {...map, ...partialMapData } : map);
+    const updatedMapsData = state.mapsData.map(map => map.id === (id ?? state.selectedMapId) ? {...map, ...partialMapData } : map);
 
     set({ mapsData: updatedMapsData });
 };
@@ -38,6 +38,11 @@ type MapState = {
     readonly mapsData: ReadonlyArray<MapData>,
 
     /**
+     * Id of the currently selected map
+     */
+    readonly selectedMapId: string | null,
+
+    /**
      * Method that add the maps from a input
      * @param files file list given by the onChange event : e.target.files
      */
@@ -48,7 +53,7 @@ type MapState = {
      * @param id id of the map to update
      * @param newName new name of the map
      */
-    updateMapName: (id: string, newName: string) => void,
+    updateMapName: (newName: string, id?: string) => void,
 
     /**
      * Method to change a map snapshot when it's
@@ -56,25 +61,44 @@ type MapState = {
      * @param newSnapshot 
      * @returns 
      */
-    updateMapSnapshot: (id: string, newSnapshot: MapSnapshot) => void,
+    updateMapSnapshot: (newSnapshot: MapSnapshot, id?: string) => void,
 
     /**
      * Method that delete the map by the id passed in param
      * @param id Id of the map that will be removed
      */
-    removeMap: (id: string) => void,
+    removeMap: (id?: string) => void,
 
+    /**
+     * Set a new selected map id
+     * @param id Id of the newly selected map
+     */
+    setSelectedMapId: (id: string) => void,
+
+    /**
+     * Clear the selected map id
+     */
+    clearSelectedMapId: () => void,
+
+    /**
+     * Get the currently selected map by the selected map id
+     * - / ! \ WARNING : If the goal is to get a reactive state of the selected map, get it like so : useMapStore(state => state.getSelectedMap());
+     * @returns Return the map data corresponding of the currently selected map id
+     */
+    getSelectedMap: () => MapData | null,
 }
 
 export const useMapStore = create<MapState> ((set, get) => ({
 
     mapsData: [],
 
+    selectedMapId: null,
+
     addMap: (files: FileList | null) => {
 
         if (!files) return;
         
-        const state = get();
+        const { mapsData } = get();
 
         Array.from(files).forEach(file => {
             const url = URL.createObjectURL(file);
@@ -99,34 +123,59 @@ export const useMapStore = create<MapState> ((set, get) => ({
                     }
                 };
 
-                const updatedMapsData = [...state.mapsData, newMap];
+                const updatedMapsData = [...mapsData, newMap];
 
-                set({ mapsData: updatedMapsData });
+                set({ 
+                    mapsData: updatedMapsData, 
+                    selectedMapId: newMap.id
+                });
             };
         });
     },
 
-    updateMapName: (id: string, newName: string) => {
+    updateMapName: (newName: string, id?: string) => {
 
-        updateMap(set, get, id, ({ name: newName }));
+        updateMap(set, get, { name: newName }, id);
     },
 
-    updateMapSnapshot: (id: string, newSnapshot: MapSnapshot) => {
+    updateMapSnapshot: (newSnapshot: MapSnapshot, id?: string) => {
 
-        updateMap(set, get, id, ({ mapSnapshot: newSnapshot }));
+        updateMap(set, get, { mapSnapshot: newSnapshot }, id);
     },
 
-    removeMap: (id: string) => {
+    removeMap: (id?: string) => {
 
-        const state = get();
+        const { mapsData, selectedMapId } = get();
 
-        const removed = state.mapsData.find(map => map.id === id);
-
+        const removed = mapsData.find(map => map.id === (id ?? selectedMapId));
         if (removed) URL.revokeObjectURL(removed.url);
         
-        const updatedMapsData = state.mapsData.filter(m => m.id !== id);
+        const updatedMapsData = mapsData.filter(m => m.id !== (id ?? selectedMapId));
+        const index = mapsData.findIndex(map => map.id === (id ?? selectedMapId));
 
-        set({ mapsData: updatedMapsData })
+        set({ 
+            mapsData: updatedMapsData,
+            selectedMapId: updatedMapsData[index]?.id ?? updatedMapsData[index - 1]?.id 
+         })
+    },
+
+    setSelectedMapId: (id: string) => {
+
+        const { mapsData } = get();
+
+        if (mapsData.find(marker => marker.id === id)) set({ selectedMapId: id });
+    },
+
+    clearSelectedMapId: () => {
+
+        set({ selectedMapId: null });
+    },
+
+    getSelectedMap: () => {
+
+        const { mapsData, selectedMapId } = get();
+
+        return mapsData.find(map => map.id === selectedMapId) ?? null
     }
 }));
 

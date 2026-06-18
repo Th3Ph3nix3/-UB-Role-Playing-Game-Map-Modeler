@@ -1,15 +1,15 @@
 import styles from '@components/Map/Modules/windows.module.css';
 import './markerCreator.css';
 
-import type { MarkerData, MarkerDraftData } from '@data/Maps/MapsTypes.ts';
-import type { HistoryMethods } from '@hooks/Maps/useMapHistory.ts';
+import type { MarkerDraftData } from '@data/Maps/MapsTypes.ts';
 
 import React from 'react';
-import L from 'leaflet';
 
 import { useMapEvent } from 'react-leaflet';
 
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
+
+import useMarkerStore from '@components/Map/Stores/useMarkerStore.ts';
 
 import { Container } from "@components/Common/Containers/Containers";
 import { TextInputField, TextAreaField } from '@components/Common/Fields/Fields.tsx';
@@ -19,17 +19,17 @@ import * as Icons from '@components/Common/SVG';
 import { IconPreview } from '../IconPreview.tsx'
 import { IconPicker, ColorPicker } from '../Pickers.tsx';
 
-export type MarkerEditorProps = React.ComponentProps<'div'> & {
-    commit: HistoryMethods['commit'],
-};
+export type MarkerEditorProps = React.ComponentProps<'div'>;
 
 enum ModsStates {
     Icons = 'Icons',
     Colors = 'Colors',
 }
 
-export function MarkerCreator({ commit, ...remain }: MarkerEditorProps) {
+export function MarkerCreator({ ...remain }: MarkerEditorProps) {
     
+    const addMarker = useMarkerStore(state => state.addMarker);
+
     ////////////// MAP HOOKS //////////////
 
     useMapEvent('click', (e) => addMarker(markerDraft, e.latlng));
@@ -43,6 +43,7 @@ export function MarkerCreator({ commit, ...remain }: MarkerEditorProps) {
         description: undefined,
         color: "#403636",
         iconId: "marker",
+        position: [0, 0]
     };
 
     const [markerDraft, setMarkerDraft] = React.useState<MarkerDraftData>(emptyDraft);
@@ -53,26 +54,6 @@ export function MarkerCreator({ commit, ...remain }: MarkerEditorProps) {
         setMarkerDraft(prev => ({...prev, ...partial}));
 
     }, []);
-
-    ////////////// MARKER LOGIC //////////////
-
-    // Stable method to add a new marker based on the current markerDraft
-    const addMarker = React.useCallback((draft: MarkerDraftData, latLng: L.LatLng) => {
-
-        const newMarker: MarkerData = {
-            id: crypto.randomUUID(),
-            position: [latLng.lat, latLng.lng],
-
-            title: draft.title ?? '',
-            subtitle: draft.subtitle ?? '',
-            description: draft.description ?? '',
-            color: draft.color,
-            iconId: draft.iconId,
-        };
-
-        commit(prev => [...prev, newMarker]);
-
-    }, [commit]);
 
     ////////////// UI SETTINGS //////////////
     

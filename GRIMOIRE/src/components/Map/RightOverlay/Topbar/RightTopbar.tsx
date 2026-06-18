@@ -1,9 +1,10 @@
 import './rightTopbar.css';
 
 import type { RightWindowStates } from '@data/Maps/MapsTypes';
-import type { HistoryMethods } from '@hooks/Maps/useMapHistory';
 
 import React from 'react';
+
+import useMarkerStore from '@components/Map/Stores/useMarkerStore';
 
 import { useOverlayContext } from '@components/Map/Overlay';
 import { Container, ContainerPart } from '@components/Common/Containers/Containers.tsx';
@@ -15,13 +16,20 @@ import * as Icons from '@components/Common/SVG/index.ts';
 type TopbarProps = React.ComponentProps<'div'> & {
     rightWindowState: RightWindowStates,
     setRightWindowState: (newState: RightWindowStates) => void,
-    undo: HistoryMethods['undo'],
-    redo: HistoryMethods['redo'],
 }
 
-export function RightTopbar({ rightWindowState, setRightWindowState, undo, redo, ...remain }: TopbarProps) {
+export function RightTopbar({ rightWindowState, setRightWindowState, ...remain }: TopbarProps) {
+
+    /////////////////// CONTEXT ///////////////////
 
     const { isView, switchIsView, getTooltipHandlers } = useOverlayContext();
+
+    /////////////////// STORE ///////////////////
+
+    const undo = useMarkerStore(state =>state.undo);
+    const redo = useMarkerStore(state =>state.redo);
+
+    /////////////////// STATE ///////////////////
 
     return (
         <div id='right-topbar' { ...remain }>

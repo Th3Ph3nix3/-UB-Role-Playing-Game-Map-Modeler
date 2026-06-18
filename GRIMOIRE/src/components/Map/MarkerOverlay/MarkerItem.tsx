@@ -1,24 +1,26 @@
 import styles from './markerItem.module.css';
 
 import type { MarkerData } from '@data/Maps/MapsTypes.ts';
-import type { HistoryMethods } from '@hooks/Maps/useMapHistory.ts';
 
 import React from 'react';
 import L from 'leaflet';
 
 import { Marker } from "react-leaflet";
 
+import useMarkerStore from '../Stores/useMarkerStore.ts';
+
 import { createSvgIcon } from "./createSvgIcon.ts";
 
 type MarkerItemProps = {
     marker: MarkerData,
     selected: boolean,
-    deactivated: boolean,
-    onSelect: (id: React.SetStateAction<string>) => void,
-    commit: HistoryMethods['commit'],
 }
 
-export const MarkerItem = React.memo(function MarkerItem({ marker, selected, deactivated, onSelect, commit }: MarkerItemProps) {
+export const MarkerItem = React.memo(({ marker, selected }: MarkerItemProps) => {
+
+    const deactivated = useMarkerStore(state =>state.areMarkersDeactivated);
+    const setSelectedMarkerId = useMarkerStore(state => state.setSelectedMarkerId);
+    const updateMarker = useMarkerStore(state => state.updateMarker);
 
     // Computing all styling aspect of the marker
     const icon = React.useMemo(() => {
@@ -37,12 +39,12 @@ export const MarkerItem = React.memo(function MarkerItem({ marker, selected, dea
     // Click handler to avoid inline function, 
     // to make the component as stable as possible
     const handleClick = React.useCallback(() => {
-        onSelect(prev => marker.id === prev ? '' : marker.id);
-    }, [onSelect, marker.id]);
+        setSelectedMarkerId(marker.id);
+    }, [marker.id, setSelectedMarkerId]);
 
     const handleDragend = React.useCallback((e: L.DragEndEvent) => {
-        commit(prev => prev.map(m => m.id === marker.id ? { ...m, position: e.target.getLatLng() } : m));
-    }, [marker.id, commit]);
+        updateMarker({ position: e.target.getLatLng() }, marker.id);
+    }, [marker.id, updateMarker]);
     
     return (
         <Marker

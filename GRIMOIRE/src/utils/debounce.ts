@@ -4,9 +4,11 @@
  * - debCancel    : To cancel a previous debounce
  * - isDebPending : To know if a debounce is in action
  */
-export class DebounceController {
+export default class DebounceController {
 
     private timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    private startTime: number = 0;
 
     /**
      * Schedule a debounced call, if called again before 
@@ -16,15 +18,14 @@ export class DebounceController {
      */
     debStart(callback: Function, delay: number) {
         
-        if(this.timeoutId !== null) {
-            clearTimeout(this.timeoutId);
-            this.timeoutId = null;
-        }
+        this.debCancel()
 
         this.timeoutId = setTimeout(() => {
             callback();
             this.timeoutId = null;
         }, delay);
+
+        this.startTime = performance.now();
     }
 
     /**
@@ -35,13 +36,15 @@ export class DebounceController {
         if (this.timeoutId !== null) {
             clearTimeout(this.timeoutId);
             this.timeoutId = null;
+
+            this.startTime = 0;
         }
     }
 
     /**
      * Check if there is a pending debounced call.
      */
-    isDebPending(): boolean {
-        return this.timeoutId !== null;
+    isDebPending(): number {
+        return this.startTime ? 0 : (performance.now() - this.startTime);
     }
 }

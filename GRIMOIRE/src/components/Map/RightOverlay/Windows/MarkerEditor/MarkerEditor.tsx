@@ -1,14 +1,14 @@
 import styles from '@components/Map/Modules/windows.module.css';
 import './markerEditor.css';
 
-import type { MarkerData, MarkerDraftData } from '@data/Maps/MapsTypes.ts';
-import type { HistoryMethods } from '@hooks/Maps/useMapHistory.ts';
-
 import React from 'react';
 
 import { ICONS, SWATCHES } from '@data/Maps/DisplayData';
 
 import { useOverlayContext } from '@components/Map/Overlay.tsx';
+
+import useMarkerStore from '@components/Map/Stores/useMarkerStore.ts';
+
 import { Container, ContainerPart } from "@components/Common/Containers/Containers";
 import { TextInputField, TextAreaField } from '@components/Common/Fields/Fields.tsx';
 import { LabelFrame } from '@components/Common/LabelFrame/LabelFrame.tsx';
@@ -18,47 +18,24 @@ import * as Icons from '@components/Common/SVG';
 import { IconPreview } from '../IconPreview.tsx'
 import { IconPicker, ColorPicker } from '../Pickers.tsx';
 
-export type MarkerEditorProps = React.ComponentProps<'div'> & {
-    selectedMarker: MarkerData | undefined,
-    commit: HistoryMethods['commit'],
-    debouncedCommit: HistoryMethods['debouncedCommit'],
-};
+export type MarkerEditorProps = React.ComponentProps<'div'>;
 
 enum ModsStates {
     Icons = 'Icons',
     Colors = 'Colors',
 }
 
-export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remain }: MarkerEditorProps) {
+export function MarkerEditor({ ...remain }: MarkerEditorProps) {
 
     ////////////// CONTEXT //////////////
     
     const { getTooltipHandlers } = useOverlayContext();
 
-    ////////////// MARKER LOGIC //////////////
+    ////////////// STORE //////////////
 
-    /**
-     * Unstable method to update the selected marker
-     */
-    const updateMarker = React.useCallback((partial: Partial<MarkerDraftData>, debounced: boolean = false) => {
-
-        if (!selectedMarker) return;
-
-        if (!debounced) commit(prev => prev.map(marker => marker.id === selectedMarker.id ? { ...marker, ...partial } : marker));
-        else debouncedCommit(prev => prev.map(marker => marker.id === selectedMarker.id ? { ...marker, ...partial } : marker));
-
-    }, [selectedMarker?.id])
-
-    /**
-     * Unstable method to delete the selected marker
-     */
-    const deleteMarker = React.useCallback(() => {
-
-        if (!selectedMarker) return;
-
-        commit(prev => prev.filter(marker => marker.id !== selectedMarker.id));
-
-    }, [selectedMarker?.id])
+    const selectedMarker = useMarkerStore(state => state.getSelectedMarker());
+    const updateMarker = useMarkerStore(state => state.updateMarker);
+    const removeMarker = useMarkerStore(state => state.removeMarker);
 
     ////////////// UI SETTINGS //////////////
     
@@ -94,7 +71,7 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
                 </IconButton>
                 <IconButton
                     {...getTooltipHandlers("Delete the marker")}
-                    onClick={ () => deleteMarker() }
+                    onClick={ () => removeMarker() }
                 >
                     <Icons.Delete />
                 </IconButton>
@@ -136,21 +113,21 @@ export function MarkerEditor({ selectedMarker, commit, debouncedCommit, ...remai
                     <TextInputField 
                         placeholder="Entrez un titre"
                         value={selectedMarker?.title ?? ''}
-                        onTextChange={newTitle => { updateMarker({ title: newTitle }, true) }}
+                        onTextChange={newTitle => { updateMarker({ title: newTitle }) }}
                     />
                 </LabelFrame>
                 <LabelFrame label='Sous-Titre' isCollapsable>
                     <TextInputField 
                         placeholder="Entrez un sous-titre"
                         value={selectedMarker?.subtitle ?? ''}
-                        onTextChange={newSubTitle => { updateMarker({ subtitle: newSubTitle }, true) }}    
+                        onTextChange={newSubTitle => { updateMarker({ subtitle: newSubTitle }) }}    
                     />
                 </LabelFrame>
                 <LabelFrame label='Description' isCollapsable>
                     <TextAreaField
                         placeholder="Entrez une description"
                         value={selectedMarker?.description ?? ''}
-                        onTextChange={newDesc => { updateMarker({ description: newDesc }, true) }}
+                        onTextChange={newDesc => { updateMarker({ description: newDesc }) }}
                     />
                 </LabelFrame>
             </LabelFrame>

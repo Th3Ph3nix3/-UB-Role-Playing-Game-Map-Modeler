@@ -1,17 +1,17 @@
 import styles from '@components/Map/Modules/windows.module.css';
 import './markerView.css';
 
-import type { MarkerData } from '@data/Maps/MapsTypes';
-
 import React from 'react';
+
+import useMarkerStore from '@components/Map/Stores/useMarkerStore';
 
 import { Container } from "@components/Common/Containers/Containers";
 
-export type MarkerViewProps = React.ComponentProps<'div'> & {
-    selectedMarker: MarkerData | undefined,
-};
+export type MarkerViewProps = React.ComponentProps<'div'>;
 
-export const MarkerView = React.memo(function MarkerView({ selectedMarker, ...remain }: MarkerViewProps) {
+export const MarkerView = React.memo(function MarkerView({ ...remain }: MarkerViewProps) {
+
+    const selectedMarker = useMarkerStore(state => state.getSelectedMarker());
 
     return (
         <Container id='marker-view' direction="column" theme="bright-2" divise className={styles.Window} {...remain}>

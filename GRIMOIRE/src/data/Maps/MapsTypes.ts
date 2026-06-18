@@ -7,7 +7,7 @@ import type { LatLngExpression } from "leaflet";
  */
 export type HistoryData = Readonly<{
     past: ReadonlyArray<ReadonlyArray<MarkerData>>;
-    present: ReadonlyArray<MarkerData>;
+    present: ReadonlyArray<MarkerData>,
     future: ReadonlyArray<ReadonlyArray<MarkerData>>;
 }>;
 
@@ -21,13 +21,13 @@ export type MarkerData = Readonly<{
     subtitle?: string
     description?: string,
     color: string,
-    iconId: string
+    iconId: string,
 }>;
 
 /**
  * Used only to create a new marker
 */
-export type MarkerDraftData = Readonly<Omit<MarkerData, 'id' | 'position'>>;
+export type MarkerDraftData = Readonly<Omit<MarkerData, 'id'>>;
 
 //#endregion
 

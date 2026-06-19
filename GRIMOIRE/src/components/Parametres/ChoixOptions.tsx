@@ -1,33 +1,54 @@
-export function ChoixOptions(props: {
-    onClick: (e: React.MouseEvent<HTMLButtonElement>) => void
-}) {
-    const changerNomUtilisateur = "Changer le nom d'utilisateur";
-    const changerMotDePasse = "Changer le mot de passe";
-    const supprimerCompte = "Supprimer le compte";
+import {
+	UserIcon,
+	LockKeyIcon,
+	EnvelopeIcon,
+	TrashIcon,
+} from "@phosphor-icons/react";
 
-    return (<>
-        <div className="ChoixOptionsContainer">
-            <div className="OptionContainer">
-                <div className="changerNomUtilisateurOption">
-                    <button id="boutonChangerNomUtilisateur" onClick={(e) => props.onClick(e)}>
-                        <p>{changerNomUtilisateur}</p>
-                    </button>
-                </div>
-                <div className="changerMotDePasseOption">
-                    <button id="boutonChangerMdp" onClick={(e) => props.onClick(e)}>
-                        <p>
-                            {changerMotDePasse}
-                        </p>
-                    </button>
-                </div>
-                <div className="supprimerCompteOption">
-                    <button id="boutonSupprimerCompte" onClick={(e) => props.onClick(e)}>
-                        <p>
-                            {supprimerCompte}
-                        </p>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </>)
+export function ChoixOptions(props: {
+	onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
+	pageActive: string;
+}) {
+	const buttons = [
+		{
+			id: "buttonModifyUsername",
+			label: "Modify username",
+			icon: <UserIcon size={22} weight="bold" />,
+		},
+		{
+			id: "buttonModifyEmail",
+			label: "Modify email address",
+			icon: <EnvelopeIcon size={22} weight="bold" />,
+		},
+		{
+			id: "buttonModifyPassword",
+			label: "Modify password",
+			icon: <LockKeyIcon size={22} weight="bold" />,
+		},
+		{
+			id: "buttonDeleteAccount",
+			label: "Delete account",
+			icon: <TrashIcon size={22} weight="bold" />,
+		},
+	];
+
+	return (
+		<div className="ChoixOptionsContainer">
+			<div className="OptionContainer">
+				{buttons.map(({ id, label, icon }) => (
+					<button
+						key={id}
+						id={id}
+						onClick={(e) => props.onClick(e)}
+						className={`form-selection-button-parameters${
+							props.pageActive === id ? " active" : ""
+						}${id === "buttonDeleteAccount" ? " danger" : ""}`}
+					>
+						{icon}
+						{label}
+					</button>
+				))}
+			</div>
+		</div>
+	);
 }

@@ -1,229 +1,226 @@
 .main-connect {
-  color: var(--text1-color);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: var(--title-font);
-  width: 100%;
-  box-sizing: border-box;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  overflow: hidden;
+	color: #eef4f6;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-family: var(--title-font);
+	width: 100%;
+	box-sizing: border-box;
+	padding-left: 1rem;
+	padding-right: 1rem;
+	overflow: hidden;
 
-  h2 {
-    margin-top: 1rem;
-    margin-bottom: 2rem;
-    font-family: var(--header-font);
-    font-size: 40px;
-    text-align: center;
-    filter: drop-shadow(0px 0px 2px var(--text1-color));
-  }
+	h2 {
+		margin-top: 1rem;
+		margin-bottom: 2rem;
+		font-family: var(--header-font);
+		font-size: 40px;
+		text-align: center;
+		filter: drop-shadow(0px 0px 2px #eef4f6);
+	}
 
-  /* Message d'erreur */
-  p:last-child {
-    margin-top: 2rem;
-    text-align: left;
+	/* Message d'erreur */
+	p:last-child {
+		margin-top: 2rem;
+		text-align: left;
 
-    font-size: 14px;
-    font-weight: 600;
+		font-size: 14px;
+		font-weight: 600;
 
-    a {
-      color: inherit;
+		a {
+			color: inherit;
 
-      &:first-child {
-        font-style: italic;
-      }
+			&:first-child {
+				font-style: italic;
+			}
 
-      &:not(:first-child) {
-        text-decoration: none;
-      }
-    }
-  }
+			&:not(:first-child) {
+				text-decoration: none;
+			}
+		}
+	}
 
-  .form-connect {
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    width: min(90%, 60rem);
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    box-sizing: border-box;
+	.error-field {
+		padding-left: 20px;
 
-    > div {
-      width: 100%;
-      box-sizing: border-box;
-    }
+		white-space: normal;
+		overflow-wrap: break-word;
+		word-break: break-word;
+	}
 
-    div div label {
-      color: var(--text3-color);
-      font-weight: 600;
-      font-size: 20px;
-      margin-left: 20px;
-      font-variant: small-caps;
-    }
+	.form-connect {
+		margin-top: 3rem;
+		margin-bottom: 1rem;
+		width: min(90%, 60rem);
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		box-sizing: border-box;
 
-    div > div:nth-child(1) {
-      margin-bottom: 0.5rem;
-    }
+		> div {
+			width: 100%;
+			box-sizing: border-box;
+		}
 
-    div > .error-field {
-      padding-left: 20px;
+		div div label {
+			color: #a5beca;
+			font-weight: 600;
+			font-size: 20px;
+			margin-left: 20px;
+			font-variant: small-caps;
+		}
 
-      margin-bottom: 1rem;
-      margin-top: 0.5rem;
+		div > div:nth-child(1) {
+			margin-bottom: 0.5rem;
+		}
 
-      white-space: normal;
-      overflow-wrap: break-word;
-      word-break: break-word;
-    }
+		input:not([type="checkbox"]) {
+			background-color: #eef4f6;
+			border: none;
+			border-radius: 12px;
+			height: 50px;
+			width: 100%;
+			display: block;
+			filter: drop-shadow(0px 2px 5px #eef4f6);
+			padding-left: 20px;
+			padding-right: 20px;
+			font-size: 16px;
+			font-family: var(--title-font);
+			box-sizing: border-box;
 
-    input:not([type="checkbox"]) {
-      background-color: var(--text1-color);
-      border: none;
-      border-radius: 12px;
-      height: 50px;
-      width: 100%;
-      display: block;
-      filter: drop-shadow(0px 2px 5px var(--text1-color));
-      padding-left: 20px;
-      padding-right: 20px;
-      font-size: 16px;
-      font-family: var(--title-font);
-      box-sizing: border-box;
+			&::placeholder {
+				font-weight: 400;
+				font-style: italic;
+				font-size: 16px;
+				vertical-align: middle;
+				font-family: var(--title-font);
+			}
+		}
 
-      &::placeholder {
-        font-weight: 400;
-        font-style: italic;
-        font-size: 16px;
-        vertical-align: middle;
-        font-family: var(--title-font);
-      }
-    }
+		.Password {
+			position: relative;
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
 
-    .Password {
-      position: relative;
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
+			input {
+				width: 100%;
+				padding-right: 3rem;
+			}
+		}
 
-      input {
-        width: 100%;
-        padding-right: 3rem;
-      }
-    }
+		.toggle-visibility-button {
+			top: 50%;
+			position: absolute;
+			right: 8px;
+			transform: translateY(-50%);
+			background: none;
+			border: none;
+			cursor: pointer;
+			padding: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: #1e2c34;
+			height: 50px;
+			width: 40px;
+		}
+	}
 
-    .toggle-visibility-button {
-      top: 50%;
-      position: absolute;
-      right: 8px;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text2-color);
-      height: 50px;
-      width: 40px;
-    }
-  }
+	.Validation {
+		width: auto;
+		align-self: center;
 
-  .Validation {
-    width: auto;
-    align-self: center;
+		background-color: #bfd0d9;
+		color: #1e2c34;
+		filter: drop-shadow(0px 0px 5px #bfd0d9);
 
-    background-color: var(--text4-color);
-    color: var(--text2-color);
-    filter: drop-shadow(0px 0px 5px var(--text4-color));
+		font-family: var(--header-font);
+		font-size: 20px;
+		font-weight: 400;
 
-    font-family: var(--header-font);
-    font-size: 20px;
-    font-weight: 400;
+		padding: 10px 20px;
+		border-radius: 10px;
+		margin-top: 2rem;
 
-    padding: 10px 20px;
-    border-radius: 10px;
-    margin-top: 2rem;
+		transition: all 0.3s;
+		display: block;
 
-    transition: all 0.3s;
-    display: block;
+		&:hover {
+			background-color: #e3ecf0;
+			filter: drop-shadow(0px 0px 5px #e3ecf0);
+			transform: translateY(-2px);
+		}
 
-    &:hover {
-      background-color: #e3ecf0;
-      filter: drop-shadow(0px 0px 5px #e3ecf0);
-      transform: translateY(-2px);
-    }
+		&:active {
+			background-color: #f3f5f6;
+			filter: drop-shadow(0px 0px 5px #f3f5f6);
+		}
+	}
 
-    &:active {
-      background-color: #f3f5f6;
-      filter: drop-shadow(0px 0px 5px #f3f5f6);
-    }
-  }
+	div input[type="checkbox"] {
+		cursor: pointer;
+	}
 
-  div input[type="checkbox"] {
-    cursor: pointer;
-  }
+	.checkbox {
+		width: 60rem;
+		padding: 20px 0 0 20px;
+		margin: 0 auto;
+		box-sizing: border-box;
+		display: flex;
+		justify-content: left;
 
-  .checkbox {
-    width: 60rem;
-    padding: 20px 0 0 20px;
-    margin: 0 auto;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: left;
+		label {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding-left: 5px;
+			font-weight: 600;
+			width: max-content;
+			cursor: pointer;
+		}
+	}
 
-    label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding-left: 5px;
-      font-weight: 600;
-      width: max-content;
-      cursor: pointer;
-    }
-  }
+	@media (max-width: 720px) {
+		h2 {
+			font-size: 32px;
+		}
 
-  @media (max-width: 720px) {
-    h2 {
-      font-size: 32px;
-    }
+		.form-connect {
+			width: 100%;
+			max-width: 25rem;
+			align-items: stretch;
 
-    .form-connect {
-      width: 100%;
-      max-width: 25rem;
-      align-items: stretch;
+			.Validation {
+				width: 100%;
+				max-width: 30rem;
+			}
 
-      .Validation {
-        width: 100%;
-        max-width: 30rem;
-      }
+			.checkbox {
+				width: 100%;
+				padding-left: 0;
+				justify-content: center;
 
-      .checkbox {
-        width: 100%;
-        padding-left: 0;
-        justify-content: center;
+				label {
+					display: flex;
+					align-items: center;
+					gap: 0.5rem;
+					width: max-content;
+				}
+			}
+		}
+	}
 
-        label {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          width: max-content;
-        }
-      }
-    }
-  }
+	@media (min-width: 720px) and (max-width: 960px) {
+		.form-connect {
+			width: 100%;
+			max-width: 40rem;
+			align-items: stretch;
 
-  @media (min-width: 720px) and (max-width: 960px) {
-    .form-connect {
-      width: 100%;
-      max-width: 40rem;
-      align-items: stretch;
-
-      .Validation {
-        width: inherit;
-        max-width: inherit;
-      }
-    }
-  }
+			.Validation {
+				width: inherit;
+				max-width: inherit;
+			}
+		}
+	}
 }

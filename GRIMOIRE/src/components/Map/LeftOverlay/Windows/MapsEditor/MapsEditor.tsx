@@ -9,8 +9,7 @@ import { useMapStore } from '@components/Map/Stores/useMapStore';
 
 import { Container, ContainerPart } from "@components/Common/Containers/Containers";
 import { InputFileField } from '@components/Common/InputFileFrame/InputFileField';
-import { IconButton } from '@components/Common/IconButton/IconButton';
-import * as Icons from '@components/Common/SVG/index.ts';
+import MapItem from './MapItem';
 
 type MapsEditorProps = React.ComponentProps<'div'>;
 
@@ -25,8 +24,6 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
 
     const maps = useMapStore(state => state.mapsData);
     const addMap = useMapStore(state => state.addMap);
-    const removeMap = useMapStore(state => state.removeMap);
-    const setSelectedMapId= useMapStore(state => state.setSelectedMapId);
 
     return (
         <Container id="maps-editor" direction='column' theme={ isView ? 'bright-2' : 'dark-2' } divise className={ styles.Window } { ...remain }>
@@ -39,22 +36,10 @@ export function MapsEditor({ ...remain }: MapsEditorProps) {
 
             <ContainerPart direction='column' className='mapListPart'>
                 {maps.map(map => (
-                    <div 
-                        key={map.id}
-                        className='mapDisplayItem'
-                        onClick={ () => setSelectedMapId(map.id) }
-                    >
-                        <img
-                            src={ map.url }
-                            alt={ [map.name, 'preview'].join(" ").trim() }
-                        />
-                        <span>{map.name}</span>
-                        <IconButton
-                            onClick={ () => removeMap(map.id) }
-                        >
-                            <Icons.Delete />
-                        </IconButton>
-                    </div>
+                    <MapItem 
+                        key={ map.id }
+                        map={ map }
+                    />
                 ))}
             </ContainerPart>
         </Container>

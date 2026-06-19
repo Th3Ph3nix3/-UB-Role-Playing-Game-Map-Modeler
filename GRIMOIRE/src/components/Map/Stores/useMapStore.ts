@@ -82,16 +82,23 @@ type MapState = {
     setSelectedMapId: (id: string) => void,
 
     /**
-     * Clear the selected map id
-     */
-    clearSelectedMapId: () => void,
-
-    /**
      * Get the currently selected map by the selected map id
      * - / ! \ WARNING : If the goal is to get a reactive state of the selected map, get it like so : useMapStore(state => state.getSelectedMap());
      * @returns Return the map data corresponding of the currently selected map id
      */
     getSelectedMap: () => MapData | null,
+
+    /**
+     * Clear the selected map id
+     */
+    clearSelectedMapId: () => void,
+
+
+    /**
+     * Load a new maps data set
+     * @param newMapsData New maps data set to load
+     */
+    loadMapsData: (newMapsData: MapData[]) => void,
 
     /**
      * Callback function called when the markersData is updated through:
@@ -144,7 +151,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
                 };
 
                 const updatedMapsData = [...mapsData, newMap];
-                const event: MapsChangeEvent = { type: 'add', map: newMap };
+                const event: MapsChangeEvent = { type: 'add', newMap: newMap };
 
                 set({ mapsData: updatedMapsData });
                 setSelectedMapId(newMap.id);
@@ -197,16 +204,21 @@ export const useMapStore = create<MapState> ((set, get) => ({
         }
     },
 
-    clearSelectedMapId: () => {
-
-        set({ selectedMapId: null });
-    },
-
     getSelectedMap: () => {
 
         const { mapsData, selectedMapId } = get();
 
         return mapsData.find(map => map.id === selectedMapId) ?? null
+    },
+
+    clearSelectedMapId: () => {
+
+        set({ selectedMapId: null });
+    },
+
+    loadMapsData: (newMapsData: MapData[]) => {
+
+        set({ mapsData: newMapsData });
     },
 
     onMapsDataChange: null,

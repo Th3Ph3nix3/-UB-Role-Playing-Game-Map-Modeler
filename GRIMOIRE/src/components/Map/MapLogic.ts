@@ -9,21 +9,26 @@ import type { MapsChangeEvent, MapSnapshot, MarkersChangeEvent } from '@data/Map
 
 export function MapLogic() {
 
-    ////////////////////// MAP HOOK //////////////////////
+    //#region ------------- HOOK & STORE -------------
 
-    // Leaflet hook to get the map instance.
     const map = useMap();
 
-    ////////////////////// STORE //////////////////////
-
     const getSelectedMap = useMapStore(state => state.getSelectedMap);
+    const loadMaps = useMapStore(state => state.loadMapsData)
     const updateMapSnapshot = useMapStore(state => state.updateMapSnapshot);
 
     const getSnapshot = useMarkerStore(state => state.getSnapshot);
     const loadSnapshot = useMarkerStore(state => state.loadSnapshot);
+    const loadMarkers = useMarkerStore(state => state.loadMarkersData);
     const clearSelectedMarkerId = useMarkerStore(state => state.clearSelectedMarkerId);
 
-    ////////////////////// UI LOGIC //////////////////////
+    //#endregion
+
+
+    //#region ------------- HANDLES -------------
+
+    // Apply the logic between stores
+    // Also contains API calls relative to store change.
 
     /**
      * Callback called when maps data is changed.
@@ -89,6 +94,21 @@ export function MapLogic() {
     useMapStore(state => state.onSelectedMapChange = handleSelectedMapChange);
 
     useMarkerStore(state => state.onHistoryChange = handleHistoryChange);
+
+    //#endregion
+
+
+    //#region ------------- DATA LOADING -------------
+
+    React.useEffect(() => {
+
+        // API CALL TO LOAD MAPS AND MARKERS DATA
+        // use the loadMaps and loadMarkers methods 
+
+    }, [])
+
+    //#endregion
+
 
     return null
 }

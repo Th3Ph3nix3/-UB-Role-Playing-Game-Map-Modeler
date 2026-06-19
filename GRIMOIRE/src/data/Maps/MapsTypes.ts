@@ -43,7 +43,7 @@ export type MarkerDraftData = Readonly<Omit<MarkerData, 'id'>>;
  */
 export type MarkersChangeEvent = { 
     type: 'add',
-    marker: MarkerData,
+    newMarker: MarkerData,
 }
 | { 
     type: 'remove', 
@@ -91,7 +91,7 @@ export type MapSnapshot = Readonly<{
 
 export type MapsChangeEvent = {
     type: 'add', 
-    map: MapData,
+    newMap: MapData,
 }
 | { 
     type: 'remove',

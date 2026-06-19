@@ -200,6 +200,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
         if (mapsData.find(marker => marker.id === id)) {
 
             set({ selectedMapId: id });
+            
             onMapChange?.();
         }
     },

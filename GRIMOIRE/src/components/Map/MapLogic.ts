@@ -5,7 +5,7 @@ import { useMap } from 'react-leaflet';
 
 import useMapStore from './Stores/useMapStore';
 import useMarkerStore from './Stores/useMarkerStore';
-import type { MapSnapshot } from '@data/Maps/MapsTypes';
+import type { MapsChangeEvent, MapSnapshot, MarkersChangeEvent } from '@data/Maps/MapsTypes';
 
 export function MapLogic() {
 
@@ -26,10 +26,19 @@ export function MapLogic() {
     ////////////////////// UI LOGIC //////////////////////
 
     /**
+     * Callback called when maps data is changed.
+     */
+    const handleOnMapChange = React.useCallback((event: MapsChangeEvent | null) => {
+
+        // API CALL RELATIVE TO MAP CHANGE
+
+    }, [])
+
+    /**
      * Callback called when the selected map is changed.
      * Update the ImageOverlay Image and so update the image displayed as a map.
      */
-    const onSelectedMapChange = React.useCallback(() => {
+    const handleSelectedMapChange = React.useCallback(() => {
 
         // Cleans the map of any layer to avoid conflict
         map.eachLayer(layer => {
@@ -52,16 +61,13 @@ export function MapLogic() {
 
         loadSnapshot(markersSnap, historySnap);
         clearSelectedMarkerId();
-
-        // API CALL TO SAVE MAPS CHANGE
-        
     }, [map])
 
     /**
      * Callback called on any history change.
      * Save the current snapshot to the selected map.
      */
-    const onMarkersChange = React.useCallback(() => {
+    const handleHistoryChange = React.useCallback((event: MarkersChangeEvent | null) => {
 
         const activeMap = getSelectedMap();
         if (!activeMap) return;
@@ -75,12 +81,14 @@ export function MapLogic() {
 
         updateMapSnapshot(newSnapshot);
 
-        // API CALL TO SAVE MARKER CHANGE
+        // API CALL RELATIVE TO MARKER CHANGE
         
     }, [])
 
-    useMapStore(state => state.onSelectedMapChange = onSelectedMapChange);
-    useMarkerStore(state => state.onMarkersDataChange = onMarkersChange);
+    useMapStore(state => state.onMapsDataChange = handleOnMapChange);
+    useMapStore(state => state.onSelectedMapChange = handleSelectedMapChange);
+
+    useMarkerStore(state => state.onHistoryChange = handleHistoryChange);
 
     return null
 }

@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
 import type { LatLng } from 'leaflet';
 
-import type { MarkerData, MarkerDraftData, HistoryData } from '@data/Maps/MapsTypes';
+import type { MarkerData, MarkerDraftData, HistoryData, MarkersChangeEvent } from '@data/Maps/MapsTypes';
 
 import { create } from 'zustand';
 
@@ -19,19 +19,25 @@ const Debounce = new DebounceController();
  * @param get Attribute from zustand
  * @param nextMarkers New marker data list to commit
  */
-const commit = (set: (partial: Partial<MarkerState>) => void, get: () => MarkerState, oldMarkersData: MarkerData[]) => {
+const commit = (set: (partial: Partial<MarkerState>) => void, get: () => MarkerState, event: MarkersChangeEvent) => {
 
     const state = get();
 
     const updatedHistory: HistoryData = {
-        past: [...state.history.past, oldMarkersData],
-        present: state.markersData,
+        past: [...state.history.past, {
+            markersData: state.history.present.markersData,
+            event: state.history.present.event,
+        }],
+        present: {
+            markersData: state.markersData,
+            event: event
+        },
         future: [],
     };
     
     set({ history: updatedHistory });
 
-    state.onHistoryChange?.();
+    state.onHistoryChange?.(event);
 };
 
 type SliceCreator<T> = StateCreator<MarkerState, [], [], T>;
@@ -45,7 +51,7 @@ type SliceCreator<T> = StateCreator<MarkerState, [], [], T>;
 type HistorySlice = {
 
     /**
-     * History used to save previous markers state and enable to undo / redo it
+     * State: History used to save previous markers state and enable to undo / redo it
      * - past    : list of previous state saved after a commit
      * - present : current state in use
      * - future  : list of previous state saved after an undo
@@ -63,31 +69,26 @@ type HistorySlice = {
     redo: () => void,
 
     /**
-     * Load a new history
-     * @param newHistory New history to be loaded
-     */
-    loadHistory: (newHistory: HistoryData) => void,
-
-    /**
      * Callback function called when history change through:
+     * - commit (debounced when the change is a text update to avoid overload)
      * - undo
      * - redo
      * - loadHistory
      */
-    onHistoryChange: (() => void) | null,
+    onHistoryChange: ((markersChangeEvent: MarkersChangeEvent | null) => void) | null,
 }
 
 const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
 
     history: {
         past: [],
-        present: [],
+        present: { markersData: [], event: null },
         future: []
     },
 
     undo: () => {
 
-        const { markersData, history, onHistoryChange, loadMarkersData } = get();
+        const { history, onHistoryChange, onMarkersDataChange } = get();
         Debounce.debCancel();
 
         const historyPastLength = history.past.length;
@@ -98,19 +99,29 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
 
         const updatedHistory: HistoryData = {
             past: history.past.slice(0, -1),
-            present: previous,
-            future: [markersData, ...history.future]
+            present: {
+                markersData: previous.markersData,
+                event: previous.event,
+            },
+            future: [{
+                markersData: history.present.markersData,
+                event: history.present.event,
+            }, 
+            ...history.future]
         };
 
-        set({ history: updatedHistory });
-        loadMarkersData([...previous])
+        set({ 
+            history: updatedHistory, 
+            markersData: previous.markersData
+        });
 
-        onHistoryChange?.();
+        onMarkersDataChange?.(previous.event);
+        onHistoryChange?.(previous.event);
     },
 
     redo: () => {
 
-        const { markersData, history, onHistoryChange, loadMarkersData } = get();
+        const { history, onHistoryChange, onMarkersDataChange } = get();
         Debounce.debCancel();
 
         const historyFutureLength = history.future.length;
@@ -120,25 +131,24 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
         const next = history.future[0];
 
         const updatedHistory: HistoryData = {
-            past: [...history.past, markersData],
-            present: next,
+            past: [...history.past, {
+                markersData: history.present.markersData,
+                event: history.present.event,
+            }],
+            present: {
+                markersData: next.markersData,
+                event: next.event,
+            },
             future: history.future.slice(1)
         };
        
-        set({ history: updatedHistory });
-        loadMarkersData([...next])
+        set({ 
+            history: updatedHistory, 
+            markersData: next.markersData
+        });
 
-        onHistoryChange?.();
-    },
-
-    loadHistory: (newHistory: HistoryData) => {
-
-        const { onHistoryChange } = get();
-        Debounce.debCancel();
-
-        set({ history: newHistory });
-
-        onHistoryChange?.();
+        onMarkersDataChange?.(next.event);
+        onHistoryChange?.(next.event);
     },
 
     onHistoryChange: null,
@@ -153,17 +163,17 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
 type MarkerSlice = {
 
     /**
-     * List of all placed markers data
+     * State: list of all placed markers data
      */
     readonly markersData: ReadonlyArray<MarkerData>,
 
     /**
-     * Id of the currently selected marker
+     * State: Id of the currently selected marker
      */
     readonly selectedMarkerId: string | null,
 
     /**
-     * Tells if markers are deactivated, meaning they can't be interacted with
+     * State: Tells if markers are deactivated, meaning they can't be interacted with
      */
     readonly areMarkersDeactivated: boolean,
 
@@ -212,19 +222,13 @@ type MarkerSlice = {
     setAreMarkerDeactivated: (deactivated: boolean) => void,
 
     /**
-     * Load a marker data set
-     * @param newMarkers Markers data arrray to load
-     */
-    loadMarkersData: (newMarkers: MarkerData[]) => void,
-
-    /**
      * Callback function called when the markersData is updated through:
      * - addMarker
-     * - updateMarker (called with a debounce on textual change to avoid overload)
+     * - updateMarker (/ ! \ Not debounced in case of text update, please use onHistoryChange for that purpose)
      * - removeMarker
-     * - loadMarkersData
+     * @param markersChangeEvent Type of event that triggered the change
      */
-    onMarkersDataChange: (() => void) | null,
+    onMarkersDataChange: ((markersChangeEvent: MarkersChangeEvent | null) => void) | null,
 };
 
 const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
@@ -253,22 +257,23 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
         };
 
         const updatedMarkersData = [...markersData, newMarker];
-        const oldMarkersData = [...markersData];
+        const event: MarkersChangeEvent = { type: 'add', marker: newMarker }
 
         set({ markersData: updatedMarkersData });
-        commit(set, get, oldMarkersData);
+        commit(set, get, event);
 
-        onMarkersDataChange?.();
+        onMarkersDataChange?.(event);
     },
 
     updateMarker: (partial: Partial<MarkerDraftData>, id?: string) => {
 
         const { markersData, selectedMarkerId, onMarkersDataChange } = get();
+        const idToUp = id ?? selectedMarkerId;
 
-        const updatedMarkersData = markersData.map(marker => 
-            marker.id === (id ?? selectedMarkerId) ? { ...marker, ...partial } : marker
-        );
-        const oldMarkersData = [...markersData];
+        if (!idToUp) return;
+
+        const updatedMarkersData = markersData.map(marker => marker.id === idToUp ? { ...marker, ...partial } : marker);
+        const event: MarkersChangeEvent = { type: 'update', id: idToUp, changes: partial }
         
         const keys = Object.keys(partial);
         
@@ -278,43 +283,38 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
             set({ markersData: updatedMarkersData });
             
-            Debounce.debStart(() => {
-
-                commit(set, get, oldMarkersData);
-
-                onMarkersDataChange?.();
-            }, 200);
+            Debounce.debStart(() => commit(set, get, event), 200);
         }
         else {
 
             Debounce.debCancel();
 
             set({ markersData: updatedMarkersData });
-            commit(set, get, oldMarkersData);
-            
-            onMarkersDataChange?.();
+            commit(set, get, event);
         }
-
+        
+        onMarkersDataChange?.(event);
     },
 
     removeMarker: (id?: string) => {
 
         const { markersData, selectedMarkerId, onMarkersDataChange } = get();
+        const idToUp = id ?? selectedMarkerId;
+
+        if (!idToUp) return;
 
         Debounce.debCancel();
 
-        const updatedMarkersData = markersData.filter(marker =>
-            marker.id !== (id ?? selectedMarkerId)
-        );
-        const oldMarkersData = [...markersData];
+        const updatedMarkersData = markersData.filter(marker => marker.id !== idToUp);
+        const event: MarkersChangeEvent = { type: 'remove', id: idToUp };
 
         set({ 
             markersData: updatedMarkersData, 
             selectedMarkerId: null
         });
-        commit(set, get, oldMarkersData);
+        commit(set, get, event);
 
-        onMarkersDataChange?.();
+        onMarkersDataChange?.(event);
     },
     
     setSelectedMarkerId: (id: string) => {
@@ -340,16 +340,6 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
     setAreMarkerDeactivated: (deactivated: boolean) => {
         
         set({ areMarkersDeactivated: deactivated });
-    },
-
-    loadMarkersData: (newMarkers: MarkerData[]) => {
-
-        const { onMarkersDataChange } = get();
-        Debounce.debCancel();
-
-        set({ markersData: newMarkers });
-
-        onMarkersDataChange?.();
     },
 
     onMarkersDataChange: null,
@@ -412,7 +402,7 @@ const useMarkerStore = create<MarkerState> ((set, get, _store) => ({
 
         set({
             markersData: [],
-            history: { past: [], present: [], future: [] },
+            history: { past: [], present: { markersData: [], event: null }, future: [] },
         });
     }
 }));

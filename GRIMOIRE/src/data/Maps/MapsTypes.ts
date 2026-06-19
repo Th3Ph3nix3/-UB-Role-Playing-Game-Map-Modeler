@@ -6,9 +6,18 @@ import type { LatLngExpression } from "leaflet";
  * All inforamtion for the marker history system
  */
 export type HistoryData = Readonly<{
-    past: ReadonlyArray<ReadonlyArray<MarkerData>>;
-    present: ReadonlyArray<MarkerData>,
-    future: ReadonlyArray<ReadonlyArray<MarkerData>>;
+    past: ReadonlyArray<{ 
+        markersData: ReadonlyArray<MarkerData>, 
+        event: MarkersChangeEvent | null
+    }>,
+    present: {
+        markersData: ReadonlyArray<MarkerData>, 
+        event: MarkersChangeEvent | null
+    }
+    future: ReadonlyArray<{
+        markersData: ReadonlyArray<MarkerData>, 
+        event: MarkersChangeEvent | null
+    }>
 }>;
 
 /**
@@ -29,24 +38,24 @@ export type MarkerData = Readonly<{
 */
 export type MarkerDraftData = Readonly<Omit<MarkerData, 'id'>>;
 
-//#endregion
-
-
-
-//#region ------------- UI -------------
-
 /**
- * State managing windows from the right side of the overlay
+ * All event that change markers data can trigger
  */
-export type RightWindowStates = 'CURSOR' | 'MARKER';
-
-/**
- * State managing windows from the left side of the overlay
- */
-export type LeftWindowStates = 'CLOSED' | 'PARAM' | 'HELP' | 'MAPS';
+export type MarkersChangeEvent = { 
+    type: 'add',
+    marker: MarkerData,
+}
+| { 
+    type: 'remove', 
+    id: string,
+}
+| { 
+    type: 'update', 
+    id: string,
+    changes: Partial<MarkerDraftData>, 
+}
 
 //#endregion
-
 
 
 //#region ------------- MAP -------------
@@ -79,5 +88,34 @@ export type MapSnapshot = Readonly<{
     markersData: ReadonlyArray<MarkerData>,
     history: HistoryData,
 }>;
+
+export type MapsChangeEvent = {
+    type: 'add', 
+    map: MapData,
+}
+| { 
+    type: 'remove',
+    id: string,
+}
+| { 
+    type: 'update', 
+    id: string,
+    changes: Partial<Pick<MapData, "name" | "mapSnapshot">>,
+}
+
+//#endregion
+
+
+//#region ------------- UI -------------
+
+/**
+ * State managing windows from the right side of the overlay
+ */
+export type RightWindowStates = 'CURSOR' | 'MARKER';
+
+/**
+ * State managing windows from the left side of the overlay
+ */
+export type LeftWindowStates = 'CLOSED' | 'PARAM' | 'HELP' | 'MAPS';
 
 //#endregion

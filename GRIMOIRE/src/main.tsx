@@ -16,7 +16,7 @@ import LobbyCreate from '@pages/Lobby_Create_Page'
 import LobbyJoin from '@pages/Lobby_Join_Page';
 import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
-import { Maps } from '@pages/Maps.tsx';
+import Maps from '@pages/Maps.tsx';
 import PrivacyPolicy from '@pages/PrivacyPolicy_Page';
 import TermsService from '@pages/Terms_of_Service_Page';
 import Copywrite from '@pages/Copywrite_Page';

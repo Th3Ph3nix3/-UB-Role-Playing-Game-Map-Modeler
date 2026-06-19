@@ -64,11 +64,6 @@ type HistorySlice = {
     undo: () => void,
 
     /**
-     * Put back to the present state the lastest state undone
-     */
-    redo: () => void,
-
-    /**
      * Load a new history data set
      * @param newHistorytData New history data set to load
      */
@@ -116,9 +111,15 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
             ...history.future]
         };
 
+        const presentEvent = history.present.event;
+        const eventedMarkerId = (presentEvent?.type === 'add')    ? null :
+                                (presentEvent?.type === 'update') ? presentEvent.id :
+                                (presentEvent?.type === 'remove') ? presentEvent.id : null;
+
         set({ 
             history: updatedHistory, 
-            markersData: previous.markersData
+            markersData: previous.markersData,
+            selectedMarkerId: eventedMarkerId,
         });
 
         onMarkersDataChange?.(previous.event);
@@ -147,12 +148,18 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
             },
             future: history.future.slice(1)
         };
+
+        const nextEvent = next.event;
+        const eventedMarkerId = (nextEvent?.type === 'add')    ? nextEvent.newMarker.id :
+                                (nextEvent?.type === 'update') ? nextEvent.id :
+                                (nextEvent?.type === 'remove') ? null : null;
        
         set({ 
             history: updatedHistory, 
-            markersData: next.markersData
+            markersData: next.markersData,
+            selectedMarkerId: eventedMarkerId,
         });
-
+console.log(history)
         onMarkersDataChange?.(next.event);
         onHistoryChange?.(next.event);
     },
@@ -341,11 +348,11 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
         if (selectedMarkerId === id) set({ selectedMarkerId: null });
         else if (markersData.find(marker => marker.id === id)) set({ selectedMarkerId: id });
     },
- 
+
     getSelectedMarker: () => {
-        
+
         const { markersData, selectedMarkerId } = get();
-        
+
         return markersData.find(marker => marker.id === selectedMarkerId) ?? null
     },
 
@@ -409,7 +416,7 @@ const useMarkerStore = create<MarkerState> ((set, get, _store) => ({
     },
 
     loadSnapshot: (markersToLoad: MarkerData[], historyToLoad: HistoryData) => {
-        
+
         const { loadMarkersData: loadMarkers, loadHistoryData: loadHistory } = get();
         Debounce.debCancel();
 

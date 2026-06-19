@@ -3,21 +3,20 @@
 import type { LatLngExpression } from "leaflet";
 
 /**
+ * Data contained in each history slice (past, present, future)
+ */
+type HistorySchema = Readonly<{
+    markersData: ReadonlyArray<MarkerData>,
+    event: MarkersChangeEvent | null
+}>
+
+/**
  * All inforamtion for the marker history system
  */
 export type HistoryData = Readonly<{
-    past: ReadonlyArray<{ 
-        markersData: ReadonlyArray<MarkerData>, 
-        event: MarkersChangeEvent | null
-    }>,
-    present: {
-        markersData: ReadonlyArray<MarkerData>, 
-        event: MarkersChangeEvent | null
-    }
-    future: ReadonlyArray<{
-        markersData: ReadonlyArray<MarkerData>, 
-        event: MarkersChangeEvent | null
-    }>
+    past: ReadonlyArray<HistorySchema>,
+    present: HistorySchema
+    future: ReadonlyArray<HistorySchema>
 }>;
 
 /**

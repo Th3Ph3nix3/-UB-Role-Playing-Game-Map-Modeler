@@ -36,8 +36,7 @@ export const MarkerItem = React.memo(({ marker, selected }: MarkerItemProps) => 
         );
     }, [marker.iconId, marker.title, marker.color, selected, deactivated]);
 
-    // Click handler to avoid inline function, 
-    // to make the component as stable as possible
+    // Click handler to avoid inline function to make the component as stable as possible
     const handleClick = React.useCallback(() => {
         setSelectedMarkerId(marker.id);
     }, [marker.id, setSelectedMarkerId]);

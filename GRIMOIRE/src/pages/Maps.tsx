@@ -31,3 +31,5 @@ export function Maps() {
         </MapContainer>
     )
 }
+
+export default Maps;

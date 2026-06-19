@@ -12,7 +12,7 @@ type AnimateProps = {
     children: React.ReactElement<any>,
 }
 
-export function Animate({ show, animation, children }: AnimateProps) {
+export const Animate = React.memo(({ show, animation, children }: AnimateProps) => {
     
     // Should the child be rendered
     const [render, setRender] = React.useState<boolean>(false);
@@ -49,4 +49,4 @@ export function Animate({ show, animation, children }: AnimateProps) {
         transition: transition,
         },
     });
-}
+});

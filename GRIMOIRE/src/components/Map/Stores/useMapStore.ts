@@ -86,6 +86,11 @@ type MapState = {
      * @returns Return the map data corresponding of the currently selected map id
      */
     getSelectedMap: () => MapData | null,
+
+    /**
+     * Callback function called when selectedMapId change
+     */
+    onSelectedMapChange: (() => void) | null,
 }
 
 export const useMapStore = create<MapState> ((set, get) => ({
@@ -98,7 +103,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
 
         if (!files) return;
         
-        const { mapsData } = get();
+        const { mapsData, setSelectedMapId } = get();
 
         Array.from(files).forEach(file => {
             const url = URL.createObjectURL(file);
@@ -125,10 +130,8 @@ export const useMapStore = create<MapState> ((set, get) => ({
 
                 const updatedMapsData = [...mapsData, newMap];
 
-                set({ 
-                    mapsData: updatedMapsData, 
-                    selectedMapId: newMap.id
-                });
+                set({ mapsData: updatedMapsData });
+                setSelectedMapId(newMap.id);
             };
         });
     },
@@ -145,7 +148,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
 
     removeMap: (id?: string) => {
 
-        const { mapsData, selectedMapId } = get();
+        const { mapsData, selectedMapId, setSelectedMapId } = get();
 
         const removed = mapsData.find(map => map.id === (id ?? selectedMapId));
         if (removed) URL.revokeObjectURL(removed.url);
@@ -153,17 +156,21 @@ export const useMapStore = create<MapState> ((set, get) => ({
         const updatedMapsData = mapsData.filter(m => m.id !== (id ?? selectedMapId));
         const index = mapsData.findIndex(map => map.id === (id ?? selectedMapId));
 
-        set({ 
-            mapsData: updatedMapsData,
-            selectedMapId: updatedMapsData[index]?.id ?? updatedMapsData[index - 1]?.id 
-         })
+        set({ mapsData: updatedMapsData });
+        setSelectedMapId(updatedMapsData[index]?.id ?? updatedMapsData[index - 1]?.id);
     },
 
     setSelectedMapId: (id: string) => {
 
-        const { mapsData } = get();
+        const { mapsData, selectedMapId, onSelectedMapChange: onMapChange } = get();
 
-        if (mapsData.find(marker => marker.id === id)) set({ selectedMapId: id });
+        if (selectedMapId === id) return;
+
+        if (mapsData.find(marker => marker.id === id)) {
+
+            set({ selectedMapId: id });
+            onMapChange?.();
+        }
     },
 
     clearSelectedMapId: () => {
@@ -176,7 +183,11 @@ export const useMapStore = create<MapState> ((set, get) => ({
         const { mapsData, selectedMapId } = get();
 
         return mapsData.find(map => map.id === selectedMapId) ?? null
-    }
+    },
+
+    onSelectedMapChange: null,
 }));
+
+export default useMapStore;
 
 //#endregion

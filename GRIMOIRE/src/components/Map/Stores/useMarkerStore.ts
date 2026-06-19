@@ -30,6 +30,8 @@ const commit = (set: (partial: Partial<MarkerState>) => void, get: () => MarkerS
     };
     
     set({ history: updatedHistory });
+
+    state.onHistoryChange?.();
 };
 
 type SliceCreator<T> = StateCreator<MarkerState, [], [], T>;
@@ -59,6 +61,20 @@ type HistorySlice = {
      * Put back to the present state the lastest state undone
      */
     redo: () => void,
+
+    /**
+     * Load a new history
+     * @param newHistory New history to be loaded
+     */
+    loadHistory: (newHistory: HistoryData) => void,
+
+    /**
+     * Callback function called when history change through:
+     * - undo
+     * - redo
+     * - loadHistory
+     */
+    onHistoryChange: (() => void) | null,
 }
 
 const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
@@ -71,49 +87,61 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
 
     undo: () => {
 
-        const state = get();
+        const { markersData, history, onHistoryChange, loadMarkersData } = get();
         Debounce.debCancel();
 
-        const historyPastLength = state.history.past.length;
+        const historyPastLength = history.past.length;
         
         if (historyPastLength === 0) return;
 
-        const previous = state.history.past[historyPastLength - 1];
+        const previous = history.past[historyPastLength - 1];
 
         const updatedHistory: HistoryData = {
-            past: state.history.past.slice(0, -1),
+            past: history.past.slice(0, -1),
             present: previous,
-            future: [state.markersData, ...state.history.future]
+            future: [markersData, ...history.future]
         };
 
-        set({
-            markersData: previous,
-            history: updatedHistory
-        });
+        set({ history: updatedHistory });
+        loadMarkersData([...previous])
+
+        onHistoryChange?.();
     },
 
     redo: () => {
 
-        const state = get();
+        const { markersData, history, onHistoryChange, loadMarkersData } = get();
         Debounce.debCancel();
 
-        const historyFutureLength = state.history.future.length;
+        const historyFutureLength = history.future.length;
        
         if (historyFutureLength === 0) return;
 
-        const next = state.history.future[0];
+        const next = history.future[0];
 
         const updatedHistory: HistoryData = {
-            past: [...state.history.past, state.markersData],
+            past: [...history.past, markersData],
             present: next,
-            future: state.history.future.slice(1)
+            future: history.future.slice(1)
         };
        
-        set({
-            markersData: next,
-            history: updatedHistory
-        });
-    }
+        set({ history: updatedHistory });
+        loadMarkersData([...next])
+
+        onHistoryChange?.();
+    },
+
+    loadHistory: (newHistory: HistoryData) => {
+
+        const { onHistoryChange } = get();
+        Debounce.debCancel();
+
+        set({ history: newHistory });
+
+        onHistoryChange?.();
+    },
+
+    onHistoryChange: null,
 });
 
 //#endregion
@@ -172,7 +200,7 @@ type MarkerSlice = {
 
     /**
      * Get the currently selected marker id
-     * - / ! \ WARNING : If the goal is to get a reactive state of the selected marker, get it like so : useMarkerStore(state => state.getSelectedMarker());
+     * - / ! \ WARNING: If the goal is to get a reactive state of the selected marker, get it like so : useMarkerStore(state => state.getSelectedMarker());
      * @returns Return the marker data corresponding of the currently selected marker id
      */
     getSelectedMarker: () => MarkerData | null,
@@ -182,6 +210,21 @@ type MarkerSlice = {
      * @param deactivated If markers are to be deactivated or not
      */
     setAreMarkerDeactivated: (deactivated: boolean) => void,
+
+    /**
+     * Load a marker data set
+     * @param newMarkers Markers data arrray to load
+     */
+    loadMarkersData: (newMarkers: MarkerData[]) => void,
+
+    /**
+     * Callback function called when the markersData is updated through:
+     * - addMarker
+     * - updateMarker (called with a debounce on textual change to avoid overload)
+     * - removeMarker
+     * - loadMarkersData
+     */
+    onMarkersDataChange: (() => void) | null,
 };
 
 const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
@@ -194,7 +237,7 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
     addMarker: (draft: MarkerDraftData, latlng: LatLng) => {
 
-        const { markersData } = get();
+        const { markersData, onMarkersDataChange } = get();
 
         Debounce.debCancel();
 
@@ -214,11 +257,13 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
         set({ markersData: updatedMarkersData });
         commit(set, get, oldMarkersData);
+
+        onMarkersDataChange?.();
     },
 
     updateMarker: (partial: Partial<MarkerDraftData>, id?: string) => {
 
-        const { markersData, selectedMarkerId } = get();
+        const { markersData, selectedMarkerId, onMarkersDataChange } = get();
 
         const updatedMarkersData = markersData.map(marker => 
             marker.id === (id ?? selectedMarkerId) ? { ...marker, ...partial } : marker
@@ -233,21 +278,28 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
             set({ markersData: updatedMarkersData });
             
-            Debounce.debStart(() => commit(set, get, oldMarkersData), 200);
+            Debounce.debStart(() => {
+
+                commit(set, get, oldMarkersData);
+
+                onMarkersDataChange?.();
+            }, 200);
         }
         else {
 
             Debounce.debCancel();
 
             set({ markersData: updatedMarkersData });
-            commit(set, get, oldMarkersData);            
+            commit(set, get, oldMarkersData);
+            
+            onMarkersDataChange?.();
         }
 
     },
 
     removeMarker: (id?: string) => {
 
-        const { markersData, selectedMarkerId } = get();
+        const { markersData, selectedMarkerId, onMarkersDataChange } = get();
 
         Debounce.debCancel();
 
@@ -261,6 +313,8 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
             selectedMarkerId: null
         });
         commit(set, get, oldMarkersData);
+
+        onMarkersDataChange?.();
     },
     
     setSelectedMarkerId: (id: string) => {
@@ -287,6 +341,18 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
         
         set({ areMarkersDeactivated: deactivated });
     },
+
+    loadMarkersData: (newMarkers: MarkerData[]) => {
+
+        const { onMarkersDataChange } = get();
+        Debounce.debCancel();
+
+        set({ markersData: newMarkers });
+
+        onMarkersDataChange?.();
+    },
+
+    onMarkersDataChange: null,
 });
 
 //#endregion
@@ -297,12 +363,15 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
 type MarkerState = MarkerSlice & HistorySlice & {
 
+    getSnapshot: () => { markers: MarkerData[], history: HistoryData};
+
     /**
-     * Load a marker data list with its history
+     * Load a marker data list with its history.
+     * - / ! \ WARNING: Doesn't cause a onMapchange or onHistoryChange call.
      * @param markersToLoad marker data list to load in the markderData state
      * @param historyToLoad history data to load in the history state
      */
-    load: (markersToLoad: MarkerData[], historyToLoad: HistoryData) => void,
+    loadSnapshot: (markersToLoad: MarkerData[], historyToLoad: HistoryData) => void,
 
     /**
      * Clear the markers data list and history
@@ -320,7 +389,14 @@ const useMarkerStore = create<MarkerState> ((set, get, _store) => ({
 
     ...createMarkerSlice(set, get, _store),
 
-    load: (markersToLoad: MarkerData[], historyToLoad: HistoryData) => {
+    getSnapshot: () => {
+
+        const { markersData, history } = get();
+
+        return { markers: [...markersData], history: history}
+    },
+
+    loadSnapshot: (markersToLoad: MarkerData[], historyToLoad: HistoryData) => {
         
         Debounce.debCancel();
 

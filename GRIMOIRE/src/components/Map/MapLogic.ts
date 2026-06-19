@@ -3,7 +3,9 @@ import L from 'leaflet';
 
 import { useMap } from 'react-leaflet';
 
-import { useMapStore } from './Stores/useMapStore';
+import useMapStore from './Stores/useMapStore';
+import useMarkerStore from './Stores/useMarkerStore';
+import type { MapSnapshot } from '@data/Maps/MapsTypes';
 
 export function MapLogic() {
 
@@ -14,14 +16,21 @@ export function MapLogic() {
 
     ////////////////////// STORE //////////////////////
 
-    const activeMap = useMapStore(state => state.mapsData.find(map => map.id === state.selectedMapId) ?? null);
+    const getSelectedMap = useMapStore(state => state.getSelectedMap);
+    const updateMapSnapshot = useMapStore(state => state.updateMapSnapshot);
+
+    const getSnapshot = useMarkerStore(state => state.getSnapshot);
+    const loadSnapshot = useMarkerStore(state => state.loadSnapshot);
+    const clearSelectedMarkerId = useMarkerStore(state => state.clearSelectedMarkerId);
 
     ////////////////////// UI LOGIC //////////////////////
 
-    // Update the ImageOverlay Image and so
-    // update the image displayed as a map
-    React.useEffect(() => {
-        
+    /**
+     * Callback called when the selected map is changed.
+     * Update the ImageOverlay Image and so update the image displayed as a map.
+     */
+    const onSelectedMapChange = React.useCallback(() => {
+
         // Cleans the map of any layer to avoid conflict
         map.eachLayer(layer => {
             if (layer instanceof L.ImageOverlay) {
@@ -29,6 +38,7 @@ export function MapLogic() {
             }
         });
 
+        const activeMap = getSelectedMap();
         if (!activeMap) return;
 
         L.imageOverlay(activeMap.url, activeMap.bounds).addTo(map);
@@ -37,7 +47,40 @@ export function MapLogic() {
         map.invalidateSize();
         map.fitBounds(activeMap.bounds);
 
-    }, [map, activeMap]);
+        const markersSnap = [...activeMap.mapSnapshot.markersData];
+        const historySnap = activeMap.mapSnapshot.history;
+
+        loadSnapshot(markersSnap, historySnap);
+        clearSelectedMarkerId();
+
+        // API CALL TO SAVE MAPS CHANGE
+        
+    }, [map])
+
+    /**
+     * Callback called on any history change.
+     * Save the current snapshot to the selected map.
+     */
+    const onMarkersChange = React.useCallback(() => {
+
+        const activeMap = getSelectedMap();
+        if (!activeMap) return;
+
+        const { markers, history } = getSnapshot();
+
+        const newSnapshot: Readonly<MapSnapshot> = { 
+            markersData: [...markers], 
+            history: history 
+        }
+
+        updateMapSnapshot(newSnapshot);
+
+        // API CALL TO SAVE MARKER CHANGE
+        
+    }, [])
+
+    useMapStore(state => state.onSelectedMapChange = onSelectedMapChange);
+    useMarkerStore(state => state.onMarkersDataChange = onMarkersChange);
 
     return null
 }

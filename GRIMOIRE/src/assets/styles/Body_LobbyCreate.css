@@ -71,7 +71,7 @@
     gap: 3rem;
 }
 
-.Conteneur-Soleil a {
+.Conteneur-Soleil button {
     width: fit-content;
     text-decoration: none;
     color: var(--text1-color);
@@ -92,8 +92,9 @@
 }
 
 .Planete-Couleur {
+    display: flex;
     width: 60rem;
-    margin-left: 2rem;
+    margin-left: -2rem;
     margin-top: -2rem;
 }
 
@@ -104,6 +105,11 @@
 
 .Planete-Couleur .Image-Cercle .World-Date {
     display: none;
+}
+
+.Planete-Couleur .Section-Vide {
+    margin-top: auto;
+    margin-bottom: auto;
 }
 
 /* ── Tablette (≤ 1024px) ── */

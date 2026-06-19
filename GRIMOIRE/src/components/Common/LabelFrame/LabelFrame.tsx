@@ -14,6 +14,7 @@ type FieldLabelProps = Omit<ComponentProps<'div'>, 'className'> & {
     isCollapsable?: boolean,
     titleClass?: string,
     frameClass?: string,
+    useBaseStyle?: boolean,
     children?: ReactNode,
 }
 
@@ -25,13 +26,13 @@ type FieldLabelProps = Omit<ComponentProps<'div'>, 'className'> & {
  * @param titleClass className given to the div framing the label (and button if collapsable)
  * @param frameClass className given to the div framing the children 
  */
-export function LabelFrame({ label, required, isCollapsable = false, titleClass, frameClass, children, ...remain }: FieldLabelProps) {
+export function LabelFrame({ label, required, isCollapsable = false, titleClass, frameClass, useBaseStyle = true, children, ...remain }: FieldLabelProps) {
 
     // State to manage the collapsed state
     const [isCollapsed, setIsCollapsed] = useState<boolean>(true);
 
     const titleFrameClass = [
-        styles.title,
+        useBaseStyle ? styles.title : null,
         titleClass,
     ].join(" ").trim();
 

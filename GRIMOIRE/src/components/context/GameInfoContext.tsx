@@ -1,32 +1,51 @@
-export type GameInfo = {
-  id_game: number;
-  game_name : string | null;
-  password: string | null;
-} | null;
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import Cookies from 'js-cookie';
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+interface Game {
+    game_name: string;
+    id_game: number;
+    id_mj: number;
+    log: string | null;
+    password: string;
+}
 
-type GameContextValue = {
-  game: GameInfo;
-  setGame: (game: GameInfo) => void;
-};
+interface GameContextType {
+    game: Game | null;
+    joinGame: (gameData: Game) => void;
+    leaveGame: () => void;
+}
 
-const GameContext = createContext<GameContextValue | undefined>(undefined);
+const GameContext = createContext<GameContextType | null>(null);
 
-export const GameProvider = ({ children }: { children: ReactNode }) => {
-  const [game, setGame] = useState<GameInfo>(null);
+export function GameProvider({ children }: { children: ReactNode }) {
 
-  return (
-    <GameContext.Provider value={{ game, setGame }}>
-      {children}
-    </GameContext.Provider>
-  );
-};
+    const [game, setGame] = useState<Game | null>(() => {
+        const saved = Cookies.get('game_session');
+        return saved ? (JSON.parse(saved) as Game) : null;
+    });
 
-export const useGame = () => {
-  const ctx = useContext(GameContext);
-  if (!ctx) {
-    throw new Error("useGame must be used within a GameProvider");
-  }
-  return ctx;
+    const joinGame = (gameData: Game) => {
+        Cookies.set('game_session', JSON.stringify(gameData), {
+            secure: true,
+            sameSite: 'Strict',
+        });
+        setGame(gameData);
+    };
+
+    const leaveGame = () => {
+        Cookies.remove('game_session');
+        setGame(null);
+    };
+
+    return (
+        <GameContext.Provider value={{ game, joinGame, leaveGame }}>
+            {children}
+        </GameContext.Provider>
+    );
+}
+
+export const useGame = (): GameContextType => {
+    const context = useContext(GameContext);
+    if (!context) throw new Error('useGame doit être utilisé dans un GameProvider');
+    return context;
 };

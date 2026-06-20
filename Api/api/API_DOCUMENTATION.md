@@ -67,7 +67,8 @@ Toutes les requêtes `POST` et `PUT` sont **validées avant insertion en base de
 | Champ | Type | POST | PUT | Contraintes |
 |---|---|---|---|---|
 | `game_name` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 100 car. |
-| `password` | string | ⬜ facultatif | ⬜ facultatif | min 1, max 255 car. |
+| `id_mj` | integer | ✅ obligatoire | ⬜ facultatif | - |
+| `password` | string | ✅ obligatoire | ⬜ facultatif | min 1, max 255 car. |
 
 #### `/maps`
 | Champ | Type | POST | PUT | Contraintes |

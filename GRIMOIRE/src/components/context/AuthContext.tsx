@@ -1,4 +1,3 @@
-// src/context/AuthContext.tsx
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import Cookies from 'js-cookie';
 

@@ -39,73 +39,89 @@ require_once __DIR__ . '/controllers/GenericController.php';
  */
 const GENERIC_RESOURCES = [
     'contacts' => [
-        'table' => 'Contacts', 'pk' => 'id_contact', 'label' => 'Contact',
+        'table' => 'Contacts',
+        'pk' => 'id_contact',
+        'label' => 'Contact',
         'schema_create' => [
-            'nom'     => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
-            'mail'    => ['type' => 'email',  'required' => true],
-            'message' => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 2000],
+            'nom' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 100],
+            'mail' => ['type' => 'email', 'required' => true],
+            'message' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 2000],
         ],
         'schema_update' => [
-            'nom'     => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
-            'mail'    => ['type' => 'email',  'required' => false],
+            'nom' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+            'mail' => ['type' => 'email', 'required' => false],
             'message' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 2000],
         ],
     ],
     'characters' => [
-        'table' => 'Characters', 'pk' => 'id_character', 'label' => 'Personnage',
+        'table' => 'Characters',
+        'pk' => 'id_character',
+        'label' => 'Personnage',
         'schema_create' => [
-            'id_map'      => ['type' => 'int',    'required' => true,  'min' => 1],
-            'id_user'     => ['type' => 'int',    'required' => true,  'min' => 1],
-            'name'        => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
-            'coord_x'     => ['type' => 'float',  'required' => false],
-            'coord_y'     => ['type' => 'float',  'required' => false],
+            'id_map' => ['type' => 'int', 'required' => true, 'min' => 1],
+            'id_user' => ['type' => 'int', 'required' => true, 'min' => 1],
+            'name' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 100],
+            'coord_x' => ['type' => 'float', 'required' => false],
+            'coord_y' => ['type' => 'float', 'required' => false],
             'descritpion' => ['type' => 'string', 'required' => false, 'max' => 2000],
         ],
         'schema_update' => [
-            'id_map'      => ['type' => 'int',    'required' => false, 'min' => 1],
-            'id_user'     => ['type' => 'int',    'required' => false, 'min' => 1],
-            'name'        => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
-            'coord_x'     => ['type' => 'float',  'required' => false],
-            'coord_y'     => ['type' => 'float',  'required' => false],
+            'id_map' => ['type' => 'int', 'required' => false, 'min' => 1],
+            'id_user' => ['type' => 'int', 'required' => false, 'min' => 1],
+            'name' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+            'coord_x' => ['type' => 'float', 'required' => false],
+            'coord_y' => ['type' => 'float', 'required' => false],
             'descritpion' => ['type' => 'string', 'required' => false, 'max' => 2000],
         ],
     ],
     'statistics' => [
-        'table' => 'Statistics', 'pk' => 'id_stat', 'label' => 'Statistique',
+        'table' => 'Statistics',
+        'pk' => 'id_stat',
+        'label' => 'Statistique',
         'schema_create' => [
-            'id_character' => ['type' => 'int',    'required' => true,  'min' => 1],
-            'nom_stat'     => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
-            'val_max'      => ['type' => 'int',    'required' => false, 'min' => 0],
-            'val_actuel'   => ['type' => 'int',    'required' => false, 'min' => 0],
+            'id_character' => ['type' => 'int', 'required' => true, 'min' => 1],
+            'nom_stat' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 100],
+            'val_max' => ['type' => 'int', 'required' => false, 'min' => 0],
+            'val_actuel' => ['type' => 'int', 'required' => false, 'min' => 0],
         ],
         'schema_update' => [
-            'id_character' => ['type' => 'int',    'required' => false, 'min' => 1],
-            'nom_stat'     => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
-            'val_max'      => ['type' => 'int',    'required' => false, 'min' => 0],
-            'val_actuel'   => ['type' => 'int',    'required' => false, 'min' => 0],
+            'id_character' => ['type' => 'int', 'required' => false, 'min' => 1],
+            'nom_stat' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
+            'val_max' => ['type' => 'int', 'required' => false, 'min' => 0],
+            'val_actuel' => ['type' => 'int', 'required' => false, 'min' => 0],
         ],
     ],
     'markers' => [
-        'table' => 'Markers', 'pk' => 'id', 'label' => 'Marqueur',
+        'table' => 'Markers',
+        'pk' => 'id_marker',
+        'label' => 'Marqueur',
         'schema_create' => [
-            'id_map'      => ['type' => 'int',    'required' => true,  'min' => 1],
-            'id_category' => ['type' => 'int',    'required' => true,  'min' => 1],
-            'maker_name'  => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
-            'coord_x'     => ['type' => 'float',  'required' => false],
-            'coord_y'     => ['type' => 'float',  'required' => false],
+            'id_marker' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 64],
+            'id_map' => ['type' => 'int', 'required' => true, 'min' => 1],
+            'title' => ['type' => 'string', 'required' => false, 'max' => 250],
+            'subtitle' => ['type' => 'string', 'required' => false, 'max' => 250],
+            'description' => ['type' => 'string', 'required' => false, 'max' => 250],
+            'color' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 50],
+            'icon_id' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 50],
+            'coord_x' => ['type' => 'float', 'required' => true],
+            'coord_y' => ['type' => 'float', 'required' => true],
         ],
         'schema_update' => [
-            'id_map'      => ['type' => 'int',    'required' => false, 'min' => 1],
-            'id_category' => ['type' => 'int',    'required' => false, 'min' => 1],
-            'maker_name'  => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
-            'coord_x'     => ['type' => 'float',  'required' => false],
-            'coord_y'     => ['type' => 'float',  'required' => false],
+            'title' => ['type' => 'string', 'required' => false, 'max' => 250],
+            'subtitle' => ['type' => 'string', 'required' => false, 'max' => 250],
+            'description' => ['type' => 'string', 'required' => false, 'max' => 250],
+            'color' => ['type' => 'string', 'required' => false, 'max' => 50],
+            'icon_id' => ['type' => 'string', 'required' => false, 'max' => 50],
+            'coord_x' => ['type' => 'float', 'required' => false],
+            'coord_y' => ['type' => 'float', 'required' => false],
         ],
     ],
     'categories' => [
-        'table' => 'Category', 'pk' => 'id_category', 'label' => 'Catégorie',
+        'table' => 'Category',
+        'pk' => 'id_category',
+        'label' => 'Catégorie',
         'schema_create' => [
-            'category_name' => ['type' => 'string', 'required' => true,  'min' => 1, 'max' => 100],
+            'category_name' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 100],
         ],
         'schema_update' => [
             'category_name' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
@@ -127,7 +143,8 @@ function parseURI(): array
 
     return [
         'resource' => $segments[0] ?? null,
-        'id'       => $segments[1] ?? null,
+        'id' => $segments[1] ?? null,
+        'subid' => $segments[2] ?? null,
     ];
 }
 
@@ -136,7 +153,7 @@ function parseURI(): array
  */
 function getRequestData(): array
 {
-    $method      = $_SERVER['REQUEST_METHOD'];
+    $method = $_SERVER['REQUEST_METHOD'];
     $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
 
     if ($method === 'GET') {
@@ -170,13 +187,15 @@ try {
         Response::serverError('Impossible de se connecter à la base de données');
     }
 
-    ['resource' => $resource, 'id' => $id] = parseURI();
+    ['resource' => $resource, 'id' => $id, 'subid' => $subid] = parseURI();
     $method = $_SERVER['REQUEST_METHOD'];
-    $data   = getRequestData();
+    $data = getRequestData();
 
     // -- /api/login ------------------------------------------------------------
     if ($resource === 'login') {
-        if ($method !== 'POST') { Response::methodNotAllowed(); }
+        if ($method !== 'POST') {
+            Response::methodNotAllowed();
+        }
         (new AuthController($db))->login($data);
     }
 
@@ -184,12 +203,12 @@ try {
     if ($resource === 'users') {
         $ctrl = new UsersController($db);
         match (true) {
-            $method === 'GET'    && !$id  => $ctrl->index($data),
-            $method === 'GET'    && !!$id => $ctrl->show((int) $id),
-            $method === 'POST'            => $ctrl->store($data),
-            $method === 'PUT'    && !!$id => $ctrl->update((int) $id, $data),
+            $method === 'GET' && !$id => $ctrl->index($data),
+            $method === 'GET' && !!$id => $ctrl->show((int) $id),
+            $method === 'POST' => $ctrl->store($data),
+            $method === 'PUT' && !!$id => $ctrl->update((int) $id, $data),
             $method === 'DELETE' && !!$id => $ctrl->destroy((int) $id),
-            default                       => Response::methodNotAllowed(),
+            default => Response::methodNotAllowed(),
         };
     }
 
@@ -198,12 +217,12 @@ try {
         $ctrl = new GamesController($db);
         match (true) {
             $method === 'GET' && isset($_GET['recent']) => $ctrl->recent($data),
-            $method === 'GET'    && !$id  => $ctrl->index($data),
-            $method === 'GET'    && !!$id => $ctrl->show((int) $id),
-            $method === 'POST'            => $ctrl->store($data),
-            $method === 'PUT'    && !!$id => $ctrl->update((int) $id, $data),
+            $method === 'GET' && !$id => $ctrl->index($data),
+            $method === 'GET' && !!$id => $ctrl->show((int) $id),
+            $method === 'POST' => $ctrl->store($data),
+            $method === 'PUT' && !!$id => $ctrl->update((int) $id, $data),
             $method === 'DELETE' && !!$id => $ctrl->destroy((int) $id),
-            default                       => Response::methodNotAllowed(),
+            default => Response::methodNotAllowed(),
         };
     }
 
@@ -211,14 +230,15 @@ try {
     if ($resource === 'maps') {
         $ctrl = new MapsController($db);
         match (true) {
-            $method === 'POST'   && $id === 'upload' => $ctrl->upload(),
-            $method === 'GET'    && $id === 'image'  => $ctrl->serveImage((int) ($_GET['id'] ?? 0)),
-            $method === 'GET'    && !$id             => $ctrl->index($data),
-            $method === 'GET'    && !!$id            => $ctrl->show((int) $id),
-            $method === 'POST'                       => $ctrl->store($data),
-            $method === 'PUT'    && !!$id            => $ctrl->update((int) $id, $data),
-            $method === 'DELETE' && !!$id            => $ctrl->destroy((int) $id),
-            default                                  => Response::methodNotAllowed(),
+            $method === 'POST' && $id === 'upload' => $ctrl->upload(),
+            $method === 'GET' && $id === 'image' && !!$subid => $ctrl->serveImage((int) $subid),
+            $method === 'GET' && $id === 'image' => $ctrl->serveImage((int) ($_GET['id'] ?? 0)),
+            $method === 'GET' && !$id => $ctrl->index($data),
+            $method === 'GET' && !!$id => $ctrl->show((int) $id),
+            $method === 'POST' => $ctrl->store($data),
+            $method === 'PUT' && !!$id => $ctrl->update((int) $id, $data),
+            $method === 'DELETE' && !!$id => $ctrl->destroy((int) $id),
+            default => Response::methodNotAllowed(),
         };
     }
 
@@ -226,19 +246,19 @@ try {
     if ($resource === 'player_lists') {
         $ctrl = new PlayerListsController($db);
         match (true) {
-            $method === 'POST'   && $id === 'join' => $ctrl->join($data),
-            $method === 'GET'    && !$id           => $ctrl->index($data),
-            $method === 'GET'    && !!$id          => $ctrl->show((int) $id),
-            $method === 'POST'                     => $ctrl->store($data),
-            $method === 'PUT'    && !!$id          => $ctrl->update((int) $id, $data),
-            $method === 'DELETE' && !!$id          => $ctrl->destroy((int) $id),
-            default                                => Response::methodNotAllowed(),
+            $method === 'POST' && $id === 'join' => $ctrl->join($data),
+            $method === 'GET' && !$id => $ctrl->index($data),
+            $method === 'GET' && !!$id => $ctrl->show((int) $id),
+            $method === 'POST' => $ctrl->store($data),
+            $method === 'PUT' && !!$id => $ctrl->update((int) $id, $data),
+            $method === 'DELETE' && !!$id => $ctrl->destroy((int) $id),
+            default => Response::methodNotAllowed(),
         };
     }
 
     // -- Ressources génériques -------------------------------------------------
     if (isset(GENERIC_RESOURCES[$resource])) {
-        $cfg  = GENERIC_RESOURCES[$resource];
+        $cfg = GENERIC_RESOURCES[$resource];
         $ctrl = new GenericController(
             $db,
             $cfg['table'],
@@ -248,12 +268,12 @@ try {
             $cfg['schema_update'] ?? []
         );
         match (true) {
-            $method === 'GET'    && !$id  => $ctrl->index($data),
-            $method === 'GET'    && !!$id => $ctrl->show((int) $id),
-            $method === 'POST'            => $ctrl->store($data),
-            $method === 'PUT'    && !!$id => $ctrl->update((int) $id, $data),
+            $method === 'GET' && !$id => $ctrl->index($data),
+            $method === 'GET' && !!$id => $ctrl->show((int) $id),
+            $method === 'POST' => $ctrl->store($data),
+            $method === 'PUT' && !!$id => $ctrl->update((int) $id, $data),
             $method === 'DELETE' && !!$id => $ctrl->destroy((int) $id),
-            default                       => Response::methodNotAllowed(),
+            default => Response::methodNotAllowed(),
         };
     }
 

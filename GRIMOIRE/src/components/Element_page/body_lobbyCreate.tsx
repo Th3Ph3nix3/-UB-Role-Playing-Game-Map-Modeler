@@ -44,7 +44,14 @@ const Body = function () {
                 if (!response.ok) throw new Error("Erreur player_lists");
                 return response.json();
             })
-            .then(() => {
+            .then((playerListsData) => {
+
+                const playerLists = playerListsData.data.items as {
+                    id_game: number;
+                    id_player: number;
+                    last_connection: string;
+                }[];
+
                 // 2. Récupère tous les games
                 return fetch("http://localhost/api/games", requestOptions)
                     .then(res => {
@@ -74,14 +81,18 @@ const Body = function () {
 
                             const asMj: GameData[] = allGamesWithCarte
                                 .filter(g => g.id_mj === user?.id_user)
-                                .map(g => ({
-                                    id: String(g.id_game),
-                                    id_mj: String(g.id_mj),
-                                    carte: g.carte,
-                                    name: g.game_name,
-                                    password: g.password ?? "",
-                                    last_connection: "",
-                                } satisfies GameData));
+                                .map(g => {
+                                    const playerEntry = playerLists.find(p => p.id_game === g.id_game);
+
+                                    return {
+                                        id: String(g.id_game),
+                                        id_mj: String(g.id_mj),
+                                        carte: g.carte,
+                                        name: g.game_name,
+                                        password: g.password ?? "",
+                                        last_connection: playerEntry?.last_connection ?? "",
+                                    } satisfies GameData;
+                                });
 
                             setMjGames(asMj);
                         });
@@ -124,7 +135,7 @@ const Body = function () {
             </div>
         </section>
 
-        <PopUpCreateGame open={isOpen} onClose={() => setIsOpen(false)}/>
+        <PopUpCreateGame open={isOpen} onClose={() => setIsOpen(false)} />
 
     </main>
 }

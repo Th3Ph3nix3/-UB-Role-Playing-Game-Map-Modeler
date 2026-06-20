@@ -10,7 +10,11 @@ import { type SubmitHandler, useForm } from "react-hook-form";
 
 import { LabelFrame } from "@components/Common/LabelFrame/LabelFrame";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
+
+import { useAuth } from '@components/context/AuthContext';
+import { useGame } from '@components/context/GameInfoContext';
 
 const formSchema = z.object({
     password: z
@@ -37,6 +41,11 @@ interface PopUpJoinGameProps {
 
 const PopUpJoinGame = function ({ selectedWorld, listPlayers, overlayColor, open, onClose }: PopUpJoinGameProps) {
 
+    const navigate = useNavigate();
+
+    const { joinGame } = useGame();
+    const { user } = useAuth();
+
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
     });
@@ -48,6 +57,64 @@ const PopUpJoinGame = function ({ selectedWorld, listPlayers, overlayColor, open
         setSubmittedData(data);
         setError(null);
     };
+
+    useEffect(() => {
+        if (submittedData && selectedWorld) {
+            const requestOptions = {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            };
+
+            fetch("http://localhost/api/games/" + selectedWorld.id, requestOptions)
+                .then((response) => {
+                    if (!response.ok) throw new Error(`A problem has occurred`);
+                    return response.json();
+                })
+                .then((data) => {
+                    console.log("Succès:", data);
+
+                    if (submittedData.password !== data.data.password) {
+                        throw new Error("Le mot de passe n'est pas correct");
+                    }
+
+                    joinGame({
+                        game_name: data.data.game_name,
+                        id_game: data.data.id_game,
+                        id_mj: data.data.id_mj,
+                        log: null,
+                        password: data.data.password,
+                    });
+
+                    return fetch("http://localhost/api/player_lists/join", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            id_game: data.data.id_game,
+                            id_player: user?.id_user,
+                            last_connection: new Date().toISOString().replace('T', ' ').slice(0, 19),
+                        }),
+                    });
+                })
+                .then((response) => {
+                    if (!response.ok) throw new Error(`A problem has occurred`);
+                    return response.json();
+                })
+                .then((data) => {
+                    console.log("Succès player_list:", data);
+                    navigate("/Maps")
+                    setSubmittedData(null);
+                    setError(null);
+                })
+                .catch((error) => {
+                    console.error("Erreur:", error);
+                    setError(error.message);
+                });
+        }
+    }, [submittedData]);
 
     return <>
         <Popup isOpen={open} onClose={onClose}>

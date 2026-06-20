@@ -57,7 +57,7 @@ const LoginForm = function () {
         }),
       };
 
-      fetch("http://localhost/api/games", requestOptions)
+      fetch("http://localhost/api/login", requestOptions)
         .then((response) => {
           if (!response.ok) {
             if (response.status == 404 || response.status == 401) throw new Error(`No account was found with this email address/password combination.`);

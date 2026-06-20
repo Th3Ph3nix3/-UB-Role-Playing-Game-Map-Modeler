@@ -88,6 +88,8 @@ class MapsController
     // -- GET /api/maps/image?id=X ----------------------------------------------
     public function serveImage(int $idMap): void
     {
+        header_remove('Content-Type');
+
         $stmt = $this->db->prepare('SELECT image_data, image_type FROM Maps WHERE id_map = ?');
         $stmt->execute([$idMap]);
         $map = $stmt->fetch();

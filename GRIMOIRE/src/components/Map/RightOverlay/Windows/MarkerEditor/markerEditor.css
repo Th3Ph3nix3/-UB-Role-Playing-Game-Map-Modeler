@@ -133,6 +133,11 @@
             > :last-child textarea {
                 height: calc(var(--scale, 20px) * 6);
             }
+
+            svg {
+                height: calc(var(--scale, 20px) * 0.5);
+                width: calc(var(--scale, 20px) * 0.5);
+            }
         }
     }
 }

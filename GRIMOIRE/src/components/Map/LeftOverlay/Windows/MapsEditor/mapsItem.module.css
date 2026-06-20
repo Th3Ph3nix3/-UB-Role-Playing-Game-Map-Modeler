@@ -1,0 +1,60 @@
+.mapDisplayItem {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    align-items: center;
+    gap: calc(var(--scale, 20px) * 0.3);
+
+    height: 7.5dvmin;
+    width: 100%;
+
+    padding: calc(var(--scale, 20px) * 0.5);
+    border-radius: calc(var(--scale, 20px) * 0.5);
+
+    cursor: pointer;
+    
+    > input {
+        display: inline;
+        overflow: hidden;
+
+        padding: calc(var(--scale, 20px) * 0.25);
+
+        outline: none;
+
+        border: none;
+        border-radius: calc(var(--scale, 20px) * 0.4);
+
+        resize: none;
+
+        font-family: Arial;
+        font-size: 0.75em;
+
+        &::placeholder {
+            text-align: start;
+
+            color: inherit;
+            opacity: 0.5;
+
+            font-family: inherit;
+        }
+    }
+
+    > img {
+        height: 100%;
+    }
+
+    > button {
+        margin-left: auto;
+    }
+
+    > img,
+    > span {
+        transition: filter 200ms;
+    }
+
+    &:hover > img,
+    &:hover > span {
+        filter: brightness(1.5) contrast(0.8)
+    }
+}

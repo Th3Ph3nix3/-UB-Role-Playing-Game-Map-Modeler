@@ -1,6 +1,6 @@
 //#region ------------- MARKERS -------------
 
-import type { LatLngExpression } from "leaflet";
+import type { LatLng } from "leaflet";
 
 /**
  * Data contained in each history slice (past, present, future)
@@ -24,7 +24,7 @@ export type HistoryData = Readonly<{
  */
 export type MarkerData = Readonly<{
     id: string,
-    position: LatLngExpression;
+    position: LatLng,
     title?: string,
     subtitle?: string
     description?: string,
@@ -115,6 +115,6 @@ export type RightWindowStates = 'CURSOR' | 'MARKER';
 /**
  * State managing windows from the left side of the overlay
  */
-export type LeftWindowStates = 'CLOSED' | 'PARAM' | 'HELP' | 'MAPS';
+export type LeftWindowStates = 'CLOSED' | 'PARAM' | 'HELP' | 'MARKERS' | 'MAPS';
 
 //#endregion

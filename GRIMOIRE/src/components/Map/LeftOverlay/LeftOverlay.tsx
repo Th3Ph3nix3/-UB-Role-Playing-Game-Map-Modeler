@@ -7,9 +7,10 @@ import React from 'react';
 
 import { Animate } from '@components/Common/Animation/Animate';
 
-import { LeftTopbar } from './Topbar/LeftTopbar';
-import { MapsParameter } from './Windows/MapsParameter/MapsParameter';
-import { MapsEditor } from './Windows/MapsEditor/MapsEditor';
+import LeftTopbar from '@components/Map/LeftOverlay/Topbar/LeftTopbar';
+import MapsParameter from '@components/Map/LeftOverlay/Windows/MapsParameter/MapsParameter';
+import MapsEditor from '@components/Map/LeftOverlay/Windows/MapsEditor/MapsEditor';
+import MarkersList from '@components/Map/LeftOverlay/Windows/MarkersList/MarkersList';
 
 type LeftOverlayProps = React.ComponentProps<'div'>;
 
@@ -43,6 +44,16 @@ export const LeftOverlay = React.memo(({ ...remain }: LeftOverlayProps) => {
                 <MapsParameter
                     id='maps-param'
                     setLeftWindowState={ setLeftWindowState }
+                />
+            </Animate>
+
+            {/* Window to manage the displayed markers */}
+            <Animate 
+                show={ leftWindowState === 'MARKERS' } 
+                animation={ leftWindowAnimation }
+            >
+                <MarkersList
+                    id='markers-list'
                 />
             </Animate>
 

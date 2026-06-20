@@ -65,6 +65,7 @@ type HistorySlice = {
 
     /**
      * Load a new history data set
+     * - / ! \ WARNING: Doesn't cause a onHistoryChange call.
      * @param newHistorytData New history data set to load
      */
     loadHistoryData: (newHistoryData: HistoryData) => void,
@@ -241,6 +242,7 @@ type MarkerSlice = {
 
     /**
      * Load a new markers data set
+     * - / ! \ WARNING: Doesn't cause a onMapchange call
      * @param newMarkersData New markers data set to load
      */
     loadMarkersData: (newMarkersData: MarkerData[]) => void,
@@ -276,7 +278,7 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
         const newMarker: MarkerData = {
             id: crypto.randomUUID(),
-            position: [latlng.lat, latlng.lng],
+            position: latlng,
 
             title: draft.title ?? '',
             subtitle: draft.subtitle ?? '',
@@ -348,7 +350,9 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
     
     setSelectedMarkerId: (id: string) => {
 
-        const { markersData, selectedMarkerId, onSelectedMarkerIdChange } = get();
+        const { markersData, selectedMarkerId, areMarkersDeactivated, onSelectedMarkerIdChange } = get();
+
+        if (areMarkersDeactivated) return;
 
         if (selectedMarkerId === id) set({ selectedMarkerId: null });
         else if (markersData.find(marker => marker.id === id)) {

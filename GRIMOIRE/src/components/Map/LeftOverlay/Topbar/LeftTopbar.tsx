@@ -17,7 +17,7 @@ type TopbarProps = React.ComponentProps<'div'> & {
     setLeftWindowState: (newState: LeftWindowStates) => void,
 }
 
-export function LeftTopbar({ leftWindowState, setLeftWindowState, ...remain }: TopbarProps) {
+export default function LeftTopbar({ leftWindowState, setLeftWindowState, ...remain }: TopbarProps) {
 
     const { isView, switchIsTooltip, getTooltipHandlers } = useOverlayContext();
 
@@ -57,7 +57,8 @@ export function LeftTopbar({ leftWindowState, setLeftWindowState, ...remain }: T
                 <ContainerPart direction='row'>
                     <IconButton 
                         {...getTooltipHandlers("Markers menu")}
-                        isSwitch
+                        switched={ leftWindowState === 'MARKERS' }
+                        onClick={ () => switchLeftWindowState('MARKERS') }
                     >
                         <Icons.Marker /></IconButton>
                     <IconButton 

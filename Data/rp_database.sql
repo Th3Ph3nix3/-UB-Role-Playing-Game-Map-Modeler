@@ -75,7 +75,6 @@ CREATE TABLE Contacts (
 -- =========================
 CREATE TABLE Markers (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    id_marker VARCHAR(64) NOT NULL UNIQUE,
     id_map INT NOT NULL,
     title VARCHAR(250),
     subtitle VARCHAR(250),
@@ -87,66 +86,4 @@ CREATE TABLE Markers (
     FOREIGN KEY (id_map) REFERENCES Maps(id_map)
 );
 
--- ======================================================
--- DONNÉES DE TEST
--- ======================================================
-
--- USERS
-INSERT INTO Users (mail, username, password) VALUES
-('explorer@email.com', 'ExplorerX', 'hashed_password_1'),
-('healer@email.com', 'HealerMoon', 'hashed_password_2'),
-('warrior@email.com', 'SteelBlade', 'hashed_password_3'),
-('strategist@email.com', 'MindMaster', 'hashed_password_4');
-
--- GAMES
-INSERT INTO Games (id_mj, game_name, password, log) VALUES
-(1, 'Campagne Forêt', 'gamepass1', 'log_game_1.txt'),
-(2, 'Désert Maudit', 'gamepass2', 'log_game_2.txt'),
-(3, 'Cité Perdue', NULL, 'log_game_3.txt'),
-(1, 'Forteresse de Glace', 'secretpass', 'log_game_4.txt');
-
--- MAPS
-INSERT INTO Maps (map_name, image_data, image_type, id_game) VALUES
-('Forêt Enchantée', NULL, NULL, 1),
-('Désert Maudit', NULL, NULL, 2),
-('Cité Perdue', NULL, NULL, 3),
-('Forteresse de Glace', NULL, NULL, 4);
-
--- PLAYER LISTS
-INSERT INTO Player_Lists (id_game, id_player, last_connection) VALUES
-(1, 2, '2025-12-01 18:30:00'),
-(1, 3, '2025-11-20 21:15:00'),
-(2, 3, '2025-11-18 14:05:00'),
-(3, 2, '2025-11-10 09:45:00'),
-(2, 1, '2025-11-05 16:20:00'),
-(3, 4, '2025-10-30 11:10:00'),
-(4, 3, '2025-10-25 22:00:00'),
-(4, 4, '2025-10-22 08:55:00');
-
--- CATEGORY
-INSERT INTO Category (label, default_icon, default_color) VALUES
-('Point d’intérêt', 'star.png', '#FFD700'),
-('Danger', 'skull.png', '#FF0000'),
-('Ressource', 'gem.png', '#00FF00'),
-('Zone neutre', 'circle.png', '#808080');
-
--- CONTACTS
-INSERT INTO Contacts (mail, subjects, message) VALUES
-('alice@example.com', 'Problème de connexion', 'Je n’arrive pas à me connecter à mon compte.'),
-('bob@example.com', 'Suggestion', 'J’aimerais pouvoir filtrer les marqueurs par couleur.'),
-('charlie@example.com', 'Bug carte', 'La carte ne s’affiche pas correctement sur mobile.'),
-('diane@example.com', 'Demande d’aide', 'Comment ajouter un nouveau joueur à une partie ?'),
-('eric@example.com', 'Retour utilisateur', 'Le projet est très pratique pour gérer les cartes de RP.');
-
--- MARKERS
-INSERT INTO Markers
-(id_marker, id_map, title, subtitle, description, color, icon_id, coord_x, coord_y)
-VALUES
-('mk-001', 1, 'Camp des voyageurs', 'Zone de repos', 'Un petit campement sécurisé au bord de la forêt.', '#FFD700', 'star.png', 12.5, 24.8),
-('mk-002', 1, 'Grotte obscure', 'Entrée dangereuse', 'Une grotte sombre où rôdent des créatures.', '#FF0000', 'skull.png', 48.2, 67.1),
-('mk-003', 2, 'Oasis cachée', 'Ressource rare', 'Un point d’eau précieux au milieu du désert.', '#00FF00', 'gem.png', 33.4, 18.9),
-('mk-004', 2, 'Ruines maudites', 'Ancien site', 'Des ruines abandonnées remplies de pièges.', '#FF0000', 'skull.png', 71.0, 42.6),
-('mk-005', 3, 'Place centrale', 'Zone neutre', 'Le cœur de la cité, fréquenté par tous les voyageurs.', '#808080', 'circle.png', 56.7, 51.3),
-('mk-006', 3, 'Bibliothèque perdue', 'Savoir ancien', 'Un lieu rempli d’archives et de secrets oubliés.', '#FFD700', 'star.png', 22.1, 73.4),
-('mk-007', 4, 'Muraille de glace', 'Fortification', 'Une défense naturelle faite de glace épaisse.', '#808080', 'circle.png', 80.5, 29.7),
-('mk-008', 4, 'Salle du trône', 'Point stratégique', 'Le centre du pouvoir dans la forteresse.', '#FFD700', 'star.png', 39.9, 62.2);
+

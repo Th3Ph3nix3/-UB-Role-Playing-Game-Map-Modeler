@@ -1,15 +1,18 @@
 #left-overlay {
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     column-gap: 2vmin;
 
     row-gap: 1vmin;
+
+    min-height: 0;
 
     #left-topbar {
         grid-row: 1;
     }
 
     #maps-param,
+    #markers-list,
     #maps-editor {
         grid-row: 2;
         grid-column: 1;

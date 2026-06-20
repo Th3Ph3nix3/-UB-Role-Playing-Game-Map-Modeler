@@ -348,7 +348,9 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
     
     setSelectedMarkerId: (id: string) => {
 
-        const { markersData, selectedMarkerId, onSelectedMarkerIdChange } = get();
+        const { markersData, selectedMarkerId, areMarkersDeactivated, onSelectedMarkerIdChange } = get();
+
+        if (areMarkersDeactivated) return;
 
         if (selectedMarkerId === id) set({ selectedMarkerId: null });
         else if (markersData.find(marker => marker.id === id)) {

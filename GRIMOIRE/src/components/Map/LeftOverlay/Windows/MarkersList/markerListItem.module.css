@@ -1,0 +1,50 @@
+.markerListItem {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    align-items: center;
+    gap: calc(var(--scale, 20px) * 0.3);
+
+    height: 7.5dvmin;
+    width: 100%;
+
+    padding: calc(var(--scale, 20px) * 0.5);
+    border-radius: calc(var(--scale, 20px) * 0.5);
+
+    cursor: pointer;
+
+    > div {
+        padding: calc(var(--scale, 20px) * 0.2);
+
+        width: calc(var(--scale, 20px) * 3.75);
+        height: calc(var(--scale, 20px) * 3.75);
+
+        > canvas {
+            border-radius: calc(var(--scale, 20px) * 0.5);
+        }
+
+        > button {
+
+            > svg {
+                color: var(--bright2-color);
+            }
+
+            &.active > svg {
+                color: var(--dark2-color);
+            }
+        }
+    }
+
+    > button {
+        margin-left: auto;
+    }
+
+    > span {
+        transition: filter 200ms;
+    }
+
+    &:hover > span {
+        filter: brightness(1.5) contrast(0.8);
+    }
+}

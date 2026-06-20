@@ -193,7 +193,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
 
     setSelectedMapId: (id: string) => {
 
-        const { mapsData, selectedMapId, onSelectedMapChange: onMapChange } = get();
+        const { mapsData, selectedMapId, onSelectedMapChange } = get();
 
         if (selectedMapId === id) return;
 
@@ -201,7 +201,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
 
             set({ selectedMapId: id });
             
-            onMapChange?.();
+            onSelectedMapChange?.();
         }
     },
 
@@ -220,6 +220,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
     loadMapsData: (newMapsData: MapData[]) => {
 
         set({ mapsData: newMapsData });
+        
     },
 
     onMapsDataChange: null,

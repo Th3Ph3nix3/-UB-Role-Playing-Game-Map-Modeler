@@ -12,7 +12,7 @@ type MapsInfoProps = ComponentProps<'div'> & {
     setLeftWindowState: (newState: LeftWindowStates) => void,
 };
 
-export function MapsParameter({ setLeftWindowState, ...remain }: MapsInfoProps) {
+export default function MapsParameter({ setLeftWindowState, ...remain }: MapsInfoProps) {
 
     const { isView } = useOverlayContext();
 

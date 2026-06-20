@@ -9,6 +9,10 @@
 
     scrollbar-width: none;
 
+    p {
+        white-space: pre-wrap;
+    }
+
     label:not(:last-child) {
         font-family: var(--main-font);
 

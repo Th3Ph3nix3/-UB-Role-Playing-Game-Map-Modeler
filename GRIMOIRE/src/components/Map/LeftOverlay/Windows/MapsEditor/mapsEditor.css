@@ -5,6 +5,10 @@
     height: fit-content;
     width: calc(var(--scale, 20px) * 20);
 
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
     .addMapPart {
         justify-content: start;
     }

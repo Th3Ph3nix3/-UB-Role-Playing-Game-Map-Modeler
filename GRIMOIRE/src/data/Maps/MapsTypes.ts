@@ -115,6 +115,6 @@ export type RightWindowStates = 'CURSOR' | 'MARKER';
 /**
  * State managing windows from the left side of the overlay
  */
-export type LeftWindowStates = 'CLOSED' | 'PARAM' | 'HELP' | 'MAPS';
+export type LeftWindowStates = 'CLOSED' | 'PARAM' | 'HELP' | 'MARKERS' | 'MAPS';
 
 //#endregion

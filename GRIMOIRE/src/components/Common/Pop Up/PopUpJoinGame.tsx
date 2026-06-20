@@ -59,67 +59,62 @@ const PopUpJoinGame = function ({ selectedWorld, listPlayers, overlayColor, open
     };
 
     useEffect(() => {
-        const checkAndJoin = async () => {
-            try {
-                // 1) Vérifier le mot de passe de la partie
-                const resGame = await fetch(
-                    "http://localhost/api/games/" + selectedWorld?.id,
-                    {
-                        method: "GET",
-                        headers: { "Content-Type": "application/json" },
+        if (submittedData && selectedWorld) {
+            const requestOptions = {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            };
+
+            fetch("http://localhost/api/games/" + selectedWorld.id, requestOptions)
+                .then((response) => {
+                    if (!response.ok) throw new Error(`A problem has occurred`);
+                    return response.json();
+                })
+                .then((data) => {
+                    console.log("Succès:", data);
+
+                    if (submittedData.password !== data.data.password) {
+                        throw new Error("Le mot de passe n'est pas correct");
                     }
-                );
 
-                if (!resGame.ok) {
-                    throw new Error(`Erreur HTTP: ${resGame.status}`);
-                }
-
-                const dataGame = await resGame.json();
-
-                if (submittedData?.password !== dataGame.data.password) {
-                    throw new Error("Le mot de passe n'est pas correct");
-                }
-
-                const nowDateTime = new Date().toISOString().replace('T', ' ').slice(0, 19);
-
-                const resJoin = await fetch(
-                    "http://localhost/api/player_lists/join",
-                    {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            id_game: selectedWorld?.id,
-                            id_player: user?.id_user,
-                            last_connection: nowDateTime,
-                        }),
-                    }
-                );
-
-                if (!resJoin.ok) {
-                    throw new Error(`Erreur HTTP join: ${resJoin.status}`);
-                }
-
-                // 3) Tout est OK → reset + navigation
-                setSubmittedData(null);
-                setError(null);
-
-                joinGame({
-                        game_name: selectedWorld.name,
-                        id_game: Number(selectedWorld?.id),
-                        id_mj: dataGame.data.id_mj,
+                    joinGame({
+                        game_name: data.data.game_name,
+                        id_game: data.data.id_game,
+                        id_mj: data.data.id_mj,
                         log: null,
-                        password: submittedData.password,
+                        password: data.data.password,
                     });
 
-                navigate("/Maps");
-            } catch (error: any) {
-                console.error("Erreur:", error);
-                setError(error.message ?? "Erreur lors de la connexion à la partie");
-            }
-        };
-
-        checkAndJoin();
-    }, [submittedData])
+                    return fetch("http://localhost/api/player_lists/join", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            id_game: data.data.id_game,
+                            id_player: user?.id_user,
+                            last_connection: new Date().toISOString().replace('T', ' ').slice(0, 19),
+                        }),
+                    });
+                })
+                .then((response) => {
+                    if (!response.ok) throw new Error(`A problem has occurred`);
+                    return response.json();
+                })
+                .then((data) => {
+                    console.log("Succès player_list:", data);
+                    navigate("/Maps")
+                    setSubmittedData(null);
+                    setError(null);
+                })
+                .catch((error) => {
+                    console.error("Erreur:", error);
+                    setError(error.message);
+                });
+        }
+    }, [submittedData]);
 
     return <>
         <Popup isOpen={open} onClose={onClose}>

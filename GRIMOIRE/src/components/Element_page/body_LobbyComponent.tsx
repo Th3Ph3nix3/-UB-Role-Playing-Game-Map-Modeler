@@ -88,14 +88,17 @@ export const Body = function () {
 
                             const asMj: GameData[] = allGamesWithCarte
                                 .filter(g => g.id_mj === user.id_user)
-                                .map(g => ({
-                                    id: String(g.id_game),
-                                    id_mj: String(g.id_mj),
-                                    carte: g.carte,
-                                    name: g.game_name,
-                                    password: g.password ?? "",
-                                    last_connection: "",
-                                } satisfies GameData));
+                                .map(g => {
+                                    const playerEntry = playerItems.find(p => p.id_game === g.id_game);
+                                    return {
+                                        id: String(g.id_game),
+                                        id_mj: String(g.id_mj),
+                                        carte: g.carte,
+                                        name: g.game_name,
+                                        password: g.password ?? "",
+                                        last_connection: playerEntry?.last_connection ?? "",
+                                    } satisfies GameData;
+                                });
 
                             setMjGames(asMj);
                         });
@@ -115,7 +118,7 @@ export const Body = function () {
             <div className='Ensemble-Images'>
                 <div className='Image-Cercle'>
                     <div className='Image-Cercle-Round'>
-                        <a href="/WorkInProgress"><img src={Illu_map1} alt="Illustration d'une carte" /></a>
+                        <a href="/Join"><img src={Illu_map1} alt="Illustration d'une carte" /></a>
                     </div>
                     <p>Join a new adventure</p>
                 </div>

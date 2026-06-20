@@ -10,7 +10,11 @@ import { type SubmitHandler, useForm } from "react-hook-form";
 
 import { LabelFrame } from "@components/Common/LabelFrame/LabelFrame";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
+
+import { useAuth } from '@components/context/AuthContext';
+import { useGame } from '@components/context/GameInfoContext';
 
 const formSchema = z.object({
     password: z
@@ -37,6 +41,11 @@ interface PopUpJoinGameProps {
 
 const PopUpJoinGame = function ({ selectedWorld, listPlayers, overlayColor, open, onClose }: PopUpJoinGameProps) {
 
+    const navigate = useNavigate();
+
+    const { joinGame } = useGame();
+    const { user } = useAuth();
+
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(formSchema),
     });
@@ -48,6 +57,69 @@ const PopUpJoinGame = function ({ selectedWorld, listPlayers, overlayColor, open
         setSubmittedData(data);
         setError(null);
     };
+
+    useEffect(() => {
+        const checkAndJoin = async () => {
+            try {
+                // 1) Vérifier le mot de passe de la partie
+                const resGame = await fetch(
+                    "http://localhost/api/games/" + selectedWorld?.id,
+                    {
+                        method: "GET",
+                        headers: { "Content-Type": "application/json" },
+                    }
+                );
+
+                if (!resGame.ok) {
+                    throw new Error(`Erreur HTTP: ${resGame.status}`);
+                }
+
+                const dataGame = await resGame.json();
+
+                if (submittedData?.password !== dataGame.data.password) {
+                    throw new Error("Le mot de passe n'est pas correct");
+                }
+
+                const nowDateTime = new Date().toISOString().replace('T', ' ').slice(0, 19);
+
+                const resJoin = await fetch(
+                    "http://localhost/api/player_lists/join",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            id_game: selectedWorld?.id,
+                            id_player: user?.id_user,
+                            last_connection: nowDateTime,
+                        }),
+                    }
+                );
+
+                if (!resJoin.ok) {
+                    throw new Error(`Erreur HTTP join: ${resJoin.status}`);
+                }
+
+                // 3) Tout est OK → reset + navigation
+                setSubmittedData(null);
+                setError(null);
+
+                joinGame({
+                        game_name: selectedWorld.name,
+                        id_game: Number(selectedWorld?.id),
+                        id_mj: dataGame.data.id_mj,
+                        log: null,
+                        password: submittedData.password,
+                    });
+
+                navigate("/Maps");
+            } catch (error: any) {
+                console.error("Erreur:", error);
+                setError(error.message ?? "Erreur lors de la connexion à la partie");
+            }
+        };
+
+        checkAndJoin();
+    }, [submittedData])
 
     return <>
         <Popup isOpen={open} onClose={onClose}>

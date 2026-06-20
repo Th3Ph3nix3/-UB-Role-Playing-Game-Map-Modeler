@@ -93,10 +93,9 @@ const GENERIC_RESOURCES = [
     ],
     'markers' => [
         'table' => 'Markers',
-        'pk' => 'id_marker',
+        'pk' => 'id',
         'label' => 'Marqueur',
         'schema_create' => [
-            'id_marker' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 64],
             'id_map' => ['type' => 'int', 'required' => true, 'min' => 1],
             'title' => ['type' => 'string', 'required' => false, 'max' => 250],
             'subtitle' => ['type' => 'string', 'required' => false, 'max' => 250],

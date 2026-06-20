@@ -17,6 +17,7 @@ export function MapLogic() {
 
     const { game } = useGame();
 
+    const setSelectedMapId = useMapStore(state => state.setSelectedMapId);
     const getSelectedMap = useMapStore(state => state.getSelectedMap);
     const loadMaps = useMapStore(state => state.loadMapsData)
     const updateMapSnapshot = useMapStore(state => state.updateMapSnapshot);
@@ -70,10 +71,12 @@ export function MapLogic() {
                         ? { ...m, id: String(data.data.id_map) }
                         : m
                 );
-                useMapStore.setState({ mapsData: synced, selectedMapId: String(data.data.id_map) });
+
+                loadMaps(synced, false);
+                setSelectedMapId(String(data.data.id_map));
 
             } catch (error) {
-                console.error("Erreur upload map:", error);
+                console.error(error);
             }
         }
 
@@ -98,7 +101,7 @@ export function MapLogic() {
      * Update the ImageOverlay Image and so update the image displayed as a map.
      */
     const handleSelectedMapChange = () => {
-
+        
         // Cleans the map of any layer to avoid conflict
         map.eachLayer(layer => {
             if (layer instanceof L.ImageOverlay) {
@@ -147,38 +150,52 @@ export function MapLogic() {
 
         if (event.type === 'add') {
             const m = event.newMarker;
-            const position = m.position as [number, number];
             fetch("http://localhost/api/markers", {
                 method: "POST",
                 ...requestOptions,
                 body: JSON.stringify({
-                    id_marker: m.id,
                     id_map: Number(activeMap.id),
                     title: m.title ?? "",
                     subtitle: m.subtitle ?? "",
                     description: m.description ?? "",
                     color: m.color,
                     icon_id: m.iconId,
-                    coord_x: position[1],
-                    coord_y: position[0],
+                    coord_x: m.position.lng,
+                    coord_y: m.position.lat,
                 }),
-            }).catch((error) => console.error("Erreur add marker:", error));
+            })
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => {
+                const { markersData } = useMarkerStore.getState();
+                console.log(data)
+                const synced = markersData.map(marker => marker.id === m.id ? { ...m, id: String(data.data.id) } : marker)
+
+                loadMarkers(synced);
+            })
+            .catch((error) => console.error("Erreur add marker:", error));
         }
 
         else if (event.type === 'update') {
             const changes = event.changes;
-            const position = changes.position as [number, number] | undefined;
+            
+            const payload: Record<string, unknown> = {
+                ...(changes.title !== undefined && { title: changes.title }),
+                ...(changes.subtitle !== undefined && { subtitle: changes.subtitle }),
+                ...(changes.description !== undefined && { description: changes.description }),
+                ...(changes.color !== undefined && { color: changes.color }),
+                ...(changes.iconId !== undefined && { icon_id: changes.iconId }),
+                ...(changes.position !== undefined && { coord_x: changes.position.lng, coord_y: changes.position.lat }),
+            };
+            console.log(event)
+            console.log(payload)
+
+            // If there is nothing to update, don't call the API
+            if (Object.keys(payload).length === 0) return;
+
             fetch(`http://localhost/api/markers/${event.id}`, {
                 method: "PUT",
                 ...requestOptions,
-                body: JSON.stringify({
-                    ...(changes.title !== undefined && { title: changes.title }),
-                    ...(changes.subtitle !== undefined && { subtitle: changes.subtitle }),
-                    ...(changes.description !== undefined && { description: changes.description }),
-                    ...(changes.color !== undefined && { color: changes.color }),
-                    ...(changes.iconId !== undefined && { icon_id: changes.iconId }),
-                    ...(position !== undefined && { coord_x: position[1], coord_y: position[0] }),
-                }),
+                body: JSON.stringify(payload),
             }).catch((error) => console.error("Erreur update marker:", error));
         }
 
@@ -203,6 +220,11 @@ export function MapLogic() {
     useMapStore(state => state.onMapsDataChange = handleOnMapChange);
     useMapStore(state => state.onSelectedMapChange = handleSelectedMapChange);
 
+    // Ensure we apply the currently selected map if it was set earlier
+    React.useEffect(() => {
+        handleSelectedMapChange();
+    }, []);
+
     useMarkerStore(state => state.onHistoryChange = handleHistoryChange);
     useMarkerStore(state => state.onSelectedMarkerIdChange = handleSelectedMarkerIdChange);
 
@@ -212,6 +234,7 @@ export function MapLogic() {
     //#region ------------- DATA LOADING -------------
 
     React.useEffect(() => {
+
         if (!game?.id_game) return;
 
         const requestOptions = {
@@ -220,107 +243,103 @@ export function MapLogic() {
         };
 
         fetch(`http://localhost/api/maps?id_game=${game.id_game}`, requestOptions)
-            .then((res) => {
-                if (!res.ok) throw new Error("Erreur maps");
-                return res.json();
-            })
-            .then((mapsData) => {
-                console.log("mapsData:", mapsData);
-                const maps = mapsData.data.items as {
-                    id_map: number;
-                    map_name: string;
-                    image_url: string;
-                }[];
+        .then((res) => {
+            if (!res.ok) throw new Error("Erreur maps");
+            return res.json();
+        })
+        .then((mapsData) => {
+            console.log("mapsData:", mapsData);
+            const maps = mapsData.data.items as {
+                id_map: number;
+                map_name: string;
+                image_url: string;
+            }[];
 
-                return Promise.all(
-                    maps.map((map) =>
-                        fetch(`http://localhost/api/markers?id_map=${map.id_map}`, requestOptions)
-                            .then((res) => (res.ok ? res.json() : null))
-                            .then((markersData) => {
-                                const markers = (markersData?.data?.items ?? []) as {
-                                    id_marker: string;
-                                    title: string;
-                                    subtitle: string;
-                                    description: string;
-                                    color: string;
-                                    icon_id: string;
-                                    coord_x: number;
-                                    coord_y: number;
-                                }[];
+            return Promise.all(
+                maps.map((map) =>
+                    fetch(`http://localhost/api/markers?id_map=${map.id_map}`, requestOptions)
+                        .then((res) => (res.ok ? res.json() : null))
+                        .then((markersData) => {
+                            console.log(markersData);
+                            const markers = (markersData?.data?.items ?? []) as {
+                                id: string;
+                                title: string;
+                                subtitle: string;
+                                description: string;
+                                color: string;
+                                icon_id: string;
+                                coord_x: number;
+                                coord_y: number;
+                            }[];
 
-                                const imageUrl = `http://localhost${map.image_url}`;
+                            return new Promise<MapData>((resolve) => {
+                                const img = new Image();
 
-                                return new Promise<MapData>((resolve) => {
-                                    const img = new Image();
+                                img.onload = () => {
+                                    const width = img.naturalWidth;
+                                    const height = img.naturalHeight;
+                                    const bounds = new L.LatLngBounds([0, 0], [height, width]);
 
-                                    img.onload = () => {
-                                        const width = img.naturalWidth;
-                                        const height = img.naturalHeight;
-                                        const bounds = new L.LatLngBounds([0, 0], [height, width]);
+                                    const markersForSnapshot: MarkerData[] = markers.map((m) => ({
+                                        id: m.id,
+                                        position: { lat: m.coord_y, lng: m.coord_x } as L.LatLng,
+                                        title: m.title,
+                                        subtitle: m.subtitle,
+                                        description: m.description,
+                                        color: m.color,
+                                        iconId: m.icon_id,
+                                    }));
 
-                                        const markersForSnapshot: MarkerData[] = markers.map((m) => ({
-                                            id: m.id_marker,
-                                            position: [m.coord_y, m.coord_x] as L.LatLngExpression,
-                                            title: m.title,
-                                            subtitle: m.subtitle,
-                                            description: m.description,
-                                            color: m.color,
-                                            iconId: m.icon_id,
-                                        }));
-
-                                        resolve({
-                                            id: String(map.id_map),
-                                            name: map.map_name,
-                                            url: imageUrl,
-                                            width,
-                                            height,
-                                            bounds,
-                                            mapSnapshot: {
-                                                markersData: markersForSnapshot,
-                                                history: {
-                                                    past: [],
-                                                    present: { markersData: markersForSnapshot, event: null },
-                                                    future: [],
-                                                },
+                                    resolve({
+                                        id: String(map.id_map),
+                                        name: map.map_name,
+                                        url: map.image_url,
+                                        width,
+                                        height,
+                                        bounds,
+                                        mapSnapshot: {
+                                            markersData: markersForSnapshot,
+                                            history: {
+                                                past: [],
+                                                present: { markersData: markersForSnapshot, event: null },
+                                                future: [],
                                             },
-                                        });
-                                    };
+                                        },
+                                    });
+                                };
 
-                                    img.onerror = () => {
-                                        resolve({
-                                            id: String(map.id_map),
-                                            name: map.map_name,
-                                            url: imageUrl,
-                                            width: 1000,
-                                            height: 1000,
-                                            bounds: new L.LatLngBounds([0, 0], [1000, 1000]),
-                                            mapSnapshot: {
-                                                markersData: [],
-                                                history: {
-                                                    past: [],
-                                                    present: { markersData: [], event: null },
-                                                    future: [],
-                                                },
+                                img.onerror = () => {
+                                    resolve({
+                                        id: String(map.id_map),
+                                        name: map.map_name,
+                                        url: map.image_url,
+                                        width: 1000,
+                                        height: 1000,
+                                        bounds: new L.LatLngBounds([0, 0], [1000, 1000]),
+                                        mapSnapshot: {
+                                            markersData: [],
+                                            history: {
+                                                past: [],
+                                                present: { markersData: [], event: null },
+                                                future: [],
                                             },
-                                        });
-                                    };
+                                        },
+                                    });
+                                };
 
-                                    img.src = imageUrl;
-                                });
-                            })
-                    )
-                );
-            })
-            .then((loadedMaps) => {
-                loadMaps(loadedMaps);
-            })
-            .catch((error) => console.error("Erreur chargement maps/markers:", error));
-
+                                img.src = map.image_url;
+                            });
+                        })
+                )
+            );
+        })
+        .then((loadedMaps) => {
+            loadMaps(loadedMaps);
+        })
+        .catch((error) => console.error("Erreur chargement maps/markers:", error));
     }, []);
-
-    //#endregion
-
-
+    
     return null
 }
 
+//#endregion

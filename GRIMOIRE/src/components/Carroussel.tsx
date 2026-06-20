@@ -148,7 +148,6 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
             })
             .then((allplayers) => setPlayerGames(allplayers));
 
-        console.log(playerGames)
         setSelectedWorld(world);
         setIsOpen(true);
     };
@@ -179,10 +178,13 @@ const WorldCarousel = function ({ worlds, overlayColor, WidthGap, NbVisible }: C
                             <div className='Image-Cercle'>
                                 <div className='Image-Cercle-Round Image-Cercle-Round-Carrousel'>
                                     <button className='button_planet' onClick={() => HandleJoinGame(world)}>
+                                        {world.carte !== "" &&
                                         <img src={world.carte} alt={world.name}
                                             onError={(e) => {
                                                 e.currentTarget.src = getRandomFallback();
-                                            }} />
+                                            }} 
+                                        />
+                                        }
                                     </button>
                                     {overlayColor && (
                                         <div style={{

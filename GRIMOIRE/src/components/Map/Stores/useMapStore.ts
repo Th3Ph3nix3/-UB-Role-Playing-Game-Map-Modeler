@@ -98,7 +98,7 @@ type MapState = {
      * Load a new maps data set
      * @param newMapsData New maps data set to load
      */
-    loadMapsData: (newMapsData: MapData[]) => void,
+    loadMapsData: (newMapsData: MapData[], defaultSelect?: boolean) => void,
 
     /**
      * Callback function called when the markersData is updated through:
@@ -197,7 +197,7 @@ export const useMapStore = create<MapState> ((set, get) => ({
 
         if (selectedMapId === id) return;
 
-        if (mapsData.find(marker => marker.id === id)) {
+        if (mapsData.find(map => map.id === id)) {
 
             set({ selectedMapId: id });
             
@@ -217,10 +217,13 @@ export const useMapStore = create<MapState> ((set, get) => ({
         set({ selectedMapId: null });
     },
 
-    loadMapsData: (newMapsData: MapData[]) => {
+    loadMapsData: (newMapsData: MapData[], defaultSelect: boolean = true) => {
+
+        const { setSelectedMapId } = get();
 
         set({ mapsData: newMapsData });
-        
+
+        if (newMapsData.length > 0 && defaultSelect) setSelectedMapId(newMapsData[0].id);
     },
 
     onMapsDataChange: null,

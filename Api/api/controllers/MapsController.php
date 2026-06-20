@@ -60,7 +60,7 @@ class MapsController
             $maps = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             foreach ($maps as &$map) {
-                $map['image_url'] = "/api/maps/image/{$map['id_map']}";
+                $map['image_url'] = $this->getBaseUrl() . "/maps/image/{$map['id_map']}";
             }
 
             Response::ok(['items' => $maps]);
@@ -80,7 +80,7 @@ class MapsController
         }
 
         unset($item['image_data']);
-        $item['image_url'] = "/api/maps/image/{$id}";
+        $item['image_url'] = $this->getBaseUrl() . "/api/maps/image/{$id}";
 
         Response::ok($item, 'Map récupérée avec succès');
     }
@@ -140,7 +140,7 @@ class MapsController
 
             Response::created([
                 'id_map'    => $idMap,
-                'image_url' => "/api/maps/image/$idMap",
+                'image_url' => $this->getBaseUrl() . "/api/maps/image/$idMap",
             ], 'Map uploadée avec succès');
         } catch (PDOException $e) {
             error_log('Erreur maps upload: ' . $e->getMessage());
@@ -194,5 +194,19 @@ class MapsController
         }
 
         Response::ok(null, 'Map supprimée avec succès');
+    }
+
+    // Build absolute base URL from the current request (scheme + host + script dir)
+    private function getBaseUrl(): string
+    {
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
+                 (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
+        $scheme = $https ? 'https' : 'http';
+        $host = $_SERVER['HTTP_HOST'] ?? ($_SERVER['SERVER_NAME'] ?? 'localhost');
+        $script = $_SERVER['SCRIPT_NAME'] ?? '';
+        $dir = rtrim(dirname($script), '/\\');
+        // if the API is mounted at the document root, $dir may be '/' — remove trailing slash
+        if ($dir === '/') $dir = '';
+        return $scheme . '://' . $host . $dir;
     }
 }

@@ -60,11 +60,11 @@ export const Body = function () {
                         // Récupère les cartes de tous les games en parallèle
                         return Promise.all(
                             allGames.map(game =>
-                                fetch(`http://localhost/api/maps/${game.id_game}`, requestOptions)
+                                fetch(`http://localhost/api/maps?id_game=${game.id_game}`, requestOptions)
                                     .then(res => res.ok ? res.json() : null)
                                     .then(mapData => ({
                                         ...game,
-                                        carte: mapData?.data?.image_url ?? "",
+                                        carte: mapData?.data?.items[0]?.image_url,
                                     }))
                             )
                         ).then(allGamesWithCarte => {

@@ -40,13 +40,13 @@ class Validator
             $exists   = array_key_exists($field, $data);
 
             // -- Champ obligatoire absent ou vide -----------------------------
-            if ($required && (!$exists || $value === null || $value === '')) {
+            if ($required && (!$exists || $value === null)) {
                 $errors[$field] = "Le champ « $field » est obligatoire.";
                 continue;
             }
 
             // -- Champ facultatif absent → on l'ignore -------------------------
-            if (!$exists || $value === null || $value === '') {
+            if (!$exists || $value === null) {
                 continue;
             }
 

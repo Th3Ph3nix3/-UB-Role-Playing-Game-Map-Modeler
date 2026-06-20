@@ -57,11 +57,11 @@ const LoginForm = function () {
         }),
       };
 
-      fetch("http://localhost/api/games", requestOptions)
+      fetch("http://localhost/api/login", requestOptions)
         .then((response) => {
           if (!response.ok) {
             if (response.status == 404 || response.status == 401) throw new Error(`No account was found with this email address/password combination.`);
-            throw new Error(`A problem has occurred`);
+            throw new Error(`A problem has occured`);
           }
           return response.json();
         })
@@ -80,7 +80,7 @@ const LoginForm = function () {
           navigate("/lobby");
         })
         .catch((error) => {
-          console.error("Erreur:", error);
+          console.error(error);
           setError(error.message);
         });
     }

@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
 import type { LatLng } from 'leaflet';
 
-import type { MarkerData, MarkerDraftData, HistoryData, MarkersChangeEvent } from '@data/Maps/MapsTypes';
+import type { MarkerData, MarkerDraftData, HistoryData, MarkersEvent } from '@data/Maps/MapsTypes';
 
 import { create } from 'zustand';
 
@@ -19,7 +19,7 @@ const Debounce = new DebounceController();
  * @param get Attribute from zustand
  * @param nextMarkers New marker data list to commit
  */
-const commit = (set: (partial: Partial<MarkerState>) => void, get: () => MarkerState, event: MarkersChangeEvent) => {
+const commit = (set: (partial: Partial<MarkerState>) => void, get: () => MarkerState, event: MarkersEvent) => {
 
     const state = get();
 
@@ -37,7 +37,7 @@ const commit = (set: (partial: Partial<MarkerState>) => void, get: () => MarkerS
     
     set({ history: updatedHistory });
 
-    state.onHistoryChange?.(event);
+    state.onHistoryChange?.(event)
 };
 
 type SliceCreator<T> = StateCreator<MarkerState, [], [], T>;
@@ -77,7 +77,7 @@ type HistorySlice = {
      * - redo
      * - loadHistory
      */
-    onHistoryChange: ((markersChangeEvent: MarkersChangeEvent | null) => void) | null,
+    onHistoryChange: ((markersChangeEvent: MarkersEvent | null) => void) | null,
 }
 
 const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
@@ -113,9 +113,45 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
         };
 
         const presentEvent = history.present.event;
-        const eventedMarkerId = (presentEvent?.type === 'add')    ? null :
-                                (presentEvent?.type === 'update') ? presentEvent.id :
-                                (presentEvent?.type === 'remove') ? presentEvent.id : null;
+        if (!presentEvent) { console.error('No event to revert'); return;}
+
+        let eventedMarkerId: string | null;
+        let undoneEvent: MarkersEvent;
+
+        switch (presentEvent.type) {
+
+            case 'add':
+                undoneEvent = {
+                    type: 'remove',
+                    id: presentEvent.id,
+                    removedMarker: presentEvent.newMarker,
+                }
+
+                eventedMarkerId = null;
+                break;
+            
+            case 'update':
+                undoneEvent = {
+                    type: 'update',
+                    id: presentEvent.id,
+                    changes: presentEvent.oldData,
+                    oldData: presentEvent.changes,
+                }
+
+                eventedMarkerId = presentEvent.id;
+                break;
+
+            case 'remove':
+                undoneEvent = {
+                    type: 'add',
+                    id: presentEvent.id,
+                    newMarker: presentEvent.removedMarker,
+                }
+
+                eventedMarkerId = presentEvent.id;
+                break;
+        }
+        
 
         set({ 
             history: updatedHistory, 
@@ -123,8 +159,9 @@ const createHistorySlice: SliceCreator<HistorySlice> = (set, get, _store) => ({
         });
         eventedMarkerId ? setSelectedMarkerId(eventedMarkerId) : clearSelectedMarkerId();
 
-        onMarkersDataChange?.(previous.event);
-        onHistoryChange?.(previous.event);
+
+        onMarkersDataChange?.(undoneEvent);
+        onHistoryChange?.(undoneEvent);
     },
 
     redo: () => {
@@ -254,7 +291,7 @@ type MarkerSlice = {
      * - removeMarker
      * @param markersChangeEvent Type of event that triggered the change
      */
-    onMarkersDataChange: ((markersChangeEvent: MarkersChangeEvent | null) => void) | null,
+    onMarkersDataChange: ((markersEvent: MarkersEvent | null) => void) | null,
 
     /**
      * Callback function called when selectedMarkerId change
@@ -288,7 +325,7 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
         };
 
         const updatedMarkersData = [...markersData, newMarker];
-        const event: MarkersChangeEvent = { type: 'add', newMarker: newMarker }
+        const event: MarkersEvent = { type: 'add', id: newMarker.id, newMarker: newMarker }
 
         set({ markersData: updatedMarkersData });
         commit(set, get, event);
@@ -303,8 +340,16 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
         if (!idToUp) return;
 
+        
         const updatedMarkersData = markersData.map(marker => marker.id === idToUp ? { ...marker, ...partial } : marker);
-        const event: MarkersChangeEvent = { type: 'update', id: idToUp, changes: partial }
+        
+        const changesKeys = Object.keys(partial ?? {});
+        const oldChanges: Record<string, unknown> = {};
+        const updatedMarker = markersData.find(marker => marker.id === idToUp);
+
+        for (const key of changesKeys) oldChanges[key] = (updatedMarker as Record<string, unknown>)[key];
+
+        const event: MarkersEvent = { type: 'update', id: idToUp, changes: partial, oldData: oldChanges }
         
         const keys = Object.keys(partial);
         
@@ -336,8 +381,12 @@ const createMarkerSlice: SliceCreator<MarkerSlice> = (set, get, _store) => ({
 
         Debounce.debCancel();
 
+        const removedMarker = markersData.find(marker => marker.id === idToUp);
+
+        if (!removedMarker) { console.error("Couldn't find marker id, remove aborted"); return; }
+
         const updatedMarkersData = markersData.filter(marker => marker.id !== idToUp);
-        const event: MarkersChangeEvent = { type: 'remove', id: idToUp };
+        const event: MarkersEvent = { type: 'remove', id: idToUp, removedMarker };
 
         set({ 
             markersData: updatedMarkersData, 

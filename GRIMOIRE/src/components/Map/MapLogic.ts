@@ -5,11 +5,11 @@ import { useMap } from 'react-leaflet';
 
 import useMapStore from './Stores/useMapStore';
 import useMarkerStore from './Stores/useMarkerStore';
-import type { MapsChangeEvent, MapSnapshot, MarkersChangeEvent, MapData, MarkerData } from '@data/Maps/MapsTypes';
+import type { MapsChangeEvent, MapSnapshot, MapData, MarkerData, MarkersEvent, HistoryData } from '@data/Maps/MapsTypes';
 
 import { useGame } from '@components/context/GameInfoContext';
 
-export function MapLogic() {
+export const MapLogic = React.memo(() => {
 
     //#region ------------- HOOK & STORE -------------
 
@@ -24,7 +24,6 @@ export function MapLogic() {
 
     const getSnapshot = useMarkerStore(state => state.getSnapshot);
     const loadSnapshot = useMarkerStore(state => state.loadSnapshot);
-    const loadMarkers = useMarkerStore(state => state.loadMarkersData);
     const getSelectedMarker = useMarkerStore(state => state.getSelectedMarker);
     const clearSelectedMarkerId = useMarkerStore(state => state.clearSelectedMarkerId);
 
@@ -129,7 +128,7 @@ export function MapLogic() {
      * Callback called on any history change.
      * Save the current snapshot to the selected map.
      */
-    const handleHistoryChange = (event: MarkersChangeEvent | null) => {
+    const handleHistoryChange = (event: MarkersEvent | null) => {
 
         const activeMap = getSelectedMap();
         if (!activeMap) return;
@@ -145,7 +144,7 @@ export function MapLogic() {
 
         // API CALL RELATIVE TO MARKER CHANGE
         if (!event) return;
-
+        console.log(event);
         const requestOptions = { headers: { "Content-Type": "application/json" } };
 
         if (event.type === 'add') {
@@ -166,11 +165,37 @@ export function MapLogic() {
             })
             .then(res => (res.ok ? res.json() : null))
             .then(data => {
-                const { markersData } = useMarkerStore.getState();
-                console.log(data)
-                const synced = markersData.map(marker => marker.id === m.id ? { ...m, id: String(data.data.id) } : marker)
+                if (!data) return;
+                const serverId = String(data.data.id);
+                const oldId = m.id;
 
-                loadMarkers(synced);
+                const { markersData, history } = useMarkerStore.getState();
+                const syncedMarkers = markersData.map(marker => marker.id === m.id ? { ...m, id: String(data.data.id) } : marker);
+                
+                const replaceEventIds = (event: MarkersEvent | null) => {
+                    if (!event) return event;
+
+                    if (event.type === 'add') return event.newMarker.id === oldId 
+                                                ? { ...event, id: serverId, newMarker: { ...event.newMarker, id: serverId } }: event;
+
+                    if (event.type === 'update') return event.id === oldId ? { ...event, id: serverId } : event;
+
+                    if (event.type === 'remove') return event.removedMarker.id === oldId 
+                                                ? { ...event, id: serverId, removedMarker: { ...event.removedMarker, id: serverId } }: event;
+
+                    return event;
+                }
+
+                const syncedHistory: HistoryData = {
+                    past: history.past.map(h => ({ ...h, event: replaceEventIds(h.event) })),
+                    present: {
+                        markersData: history.present.markersData.map(marker => marker.id === oldId ? { ...marker, id: serverId } : marker),
+                        event: replaceEventIds(history.present.event),
+                    },
+                    future: history.future.map(h => ({ ...h, event: replaceEventIds(h.event) })),
+                };
+
+                loadSnapshot(syncedMarkers, syncedHistory);
             })
             .catch((error) => console.error("Erreur add marker:", error));
         }
@@ -186,8 +211,6 @@ export function MapLogic() {
                 ...(changes.iconId !== undefined && { icon_id: changes.iconId }),
                 ...(changes.position !== undefined && { coord_x: changes.position.lng, coord_y: changes.position.lat }),
             };
-            console.log(event)
-            console.log(payload)
 
             // If there is nothing to update, don't call the API
             if (Object.keys(payload).length === 0) return;
@@ -248,7 +271,7 @@ export function MapLogic() {
             return res.json();
         })
         .then((mapsData) => {
-            console.log("mapsData:", mapsData);
+            
             const maps = mapsData.data.items as {
                 id_map: number;
                 map_name: string;
@@ -260,7 +283,7 @@ export function MapLogic() {
                     fetch(`http://localhost/api/markers?id_map=${map.id_map}`, requestOptions)
                         .then((res) => (res.ok ? res.json() : null))
                         .then((markersData) => {
-                            console.log(markersData);
+                            
                             const markers = (markersData?.data?.items ?? []) as {
                                 id: string;
                                 title: string;
@@ -340,6 +363,6 @@ export function MapLogic() {
     }, []);
     
     return null
-}
+});
 
 //#endregion

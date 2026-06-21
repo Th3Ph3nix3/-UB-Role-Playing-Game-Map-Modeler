@@ -7,7 +7,7 @@ import type { LatLng } from "leaflet";
  */
 type HistorySchema = Readonly<{
     markersData: ReadonlyArray<MarkerData>,
-    event: MarkersChangeEvent | null
+    event: MarkersEvent | null
 }>
 
 /**
@@ -40,18 +40,21 @@ export type MarkerDraftData = Readonly<Omit<MarkerData, 'id'>>;
 /**
  * All event that change markers data can trigger
  */
-export type MarkersChangeEvent = { 
+export type MarkersEvent = {
     type: 'add',
+    id: string,
     newMarker: MarkerData,
 }
 | { 
     type: 'remove', 
     id: string,
+    removedMarker: MarkerData,
 }
 | { 
     type: 'update', 
     id: string,
     changes: Partial<MarkerDraftData>, 
+    oldData: Partial<MarkerDraftData>,
 }
 
 //#endregion

@@ -1,7 +1,0 @@
-# Activation du module de réécriture d'URL
-RewriteEngine On
-
-# Rediriger toutes les requêtes vers api.php
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ api.php [QSA,L]

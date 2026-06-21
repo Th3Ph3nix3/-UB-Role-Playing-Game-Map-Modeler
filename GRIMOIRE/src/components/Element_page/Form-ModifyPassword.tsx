@@ -26,9 +26,8 @@ const formSchema = z
 type FormData = z.infer<typeof formSchema>;
 
 export default function ModifyPasswordForm() {
-	// const { user } = useUser();
-	const user = null as User | null;
-
+	const { user } = useUser();
+	
 	const {
 		register,
 		handleSubmit,

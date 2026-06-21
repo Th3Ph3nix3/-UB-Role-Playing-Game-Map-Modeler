@@ -30,8 +30,7 @@ const formSchema = z
 type FormData = z.infer<typeof formSchema>;
 
 export default function ModifyUsernameForm() {
-	// const { user } = useUser();
-	const user = null as User | null;
+	const { user } = useUser();
 
 	const {
 		register,

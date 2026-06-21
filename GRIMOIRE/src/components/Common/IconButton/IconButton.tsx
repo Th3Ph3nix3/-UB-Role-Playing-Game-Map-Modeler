@@ -9,7 +9,8 @@ type IconButtonProps = ComponentProps<'button'> & {
 };
 
 export function IconButton({ isSwitch, switched, theme, className = '', onClick, children, ...remain }: IconButtonProps) {
-    className = [
+    
+    const buttonClassName = [
         styles.iconbutton, 
         (theme) && theme,
         (switched) ? styles.active : '',
@@ -19,13 +20,14 @@ export function IconButton({ isSwitch, switched, theme, className = '', onClick,
     return (
         <>
         <button
-        className={className}
-        onClick={(e) => {
-            onClick?.(e);
-            (isSwitch) && e.currentTarget.classList.toggle(styles.active);
-        }}
-        {...remain}>
-            {children}
+            className={ buttonClassName }
+            onClick={(e) => {
+                onClick?.(e);
+                (isSwitch) && e.currentTarget.classList.toggle(styles.active);
+            }}
+            {...remain}
+        >
+            { children }
         </button>
         </>
     )

@@ -1,0 +1,28 @@
+type: http_request
+model: http_request
+id: rq_Gm9hUyj8yK
+createdAt: 2025-12-01T09:46:08.372348400
+updatedAt: 2025-12-01T11:18:41.034040100
+workspaceId: wk_p3jbod6jok
+folderId: fl_Qyffr2eSGC
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+    "mail": "nouveau@email2.com",
+    "username": "NouveauJoueur2",
+    "password": "motdepasse123"
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: UsVczDiWNv
+method: POST
+name: Create user
+sortPriority: 0.0
+url: ${[ BASE_URL ]}/users
+urlParameters: []

@@ -1,0 +1,35 @@
+#map-overlay {
+    z-index: 1000;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    overflow: hidden;
+
+    width: 100dvw;
+    height: 100dvh;
+
+    padding: 3vmin 2vmin;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1vmin;
+
+    svg {
+        height: var(--scale);
+        width: var(--scale);
+
+        aspect-ratio: 1/1;
+    }
+
+    pointer-events: none;
+
+    #left-overlay {
+        grid-column: 1;
+    }
+
+    #right-overlay {
+        grid-column: 2;
+    }
+}

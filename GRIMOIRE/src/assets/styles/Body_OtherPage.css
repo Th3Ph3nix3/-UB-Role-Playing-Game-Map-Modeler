@@ -1,0 +1,63 @@
+.OtherPage{
+    margin: 5rem;
+}
+
+.h1_OtherPage{
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 700;
+    font-size: 40px;
+}
+
+.h2_OtherPage{
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 600;
+    font-size: 30px;
+}
+
+.h3_OtherPage{
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.p_OtherPage{
+    margin-top: 1rem;
+
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-size: 15px;
+}
+
+.p_Paragraph{
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    margin-left: 2rem;
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-size: 15px;
+}
+
+.ul_OtherPage{
+    margin-top: 1rem;
+}
+
+.li_OtherPage{
+    margin-left: 2rem;
+    margin-top: 0.4rem;
+
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-size: 15px;
+}
+
+@media (max-width: 480px) {
+    .OtherPage{
+        margin: 2.5rem;
+    }
+}

@@ -1,0 +1,27 @@
+#right-topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 2vmin;
+
+    justify-items: end;
+
+    #toolbar {
+        grid-column: 1;
+
+        border-radius: calc(var(--scale, 20px) * 0.9);
+        clip-path: inset(-100vw -3.5vmin -100vw -100vw);
+    }
+    
+    #switchbar {
+        z-index: 500;
+
+        grid-column: 2;
+
+        transition: all 200ms;
+
+        .toggle {
+            height: var(--scale);
+            width: calc(var(--scale, 20px) * 2);
+        }
+    }
+}

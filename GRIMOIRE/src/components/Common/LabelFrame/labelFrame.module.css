@@ -20,8 +20,8 @@
             justify-content: end;
 
             > svg {
-                height: calc(var(--scale, 20px) * 0.5) !important;
-                width: calc(var(--scale, 20px) * 0.5) !important;
+                height: calc(var(--scale, 20px) * 0.5);
+                width: calc(var(--scale, 20px) * 0.5);
 
                 transition: transform 150ms;
             }

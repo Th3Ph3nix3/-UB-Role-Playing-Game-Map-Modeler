@@ -1,4 +1,4 @@
-.ReinitialiserMdp {
+/* .ReinitialiserMdp {
     margin: 0;
     padding: 0;
     background: #C4BABA;
@@ -77,11 +77,11 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-    }
+    }*/
 
     /* ============================ Dices ============================ */
 
-    .leftDiceReinitialiserMdp {
+    /*.leftDiceReinitialiserMdp {
         opacity: 1;
         stroke: #403636;
         position: absolute;
@@ -108,11 +108,11 @@
     .leftDiceReinitialiserMdp,
     .rightDiceReinitialiserMdp {
         pointer-events: none;
-    }
+    }*/
 
     /* ============================ Form ============================ */
 
-    form {
+    /*form {
         display: flex;
         flex-direction: column;
         margin-top: 70px;
@@ -217,4 +217,4 @@
         font-size: 16px;
         text-align: center;
     }
-}
+} */

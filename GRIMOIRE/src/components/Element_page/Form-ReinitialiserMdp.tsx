@@ -12,10 +12,10 @@ import { useUser } from "@components/context/UserInfoContext";
 const formSchema = z.object({
     ancienMpd: z
         .string()
-        .min(12, "Votre mot de passe doit contenir au moin 12 caractères"),
+        .min(12, "The password must contain at least 12 characters"),
     NewMdp: z
         .string()
-        .min(12, "Le mot de passe doit contenir au moins 12 caractères"),
+        .min(12, "The password must contain at least 12 characters"),
     NewMdp2: z
         .string(),
 }).refine((data) => data.NewMdp === data.NewMdp2, {

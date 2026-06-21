@@ -6,45 +6,63 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import ConnectPage from '@pages/Connect_Page'
 import RegisterPage from '@pages/Register_Page'
+import ConnectPage from '@pages/Connect_Page'
 import Contact from '@pages/Contact_Page'
 import Accueil from "@pages/Accueil_Page";
 import Lobby from "@pages/Lobby_Page";
+import WorkInProgress from '@pages/Work_In_Progress_Page';
+import LobbyCreate from '@pages/Lobby_Create_Page'
+import LobbyJoin from '@pages/Lobby_Join_Page';
 import { Parametres } from "@pages/Parametres_Page";
 import { ReinitialiserMdp } from "@pages/ReinitialiserMdp_Page";
-import { Maps } from '@pages/Maps.tsx';
+import Maps from '@pages/Maps.tsx';
+import PrivacyPolicy from '@pages/PrivacyPolicy_Page';
+import TermsService from '@pages/Terms_of_Service_Page';
+import Copywrite from '@pages/Copywrite_Page';
+import Cookies from '@pages/Cookies_Page';
+import Accessibility from '@pages/Accessibility_Page';
+import CommunityRules from '@pages/CommunityRules_Page';
+import Help from '@pages/Help_Page';
+import FAQ from '@pages/FAQ_Page';
+import Team from '@pages/Team_Page';
 
-import { UserProvider } from '@components/context/UserInfoContext';
+import { AuthProvider } from "@components/context/AuthContext";
 import { GameProvider } from "@components/context/GameInfoContext";
-
-import FormJoinGame from '@components/Element_page/Form-JoinGame';
-import FormCreerPartie from '@components/Element_page/Form-CreerPartie';
+import { UserProvider } from "@components/context/UserInfoContext";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Accueil />,
+    element: <Accueil />
   },
   {
     path: "/lobby",
-    element: <Lobby />,
+    element: <Lobby />
+  },
+  {
+    path: "/Your-Collection",
+    element: <LobbyCreate />
+  },
+  {
+    path: "/Join",
+    element: <LobbyJoin />
   },
   {
     path: "/Parametres",
-    element: <Parametres />,
+    element: <Parametres />
   },
   {
     path: "/ReinitialiserMdp",
     element: <ReinitialiserMdp />
   },
   {
-    path: "/Connect",
-    element: <ConnectPage />
-  },
-  {
     path: "/Register",
     element: <RegisterPage />
+  },
+  {
+    path: "/Login",
+    element: <ConnectPage />
   },
   {
     path: "/Contact",
@@ -55,21 +73,55 @@ const router = createBrowserRouter([
     element: <Maps />
   },
   {
-    path: "/RejoindrePartie",
-    element: <FormJoinGame />
+    path: "/PrivacyPolicy",
+    element: <PrivacyPolicy />
   },
   {
-    path: "/CreerPartie",
-    element: <FormCreerPartie />
-  }
+    path: "/WorkInProgress",
+    element: <WorkInProgress />,
+  },
+  {
+    path: "/Termes_of_Services",
+    element: <TermsService />
+  },
+  {
+    path: "/Copywrite",
+    element: <Copywrite />
+  },
+  {
+    path: "/Cookies",
+    element: <Cookies />
+  },
+  {
+    path: "/Accessibility",
+    element: <Accessibility />
+  },
+  {
+    path: "/CommunityRules",
+    element: <CommunityRules />
+  },
+  {
+    path: "/Help",
+    element: <Help />
+  },
+  {
+    path: "/FAQ",
+    element: <FAQ />
+  },
+  {
+    path: "/Team",
+    element: <Team />
+  },
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <UserProvider>
+    <AuthProvider>
       <GameProvider>
-        <RouterProvider router={router} />
+        <UserProvider>
+          <RouterProvider router={router} />
+        </UserProvider>
       </GameProvider>
-    </UserProvider>
+    </AuthProvider>
   </StrictMode>
 );

@@ -1,0 +1,19 @@
+type: http_request
+model: http_request
+id: rq_C8PrZFB2xe
+createdAt: 2025-12-01T10:15:04.284136200
+updatedAt: 2025-12-01T11:27:03.035215400
+workspaceId: wk_p3jbod6jok
+folderId: fl_obLm3axECq
+authentication: {}
+authenticationType: null
+body:
+  text: ''
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: View all messages
+sortPriority: 666.6666666666666
+url: ${[ BASE_URL ]}/contacts
+urlParameters: []

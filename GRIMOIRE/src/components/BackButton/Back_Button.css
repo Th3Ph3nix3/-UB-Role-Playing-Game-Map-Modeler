@@ -1,0 +1,22 @@
+.BackButton{
+    color: var(--text1-color);
+    font-family: var(--title-font);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 16px;
+
+    margin-top: 1rem;
+    margin-left: 7rem;
+}
+
+.BackButton:hover {
+    color: var(--text3-color); /* Légère teinte au survol */
+    transform: translateX(-5px); /* Glisse vers la gauche */
+}
+
+@media (max-width: 480px) {
+    .BackButton{
+        margin-top: 0.5rem;
+        margin-left: 3.5rem;
+    }
+}

@@ -1,0 +1,40 @@
+type: http_request
+model: http_request
+id: rq_eL4jKCLVSj
+createdAt: 2025-12-01T09:47:27.890194400
+updatedAt: 2026-06-20T12:29:06.940749900
+workspaceId: wk_p3jbod6jok
+folderId: fl_Qyffr2eSGC
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+    "mail": "nouveau@email.com",
+    "username": "NouveauJoueur",
+    "password": "motdepasse123"
+    }
+bodyType: null
+description: |-
+  Affichage des détails d'un user
+  ```json
+  { "test": "oui" }
+  ```
+headers: []
+method: GET
+name: View the last user create
+sortPriority: 1000.0
+url: ${[ BASE_URL ]}/users/:id
+urlParameters:
+- enabled: true
+  name: :id
+  value: ${[ response.body.path(request='rq_Gm9hUyj8yK', path=b64'JC5kYXRhLmlkX3VzZXI', behavior='smart') ]}
+  id: YspXX6qTG9
+- enabled: false
+  name: :id
+  value: '10'
+  id: v2hIIdGa3E
+- enabled: true
+  name: ''
+  value: ''
+  id: sq4kPPU7tD

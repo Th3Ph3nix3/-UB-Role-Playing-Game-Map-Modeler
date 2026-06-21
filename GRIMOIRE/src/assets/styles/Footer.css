@@ -1,120 +1,153 @@
+/* ============================================================
+   FOOTER — Styles globaux
+   ============================================================ */
+
 footer {
-    background-color: #403636;
+    width: 100%;
+    margin-top: 5%; /* TODO : à supprimer une fois le layout global stabilisé */
 }
 
-footer .transition {
-    background: linear-gradient(to top, #403636, #C4BABA);
+
+/* ============================================================
+   TRANSITION — Dégradé décoratif au-dessus du footer
+   ============================================================ */
+
+.transition {
     height: 50px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5)) !important;
 }
 
-footer .reseau a {
-    fill: #C4BABA;
-    transition: fill 0.5;
-}
 
-footer svg {
-    width: 42px;
-    height: 42px;
-}
+/* ============================================================
+   STRUCTURE — Mise en page des blocs du footer
+   ============================================================ */
 
-footer .element_footer {
+/* Conteneur principal du footer */
+.element_footer {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 2%;
-    padding-bottom: 2%;
+    flex-direction: column;
+    gap: 20px;
+    padding: 1% 7%;
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
-footer ul {
-    list-style: none;
-}
-
-footer a,
-footer Link,
-footer p {
-    text-decoration: none;
-    color: #C4BABA;
-    font-family: var(--texturina-font);
-    font-size: 20px;
-    position: relative;
-    transition: color 0.3s;
-}
-
-footer p {
-    text-align: justify;
-}
-
-footer .menu ul,
-footer .reseau ul {
+/* Ligne de colonnes de liens */
+.Links {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: space-around;
 }
 
-footer .menu {
-    margin-top: 5%;
-    width: 150%;
+/* Chaque colonne de liens */
+.Legal,
+.Question,
+.AboutUs,
+.Social {
+    display: flex;
+    flex-direction: column;
 }
 
-footer .reseau {
-    width: 150%;
-    padding: 5% 5% 0 5%;
-    margin-top: 5%;
+/* Mentions légales centrées en bas de page */
+.MentionsLegales {
+    margin-top: 3%;
+    text-align: center;
+    color: var(--text4-color);
 }
 
-footer .gauche {
-    width: 25%;
-    padding-left: 2%;
+
+/* ============================================================
+   TYPOGRAPHIE — Textes et liens
+   ============================================================ */
+
+/* Texte courant et liens */
+footer p,
+footer a {
+    color: var(--text1-color);
+    font-family: var(--main-font);
+    font-weight: 300;
 }
 
-footer .droite {
-    padding-right: 4%;
+/* Espacement des liens */
+footer a {
+    margin-top: 2%;
+    margin-bottom: 3%;
+    text-decoration: none;
 }
 
-footer .centre {
-    padding-right: 12%;
+/* Survol des liens */
+footer a:hover {
+    color: var(--text3-color);
+    text-decoration: underline;
 }
 
-footer a:hover,
-footer #menu a.active,
-footer a:hover svg,
-footer Link:hover,
-footer #menu Link.active,
-footer Link:hover svg {
-    color: #F6EFEF;
-    fill: #F6EFEF;
+/* Titres de colonnes */
+footer h2 {
+    margin-top: 10%;
+    margin-bottom: 5%;
+    color: var(--text3-color);
+    font-family: var(--title-font);
+    font-variant: small-caps;
+    font-weight: 600;
+    letter-spacing: 0.05em;
 }
 
-footer .gauche a::after,
-footer #menu a.active::after,
-footer .menu a::after,
-footer .droite a::after,
-footer #menu Link.active::after,
-footer .menu Link::after,
-footer .droite Link::after,
-footer .gauche Link::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -10%;
-    width: 0;
-    height: 2px;
-    background-color: #F6EFEF;
-    transition: all 0.3s ease;
-    transform: translateX(-50%);
+
+/* ============================================================
+   COMPOSANTS — Éléments spécifiques
+   ============================================================ */
+
+/* Bouton / lien d'inscription à la newsletter */
+.signNewsletter {
+    margin-bottom: 3%;
 }
 
-footer #menu a.active::after,
-footer #menu Link.active::after {
-    width: 100%;
+/* Icône précédant un lien (ex: réseaux sociaux) */
+.icon {
+    margin-right: 5%;
 }
 
-footer .gauche a:hover::after,
-footer .droite a:hover::after,
-footer .menu a:hover::after,
-footer .gauche Link:hover::after,
-footer .droite Link:hover::after,
-footer .menu Link:hover::after {
-    width: 100%;
+
+/* ============================================================
+   RESPONSIVE — Tablette (max 850px) : 2 colonnes
+   ============================================================ */
+
+@media (max-width: 850px) {
+
+    /* Les colonnes passent en grille 2x2 */
+    .Links {
+        flex-wrap: wrap;
+    }
+
+    .Legal,
+    .Question,
+    .AboutUs,
+    .Social {
+        width: 45%;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — Mobile (max 480px) : 1 colonne
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    /* Les colonnes s'empilent verticalement et sont centrées */
+    .Links {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .Legal,
+    .Question,
+    .AboutUs,
+    .Social {
+        width: 100%;
+    }
+
+    /* Réduit la marge au-dessus des titres de colonnes */
+    footer h2 {
+        margin-top: 5%;
+    }
 }

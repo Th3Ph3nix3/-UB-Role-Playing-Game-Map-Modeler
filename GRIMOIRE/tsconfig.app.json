@@ -36,7 +36,7 @@
       "@pages/*": ["src/pages/*"],
       "@routes/*": ["src/routes/*"],
       "@services/*": ["src/services/*"],
-      "@utils/*": ["src/components/utils/*"],
+      "@utils/*": ["src/utils/*"],
       "@data/*": ["src/data/*"],
     }
   },

@@ -1,7 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&family=Montserrat:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+
 :root {
-    --title-font: Mirienda;
-    --main-font: Gildeon;
-    --texturina-font: 'Texturina', serif;
+    --title-font: 'Montserrat', sans-serif;
+    --main-font: 'Lexend', sans-serif;
+    --header-font: 'Righteous', sans-serif;
 }
 
 @font-face {

@@ -1,23 +1,17 @@
-import Dice from "@components/Dice";
-import { Link } from 'react-router-dom';
-import LoginForm from '@components/Element_page/Form-Connect';
+import LoginForm from "./Form-Connect";
 
 const Body = function () {
+  return (
+    <main className="main-connect">
+      <h2>Welcome back!</h2>
+      <LoginForm />
 
-    return <main>
-        <h2>Se connecter</h2>
-        <p>Les champs de caractère suivis d’une étoile <span style={{color: 'red'}}>*</span> sont obligatoires.</p>
-        <LoginForm/>
-        <p>J'ai perdu mon <Link to="/ReinitialiserMdp">mot de passe</Link></p>
-        <p className="create_account_p">Vous n'avez pas encore de compte ? Vous pouvez en <Link to="/Register">créer en un maintenant</Link></p>
+      <p>
+        <a href="/Register">Create an account</a> •{" "}
+        <a href="#">Forgot password ?</a> • <a href="/Help">Need help ?</a>
+      </p>
+    </main>
+  );
+};
 
-        <div className="leftDiceSeConnecter">
-            <Dice />
-        </div>
-        <div className="rightDiceSeConnecter">
-            <Dice />
-        </div>
-    </main>;
-}
-
-export default Body
+export default Body;

@@ -1,196 +1,413 @@
 /* =========================== Main GLOBAL =========================== */
-main {
-    background-color: #C4BABA;
-    color: #403636;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: var(--texturina-font);
+.main-register {
+  color: var(--text1-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--title-font);
 
-    /* ============================ Dices ============================ */
+  overflow: hidden;
 
-    form input {
-        background: #9B8F8F;
-        color: #403636;
-        resize: none;
-        border: none;
-        font-family: var(--texturina-font);
-        font-size: 24px;
+  /* Titre de la page "Welcome to Atlas!*/
+  h2 {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    font-family: var(--header-font);
+    font-size: 40px;
 
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
-        border-bottom: 4px solid #403636;
+    filter: drop-shadow(0px 0px 2px var(--text1-color));
+  }
 
-        height: 40px;
-        width: 460px;
+  p.login {
+    text-align: center;
+  }
 
-        padding: 10px;
-        z-index: 100;
-        margin-bottom: 5%;
-    }
+  .error {
+    color: red;
+    font-weight: 600;
+    font-size: 14px;
 
-    form input:focus {
-        border-color: #403636;
-        outline: none;
-        background-color: #9B8F8F;
-        border: 2px solid;
-        border-bottom: 4px solid;
-    }
+    font-family: var(--title-font);
+  }
 
-    form input::placeholder {
-        font-family: var(--texturina-font);
-        font-size: 12px;
-    }
+  .checkboxes > div > .error {
+    padding-left: 20px;
+  }
 
-    form button.Validation {
-        align-self: center;
-        width: 180px;
-        height: 40px;
+  p {
+    font-size: 14px;
+    font-weight: 600;
 
-        font-family: var(--texturina-font);
-        font-size: 18px;
+    width: 60rem;
+  }
 
-        background-color: #403636;
-        color: #C4BABA;
+  /* Balise de message disant qu'on a déjà un compte */
+  p:last-child:not(.error-field) {
+    text-align: center;
+  }
 
-        border-radius: 16px;
-    }
+  p:last-child a {
+    color: inherit;
+  }
 
-    form .Container_Password {
-        margin-top: 2%;
-        margin-bottom: 2%;
+  p:last-child a:first-child {
+    font-style: italic;
+  }
 
-        display: flex;
-        gap: 5%;
-    }
+  p:last-child a:last-child {
+    text-decoration: none;
+  }
 
-    form .infoRegister {
-        display: flex;
-        gap: 5%;
-    }
+  ul li {
+    font-size: 14px;
+  }
 
-    form button.Validation:hover {
-        background-color: #9B8F8F;
-        color: #403636;
-        border-color: #403636;
-        border: 2px solid;
-        transition: all 0.4s ease;
-    }
+  .why-creating-account {
+    width: 60rem;
+    margin-top: 2rem;
 
-    .Password {
-        display: flex;
-        width: 460px;
-    }
-
-    .Password button {
-        margin-top: 2%;
-    }
-
-    .Password input {
-        border-top-right-radius: 0px;
-    }
-
-    .Password button {
-        height: 40px;
-        width: 70px;
-
-        border-top-right-radius: 16px;
-        border-top-left-radius: 0px;
-        border-bottom-left-radius: 0px;
-        border-bottom-right-radius: 0px;
-
-        background-color: #403636;
-
-        transition: all 0.4s ease;
-    }
-
-    .Password button svg {
-        margin: auto;
-        fill: #C4BABA;
-
-        height: 25px;
-        width: auto;
-    }
-
-    .Password button:hover {
-        background-color: #2b2424;
-        box-shadow: inset 0 4px 8px #1a151580;
-        transform: scale(0.98);
-    }
-
-    .NoAccount{
-        margin-bottom: 5%;
+    h3 {
+      padding-left: 20px;
+      color: var(--text3-color);
+      margin-bottom: 1rem;
     }
 
     p {
-        margin-top: 20px;
+      text-align: left;
+      padding: 0 10%;
     }
 
-    a,
-    Link {
-        text-decoration: none;
-        color: #000000;
-        position: relative;
-        display: inline-block;
+    ul {
+      padding: 0 10%;
     }
 
-    a::after,
-    Link::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        bottom: -4px;
-        width: 0%;
-        height: 2px;
-        background-color: #000000;
-        transition: all 0.3s ease;
-        transform: translateX(-50%);
+    ul li {
+      list-style: inside;
+      list-style-type: "- ";
+      padding: 0 1rem;
+
+      font-weight: 600;
+    }
+  }
+
+  .form-create-user {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+
+    p:not(.error-field) {
+      margin-top: -1rem;
+      margin-bottom: 2rem;
     }
 
-    a:hover::after,
-    Link:hover::after {
+    /* Label du champ de saisie */
+    div div:not(.checkbox) > label {
+      color: var(--text3-color);
+      font-weight: 600;
+      font-size: 20px;
+
+      margin-left: 20px;
+
+      font-variant: small-caps;
+    }
+
+    div > div:nth-child(1):not(.checkbox) {
+      margin-bottom: 0.5rem;
+    }
+
+    .error-field {
+      padding-left: 20px;
+
+      margin-bottom: 1rem;
+      margin-top: 0.5rem;
+
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    div.infoRegister div:first-child div label::after {
+      content: "This is how you will appear on the site.";
+      display: block;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text5-color);
+      font-variant: normal;
+
+      /* Padding pour aligner avec le label juste au dessus */
+      padding-left: 20px;
+    }
+
+    /* Champ de saisie*/
+    div input:not([type="checkbox"]) {
+      background-color: var(--text1-color);
+      border: none;
+      border-radius: 12px;
+
+      height: 50px;
+      width: 60rem;
+
+      filter: drop-shadow(0px 2px 5px var(--text1-color));
+
+      padding-left: 20px;
+
+      font-size: 16px;
+      font-family: var(--title-font);
+    }
+
+    div input::placeholder {
+      font-weight: 400px;
+      font-style: italic;
+      font-size: 16px;
+      vertical-align: middle;
+
+      font-family: var(--title-font);
+    }
+
+    .Password {
+      position: relative;
+      display: inline-flex;
+      margin-bottom: 0rem;
+    }
+
+    .toggle-visibility-button {
+      top: 50%;
+      position: absolute;
+      right: 8px;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text2-color);
+      height: 50px;
+    }
+
+    div input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    .checkbox {
+      width: 60rem;
+      padding-left: 20px;
+
+      :first-child {
+        margin-top: 1rem;
+      }
+
+      label {
+        padding-left: 10px;
+        font-weight: 600;
+        font-family: var(--title-font);
+        cursor: pointer;
+      }
+
+      label a {
+        color: var(--text3-color);
+      }
+
+      label span {
+        color: var(--text5-color);
+      }
+    }
+  }
+
+  .checkboxes {
+    > div:first-child {
+      margin-bottom: 1rem;
+    }
+  }
+
+  .Validation {
+    background-color: var(--text4-color);
+    color: var(--text2-color);
+    filter: drop-shadow(0px 0px 5px var(--text14-color));
+    font-family: var(--header-font);
+    font-size: 20px;
+    font-weight: 400;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-top: 2rem;
+    transition: all 0.3s;
+    width: max-content;
+    margin: 2rem auto;
+    display: block;
+  }
+
+  .Validation:hover {
+    background-color: #e3ecf0;
+    filter: drop-shadow(0px 0px 5px #e3ecf0);
+    transform: translateY(-2px);
+  }
+
+  .Validation:active {
+    background-color: #f3f5f6;
+    filter: drop-shadow(0px 0px 5px #f3f5f6);
+  }
+
+  @media (max-width: 720px) {
+    padding: 0 20px;
+
+    h2 {
+      font-size: 32px;
+    }
+
+    .form-create-user {
+      width: 100%;
+      max-width: 25rem;
+      align-items: stretch;
+
+      div input:not([type="checkbox"]) {
         width: 100%;
+      }
+
+      .Password {
+        width: 100%;
+      }
+
+      .Password input {
+        width: 100%;
+      }
+
+      .checkbox {
+        width: 100%;
+        padding-left: 20px;
+      }
+
+      .checkbox label {
+        width: auto;
+        font-size: 14px;
+        overflow-wrap: break-word;
+        white-space: normal;
+      }
+
+      .Validation {
+        width: 100%;
+        max-width: 30rem;
+      }
     }
 
-    .leftDiceInscrire {
-        opacity: 1;
-        stroke: #403636;
-        position: absolute;
-        width: 90%;
-        height: auto;
-        left: 0;
-        top: 50%;
-        transform: translateX(-47%) translateY(-40%);
-        transition: all 0.5s ease;
-        pointer-events: none;
+    p {
+      text-align: justify;
+      font-size: 14px;
+      font-weight: 600;
+
+      width: 100%;
+      max-width: 25rem;
     }
 
-    .rightDiceInscrire {
-        opacity: 1;
-        stroke: #403636;
-        position: absolute;
-        width: 75%;
-        height: auto;
-        right: 0;
-        top: 50%;
-        transform: translateX(80%) translateY(-20%);
-        transition: all 0.5s ease;
-        pointer-events: none;
+    .why-creating-account {
+      width: 100%;
+      max-width: 25rem;
+
+      h3 {
+        padding: 0;
+        color: var(--text3-color);
+        margin-bottom: 1rem;
+      }
+
+      p {
+        text-align: left;
+        padding: 0 20px;
+      }
+
+      ul {
+        padding: 0;
+      }
+
+      ul li {
+        list-style: inside;
+        list-style-type: "- ";
+        padding: 0 30px;
+
+        font-weight: 600;
+      }
+    }
+  }
+
+  @media (min-width: 720px) and (max-width: 960px) {
+    padding: 0 20px;
+
+    h2 {
+      font-size: 32px;
     }
 
-    .leftDiceSeConnecter,
-    .rightDiceSeConnecter {
-        pointer-events: none;
+    .form-create-user {
+      width: 100%;
+      max-width: 40rem;
+      align-items: stretch;
+
+      div input:not([type="checkbox"]) {
+        width: 100%;
+      }
+
+      .Password {
+        width: 100%;
+      }
+
+      .Password input {
+        width: 100%;
+      }
+
+      .checkbox {
+        width: 100%;
+        padding-left: 20px;
+      }
+
+      .checkbox label {
+        width: auto;
+        font-size: 14px;
+        overflow-wrap: break-word;
+        white-space: normal;
+      }
+
+      .Validation {
+        width: inherit;
+        max-width: inherit;
+      }
     }
 
-    .leftDiceSeConnecter svg,
-    .rightDiceSeConnecter svg {
-        width: 60%;
-        height: auto;
+    p {
+      text-align: justify;
+      font-size: 14px;
+      font-weight: 600;
+
+      width: 40rem;
+
+      padding: 0 20px;
     }
 
-    .ReinitialiserMdp{
-        margin-bottom: 15vh;
-    }
+    .why-creating-account {
+      width: 100%;
+      max-width: 40rem;
 
+      padding: 0 20px;
+
+      h3 {
+        padding: 0;
+        color: var(--text3-color);
+        margin-bottom: 1rem;
+      }
+
+      p {
+        text-align: left;
+        padding: 0 20px;
+      }
+
+      ul {
+        padding: 0;
+      }
+
+      ul li {
+        list-style: inside;
+        list-style-type: "- ";
+        padding: 0 30px;
+
+        font-weight: 600;
+      }
+    }
+  }
 }

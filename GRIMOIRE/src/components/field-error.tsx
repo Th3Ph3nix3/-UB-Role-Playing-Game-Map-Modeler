@@ -6,8 +6,8 @@ export type FieldErrorProps = {
 export const FieldError = function ({ message, visible }: FieldErrorProps) {
     return (
         <>
-            <p style={{ color: "red" }}>
-                {visible ? "Erreur : " : ""}
+            <p style={{ color: "red" }} className="error-field">
+                {visible ? "Error : " : ""}
                 {visible ? message : ""}
             </p>
         </>

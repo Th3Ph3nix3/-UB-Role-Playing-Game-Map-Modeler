@@ -1,0 +1,28 @@
+type: http_request
+model: http_request
+id: rq_KuMCfAQin3
+createdAt: 2025-12-01T11:21:20.153374
+updatedAt: 2025-12-01T11:26:24.874498800
+workspaceId: wk_p3jbod6jok
+folderId: fl_obLm3axECq
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "mail": "letest@gmail.com",
+      "subjects": "test",
+      "message": "Et si ca fonctionnait ?"
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: RPxw422cqY
+method: POST
+name: Create message
+sortPriority: 0.0
+url: ${[ BASE_URL ]}/contacts
+urlParameters: []

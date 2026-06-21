@@ -1,0 +1,23 @@
+#maps-editor {
+    justify-self: start;
+
+    max-height: 100%;
+    height: fit-content;
+    width: calc(var(--scale, 20px) * 20);
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
+    .addMapPart {
+        justify-content: start;
+    }
+
+    .mapListPart {
+        overflow-y: auto;
+        scrollbar-width: none;
+        max-height: 100%;
+
+        gap: 0;
+    }
+}

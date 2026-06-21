@@ -1,5 +1,0 @@
-#maps-editor {
-    max-height: 100%;
-    height: fit-content;
-    width: calc(var(--scale, 20px) * 16);
-}

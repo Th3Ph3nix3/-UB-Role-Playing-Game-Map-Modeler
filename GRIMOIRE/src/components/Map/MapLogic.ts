@@ -24,6 +24,7 @@ export const MapLogic = React.memo(() => {
 
     const getSnapshot = useMarkerStore(state => state.getSnapshot);
     const loadSnapshot = useMarkerStore(state => state.loadSnapshot);
+    const setSelectedMarkerId = useMarkerStore(state => state.setSelectedMarkerId);
     const getSelectedMarker = useMarkerStore(state => state.getSelectedMarker);
     const clearSelectedMarkerId = useMarkerStore(state => state.clearSelectedMarkerId);
 
@@ -144,7 +145,7 @@ export const MapLogic = React.memo(() => {
 
         // API CALL RELATIVE TO MARKER CHANGE
         if (!event) return;
-        console.log(event);
+
         const requestOptions = { headers: { "Content-Type": "application/json" } };
 
         if (event.type === 'add') {
@@ -196,6 +197,7 @@ export const MapLogic = React.memo(() => {
                 };
 
                 loadSnapshot(syncedMarkers, syncedHistory);
+                setSelectedMarkerId(serverId);
             })
             .catch((error) => console.error("Erreur add marker:", error));
         }

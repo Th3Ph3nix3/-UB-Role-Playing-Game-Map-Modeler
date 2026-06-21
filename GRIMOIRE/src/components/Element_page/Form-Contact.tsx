@@ -44,6 +44,17 @@ export function ContactForm() {
         setError(null);
     };
 
+    const getNowDateTime = () => {
+        const d = new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        const hours = String(d.getHours()).padStart(2, "0");
+        const minutes = String(d.getMinutes()).padStart(2, "0");
+        const seconds = String(d.getSeconds()).padStart(2, "0");
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    };
+
     // modifications sur la textarea (placeholder)
     useEffect(() => {
         const el = ref.current;
@@ -83,7 +94,6 @@ export function ContactForm() {
                     // Réinitialise le formulaire après succès
                     setSubmittedData(null);
                     setError(null);
-                    reset();
                     window.alert("Mail envoyé avec succès")
                 })
                 .catch(error => {

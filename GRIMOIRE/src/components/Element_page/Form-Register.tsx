@@ -46,7 +46,6 @@ export default function RegisterForm() {
 
     const onSubmit: SubmitHandler<FormData> = (data) => {
         setSubmittedData(data);
-        console.log(data);
         setError(null);
     };
 
@@ -73,7 +72,7 @@ export default function RegisterForm() {
                     return response.json();
                 })
                 .then(data => {
-                    console.log("Success:", data);
+                    // console.log("Success:", data);
                     setSubmittedData(null);
                     setError(null);
                     navigate('/login');

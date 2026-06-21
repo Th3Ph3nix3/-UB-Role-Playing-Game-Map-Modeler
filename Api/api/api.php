@@ -43,13 +43,13 @@ const GENERIC_RESOURCES = [
         'pk' => 'id_contact',
         'label' => 'Contact',
         'schema_create' => [
-            'nom' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 100],
             'mail' => ['type' => 'email', 'required' => true],
+            'subjects' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 100],
             'message' => ['type' => 'string', 'required' => true, 'min' => 1, 'max' => 2000],
         ],
         'schema_update' => [
-            'nom' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
             'mail' => ['type' => 'email', 'required' => false],
+            'subjects' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 100],
             'message' => ['type' => 'string', 'required' => false, 'min' => 1, 'max' => 2000],
         ],
     ],

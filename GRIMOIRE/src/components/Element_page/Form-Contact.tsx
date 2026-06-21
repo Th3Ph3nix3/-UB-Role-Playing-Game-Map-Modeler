@@ -7,11 +7,12 @@ import { Code } from "@components/code.tsx";
 import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 
 import { z } from "zod";
+import { useNavigate } from "react-router-dom";
 
 import { FieldError } from '@components/field-error';
 import FieldLabel from "@components/field-label";
 
-import { useAuth } from '@components/context/AuthContext';
+import { useUser } from '@components/context/UserInfoContext';
 
 const formSchema = z.object({
     mail: z
@@ -28,43 +29,21 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export function ContactForm() {
-    const { user } = useAuth();
+    const { user } = useUser();
+    const navigate = useNavigate();
 
     const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
-        resolver: zodResolver(formSchema), defaultValues: { mail: user? user.address_mail : '', subject: '', message: '' }
+        resolver: zodResolver(formSchema), defaultValues: { mail: user? user.mail : '', subject: '', message: '' }
     });
 
     const [submittedData, setSubmittedData] = useState<FormData | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [paddingTop, setPaddingTop] = useState<number | null>(null);
     const ref = useRef<HTMLTextAreaElement>(null);
 
     const onSubmit: SubmitHandler<FormData> = (data) => {
         setSubmittedData(data);
         setError(null);
     };
-
-    const getNowDateTime = () => {
-        const d = new Date();
-        const year = d.getFullYear();
-        const month = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        const hours = String(d.getHours()).padStart(2, "0");
-        const minutes = String(d.getMinutes()).padStart(2, "0");
-        const seconds = String(d.getSeconds()).padStart(2, "0");
-        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
-    };
-
-    // modifications sur la textarea (placeholder)
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-        const observer = new ResizeObserver(() => {
-            setPaddingTop(null);
-        });
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, []);
 
     // Utilisation de useEffect pour envoyer la requête après la soumission
     useEffect(() => {
@@ -75,17 +54,16 @@ export function ContactForm() {
                     'Content-Type': 'application/json', // Ajoute le header
                 },
                 body: JSON.stringify({
+                    mail: submittedData.mail,
                     subjects: submittedData.subject,
-                    message: submittedData.message,
-                    submitted_at: getNowDateTime(),
-                    username: submittedData.mail,
+                    message: submittedData.message
                 })
             };
 
             fetch('http://localhost/api/contacts', requestOptions)
                 .then(response => {
                     if (!response.ok) {
-                        throw new Error(`Erreur HTTP: ${response.status}`);
+                        throw new Error(`${response.status}`);
                     }
                     return response.json();
                 })
@@ -95,6 +73,8 @@ export function ContactForm() {
                     setSubmittedData(null);
                     setError(null);
                     window.alert("Mail envoyé avec succès")
+
+                    navigate(-1);
                 })
                 .catch(error => {
                     console.error("Erreur:", error);
@@ -129,12 +109,16 @@ export function ContactForm() {
                         label="Express yourself "
                         required
                     />
-                    <textarea
-                        ref={ref}
-                        placeholder="Enter your text"
-                        style={paddingTop === null ? { } : {}}
-                        onInput={() => setPaddingTop(0)} 
-                    />
+                    {(() => {
+                        const { ref: registerMessageRef, ...messageProps } = register("message");
+                        return (
+                            <textarea
+                                {...messageProps}
+                                ref={(el) => { registerMessageRef(el); ref.current = el; }}
+                                placeholder="Enter your text"
+                            />
+                        );
+                    })()}
                     <FieldError message={errors.message?.message} visible={!!errors.message} />
 
                     <div className="message_button">

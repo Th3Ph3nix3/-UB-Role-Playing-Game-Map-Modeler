@@ -1,10 +1,10 @@
 # -UB-Role-Playing-Game-Map-Modeler
 University development project in collaboration with Cozhmisus, Un3xpct3d5 and Noabre
 
-- Th3-Ph3nix-3.0 : Hugo Linard
-- Cozhmisus : Téo Latacz
-- Un3xpct3d5 : Rémi Rees
-- Noarbre : Noa Chenel
+- Th3-Ph3nix-3.0 : Hugo
+- Cozhmisus : Téo
+- Un3xpct3d5 : Rémi
+- Noarbre : Noa
 
 ## Used technologies : 
 - React

@@ -2,13 +2,13 @@
 
 University development project in collaboration with Cozhmisus, Un3xpct3d5, and Noarbre
 
-- Th3-Ph3nix-3.0: Hugo Linard
+- Th3-Ph3nix-3.0: Hugo
 
-- Cozhmisus: Téo Latacz
+- Cozhmisus: Téo
 
-- Un3xpct3d5: Rémi Rees
+- Un3xpct3d5: Rémi
 
-- Noarbre: Noa Chenel
+- Noarbre: Noa
 
 ## Technologies used:
 
